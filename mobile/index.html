@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 Mobile v1-18 (음성입력)</title>
+<title>성경 필사 Mobile v1-19 (음성입력)</title>
+<!-- v1-19 (2026-11-30): 필사 칸 「⌨ 화면 키보드 켬/끔」 (끄면 실제 키보드로만 입력) -->
 <!-- v1-18 (2026-11-30): 📲 홈 화면에 설치 단추 -->
 <!-- v1-17 (2026-11-30): 성경 DB를 필사 PC판·지도 앱과 함께 씀(없으면 공개 개역한글을 받음) · 지도 앱 ✍ 필사 단추(?goto=책.장)로 오면 그 장의 필사 탭 -->
 <!-- v1-16 (2026-11-16): 폰 홈 화면에 설치(PWA) — 설치 정보 manifest-mobile.json, 서비스워커는 위 폴더의 sw-writing.js 를 이 폴더(mobile/) 범위로 씀 -->
@@ -829,6 +830,7 @@ html, body { height: 100%; background: var(--bg); font-family: "Gowun Batang", s
   <!-- v1-10: 음성입력 버튼 -->
   <div style="display:flex;gap:8px;margin-top:8px;">
     <button class="m-btn btn-outline" id="voiceWritingBtn" onclick="toggleVoiceWriting()" style="flex:1;font-size:16px;">🎤 음성입력</button>
+    <button class="m-btn btn-outline vkb-toggle" onclick="toggleVirtualKeyboard()" style="flex:1;font-size:16px;">⌨ 화면 키보드: 켬</button>
   </div>
   <div id="voiceWritingStatus" style="font-size:13px;color:var(--accent);margin-top:6px;min-height:18px;text-align:center;"></div>
   <div style="display:flex;gap:8px;margin-top:10px;">
@@ -4194,6 +4196,30 @@ if ('serviceWorker' in navigator) {
   });
   x.addEventListener('click', function () { hide(); try { localStorage.setItem(KEY, '1'); } catch (e) {} });
   if (isIos) setTimeout(show, 1500);   // 아이폰은 설치 신호가 없으므로 안내 단추를 띄움
+})();
+</script>
+<script>
+/* (2026-11-30 kjm 「가상키보드는 앱에 처리 해야지」) 필사 입력칸의 화면(가상) 키보드 끄기 — 블루투스·실제 키보드로 칠 때 화면을 가리지 않게.
+   inputmode="none" 이면 칸을 눌러도 화면 키보드가 안 올라오고, 커서는 그대로라 실제 키보드로는 쳐진다. 켬/끔은 기기에 기억. */
+(function () {
+  var KEY = 'pilsa_vkb_off', IDS = ['writingInput'];
+  function off() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function apply() {
+    var o = off();
+    IDS.forEach(function (id) { var el = document.getElementById(id); if (!el) return; if (o) el.setAttribute('inputmode', 'none'); else el.removeAttribute('inputmode'); });
+    document.querySelectorAll('.vkb-toggle').forEach(function (b) {
+      b.textContent = o ? '⌨ 화면 키보드: 끔' : '⌨ 화면 키보드: 켬';
+      b.style.background = o ? '#7c5a2b' : ''; b.style.color = o ? '#fff' : '';
+      b.title = o ? '지금은 화면 키보드가 안 올라옵니다(실제 키보드로 입력). 누르면 다시 켭니다.' : '블루투스·실제 키보드를 쓸 때 누르면 화면 키보드가 안 올라옵니다.';
+    });
+  }
+  window.toggleVirtualKeyboard = function () {
+    try { localStorage.setItem(KEY, off() ? '0' : '1'); } catch (e) {}
+    apply();
+    var a = document.activeElement;
+    if (a && IDS.indexOf(a.id) >= 0) { a.blur(); setTimeout(function () { a.focus(); }, 60); }   // 바뀐 설정을 바로 적용
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
 })();
 </script>
 </body>
