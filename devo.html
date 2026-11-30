@@ -242,6 +242,21 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
     } catch (e) { res(null); }
   });
   function getV(b, c, v) { var bk = KR && KR[b]; return bk ? bk[c + ':' + v] : undefined; }
+  // (2026-11-30 kjm 공개판 정리) QT 노트 본문: 개역개정 사본이 없으면 성경지도에 들어 있는 성경 DB(공개판은 개역한글)를 읽어 보인다
+  var PUB = null, PUB_TRY = false;
+  function getVq(b, c, v) { var s = KR || PUB, bk = s && s[b]; return bk ? bk[c + ':' + v] : undefined; }
+  function pubLoad() {
+    if (KR || PUB || PUB_TRY) return; PUB_TRY = true;
+    mapBdb().then(function (buf) {
+      if (!buf) { PUB_TRY = false; return null; }
+      return sqlJs().then(function (SQL) {
+        var db = new SQL.Database(new Uint8Array(buf)), o = {};
+        try { db.exec('SELECT book, chapter, verse, btext FROM Bible')[0].values.forEach(function (w) { (o[+w[0]] = o[+w[0]] || {})[(+w[1]) + ':' + (+w[2])] = String(w[3] || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }); }
+        catch (e) { o = null; } finally { db.close(); }
+        return o;
+      });
+    }).then(function (o) { if (o) { PUB = o; if (book === 'qt' && QT) QT.open(); } }).catch(function () { PUB_TRY = false; });
+  }
   function rb(kf, pub) {
     var pp = String(pub).split(' … '); if (pp.length !== kf.length) return null;
     var out = [];
@@ -418,6 +433,8 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
   $('#find').onclick = function () { openSheet('#s-find'); $('#qhint').textContent = book === 'qt' ? '내 QT 노트에서 찾습니다.' : '『' + B().name + '』에서 찾습니다.'; setTimeout(function () { $('#q').focus(); }, 50); };
   $('#opt').onclick = function () { openSheet('#s-opt'); };
   $('#krv-bdb').onclick = function () { $('#krv-file').click(); };
+  // (2026-11-30 kjm 공개판 정리) 「개역개정 DB 넣기」·지우기 단추는 관리자 기기(성경지도 관리자 모드)에서만
+  try { if (localStorage.getItem('kjmAdminMode') !== '1' && localStorage.getItem('kjm_krv_cache') !== '1') { $('#krv-bdb').style.display = 'none'; $('#krv-del').style.display = 'none'; } } catch (e) {}
   $('#krv-del').onclick = function () { if (!KR) { toast('지금은 개역한글입니다'); return; } krvDrop(); ls('kjm_krv_tried', '1'); krvState(); var i = cur ? find(cur) : -1; if (i >= 0) show(i, true); toast('개역개정 사본을 지웠습니다'); };
   $('#krv-file').onchange = function () {
     var f = this.files && this.files[0]; this.value = ''; if (!f) return;
@@ -571,8 +588,8 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
     function vr(s) { var m = /^\s*(\d+)\s*(?:[-–~]\s*(\d+))?\s*$/.exec(s || ''); return m ? [+m[1], m[2] ? +m[2] : +m[1]] : null; }
     function lastBC() { var A = all(), ks = Object.keys(A).sort().reverse(); for (var i = 0; i < ks.length; i++) { var n = A[ks[i]]; if (n && n.b) return { b: +n.b, c: +n.c || 1 }; } return { b: 1, c: 1 }; }
     function verses(b, c, v) {
-      var r = vr(v); if (!r || !KR) return '';
-      var out = []; for (var i = r[0]; i <= Math.min(r[1], r[0] + 60); i++) { var t = getV(b, c, i); if (t == null) break; out.push('<sup>' + i + '</sup>' + esc(t)); }
+      var r = vr(v); if (!r || !(KR || PUB)) { if (r) pubLoad(); return ''; }
+      var out = []; for (var i = r[0]; i <= Math.min(r[1], r[0] + 60); i++) { var t = getVq(b, c, i); if (t == null) break; out.push('<sup>' + i + '</sup>' + esc(t)); }
       return out.join(' ');
     }
     function save() {
@@ -597,7 +614,7 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
         + '<input class="qt-v" inputmode="numeric" placeholder="절 (예: 1-12)" value="' + esc(n.v || '') + '">'
         + '<a class="qt-open" style="font-size:13px;color:var(--link)" href="map.html?goto=' + b + '.' + c + '.' + ((vr(n.v) || [1])[0]) + '">성경에서 읽기</a></div>'
         + '<div class="qt-txt"' + (verses(b, c, n.v) ? '' : ' style="display:none"') + '>' + verses(b, c, n.v) + '</div>'
-        + '<div class="qt-hint">' + (KR ? '' : '본문 글은 「가 글자」 창에서 개역개정 DB를 넣으면 여기 함께 보입니다. ') + (S === M6 ? '본문을 읽으며 와닿는 말씀을 붙잡고, 적용과 나눔까지 이어 가 보세요.' : '1단계는 본문에 쓰인 대로, 2–4단계는 내 말로 적습니다.') + '</div>'
+        + '<div class="qt-hint">' + ((KR || PUB) ? '' : '본문 글은 성경지도(map.html)를 한 번 열면 여기 함께 보입니다. ') + (S === M6 ? '본문을 읽으며 와닿는 말씀을 붙잡고, 적용과 나눔까지 이어 가 보세요.' : '1단계는 본문에 쓰인 대로, 2–4단계는 내 말로 적습니다.') + '</div>'
         + S.map(function (x) { return '<div class="qt-step"><div class="t">' + esc(x.t) + '</div><ul>' + x.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul><textarea class="qt-' + x.k + '" rows="4">' + esc(n[x.k] || '') + '</textarea></div>'; }).join('')
         + '<div class="qt-bar"><span class="st">' + (n.at ? '✔ 저장됨 ' + n.at.slice(0, 16).replace('T', ' ') : '쓰면 저절로 저장됩니다') + '</span><button class="qt-copy">📋 복사</button></div>'
         + '<div class="foot">본문 중심 4단계(권호 『본문 중심의 말씀 묵상』, 두란노 2022) · 생명의 삶 6단계(두란노) — 단계 이름만 참고하고 질문은 새로 씀 · 노트는 이 기기에만 저장됩니다(성경지도 ⋯ 백업에 함께 담김).</div>';

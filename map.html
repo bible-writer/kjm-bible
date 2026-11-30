@@ -979,7 +979,7 @@ function kjmDebounce(fn, ms) { var t = null; return function () { var self = thi
     .read-bar {
       display: flex; align-items: center; gap: 4px;
       padding: 7px 10px; border-bottom: 1px solid #e2e8f0; background: #fff;
-      flex-wrap: nowrap;
+      flex-wrap: wrap; row-gap: 4px;   /* (b-62) 자리가 모자라면 단추가 둘째 줄로 */
     }
     /* 판이 440px 이라 자리가 빠듯하다. 책 고르개만 늘어나고 나머지는 고정 폭. */
     .rb-sel {
@@ -987,7 +987,7 @@ function kjmDebounce(fn, ms) { var t = null; return function () { var self = thi
       border: 1px solid #cbd5e1; border-radius: 5px;
       padding: 4px 5px; cursor: pointer; flex-shrink: 0;
     }
-    #book-select.rb-sel { flex: 1 1 auto; min-width: 0; }
+    #book-select.rb-sel { flex: 1 1 auto; min-width: 92px; }   /* (b-62) 좁은 판에서 12px 로 눌려 책 이름이 안 보이던 것 */
     #testament-select.rb-sel { flex: 0 0 auto; width: 58px; }
     .rb-chap { flex: 0 0 auto; width: 66px; }
     .rb-icon {
@@ -15857,9 +15857,9 @@ window.kjmQuoteCredit = function () {
             + '각 코드마다 원어 표기와 음역과 기본 뜻을 붙여 줘'
             + (sc ? ' (이 항목의 스트롱 코드는 ' + sc + ' 이다. 맞는지 확인하고 빠진 것이 있으면 보태 줘)' : '')
             + '\n'
-            + '3. 성경 본문 근거를 개역개정 장·절로 제시\n'
+            + '3. 성경 본문 근거를 개역한글 장·절로 제시\n'
             + '4. 사전에 없는 배경이나 최근 연구가 있으면 덧붙이되 사전 내용과 구분해서 표시\n'
-            + '5. 지명·인명은 개역개정 표기를 따를 것 (애굽, 앗수르, 유브라데 등)';
+            + '5. 지명·인명은 개역한글 표기를 따를 것 (애굽, 앗수르, 유브라데 등)';
       const b = String(body || '').trim();
       if (b) q += '\n\n[사전 원문]\n' + b;
       return q;
@@ -16692,7 +16692,7 @@ window.kjmQuoteCredit = function () {
     function sdbCardFill(code, box) {
       if (!box) return;
       const src = (typeof WordOrig !== 'undefined') ? WordOrig.source() : null;
-      if (!src) { box.innerHTML = '<div style="padding:8px 12px;font-size:0.82em;color:#94a3b8">「개역개정S」(스트롱 본문)를 비교 번역으로 등록하면 번역어별 용례 칩이 보입니다.</div>'; return; }
+      if (!src) { box.innerHTML = (typeof isAdminMode === 'function' && isAdminMode()) ? '<div style="padding:8px 12px;font-size:0.82em;color:#94a3b8">「개역개정S」(스트롱 본문)를 비교 번역으로 등록하면 번역어별 용례 칩이 보입니다.</div>' : ''; return; }   // (b-62) 공개판에서는 안내 숨김
       const sc = src.schema, num = String(code).replace(/^([HG])0*/, '$1');
       const tagRe = /((?:<W[HG]\d+[a-z]?>)+)/g;
       const norm = t => { const m = String(t).match(/<W([HG])0*(\d+)[a-z]?>/i); return m ? m[1].toUpperCase() + m[2] : ''; };
@@ -16852,6 +16852,7 @@ window.kjmQuoteCredit = function () {
         if (kt) { this._last = { b, c, v, text, x, y }; this.showKrvn(b, c, v, kt, x, y); return; }
         if (krvnMorph) { showToast('이 절은 어절 원어 분석(KRV_N)과 본문 어절 수가 달라 원어를 보일 수 없습니다.', 'info', 5000); return; }   // KRV_N 단독(2026-09-18)
         const src = this.source();
+        if (!src && !(typeof isAdminMode === 'function' && isAdminMode())) { showToast('이 절은 원어 보기를 할 수 없습니다.', 'info', 4000); return; }   // (b-62) 공개판: 개역개정S 안내 대신
         if (!src) { showToast(krvnMorph ? '이 절은 어절 원어 분석과 본문 어절 수가 달라, 「개역개정S」(스트롱 본문)를 비교 번역으로 등록해야 원어를 볼 수 있습니다.' : '원어 보기: ⋯ 메뉴 → 「📘 어절 원어 분석 등록」, 또는 「개역개정S」(스트롱 본문)를 비교 번역으로 등록하세요.', 'info', 6000); return; }
         const sdb = this.sdbVerse(b, c, v);
         if (!sdb) { showToast('개역개정S 에 이 절이 없습니다.', 'info'); return; }
@@ -17253,7 +17254,7 @@ window.kjmQuoteCredit = function () {
         }
         // (2026-09-17) 어절 원어 분석에 번호가 없는 어절은 개역개정S 글자 맞춤으로 채운다
         if (!usedKrvn) {
-          if (!src) why = kt ? '이 어절에 원어 번호가 없음(어절 원어 분석)' : '개역개정S(스트롱 본문)를 비교 번역으로 등록하면 대조합니다';
+          if (!src) why = kt ? '이 어절에 원어 번호가 없음(어절 원어 분석)' : ((typeof isAdminMode === 'function' && isAdminMode()) ? '개역개정S(스트롱 본문)를 비교 번역으로 등록하면 대조합니다' : '이 어절은 원어 대조를 할 수 없습니다');
           else {
             const sdb = WordOrig.sdbVerse(b, c, v);
             if (!sdb) why = '개역개정S 에 이 절이 없음';
@@ -20093,7 +20094,7 @@ window.kjmQuoteCredit = function () {
         if (titleEl) titleEl.textContent = `바이블 맵 스터디`;   // (b20261008-4 kjm 「5」) 옛 이름: 성경 66권 인터랙티브 독서 지도
         // 판 딱지 — 어느 map.html이 돌고 있는지 눈으로 가릴 수 있게 붙인다.
         // 고칠 때마다 이 숫자를 올릴 것
-        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-61`;
+        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-62`;
         document.title = `바이블 맵 스터디`;
       }
     }
@@ -20121,7 +20122,7 @@ window.kjmQuoteCredit = function () {
         lang: 'ko', type: 'bdb',
         db: null, schema: null,   // loadBibleText가 sqliteDbInstance 사용
         color: '#059669',
-        desc: '대한성서공회 개역개정판 (현재 로드된 마스터 DB)',
+        desc: '현재 로드된 마스터 DB',   // (b-62) 이름은 syncMasterLabel 이 DB를 보고 붙임
       }
     };
 
@@ -20465,9 +20466,9 @@ window.kjmQuoteCredit = function () {
         if (tr.key === 'dhnt' && bookId < 40) {
           msg = `<b>히브리어 신약(델리치)</b>은 마태복음부터 요한계시록까지만 있습니다.`;
         } else if (tr.key === 'master' && !sqliteDbInstance) {
-          msg = `<b>개역개정 DB 미로드</b><br>업로드 존에서 <b>.bdb 성경DB</b>를 먼저 등록하세요.`;
+          msg = `<b>성경 DB 미로드</b><br>잠시 뒤 다시 열어 보세요. 개역한글 성경을 받는 중이거나, 인터넷이 끊겼을 수 있습니다.`;
         } else if (tr.key === 'master' && sqliteDbInstance) {
-          msg = `<b>개역개정</b> 본문이 없습니다. (${bookObj.name} ${chapter}장)<br>DB 스키마: ${detectedSchema ? detectedSchema.table : '감지 실패'}`;
+          msg = `<b>성경</b> 본문이 없습니다. (${bookObj.name} ${chapter}장)<br>DB 스키마: ${detectedSchema ? detectedSchema.table : '감지 실패'}`;
         } else if (tr.type === 'bdb' && !tr.db) {
           msg = `<b>${tr.label}</b> DB가 등록되지 않았습니다.<br>업로드 존에서 <b>📁 추가번역 (.bdb)</b>를 선택하세요.`;
         } else if (tr.type === 'builtin') {
@@ -21501,7 +21502,7 @@ function toggleHeaderCollapse() { /* 하는 일 없음 */ }
               const hk = (typeof hebKoLookup === 'function') ? hebKoLookup(qc) : null;
               const se = (typeof StrongEngine !== 'undefined' && StrongEngine.lookup) ? StrongEngine.lookup(qc) : null;
               if (hk || se) {
-                contentEl.innerHTML = '<div class="bsr-summary">\ud83d\udd24 "' + escHtml(qc) + '" — 개역개정 본문에 이 번호가 붙은 어절이 없습니다</div>'
+                contentEl.innerHTML = '<div class="bsr-summary">\ud83d\udd24 "' + escHtml(qc) + '" — 본문에 이 번호가 붙은 어절이 없습니다</div>'
                   + '<div style="padding:12px 16px;font-size:14px;line-height:1.7">'
                   + (se ? '<div style="font-size:1.2em;font-weight:700;color:#065f46">' + escHtml(se.lemma || '') + '</div><div style="color:#059669">' + escHtml(se.xlit || '') + '</div><div style="color:#334155">' + escHtml(se.gloss || '') + '</div>' : (hk ? '<div style="font-size:1.2em;font-weight:700;color:#065f46">' + escHtml(hk.l || '') + '</div>' : ''))
                   + ((typeof hebKoBlockHtml === 'function') ? hebKoBlockHtml(qc) : '') + ((typeof dictForCodeHtml === 'function') ? dictForCodeHtml(qc) : '')
@@ -26894,7 +26895,7 @@ window.RoutePlay = (function () {
  * ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   var LOG = 'kjm_read_log', PLAN = 'kjm_read_plan', LASTBK = 'kjm_last_backup', SNOOZE = 'kjm_bk_snooze', SEEN = 'kjm_bk_seen';
-  var BUILD = 'b20261114-61';
+  var BUILD = 'b20261114-62';
   function ls(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); }
@@ -27190,7 +27191,7 @@ window.RoutePlay = (function () {
  * fetch 로 받아 iframe srcdoc 에 넣는다 → 서비스워커 일반 요청 길로 캐시되어, 한 번 본 책은 인터넷 없이도 열린다.
  * 들어가는 곳: 읽을 자리 줄 📄 단추(지금 읽는 책) · 📚 도우미 「책 소개」의 「📄 한 장 정리 보기」 */
 (function () {
-  var VER = 'b20261114-61';   // (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
+  var VER = 'b20261114-62';   // (b-62) 공개 화면의 「개역개정」 안내 글 정리(성경 DB 미로드 등, 개역개정S 안내는 관리자만) · 책 고르기 칸 최소 너비·두 줄 · (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
   var css = document.createElement('style');
   css.textContent = ''
     + '#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}'

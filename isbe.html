@@ -148,7 +148,7 @@ input[type=file]{display:none}
     <div class="list" id="list" role="list"></div>
   </aside>
   <main id="main"><div class="reader" id="reader">
-    <div class="empty"><h2>무엇을 찾아볼까요?</h2>왼쪽 칸에 표제어를 넣으세요. 한글(「아브라함」)로도, 영문(「Abraham」)으로도 찾습니다.<br>본문 속 성경 구절을 누르면 개역개정 본문이 뜨고, 「○○ 항목을 보라」를 누르면 그 항목으로 갑니다.</div>
+    <div class="empty"><h2>무엇을 찾아볼까요?</h2>왼쪽 칸에 표제어를 넣으세요. 한글(「아브라함」)로도, 영문(「Abraham」)으로도 찾습니다.<br>본문 속 성경 구절을 누르면 성경 본문이 뜨고, 「○○ 항목을 보라」를 누르면 그 항목으로 갑니다.</div>
   </div></main>
 </div>
 <div class="pop" id="pop" role="dialog" aria-label="성경 구절"></div>
@@ -571,7 +571,7 @@ function show(id) {
     <div class="body">${html}</div>
     ${othersHtml(e)}
     ${e.definition ? `<details class="orig"><summary>영문 원문 보기</summary><div>${esc(e.definition)}</div></details>` : ''}
-    <div class="credit">ISBE(International Standard Bible Encyclopedia, 1915) · 이스턴(1897) · 스미스(1863) · 힛치콕(1869) 영문은 공개 저작물입니다.<br>한글 번역 © kjm — 무단 전재·배포 금지 · 성경 인용: 개역개정판 © 대한성서공회</div>`;
+    <div class="credit">ISBE(International Standard Bible Encyclopedia, 1915) · 이스턴(1897) · 스미스(1863) · 힛치콕(1869) 영문은 공개 저작물입니다.<br>한글 번역 © kjm — 무단 전재·배포 금지 · 성경 인용: 성경전서 개역한글판(대한성서공회, 공개 저작물) · 이 기기에 넣은 성경 DB가 있으면 그 DB</div>`;
   loadOthers();
   $('main').scrollTop = 0;
   $('app').classList.add('reading');
@@ -619,11 +619,11 @@ async function verse(b, c, v, to, wholeChapter) {
       const rs = db.exec(`SELECT verse, btext FROM Bible WHERE book=${b} AND chapter=${c} AND verse BETWEEN ${v} AND ${last} ORDER BY verse`);
       const rows = rs[0] ? rs[0].values : [];
       body = rows.length ? rows.map(r => `<p class="v"><sup>${r[0]}</sup>${esc(String(r[1]).replace(/<[^>]+>/g, ''))}</p>`).join('')
-                         : '<div class="note">이 절은 개역개정 본문에 없습니다.</div>';
+                         : '<div class="note">이 절은 성경 본문에 없습니다.</div>';
       if ((to || v) > last && rows.length) body += `<div class="note">${wholeChapter ? `장의 첫 ${rows.length}절입니다 — 장 전체는 「성경지도에서 열기」` : `(${last - v + 1}절까지만 보입니다)`}</div>`;
     } catch (e) { body = '<div class="note">본문을 읽지 못했습니다.</div>'; }
   } else {
-    body = '<div class="note">이 기기에는 개역개정 본문이 등록되어 있지 않습니다. 성경지도(map.html)에서 성경 DB를 등록하면 여기에도 본문이 뜹니다.</div>';
+    body = '<div class="note">이 기기에는 아직 성경 본문이 없습니다. 성경지도(map.html)를 한 번 열면 개역한글 본문이 들어와 여기에도 뜹니다.</div>';
   }
   pop.innerHTML = `<h4>${esc(label)}<a class="btn" href="${mapLink}" target="_blank" rel="noopener">성경지도에서 열기</a><button class="btn x" onclick="document.getElementById('pop').style.display='none'">닫기</button></h4>${body}`;
 }
