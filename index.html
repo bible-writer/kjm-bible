@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 + QT (v176)</title>
+<title>성경 필사 + QT (v177)</title>
   <!-- PWA 설정 -->
   <link rel="manifest" href="manifest-writing.json">
   <meta name="theme-color" content="#6366f1">
@@ -3979,6 +3979,7 @@
   <div class="mode-tabs">
     <button class="mode-tab active" data-mode="hand">✍ 손글씨</button>
     <button class="mode-tab" data-mode="key">⌨ 키보드</button>
+    <button class="text-edit-btn vkb-toggle" onclick="toggleVirtualKeyboard()" style="flex:0 0 auto;white-space:nowrap;margin-left:6px;padding:6px 10px;border-radius:8px">⌨ 화면 키보드: 켬</button>
   </div>
 
   <!-- 손글씨 캔버스 -->
@@ -15688,6 +15689,30 @@ if ('serviceWorker' in navigator) {
   });
   x.addEventListener('click', function () { hide(); try { localStorage.setItem(KEY, '1'); } catch (e) {} });
   if (isIos) setTimeout(show, 1500);   // 아이폰은 설치 신호가 없으므로 안내 단추를 띄움
+})();
+</script>
+<script>
+/* (2026-11-30 kjm 「가상키보드는 앱에 처리 해야지」) 필사 입력칸의 화면(가상) 키보드 끄기 — 블루투스·실제 키보드로 칠 때 화면을 가리지 않게.
+   inputmode="none" 이면 칸을 눌러도 화면 키보드가 안 올라오고, 커서는 그대로라 실제 키보드로는 쳐진다. 켬/끔은 기기에 기억. */
+(function () {
+  var KEY = 'pilsa_vkb_off', IDS = ['writeArea'];
+  function off() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function apply() {
+    var o = off();
+    IDS.forEach(function (id) { var el = document.getElementById(id); if (!el) return; if (o) el.setAttribute('inputmode', 'none'); else el.removeAttribute('inputmode'); });
+    document.querySelectorAll('.vkb-toggle').forEach(function (b) {
+      b.textContent = o ? '⌨ 화면 키보드: 끔' : '⌨ 화면 키보드: 켬';
+      b.style.background = o ? '#7c5a2b' : ''; b.style.color = o ? '#fff' : '';
+      b.title = o ? '지금은 화면 키보드가 안 올라옵니다(실제 키보드로 입력). 누르면 다시 켭니다.' : '블루투스·실제 키보드를 쓸 때 누르면 화면 키보드가 안 올라옵니다.';
+    });
+  }
+  window.toggleVirtualKeyboard = function () {
+    try { localStorage.setItem(KEY, off() ? '0' : '1'); } catch (e) {}
+    apply();
+    var a = document.activeElement;
+    if (a && IDS.indexOf(a.id) >= 0) { a.blur(); setTimeout(function () { a.focus(); }, 60); }   // 바뀐 설정을 바로 적용
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
 })();
 </script>
 </body>
