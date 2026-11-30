@@ -388,10 +388,12 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
       });
       return;
     }
-    if (k || ls('kjm_krv_tried') === '1') return;
+    // (2026-11-30) 한 번만 보던 것을, 지도 성경 DB 크기가 바뀌면(개역한글 → 개역개정 등) 다시 본다. 사용자가 ✕로 지웠으면(kjm_krv_declined) 안 봄.
+    if (k || ls('kjm_krv_declined') === '1') return;
     mapBdb().then(function (buf) {
       if (!buf) return;
-      ls('kjm_krv_tried', '1');
+      var u8 = new Uint8Array(buf.buffer || buf), n = u8.length, h = 0; for (var q = 0; q < 2048; q++) { h = (h * 31 + u8[Math.floor(q * n / 2048)]) >>> 0; }
+      var sig = 'n:' + n + ':' + h; if (ls('kjm_krv_tried') === sig) return; ls('kjm_krv_tried', sig);   // 같은 DB면 다시 안 읽음
       return krvFromBytes(buf).then(function () { krvState(); var i = cur ? find(cur) : -1; if (i >= 0) show(i, true); toast('성경지도의 개역개정 DB로 성구를 바꿨습니다'); });
     }).catch(function () {});
   });
@@ -435,12 +437,12 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
   $('#krv-bdb').onclick = function () { $('#krv-file').click(); };
   // (2026-11-30 kjm 공개판 정리) 「개역개정 DB 넣기」·지우기 단추는 관리자 기기(성경지도 관리자 모드)에서만
   try { if (localStorage.getItem('kjmAdminMode') !== '1' && localStorage.getItem('kjm_krv_cache') !== '1') { $('#krv-bdb').style.display = 'none'; $('#krv-del').style.display = 'none'; } } catch (e) {}
-  $('#krv-del').onclick = function () { if (!KR) { toast('지금은 개역한글입니다'); return; } krvDrop(); ls('kjm_krv_tried', '1'); krvState(); var i = cur ? find(cur) : -1; if (i >= 0) show(i, true); toast('개역개정 사본을 지웠습니다'); };
+  $('#krv-del').onclick = function () { if (!KR) { toast('지금은 개역한글입니다'); return; } krvDrop(); ls('kjm_krv_declined', '1'); krvState(); var i = cur ? find(cur) : -1; if (i >= 0) show(i, true); toast('개역개정 사본을 지웠습니다'); };
   $('#krv-file').onchange = function () {
     var f = this.files && this.files[0]; this.value = ''; if (!f) return;
     toast('성경 DB 읽는 중…');
     SRC_NOW = 'file';
-    f.arrayBuffer().then(krvFromBytes).then(function () { krvState(); var i = cur ? find(cur) : -1; if (i >= 0) show(i, true); toast('개역개정으로 바꿨습니다'); })
+    f.arrayBuffer().then(krvFromBytes).then(function () { try { localStorage.removeItem('kjm_krv_declined'); } catch (e) {} krvState(); var i = cur ? find(cur) : -1; if (i >= 0) show(i, true); toast('개역개정으로 바꿨습니다'); })
       .catch(function (e) { toast(e && e.message ? e.message : '넣지 못했습니다'); });
   };
   document.querySelectorAll('[data-fs]').forEach(function (b) { b.onclick = function () { fs = Math.max(14, Math.min(28, fs + parseInt(b.dataset.fs, 10))); ls('devo_fs', fs); applyFs(); toast('글자 ' + fs); }; });
