@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 + QT (v177)</title>
+<title>성경 필사 + QT (v178)</title>
   <!-- PWA 설정 -->
   <link rel="manifest" href="manifest-writing.json">
   <meta name="theme-color" content="#6366f1">
@@ -3954,6 +3954,7 @@
       <div class="text-display" id="textDisplay">
         <div class="text-display-header">
           <div class="text-display-title" id="sourceTitleLabel">📖 본문 (성경 DB 없음)</div>
+          <select class="bdb-pick" onchange="kjmPickChangeT(this.value)" title="본문으로 쓸 성경 고르기 (기기에 성경이 둘 이상일 때)" style="display:none;font-size:13px;padding:3px 6px;border-radius:6px;border:1px solid #c9b48a;background:#fffaf0;max-width:150px"></select>
           <div style="display:flex; gap:4px; flex-wrap:wrap;">
             <button class="text-edit-btn" onclick="changeSourceFontSize(-2)" title="본문 글자 작게">가−</button>
             <button class="text-edit-btn" onclick="changeSourceFontSize(2)" title="본문 글자 크게">가+</button>
@@ -4736,6 +4737,7 @@
       </div>
       <input type="file" id="bdbFileInputT" accept=".bdb,.db,.sqlite,application/octet-stream,*/*" style="display:none;" onchange="loadBdbFileT(event)">
       <div class="backup-info" id="bdbStatusT" style="margin-top:8px;"></div>
+      <div style="margin-top:6px;font-size:13px">본문 성경: <select class="bdb-pick" onchange="kjmPickChangeT(this.value)" style="display:none;font-size:13px;padding:3px 6px;border-radius:6px"></select></div>
     </div>
 
     <div class="section-title">💾 전체 백업 / 복구</div>
@@ -13849,10 +13851,12 @@ function kjmBdbKind(SQL, buf) {
   } catch (e) { return null; }
 }
 // own: 이 앱의 저장소 이름('bible_db_t' PC판, 'bible_db' 폰판). 돌려줌: { buf, label, own } 또는 null
-async function kjmSharedBdb(SQL, own) {
+// (v178 / v1-20, 2026-11-30 kjm 「사용자가 선택하게」) 기기에 있는 성경 DB를 모두 모아 목록으로 두고(같은 이름은 하나만),
+// 사용자가 고른 이름(localStorage pilsa_bdb_choice)이 있으면 그것, 없으면 개역한글 아닌 것 → 개역한글 차례.
+async function kjmListBdbs(SQL, own) {
   const other = own === 'bible_db_t' ? 'bible_db' : 'bible_db_t';
-  const srcs = [[own, 'files', 'bdb'], [other, 'files', 'bdb'], ['BibleMapPersistentStorage', 'appFiles', 'saved_bdb_binary']];
-  const found = [];
+  const srcs = [[own, 'files', 'bdb', 'version'], [other, 'files', 'bdb', 'version'], ['BibleMapPersistentStorage', 'appFiles', 'saved_bdb_binary', null]];
+  const out = [], seen = {};
   for (const s of srcs) {
     let buf = await _kjmIdbGet(s[0], s[1], s[2]);
     if (buf && buf.buffer && !(buf instanceof ArrayBuffer)) buf = buf.buffer;
@@ -13860,10 +13864,42 @@ async function kjmSharedBdb(SQL, own) {
     const kind = kjmBdbKind(SQL, buf);
     if (!kind) continue;
     let label = kind;
-    if (kind === 'other') label = (s[0] === own ? await _kjmIdbGet(own, 'files', 'version') : null) || '성경';
-    found.push({ buf, label, own: s[0] === own });
+    if (kind === 'other') label = (s[3] ? await _kjmIdbGet(s[0], s[1], s[3]) : null) || (s[0] === 'BibleMapPersistentStorage' ? '지도 앱의 성경' : '그 밖의 성경');
+    label = String(label).trim() || '그 밖의 성경';
+    if (seen[label]) continue; seen[label] = 1;
+    out.push({ buf, label, own: s[0] === own });
   }
-  return found.find(f => f.label !== '개역한글') || found[0] || null;
+  return out;
+}
+function kjmPickBdb(list) {
+  let want = null; try { want = localStorage.getItem('pilsa_bdb_choice'); } catch (e) {}
+  return (want && list.find(f => f.label === want)) || list.find(f => f.label !== '개역한글') || list[0] || null;
+}
+async function kjmSharedBdb(SQL, own) {
+  const list = await kjmListBdbs(SQL, own);
+  window._kjmBdbList = list; window._kjmBdbOwn = own;
+  const p = kjmPickBdb(list);
+  window._kjmBdbCur = p ? p.label : '';
+  return p;
+}
+// 본문 성경 고르기 칸(.bdb-pick) 채우기: 기기에 성경이 둘 이상일 때만 보임
+function kjmFillBdbPick() {
+  const list = window._kjmBdbList || [], cur = window._kjmBdbCur || '';
+  document.querySelectorAll('.bdb-pick').forEach(sel => {
+    if (list.length < 2) { sel.style.display = 'none'; return; }
+    sel.innerHTML = list.map(f => '<option>' + String(f.label).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) + '</option>').join('');
+    sel.value = cur; sel.style.display = '';
+  });
+}
+// 파일로 새 성경을 넣었을 때: 그 성경을 고른 것으로 기억하고 목록을 다시 만든다
+async function kjmAfterUpload(SQL, buf, version) {
+  try {
+    const k = kjmBdbKind(SQL, buf);
+    const label = (k && k !== 'other') ? k : (String(version || '').trim() || '그 밖의 성경');
+    try { localStorage.setItem('pilsa_bdb_choice', label); } catch (e) {}
+    if (window._kjmBdbOwn) await kjmSharedBdb(SQL, window._kjmBdbOwn);
+    kjmFillBdbPick();
+  } catch (e) {}
 }
 async function kjmFetchKrv() {
   const base = '/kjm-bible/';
@@ -13963,6 +13999,20 @@ async function openBibleDBT(buf, version) {
   }
 }
 
+// v178: 본문 성경 고르기 — 기기에 있는 성경 중에서 고르면 바로 바꾸고 기억한다
+async function kjmPickChangeT(label) {
+  const f = (window._kjmBdbList || []).find(x => x.label === label);
+  if (!f) return;
+  try { localStorage.setItem('pilsa_bdb_choice', label); } catch (e) {}
+  const ok = await openBibleDBT(f.buf, f.label);
+  if (!ok) { showToast('성경을 열지 못했습니다'); return; }
+  window._kjmBdbCur = f.label; kjmFillBdbPick();
+  updateBdbStatusT('✅ ' + f.label + ' 로드됨');
+  try { _dataCache.source = {}; } catch (e) {}
+  if (typeof loadAll === 'function') loadAll();
+  showToast('📖 본문 성경: ' + f.label);
+}
+
 // v141: 본문 라벨을 현재 로드된 BDB 이름으로 업데이트
 function updateSourceTitleLabel(version) {
   const el = document.getElementById('sourceTitleLabel');
@@ -13982,6 +14032,7 @@ async function initBibleDBT() {
       const ok = await openBibleDBT(pick.buf, pick.label);
       if (ok) {
         updateBdbStatusT('✅ ' + pick.label + ' 로드됨' + (pick.own ? ' (캐시)' : ' (지도·필사 앱과 함께 씀)'));
+        kjmFillBdbPick();
         if (!pick.own && typeof loadAll === 'function') loadAll();
         return true;
       }
@@ -14066,6 +14117,7 @@ async function loadBdbFileT(e) {
       } catch(saveErr) {
         console.warn('IDB 저장 실패:', saveErr);
       }
+      try { await kjmAfterUpload(await ensureSqlJs(), buf, version); } catch(e) {}   // v178
       if (statusEl) statusEl.textContent = '✅ ' + version + ' 로드 완료';
       showToast('✓ ' + version + ' 로드 완료! 본문이 자동 표시됩니다');
       // 캐시 초기화 (이전 PRESET_VERSES 캐시 제거)
