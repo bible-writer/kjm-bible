@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 + QT (v175)</title>
+<title>성경 필사 + QT (v176)</title>
   <!-- PWA 설정 -->
   <link rel="manifest" href="manifest-writing.json">
   <meta name="theme-color" content="#6366f1">
@@ -15645,6 +15645,50 @@ if ('serviceWorker' in navigator) {
       .catch(err => console.warn('[PWA-Writing] SW 실패:', err));
   });
 }
+</script>
+<!-- (2026-11-30 kjm 「📲 홈 화면에 설치」) 처음 열 때 설치 단추 — 브라우저가 설치를 허락하면 바로 설치 창, 아이폰은 설치 방법 안내 -->
+<div id="pwaInstallBar" style="display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;background:#7c5a2b;color:#fff;border-radius:24px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:15px;align-items:center;gap:4px;padding:4px 6px 4px 4px;max-width:94vw">
+  <button id="pwaInstallBtn" style="background:none;border:none;color:#fff;font-size:15px;font-weight:700;padding:8px 12px;cursor:pointer;font-family:inherit">📲 홈 화면에 설치</button>
+  <button id="pwaInstallX" title="닫기 (다시 안 보기)" style="background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:14px">✕</button>
+</div>
+<div id="pwaIosGuide" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center">
+  <div style="background:#fff;color:#222;border-radius:16px 16px 0 0;padding:20px 22px 28px;max-width:520px;width:100%;font-size:16px;line-height:1.7">
+    <b style="font-size:18px">📲 홈 화면에 설치 (아이폰·아이패드)</b>
+    <ol style="margin:10px 0 14px;padding-left:22px">
+      <li>사파리 아래(아이패드는 위)의 <b>공유 단추</b>(네모에 위 화살표)를 누릅니다.</li>
+      <li>목록에서 <b>「홈 화면에 추가」</b>를 누릅니다.</li>
+      <li>오른쪽 위 <b>「추가」</b>를 누르면 끝입니다.</li>
+    </ol>
+    <div style="font-size:14px;color:#666">사파리가 아닌 앱(카카오톡 안 등)에서 열었으면 먼저 사파리로 여세요.</div>
+    <button onclick="document.getElementById('pwaIosGuide').style.display='none'" style="margin-top:14px;width:100%;padding:10px;border:none;border-radius:10px;background:#7c5a2b;color:#fff;font-size:16px;font-weight:700">알겠습니다</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'pilsa_install_dismissed';
+  var bar = document.getElementById('pwaInstallBar'), btn = document.getElementById('pwaInstallBtn'), x = document.getElementById('pwaInstallX');
+  var deferred = null;
+  function installed() { try { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) { return false; } }
+  function dismissed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function show() { if (!installed() && !dismissed()) bar.style.display = 'flex'; }
+  function hide() { bar.style.display = 'none'; }
+  var ua = navigator.userAgent || '';
+  var isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; show(); });
+  window.addEventListener('appinstalled', function () { deferred = null; hide(); try { localStorage.setItem(KEY, '1'); } catch (e) {} });
+  btn.addEventListener('click', function () {
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function (r) { if (r && r.outcome === 'accepted') hide(); deferred = null; }).catch(function () {});
+    } else if (isIos) {
+      document.getElementById('pwaIosGuide').style.display = 'flex';
+    } else {
+      alert('브라우저 메뉴(⋮)에서 「홈 화면에 추가」 또는 「앱 설치」를 누르세요.\nPC는 주소창 오른쪽의 설치 아이콘을 누르면 됩니다.');
+    }
+  });
+  x.addEventListener('click', function () { hide(); try { localStorage.setItem(KEY, '1'); } catch (e) {} });
+  if (isIos) setTimeout(show, 1500);   // 아이폰은 설치 신호가 없으므로 안내 단추를 띄움
+})();
 </script>
 </body>
 </html>
