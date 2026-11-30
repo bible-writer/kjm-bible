@@ -1844,6 +1844,7 @@ window.kjmQuoteCredit = function () {
         <p id="app-subtitle">읽고, 찾아가고, 원어로 깊이</p>
       </div>
       <span style="display:flex;gap:6px;align-items:center"><button id="btn-help" title="바이블 맵 사용법 — 기능 안내" style="flex-shrink:0;background:#0f766e;color:#fff;border:1px solid #14b8a6;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">❓ 사용법</button>
+      <button id="btn-pilsa" title="성경 필사 앱 — 지금 읽는 장을 필사 앱에서 엽니다" onclick="openPilsaApp()" style="flex-shrink:0;background:#7c5a2b;color:#fff;border:1px solid #b08850;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">✍ 필사</button>
       <button id="btn-toggle-map" class="btn-header-map-toggle" title="지도 패널 표시/숨김">🗺 지도</button></span>
     </div>
     <!-- 2026-09-12: 상태줄이 한 줄로 줄어 접을 게 없어졌다. JS 가 이 id 를 쓰므로 감춘다 -->
@@ -18054,6 +18055,43 @@ window.kjmQuoteCredit = function () {
           console.error("성경 DB 자동 복원 오류:", err);
         }
       }
+      // (b20261114-61 kjm 「db는 통합으로 사용」) 필사 앱(PC판·폰판)에 넣은 성경 DB도 함께 쓴다 — 같은 사이트라 기기 저장소를 볼 수 있음.
+      //   지도에 DB가 없거나 공개 개역한글뿐인데 필사 앱에 다른 DB(개역개정 등)가 있으면 그것을 마스터로 쓴다.
+      if (window.SQL) {
+        try {
+          const _g12 = (db, sc) => { try { sc = sc || detectBibleSchema(db); if (!sc) return ''; const r = db.exec(`SELECT "${sc.content}" FROM "${sc.table}" WHERE "${sc.book}"=1 AND "${sc.chapter}"=1 AND "${sc.verse}"=2 LIMIT 1;`); return r && r[0] && r[0].values[0] ? String(r[0].values[0][0] || '') : ''; } catch (e) { return ''; } };
+          const _isKrv = t => t.indexOf('하나님의 신은 수면에') >= 0;
+          const curT = (sqliteDbInstance && detectedSchema) ? _g12(sqliteDbInstance, detectedSchema) : '';
+          if (!curT || _isKrv(curT)) {
+            const _get = (name) => new Promise(res => {
+              let rq; try { rq = indexedDB.open(name, 1); } catch (e) { return res(null); }
+              rq.onupgradeneeded = e => { try { e.target.result.createObjectStore('files'); } catch (_) {} };
+              rq.onsuccess = e => { const d = e.target.result; try { const g = d.transaction('files', 'readonly').objectStore('files').get('bdb'); g.onsuccess = () => { res(g.result || null); d.close(); }; g.onerror = () => { res(null); d.close(); }; } catch (er) { try { d.close(); } catch (_) {} res(null); } };
+              rq.onerror = () => res(null); rq.onblocked = () => res(null);
+            });
+            let pick = null, pickKrv = null;
+            for (const nm of ['bible_db_t', 'bible_db']) {
+              let b = await _get(nm); if (b && b.buffer && !(b instanceof ArrayBuffer)) b = b.buffer;
+              if (!b || !b.byteLength || b.byteLength < 1024) continue;
+              let d = null; try { d = new window.SQL.Database(new Uint8Array(b)); } catch (e) { continue; }
+              const sc = detectBibleSchema(d), t = sc ? _g12(d, sc) : '';
+              if (!t) { try { d.close(); } catch (e) {} continue; }
+              if (!_isKrv(t)) { if (pickKrv) { try { pickKrv.d.close(); } catch (e) {} pickKrv = null; } pick = { b, d, sc }; break; }
+              if (!curT && !pickKrv) pickKrv = { b, d, sc }; else { try { d.close(); } catch (e) {} }
+            }
+            pick = pick || pickKrv;
+            if (pick) {
+              try { if (sqliteDbInstance) sqliteDbInstance.close(); } catch (e) {}
+              sqliteDbInstance = pick.d; detectedSchema = pick.sc;
+              await setLocalItem('saved_bdb_binary', pick.b);
+              const statusBar = document.getElementById('db-status-bar'); if (statusBar) statusBar.classList.add('connected');
+              const st2 = document.getElementById('db-status-text'); if (st2) st2.innerText = `✓ 지명 ${placeDatabase.length}개`;
+              try { if (window.syncMasterLabel) window.syncMasterLabel(); } catch (e) {}
+              console.log('필사 앱의 성경 DB를 함께 씀');
+            }
+          }
+        } catch (e) { console.warn('필사 앱 성경 DB 함께 쓰기 실패', e); }
+      }
       // (b20261114-57 kjm 「개역한글을 앱에 넣기」) 이 기기에 성경 DB가 없으면 공개 저작물인 개역한글판(bible_krv.bdb)을 받아 쓴다.
       //  사용자가 다른 성경 DB(.bdb)를 열면 그것으로 바뀐다(saved_bdb_binary 덮어씀).
       if (!savedBdb && window.SQL && !sqliteDbInstance) {
@@ -20055,7 +20093,7 @@ window.kjmQuoteCredit = function () {
         if (titleEl) titleEl.textContent = `바이블 맵 스터디`;   // (b20261008-4 kjm 「5」) 옛 이름: 성경 66권 인터랙티브 독서 지도
         // 판 딱지 — 어느 map.html이 돌고 있는지 눈으로 가릴 수 있게 붙인다.
         // 고칠 때마다 이 숫자를 올릴 것
-        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-60`;
+        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-61`;
         document.title = `바이블 맵 스터디`;
       }
     }
@@ -26856,7 +26894,7 @@ window.RoutePlay = (function () {
  * ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   var LOG = 'kjm_read_log', PLAN = 'kjm_read_plan', LASTBK = 'kjm_last_backup', SNOOZE = 'kjm_bk_snooze', SEEN = 'kjm_bk_seen';
-  var BUILD = 'b20261114-60';
+  var BUILD = 'b20261114-61';
   function ls(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); }
@@ -27152,7 +27190,7 @@ window.RoutePlay = (function () {
  * fetch 로 받아 iframe srcdoc 에 넣는다 → 서비스워커 일반 요청 길로 캐시되어, 한 번 본 책은 인터넷 없이도 열린다.
  * 들어가는 곳: 읽을 자리 줄 📄 단추(지금 읽는 책) · 📚 도우미 「책 소개」의 「📄 한 장 정리 보기」 */
 (function () {
-  var VER = 'b20261114-60';   // (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
+  var VER = 'b20261114-61';   // (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
   var css = document.createElement('style');
   css.textContent = ''
     + '#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}'
@@ -27321,6 +27359,19 @@ window.RoutePlay = (function () {
   function bind() { var b = document.getElementById('btn-help'); if (b) b.addEventListener('click', open); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
+</script>
+<script>
+/* (b20261114-61 kjm 「필사 앱 링크」) 머리의 ✍ 필사 — 지금 읽는 장을 필사 앱(bible-writer/kjm-writing)에서 연다. 폰은 폰판. */
+function openPilsaApp() {
+  var b = 1, c = 1;
+  try {
+    var row = document.querySelector('#bible-content .verse-row[data-bc]');
+    if (row) { var p = row.dataset.bc.split('-'); b = +p[0] || 1; c = +p[1] || 1; }
+    else { var lp = JSON.parse(localStorage.getItem('lastReadPosition') || 'null'); if (lp) { b = +lp.bookId || 1; c = +lp.chapter || 1; } }
+  } catch (e) {}
+  var phone = Math.min(window.innerWidth, window.innerHeight) < 600;
+  window.open('https://bible-writer.github.io/kjm-writing/' + (phone ? 'mobile/' : '') + '?goto=' + b + '.' + c, '_blank');
+}
 </script>
 </body>
 </html>

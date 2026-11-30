@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 + QT (v174)</title>
+<title>성경 필사 + QT (v175)</title>
   <!-- PWA 설정 -->
   <link rel="manifest" href="manifest-writing.json">
   <meta name="theme-color" content="#6366f1">
@@ -5467,6 +5467,19 @@ async function init() {
 
   // v46b: 마지막 작업 위치 복원 (loadBooks 전에 - 책/장/절 변수 먼저 설정)
   restoreLastPosition();
+  // v175: 지도 앱 「✍ 필사」 단추로 왔으면(?goto=책.장) 그 장을 연다
+  try {
+    const g = kjmGotoParam();
+    if (g) {
+      currentTestament = g.b <= 39 ? 'old' : 'new';
+      currentBookIdx = g.b <= 39 ? g.b - 1 : g.b - 40;
+      const bk = BIBLE_DATA[currentTestament][currentBookIdx];
+      currentChapter = Math.min(g.c, bk ? bk.chapters : g.c);
+      currentVerse = 1; currentRangeStart = 1;
+      const vi0 = document.getElementById('verseInput'); if (vi0) vi0.value = 1;
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.testament === currentTestament));
+    }
+  } catch(e) { console.warn('goto:', e); }
 
   loadBooks();
   loadChapters();
@@ -13802,6 +13815,76 @@ function getBookNum(name) {
   return idx >= 0 ? idx + 1 : null;
 }
 
+// ── 성경 DB 함께 쓰기 (2026-11-30 kjm 「db는 통합으로 사용」) ──
+// 같은 사이트(bible-writer.github.io)의 지도 앱·필사 PC판·필사 폰판은 기기 저장소를 같이 볼 수 있다.
+// 세 곳 중 넣어 둔 성경 DB를 찾아 쓴다: 개역개정 등 따로 넣은 DB가 있으면 그것, 없으면 개역한글.
+// 아무 데도 없으면 지도 저장소의 공개 개역한글판(bible_krv.bdb.gz, 공개 저작물)을 받아 쓴다.
+function _kjmIdbGet(name, store, key) {
+  return new Promise(res => {
+    let req; try { req = indexedDB.open(name, 1); } catch (e) { return res(null); }
+    req.onupgradeneeded = e => { try { e.target.result.createObjectStore(store); } catch (_) {} };
+    req.onsuccess = e => {
+      const db = e.target.result;
+      try {
+        const g = db.transaction(store, 'readonly').objectStore(store).get(key);
+        g.onsuccess = () => { res(g.result || null); db.close(); };
+        g.onerror = () => { res(null); db.close(); };
+      } catch (err) { try { db.close(); } catch (_) {} res(null); }
+    };
+    req.onerror = () => res(null);
+    req.onblocked = () => res(null);
+  });
+}
+function kjmBdbKind(SQL, buf) {
+  try {
+    const d = new SQL.Database(new Uint8Array(buf));
+    const r = d.exec("SELECT btext FROM Bible WHERE book=1 AND chapter=1 AND verse=2");
+    d.close();
+    const t = r && r[0] && r[0].values[0] ? String(r[0].values[0][0] || '') : '';
+    if (!t) return null;
+    if (t.indexOf('하나님의 신은 수면에') >= 0) return '개역한글';
+    if (t.indexOf('하나님의 영은 수면 위에') >= 0) return '개역개정';
+    return 'other';
+  } catch (e) { return null; }
+}
+// own: 이 앱의 저장소 이름('bible_db_t' PC판, 'bible_db' 폰판). 돌려줌: { buf, label, own } 또는 null
+async function kjmSharedBdb(SQL, own) {
+  const other = own === 'bible_db_t' ? 'bible_db' : 'bible_db_t';
+  const srcs = [[own, 'files', 'bdb'], [other, 'files', 'bdb'], ['BibleMapPersistentStorage', 'appFiles', 'saved_bdb_binary']];
+  const found = [];
+  for (const s of srcs) {
+    let buf = await _kjmIdbGet(s[0], s[1], s[2]);
+    if (buf && buf.buffer && !(buf instanceof ArrayBuffer)) buf = buf.buffer;
+    if (!buf || !buf.byteLength || buf.byteLength < 1024) continue;
+    const kind = kjmBdbKind(SQL, buf);
+    if (!kind) continue;
+    let label = kind;
+    if (kind === 'other') label = (s[0] === own ? await _kjmIdbGet(own, 'files', 'version') : null) || '성경';
+    found.push({ buf, label, own: s[0] === own });
+  }
+  return found.find(f => f.label !== '개역한글') || found[0] || null;
+}
+async function kjmFetchKrv() {
+  const base = '/kjm-bible/';
+  if (typeof DecompressionStream !== 'undefined') {
+    try {
+      const rz = await fetch(base + 'bible_krv.bdb.gz?v=1', { cache: 'no-cache' });
+      if (rz.ok) { const b = await new Response(rz.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); if (b.byteLength > 1024) return b; }
+    } catch (e) {}
+  }
+  try {
+    const r0 = await fetch(base + 'bible_krv.bdb?v=1', { cache: 'no-cache' });
+    if (r0.ok) { const ct = (r0.headers.get('Content-Type') || '').toLowerCase(); if (!ct.includes('text/html')) { const b = await r0.arrayBuffer(); if (b.byteLength > 1024) return b; } }
+  } catch (e) {}
+  return null;
+}
+// 지도 앱에서 ✍ 필사 단추로 오면 ?goto=책번호.장 (책 1~66)
+function kjmGotoParam() {
+  const g = String(new URLSearchParams(location.search).get('goto') || '').split('.');
+  const b = parseInt(g[0], 10), c = parseInt(g[1] || '1', 10) || 1;
+  return (b >= 1 && b <= 66) ? { b, c } : null;
+}
+
 // ============ bdb 본문 조회 (수동 업로드 + IDB 캐시) ============
 // v47j130: 폰처럼 사용자가 직접 BDB 파일 올릴 수 있게 함
 
@@ -13890,16 +13973,19 @@ function updateSourceTitleLabel(version) {
 
 // 페이지 로드 시 자동 초기화 (IDB 캐시 → 없으면 fetch 시도)
 async function initBibleDBT() {
+  // v175 (2026-11-30 kjm 「db는 통합으로 사용」): 이 앱·필사 폰판·지도 앱 중 넣어 둔 성경 DB를 함께 씀
   try {
-    const saved = await loadBdbFromBdbIDB();
-    if (saved && saved.buf) {
-      const ok = await openBibleDBT(saved.buf, saved.ver || '개역개정');
+    const SQL = await ensureSqlJs();
+    const pick = await kjmSharedBdb(SQL, 'bible_db_t');
+    if (pick) {
+      const ok = await openBibleDBT(pick.buf, pick.label);
       if (ok) {
-        updateBdbStatusT('✅ ' + (saved.ver || '개역개정') + ' 로드됨 (캐시)');
+        updateBdbStatusT('✅ ' + pick.label + ' 로드됨' + (pick.own ? ' (캐시)' : ' (지도·필사 앱과 함께 씀)'));
+        if (!pick.own && typeof loadAll === 'function') loadAll();
         return true;
       }
     }
-  } catch(e) { console.warn('initBibleDBT IDB:', e); }
+  } catch(e) { console.warn('initBibleDBT 함께 쓰기:', e); }
 
   // IDB에 없으면 사이트에서 자동 fetch 시도 (Netlify 배포 시)
   try {
@@ -13918,6 +14004,17 @@ async function initBibleDBT() {
   } catch(e) {
     // file:// 환경 등에서는 정상적으로 실패. 수동 업로드 안내
   }
+  // v175: 어디에도 성경 DB가 없으면 공개 개역한글판(대한성서공회, 공개 저작물)을 받아 씀
+  try {
+    await ensureSqlJs();
+    const kb = await kjmFetchKrv();
+    if (kb && await openBibleDBT(kb, '개역한글')) {
+      try { await saveBdbToBdbIDB(kb, '개역한글'); } catch(e) {}
+      updateBdbStatusT('✅ 개역한글 자동 로드됨');
+      if (typeof loadAll === 'function') loadAll();
+      return true;
+    }
+  } catch(e) { console.warn('개역한글 받기 실패:', e); }
   updateBdbStatusT('');
   return false;
 }
