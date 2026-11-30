@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 Mobile v1-16 (음성입력)</title>
+<title>성경 필사 Mobile v1-17 (음성입력)</title>
+<!-- v1-17 (2026-11-30): 성경 DB를 필사 PC판·지도 앱과 함께 씀(없으면 공개 개역한글을 받음) · 지도 앱 ✍ 필사 단추(?goto=책.장)로 오면 그 장의 필사 탭 -->
 <!-- v1-16 (2026-11-16): 폰 홈 화면에 설치(PWA) — 설치 정보 manifest-mobile.json, 서비스워커는 위 폴더의 sw-writing.js 를 이 폴더(mobile/) 범위로 씀 -->
 <link rel="manifest" href="manifest-mobile.json">
 <meta name="theme-color" content="#8b6914">
@@ -1882,6 +1883,76 @@ function closeQuiz() {
   document.getElementById('quizArea').style.display = 'none';
 }
 
+// ── 성경 DB 함께 쓰기 (2026-11-30 kjm 「db는 통합으로 사용」) ──
+// 같은 사이트(bible-writer.github.io)의 지도 앱·필사 PC판·필사 폰판은 기기 저장소를 같이 볼 수 있다.
+// 세 곳 중 넣어 둔 성경 DB를 찾아 쓴다: 개역개정 등 따로 넣은 DB가 있으면 그것, 없으면 개역한글.
+// 아무 데도 없으면 지도 저장소의 공개 개역한글판(bible_krv.bdb.gz, 공개 저작물)을 받아 쓴다.
+function _kjmIdbGet(name, store, key) {
+  return new Promise(res => {
+    let req; try { req = indexedDB.open(name, 1); } catch (e) { return res(null); }
+    req.onupgradeneeded = e => { try { e.target.result.createObjectStore(store); } catch (_) {} };
+    req.onsuccess = e => {
+      const db = e.target.result;
+      try {
+        const g = db.transaction(store, 'readonly').objectStore(store).get(key);
+        g.onsuccess = () => { res(g.result || null); db.close(); };
+        g.onerror = () => { res(null); db.close(); };
+      } catch (err) { try { db.close(); } catch (_) {} res(null); }
+    };
+    req.onerror = () => res(null);
+    req.onblocked = () => res(null);
+  });
+}
+function kjmBdbKind(SQL, buf) {
+  try {
+    const d = new SQL.Database(new Uint8Array(buf));
+    const r = d.exec("SELECT btext FROM Bible WHERE book=1 AND chapter=1 AND verse=2");
+    d.close();
+    const t = r && r[0] && r[0].values[0] ? String(r[0].values[0][0] || '') : '';
+    if (!t) return null;
+    if (t.indexOf('하나님의 신은 수면에') >= 0) return '개역한글';
+    if (t.indexOf('하나님의 영은 수면 위에') >= 0) return '개역개정';
+    return 'other';
+  } catch (e) { return null; }
+}
+// own: 이 앱의 저장소 이름('bible_db_t' PC판, 'bible_db' 폰판). 돌려줌: { buf, label, own } 또는 null
+async function kjmSharedBdb(SQL, own) {
+  const other = own === 'bible_db_t' ? 'bible_db' : 'bible_db_t';
+  const srcs = [[own, 'files', 'bdb'], [other, 'files', 'bdb'], ['BibleMapPersistentStorage', 'appFiles', 'saved_bdb_binary']];
+  const found = [];
+  for (const s of srcs) {
+    let buf = await _kjmIdbGet(s[0], s[1], s[2]);
+    if (buf && buf.buffer && !(buf instanceof ArrayBuffer)) buf = buf.buffer;
+    if (!buf || !buf.byteLength || buf.byteLength < 1024) continue;
+    const kind = kjmBdbKind(SQL, buf);
+    if (!kind) continue;
+    let label = kind;
+    if (kind === 'other') label = (s[0] === own ? await _kjmIdbGet(own, 'files', 'version') : null) || '성경';
+    found.push({ buf, label, own: s[0] === own });
+  }
+  return found.find(f => f.label !== '개역한글') || found[0] || null;
+}
+async function kjmFetchKrv() {
+  const base = '/kjm-bible/';
+  if (typeof DecompressionStream !== 'undefined') {
+    try {
+      const rz = await fetch(base + 'bible_krv.bdb.gz?v=1', { cache: 'no-cache' });
+      if (rz.ok) { const b = await new Response(rz.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); if (b.byteLength > 1024) return b; }
+    } catch (e) {}
+  }
+  try {
+    const r0 = await fetch(base + 'bible_krv.bdb?v=1', { cache: 'no-cache' });
+    if (r0.ok) { const ct = (r0.headers.get('Content-Type') || '').toLowerCase(); if (!ct.includes('text/html')) { const b = await r0.arrayBuffer(); if (b.byteLength > 1024) return b; } }
+  } catch (e) {}
+  return null;
+}
+// 지도 앱에서 ✍ 필사 단추로 오면 ?goto=책번호.장 (책 1~66)
+function kjmGotoParam() {
+  const g = String(new URLSearchParams(location.search).get('goto') || '').split('.');
+  const b = parseInt(g[0], 10), c = parseInt(g[1] || '1', 10) || 1;
+  return (b >= 1 && b <= 66) ? { b, c } : null;
+}
+
 // ============ 성경 DB (bdb) ============
 let _bibleDB = null;
 let _dbReady = false;
@@ -1919,12 +1990,11 @@ async function loadBdbFromIDB() {
 }
 
 async function initBibleDB() {
+  // v1-17 (2026-11-30 kjm 「db는 통합으로 사용」): 이 앱·필사 PC판·지도 앱 중 넣어 둔 성경 DB를 함께 씀
   try {
-    const saved = await loadBdbFromIDB();
-    if (saved && saved.buf) {
-      await openBibleDB(saved.buf, saved.ver || '개역개정');
-      return true;
-    }
+    if (!window.SQL) window.SQL = await window.initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${f}` });
+    const pick = await kjmSharedBdb(window.SQL, 'bible_db');
+    if (pick && await openBibleDB(pick.buf, pick.label)) return true;
   } catch(e) { console.error('initBibleDB:', e); }
 
   // v1-6: IDB에 bdb 없으면 사이트에서 자동 다운로드 시도
@@ -1974,6 +2044,15 @@ async function autoFetchBdb() {
       continue;
     }
   }
+  // v1-17: 어디에도 성경 DB가 없으면 공개 개역한글판(대한성서공회, 공개 저작물)을 받아 씀
+  try {
+    const kb = await kjmFetchKrv();
+    if (kb && await openBibleDB(kb, '개역한글')) {
+      try { await saveBdbToIDB(kb, '개역한글'); } catch(e) {}
+      if (statusEl) statusEl.textContent = '✅ 개역한글 자동 로드 완료';
+      return true;
+    }
+  } catch(e) { console.warn('개역한글 받기 실패:', e); }
   if (statusEl) statusEl.textContent = '';
   return false;
 }
@@ -4040,12 +4119,24 @@ async function init() {
   renderFavList();
   renderPrayerM();
   initWriting();
+  // v1-17: 지도 앱 「✍ 필사」 단추로 왔으면(?goto=책.장) 필사 탭에서 그 장을 연다
+  let _goto = null;
+  try {
+    _goto = kjmGotoParam();
+    if (_goto) {
+      document.getElementById('wBookSel').value = String(_goto.b - 1);
+      updateChapSel();
+      const cs = document.getElementById('wChapSel');
+      if (cs && cs.querySelector('option[value="' + _goto.c + '"]')) cs.value = String(_goto.c);
+      switchTab('writing');
+    }
+  } catch(e) { console.warn('goto:', e); }
   // DB 버전 레이블
   const ver = localStorage.getItem('bible_dbVersion');
   if (ver) updateDbLabel(ver);
   // IndexedDB에서 bdb 자동 로드
   const ok = await initBibleDB();
-  if (ok) loadWritingSource();
+  if (ok || _goto) loadWritingSource();
   // wBookSel 변경 시 장 업데이트
   document.getElementById('wBookSel').addEventListener('change', updateChapSel);
 }
