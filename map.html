@@ -2202,7 +2202,7 @@ window.kjmQuoteCredit = function () {
       <div id="commentary-text-card" style="position:relative;max-width:720px;margin:0 auto;background:#fff;padding:24px 28px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,0.1)">
         <canvas id="commentary-text-ink-canvas" style="position:absolute;left:0;top:0;pointer-events:none;touch-action:none;z-index:2"></canvas>
         <div id="commentary-text-notes-layer" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3"></div>
-        <div id="commentary-text-ref" style="font-weight:700;color:#b45309;font-size:1.05em;margin-bottom:10px"></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px"><div id="commentary-text-ref" style="font-weight:700;color:#b45309;font-size:1.05em"></div><button type="button" id="btn-comm-ai" onclick="window.kjmCommSummary && window.kjmCommSummary()" title="이 장의 주석 글을 AI에게 보내 절별로 요약 (주석에 있는 내용만)" style="margin-left:auto;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;border-radius:12px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer">🤖 절별 요약</button></div>
         <div id="commentary-text-content" style="line-height:1.7;color:#1e293b;font-size:0.95em;white-space:pre-wrap"></div>
       </div>
     </div>
@@ -20097,7 +20097,7 @@ window.kjmQuoteCredit = function () {
         if (titleEl) titleEl.textContent = `바이블 맵 스터디`;   // (b20261008-4 kjm 「5」) 옛 이름: 성경 66권 인터랙티브 독서 지도
         // 판 딱지 — 어느 map.html이 돌고 있는지 눈으로 가릴 수 있게 붙인다.
         // 고칠 때마다 이 숫자를 올릴 것
-        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-67`;
+        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-69`;
         document.title = `바이블 맵 스터디`;
       }
     }
@@ -26914,7 +26914,7 @@ window.RoutePlay = (function () {
  * ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   var LOG = 'kjm_read_log', PLAN = 'kjm_read_plan', LASTBK = 'kjm_last_backup', SNOOZE = 'kjm_bk_snooze', SEEN = 'kjm_bk_seen';
-  var BUILD = 'b20261114-67';
+  var BUILD = 'b20261114-69';
   function ls(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); }
@@ -27210,7 +27210,7 @@ window.RoutePlay = (function () {
  * fetch 로 받아 iframe srcdoc 에 넣는다 → 서비스워커 일반 요청 길로 캐시되어, 한 번 본 책은 인터넷 없이도 열린다.
  * 들어가는 곳: 읽을 자리 줄 📄 단추(지금 읽는 책) · 📚 도우미 「책 소개」의 「📄 한 장 정리 보기」 */
 (function () {
-  var VER = 'b20261114-67';   // (b-67) AI에게 묻기 질문지 10개(인물·지명 6개) — 이름·질문 고쳐 ⭐ 저장, ↺ 기본으로, 백업에 포함 · (b-66) AI에게 묻기: 보낸 뒤에도 「묻기」 탭에 머묾(이어서 질문), 고친 질문은 종류를 바꿔도 남김 · (b-65) 🤖 AI에게 묻기(장 제목·절 메뉴·인물·지명·사전 → Gemini·ChatGPT·Claude) + 🔎 AI 답 확인(장·절 찾아 본문 대조) · (b-64) 지구촌교회 채널 이름을 「지구촌교회(Global Mission Church)」로(휴대폰 검색에 다른 지구촌교회가 섞이지 않게) · (b-63) ▶ 영상 믿을 만한 채널 맨 앞에 지구촌교회(@lovejiguchon) · (b-62) 공개 화면의 「개역개정」 안내 글 정리(성경 DB 미로드 등, 개역개정S 안내는 관리자만) · 책 고르기 칸 최소 너비·두 줄 · (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
+  var VER = 'b20261114-69';   // (b-69) AI 질문지 11번 「절별 해설」 · 주석 창 「🤖 절별 요약」(지금 주석의 이 장 글을 넣어 절별 요약) · (b-68) AI 답 확인: 질문·AI 답·장절 확인을 📄 Word 문서·📝 글 파일로 저장, 📋 모두 복사 · (b-67) AI에게 묻기 질문지 10개(인물·지명 6개) — 이름·질문 고쳐 ⭐ 저장, ↺ 기본으로, 백업에 포함 · (b-66) AI에게 묻기: 보낸 뒤에도 「묻기」 탭에 머묾(이어서 질문), 고친 질문은 종류를 바꿔도 남김 · (b-65) 🤖 AI에게 묻기(장 제목·절 메뉴·인물·지명·사전 → Gemini·ChatGPT·Claude) + 🔎 AI 답 확인(장·절 찾아 본문 대조) · (b-64) 지구촌교회 채널 이름을 「지구촌교회(Global Mission Church)」로(휴대폰 검색에 다른 지구촌교회가 섞이지 않게) · (b-63) ▶ 영상 믿을 만한 채널 맨 앞에 지구촌교회(@lovejiguchon) · (b-62) 공개 화면의 「개역개정」 안내 글 정리(성경 DB 미로드 등, 개역개정S 안내는 관리자만) · 책 고르기 칸 최소 너비·두 줄 · (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
   var css = document.createElement('style');
   css.textContent = ''
     + '#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}'
@@ -27441,6 +27441,7 @@ function openPilsaApp() {
       { id: 'v8', label: '묵상·적용', q: '{본문}\n\n이 본문으로 묵상을 도와줘.\n1. 이 본문에서 보이는 하나님(예수님)은 어떤 분인가\n2. 나에게 주시는 말씀\n3. 오늘 실천할 한 가지\n4. 기도 제목 한두 줄' + R },
       { id: 'v9', label: '어린이에게 설명', q: '{본문}\n\n이 본문을 초등학생도 알아듣게 설명해 줘. 쉬운 낱말과 짧은 문장으로, 생활 속 예를 하나 들어서.' + R },
       { id: 'v10', label: '설교·강해 개요', q: '{본문}\n\n이 본문으로 설교(강해) 개요를 짜 줘. 제목, 본문 요약, 대지 세 가지(대지마다 근거 절), 적용, 결론.' + R },
+      { id: 'v11', label: '절별 해설', q: '{장}을 절마다 풀어 줘.\n- 1절부터 마지막 절까지 절 번호를 붙여 차례로\n- 절마다 두세 줄: 핵심 뜻, 앞뒤 흐름과의 관계\n- 단락이 바뀌는 곳에는 단락 제목을 한 줄로' + R },
       { id: 'vf', label: '직접 묻기', q: '{본문}\n\n[여기에 궁금한 것을 적으세요]' + R }
     ],
     person: [
@@ -27547,6 +27548,8 @@ function openPilsaApp() {
       h += '<div class="ai-b"><label class="ai-l" for="kjm-ai-a">AI 답을 여기에 붙여 넣으세요</label>'
         + '<textarea id="kjm-ai-a" rows="7" placeholder="예) 「독생자」는 하나뿐인 아들이라는 뜻입니다… (요 1:14, 요일 4:9)">' + esc(ST.ans || '') + '</textarea>'
         + '<button class="ai-go" data-ai="chk">장·절 찾아 본문과 맞춰 보기</button><div id="kjm-ai-res" style="display:flex;flex-direction:column;gap:8px"></div>'
+        + '<div class="ai-l" style="margin-top:4px">답을 문서로 남기기 <span style="font-weight:400;color:#6b7280">— 질문, AI 답, 장·절 확인이 함께 들어갑니다</span></div>'
+        + '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><button class="ai-go2" data-ai="doc">📄 Word 문서</button><button class="ai-go2" data-ai="txt">📝 글 파일(.txt)</button><button class="ai-go2" data-ai="cpall">📋 모두 복사</button></div>'
         + '<div class="ai-note">답에 나온 장·절을 찾아 이 앱의 성경(' + esc(ver()) + ') 본문을 옆에 보여 줍니다. ❌ 는 성경에 없는 장·절입니다. 본문이 AI 설명과 맞는지는 직접 읽어 보고 판단하세요.</div></div>';
     }
     box.innerHTML = h;
@@ -27584,6 +27587,7 @@ function openPilsaApp() {
       ST.sent = A.name; draw(); return;   // (b-66 kjm 「바뀌면서 질문을 못해?」) 보낸 뒤에도 「묻기」에 그대로 — 다른 질문을 이어서 보낼 수 있게
     }
     if (a === 'chk') return check();
+    if (a === 'doc' || a === 'txt' || a === 'cpall') return saveDoc(a);   // (b-68)
     if (a === 'goto') { var b = +t.dataset.b, c = +t.dataset.c, v = +t.dataset.v || 1; close(); try { navigateToBibleVerse(b, c, v); } catch (x) {} return; }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.getElementById('kjm-ai-ov')) close(); });
@@ -27612,12 +27616,14 @@ function openPilsaApp() {
       var key = B.id + '-' + c + '-' + v1 + '-' + v2; if (seen[key]) continue; seen[key] = 1;
       refs.push({ B: B, c: c, v1: v1, v2: v2, guess: guess });
     }
+    ST.chkList = [];
     if (!refs.length) { out.innerHTML = '<div class="ai-note">장·절을 찾지 못했습니다. 「요 3:16」 「요한복음 3장 16절」처럼 적힌 곳을 찾습니다.</div>'; return; }
     var okN = 0, badN = 0;
     var h = refs.slice(0, 60).map(function (r) {
       var t = vt(r.B.id, r.c, r.v1, r.v2), lab = r.B.name + ' ' + r.c + ':' + r.v1 + (r.v2 !== r.v1 ? '-' + r.v2 : '');
       var ok = t.length && t.some(function (x) { return x.v === r.v1; });
       if (ok) okN++; else badN++;
+      ST.chkList.push({ lab: lab, ok: !!ok, guess: r.guess ? r.B.name : '', vs: ok ? t : [] });
       return '<div class="ai-ref' + (ok ? '' : ' bad') + '"><b>' + (ok ? '✅ ' : '❌ ') + esc(lab) + (r.guess ? ' <small style="font-weight:400;color:#92400e">(책 이름이 없어 ' + esc(r.B.name) + '으로 봄)</small>' : '') + '</b>'
         + (ok ? '<span>' + t.map(function (x) { return '<sup style="color:#94a3b8">' + x.v + '</sup> ' + esc(x.t); }).join(' ') + '</span><a data-ai="goto" data-b="' + r.B.id + '" data-c="' + r.c + '" data-v="' + r.v1 + '">본문에서 열기 ›</a>'
               : '<span style="color:#b91c1c">이 장·절은 ' + esc(ver()) + '에 없습니다. AI가 장·절을 잘못 댔을 수 있습니다.</span>')
@@ -27625,6 +27631,65 @@ function openPilsaApp() {
     }).join('');
     out.innerHTML = '<div class="ai-l">찾은 장·절 ' + refs.length + '곳 · 본문 있음 ' + okN + (badN ? ' · <span style="color:#b91c1c">없음 ' + badN + '</span>' : '') + '</div>' + h;
   }
+  /* (b20261114-67→68 kjm 「질문의 답을 문서로도 저장 가능하게」) 질문 + AI 답 + 장·절 확인을 Word(.doc)·글(.txt)로 내려받거나 모두 복사 */
+  function saveDoc(kind) {
+    var an = document.getElementById('kjm-ai-a'); if (an) ST.ans = an.value;
+    var ans = String(ST.ans || '').trim();
+    if (!ans) { try { showToast('AI 답을 먼저 붙여 넣으세요', 'warn'); } catch (e) {} return; }
+    check();
+    var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var day = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), tm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var ttl = title(), k = (ST.K || []).find(function (x) { return x.id === ST.kind; }) || {}, ai = ST.sent || ((AIS.find(function (x) { return x.id === getPick(); }) || AIS[0]).name);
+    var L = ST.chkList || [], okN = L.filter(function (x) { return x.ok; }).length;
+    var warn = 'AI 답변은 틀릴 수 있습니다. 성경 본문과 목사님 말씀으로 꼭 확인하세요.';
+    var fname = ('AI답_' + ttl.replace(/\s*·.*$/, '').replace(/[\\/:*?"<>|\s]+/g, '_') + '_' + day.replace(/-/g, '')).slice(0, 80);
+    if (kind === 'txt' || kind === 'cpall') {
+      var t = '■ AI 답 — ' + ttl + '\n' + day + ' ' + tm + ' · ' + ai + (k.label ? ' · 질문지: ' + k.label : '') + '\n\n'
+        + '■ 물은 질문\n' + (ST.q || '') + '\n\n■ AI 답\n' + ans + '\n\n'
+        + '■ 장·절 확인 (' + ver() + ') — ' + L.length + '곳 중 본문 있음 ' + okN + '\n'
+        + (L.length ? L.map(function (x) { return (x.ok ? '✅ ' : '❌ ') + x.lab + (x.guess ? ' (책 이름이 없어 ' + x.guess + '으로 봄)' : '') + '\n' + (x.ok ? x.vs.map(function (v) { return '   ' + v.v + ' ' + v.t; }).join('\n') : '   이 장·절은 ' + ver() + '에 없습니다.'); }).join('\n') : '(찾은 장·절 없음)')
+        + '\n\n※ ' + warn + '\n바이블 맵 스터디 · https://bible-writer.github.io/kjm-bible/map.html\n';
+      if (kind === 'cpall') { copyText(t).then(function (ok) { try { showToast(ok ? '📋 질문·답·장절 확인을 모두 복사했습니다' : '복사가 막혔습니다', ok ? 'success' : 'warn'); } catch (e) {} }); return; }
+      return dl(new Blob(['﻿' + t.replace(/\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' }), fname + '.txt');
+    }
+    var p = function (x) { return esc(x).replace(/\n/g, '<br>'); };
+    var h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc('AI 답 — ' + ttl) + '</title>'
+      + '<style>body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:11pt;line-height:1.6;color:#1f2937}h1{font-size:16pt;color:#312e81;margin:0 0 4pt}h2{font-size:12.5pt;color:#1e2a3a;border-bottom:1px solid #cbd5e1;padding-bottom:2pt;margin:16pt 0 6pt}.m{color:#6b7280;font-size:9.5pt}.q{background:#f8fafc;border:1px solid #e2e8f0;padding:8pt}.ok{color:#047857;font-weight:bold}.bad{color:#b91c1c;font-weight:bold}.v{margin:2pt 0 8pt 14pt}.w{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;padding:6pt;font-size:9.5pt;margin-top:14pt}</style></head><body>'
+      + '<h1>AI 답 — ' + esc(ttl) + '</h1><div class="m">' + day + ' ' + tm + ' · ' + esc(ai) + (k.label ? ' · 질문지: ' + esc(k.label) : '') + '</div>'
+      + '<h2>물은 질문</h2><div class="q">' + p(ST.q || '') + '</div>'
+      + '<h2>AI 답</h2><div>' + p(ans) + '</div>'
+      + '<h2>장·절 확인 (' + esc(ver()) + ') — ' + L.length + '곳 중 본문 있음 ' + okN + '</h2>'
+      + (L.length ? L.map(function (x) { return '<div><span class="' + (x.ok ? 'ok' : 'bad') + '">' + (x.ok ? '✅ ' : '❌ ') + esc(x.lab) + '</span>' + (x.guess ? ' <span class="m">(책 이름이 없어 ' + esc(x.guess) + '으로 봄)</span>' : '') + '<div class="v">' + (x.ok ? x.vs.map(function (v) { return '<sup>' + v.v + '</sup> ' + esc(v.t); }).join(' ') : '<span class="bad">이 장·절은 ' + esc(ver()) + '에 없습니다.</span>') + '</div></div>'; }).join('') : '<div class="m">찾은 장·절 없음</div>')
+      + '<div class="w">※ ' + esc(warn) + '</div><div class="m" style="margin-top:6pt">바이블 맵 스터디 · https://bible-writer.github.io/kjm-bible/map.html</div></body></html>';
+    dl(new Blob(['﻿' + h], { type: 'application/msword' }), fname + '.doc');
+  }
+  function dl(blob, name) {
+    try {
+      var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1500);
+      try { showToast('📄 「' + name + '」을 내려받았습니다', 'success', 4000); } catch (e) {}
+    } catch (e) { try { showToast('내려받기가 막혔습니다 — 「📋 모두 복사」를 쓰세요', 'warn'); } catch (x) {} }
+  }
+  /* (b20261114-69 kjm 「주석 절별 요약」) 지금 보는 주석(글 주석)의 이 장 글을 모아 AI에게 「절별 요약」을 묻는다.
+   * 주석에 있는 내용만 요약하게 하고, 글이 길면 주소로 넘기지 않고 복사·붙여넣기(질문 칸에 다 들어감). 기기에 넣은 주석이라 개인 공부용. */
+  window.kjmCommSummary = function () {
+    var item = null; try { item = Commentary.currentItem; } catch (e) {}
+    if (!item || !item.versesText) { try { showToast('글 주석을 먼저 여세요 (PDF 주석은 글을 꺼낼 수 없습니다)', 'warn'); } catch (e) {} return; }
+    var refEl = document.getElementById('commentary-text-ref'), m = /(\d+)\s*:\s*\d+/.exec(refEl ? refEl.textContent : '');
+    var ch = m ? +m[1] : (parseInt((document.getElementById('chapter-select') || {}).value, 10) || 1);
+    var B = bk(item.bookId), vt = item.versesText;
+    var keys = Object.keys(vt).filter(function (k) { return +k.split(':')[0] === ch; }).sort(function (a, b) { return (+a.split(':')[1]) - (+b.split(':')[1]); });
+    if (!keys.length) { try { showToast('이 장에는 주석 글이 없습니다', 'warn'); } catch (e) {} return; }
+    var clean = function (h) { return String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\n{3,}/g, '\n\n').trim(); };
+    var body = keys.map(function (k) { return '[' + k.split(':')[1] + '절]\n' + clean(vt[k]); }).join('\n\n');
+    var CAP = 60000, cut = body.length > CAP; if (cut) body = body.slice(0, CAP);
+    var nm = String(item.name || '주석').split(/[\(\[\{]/)[0].trim(), V = ver();
+    var q = B.name + ' ' + ch + '장 (' + V + ')\n\n아래는 「' + nm + '」의 이 장 주석입니다. 이 주석을 절별로 요약해 줘.\n'
+      + '- 주석에 나오는 절 차례대로, 절 번호를 붙여\n- 절마다 두세 줄로 핵심만\n- 주석에 없는 내용은 덧붙이지 말 것. 덧붙일 것이 있으면 맨 끝에 「주석 밖 보충」으로 따로\n- 주석이 영어면 한국어로, 성경 이름·지명·인명은 ' + V + ' 표기로\n- 맨 끝에 이 장 전체를 세 줄로 정리'
+      + (cut ? '\n(주석이 길어 앞부분 ' + CAP + '자만 넣었습니다)' : '')
+      + '\n\n=== 주석 시작 ===\n' + body + '\n=== 주석 끝 ===';
+    window.kjmAiAsk({ kind: 'dict', prompt: q, title: '주석 절별 요약 · ' + nm + ' · ' + B.name + ' ' + ch + '장' });
+  };
   /* 장 제목 옆 🤖 AI 단추 */
   function chBtn() {
     var bc = document.getElementById('bible-content'); if (!bc) return;
