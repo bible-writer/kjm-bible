@@ -20097,7 +20097,7 @@ window.kjmQuoteCredit = function () {
         if (titleEl) titleEl.textContent = `바이블 맵 스터디`;   // (b20261008-4 kjm 「5」) 옛 이름: 성경 66권 인터랙티브 독서 지도
         // 판 딱지 — 어느 map.html이 돌고 있는지 눈으로 가릴 수 있게 붙인다.
         // 고칠 때마다 이 숫자를 올릴 것
-        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-65`;
+        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-67`;
         document.title = `바이블 맵 스터디`;
       }
     }
@@ -25878,12 +25878,13 @@ window.RoutePlay = (function () {
   /* ── 책갈피 · 암송 저장 (kjm_bookmarks: {"b-c-v": {t, n}} · kjm_memory: [{r, t, ok}]) ── */
   function BM() { return ls('kjm_bookmarks', {}); }
   function MEM() { return ls('kjm_memory', []); }
-  window.aidBackupData = function () { var o = { bookmarks: BM(), memory: MEM() }; var y = ls('kjm_yt_ch', null); if (y) o.ytch = y; return o; };
+  window.aidBackupData = function () { var o = { bookmarks: BM(), memory: MEM() }; var y = ls('kjm_yt_ch', null); if (y) o.ytch = y; var at = ls('kjm_ai_tpl', null); if (at) o.aitpl = at; return o; };   // (b-67) AI 질문지도
   window.aidRestoreData = function (o) {
     if (!o || typeof o !== 'object') return;
     if (o.bookmarks && typeof o.bookmarks === 'object') { var b = BM(); Object.keys(o.bookmarks).forEach(function (k) { if (!b[k]) b[k] = o.bookmarks[k]; }); lsSet('kjm_bookmarks', b); }
     if (Array.isArray(o.memory)) { var m = MEM(); o.memory.forEach(function (x) { if (x && x.r && !m.some(function (y) { return y.r === x.r; })) m.push(x); }); lsSet('kjm_memory', m); }
     if (Array.isArray(o.ytch)) lsSet('kjm_yt_ch', o.ytch);
+    if (o.aitpl && typeof o.aitpl === 'object') { var at = ls('kjm_ai_tpl', {}) || {}; Object.keys(o.aitpl).forEach(function (k) { if (!at[k]) at[k] = o.aitpl[k]; }); lsSet('kjm_ai_tpl', at); }   // (b-67)
     decorate();
   };
 
@@ -26913,7 +26914,7 @@ window.RoutePlay = (function () {
  * ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   var LOG = 'kjm_read_log', PLAN = 'kjm_read_plan', LASTBK = 'kjm_last_backup', SNOOZE = 'kjm_bk_snooze', SEEN = 'kjm_bk_seen';
-  var BUILD = 'b20261114-65';
+  var BUILD = 'b20261114-67';
   function ls(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); }
@@ -27209,7 +27210,7 @@ window.RoutePlay = (function () {
  * fetch 로 받아 iframe srcdoc 에 넣는다 → 서비스워커 일반 요청 길로 캐시되어, 한 번 본 책은 인터넷 없이도 열린다.
  * 들어가는 곳: 읽을 자리 줄 📄 단추(지금 읽는 책) · 📚 도우미 「책 소개」의 「📄 한 장 정리 보기」 */
 (function () {
-  var VER = 'b20261114-65';   // (b-65) 🤖 AI에게 묻기(장 제목·절 메뉴·인물·지명·사전 → Gemini·ChatGPT·Claude) + 🔎 AI 답 확인(장·절 찾아 본문 대조) · (b-64) 지구촌교회 채널 이름을 「지구촌교회(Global Mission Church)」로(휴대폰 검색에 다른 지구촌교회가 섞이지 않게) · (b-63) ▶ 영상 믿을 만한 채널 맨 앞에 지구촌교회(@lovejiguchon) · (b-62) 공개 화면의 「개역개정」 안내 글 정리(성경 DB 미로드 등, 개역개정S 안내는 관리자만) · 책 고르기 칸 최소 너비·두 줄 · (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
+  var VER = 'b20261114-67';   // (b-67) AI에게 묻기 질문지 10개(인물·지명 6개) — 이름·질문 고쳐 ⭐ 저장, ↺ 기본으로, 백업에 포함 · (b-66) AI에게 묻기: 보낸 뒤에도 「묻기」 탭에 머묾(이어서 질문), 고친 질문은 종류를 바꿔도 남김 · (b-65) 🤖 AI에게 묻기(장 제목·절 메뉴·인물·지명·사전 → Gemini·ChatGPT·Claude) + 🔎 AI 답 확인(장·절 찾아 본문 대조) · (b-64) 지구촌교회 채널 이름을 「지구촌교회(Global Mission Church)」로(휴대폰 검색에 다른 지구촌교회가 섞이지 않게) · (b-63) ▶ 영상 믿을 만한 채널 맨 앞에 지구촌교회(@lovejiguchon) · (b-62) 공개 화면의 「개역개정」 안내 글 정리(성경 DB 미로드 등, 개역개정S 안내는 관리자만) · 책 고르기 칸 최소 너비·두 줄 · (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
   var css = document.createElement('style');
   css.textContent = ''
     + '#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}'
@@ -27424,35 +27425,55 @@ function openPilsaApp() {
   function rules(V) {
     return '\n\n[답할 때 지킬 것]\n- 근거는 반드시 성경 장·절로 적을 것 (' + V + ' 기준)\n- 성경에 없는 내용(전승·학설·추측)은 「성경 밖 내용」이라고 따로 표시할 것\n- 교회마다 견해가 다른 문제는 한쪽만 말하지 말고 여러 견해를 소개할 것\n- 지명·인명은 ' + V + ' 표기를 따를 것\n- 쉬운 한국어로 답할 것';
   }
-  /* o: {kind:'verse'|'chapter'|'person'|'place'|'dict', b,c,v, name, prompt, title} */
+  /* o: {kind:'verse'|'chapter'|'person'|'place'|'dict', b,c,v, name, prompt, title}
+   * (b20261114-67 kjm 「질문지 10개 — 고르고, 고쳐서 저장, 되돌리기」) 질문지 칸(슬롯)마다 기본 이름·질문.
+   * 질문 안의 {본문}{장}{이름}{성경} 자리는 열 때마다 그 장·절로 채운다. 고쳐서 「⭐ 저장」하면 kjm_ai_tpl 에 칸별로(이름·질문) 남고, 「↺ 기본으로」로 지운다. */
+  var R = '\n\n[답할 때 지킬 것]\n- 근거는 반드시 성경 장·절로 적을 것 ({성경} 기준)\n- 성경에 없는 내용(전승·학설·추측)은 「성경 밖 내용」이라고 따로 표시할 것\n- 교회마다 견해가 다른 문제는 한쪽만 말하지 말고 여러 견해를 소개할 것\n- 지명·인명은 {성경} 표기를 따를 것\n- 쉬운 한국어로 답할 것';
+  var SLOTS = {
+    text: [
+      { id: 'v1', label: '본문의 뜻', q: '{본문}\n\n이 본문의 뜻을 쉬운 말로 풀어 줘.\n1. 핵심 뜻을 먼저 두세 문장으로\n2. 앞뒤 문맥(이 본문이 들어 있는 단락)\n3. 함께 읽을 구절' + R },
+      { id: 'v2', label: '이 장 요약', q: '{장}을 요약해 줘.\n1. 흐름을 단락별로 (절 범위 표시)\n2. 나오는 인물과 장소\n3. 이 장의 열쇠 구절' + R },
+      { id: 'v3', label: '배경·지리', q: '{본문}\n\n이 말씀이 나온 때와 곳의 배경을 알려 줘. 누가 누구에게 언제 어디서 한 말(일)인지, 그때의 상황과 땅의 모습.' + R },
+      { id: 'v4', label: '나오는 인물', q: '{장}에 나오는 인물을 정리해 줘. 인물마다 누구인지, 서로 어떤 관계인지, 이 장에서 한 일(절 표시).' + R },
+      { id: 'v5', label: '원어로 깊이', q: '{본문}\n\n이 본문의 중요한 낱말을 원어(구약은 히브리어, 신약은 헬라어)로 풀어 줘. 낱말마다 스트롱 번호(H/G번호), 원어 표기, 음역, 기본 뜻.' + R },
+      { id: 'v6', label: '함께 읽을 구절', q: '{본문}\n\n이 본문과 함께 읽으면 좋은 성경 구절을 찾아 줘. 같은 뜻, 같은 사건, 예언과 성취로 나누고, 구절마다 왜 함께 읽는지 한 줄씩.' + R },
+      { id: 'v7', label: '목장 나눔 질문', q: '{본문}\n\n목장(소그룹) 성경공부에서 쓸 나눔 질문 5개를 만들어 줘. 관찰 2개, 해석 1개, 적용 2개. 처음 온 분도 답할 수 있게 쉬운 말로.' + R },
+      { id: 'v8', label: '묵상·적용', q: '{본문}\n\n이 본문으로 묵상을 도와줘.\n1. 이 본문에서 보이는 하나님(예수님)은 어떤 분인가\n2. 나에게 주시는 말씀\n3. 오늘 실천할 한 가지\n4. 기도 제목 한두 줄' + R },
+      { id: 'v9', label: '어린이에게 설명', q: '{본문}\n\n이 본문을 초등학생도 알아듣게 설명해 줘. 쉬운 낱말과 짧은 문장으로, 생활 속 예를 하나 들어서.' + R },
+      { id: 'v10', label: '설교·강해 개요', q: '{본문}\n\n이 본문으로 설교(강해) 개요를 짜 줘. 제목, 본문 요약, 대지 세 가지(대지마다 근거 절), 적용, 결론.' + R },
+      { id: 'vf', label: '직접 묻기', q: '{본문}\n\n[여기에 궁금한 것을 적으세요]' + R }
+    ],
+    person: [
+      { id: 'p1', label: '인물 소개', q: '성경 인물 「{이름}」을 소개해 줘.\n1. 누구인지 두세 문장으로\n2. 성경에 나오는 주요 장면을 시대 차례로 (장·절 표시)\n3. 가족·관계된 사람' + R },
+      { id: 'p2', label: '이야기 흐름', q: '성경 인물 「{이름}」의 이야기를 처음부터 끝까지 흐름대로 정리해 줘. 장면마다 장·절을 붙여 줘.' + R },
+      { id: 'p3', label: '성품과 교훈', q: '성경 인물 「{이름}」의 좋은 점과 약한 점, 그리고 오늘 우리가 배울 교훈을 정리해 줘. 근거 장·절과 함께.' + R },
+      { id: 'p4', label: '가족·관계', q: '성경 인물 「{이름}」의 가족(부모·형제·자녀)과 가까운 사람들을 정리해 줘. 관계마다 장·절.' + R },
+      { id: 'p5', label: '목장 나눔 질문', q: '성경 인물 「{이름}」으로 목장(소그룹) 성경공부 나눔 질문 5개를 만들어 줘. 관찰 2개, 해석 1개, 적용 2개. 질문마다 읽을 장·절.' + R },
+      { id: 'pf', label: '직접 묻기', q: '성경 인물 「{이름}」에 대해 묻습니다.\n\n[여기에 궁금한 것을 적으세요]' + R }
+    ],
+    place: [
+      { id: 'l1', label: '어떤 곳인가', q: '성경 지명 「{이름}」은 어떤 곳인지 알려 줘.\n1. 위치(지금의 어느 나라·지역)와 땅의 모습\n2. 이름의 뜻\n3. 오늘날 남아 있는 유적' + R },
+      { id: 'l2', label: '이곳의 사건', q: '성경 지명 「{이름}」에서 일어난 일을 시대 차례로 정리해 줘. 사건마다 장·절을 붙여 줘.' + R },
+      { id: 'l3', label: '지나간 사람들', q: '성경 지명 「{이름}」을 지나가거나 머문 사람들을 정리해 줘. 누가, 왜, 어디서 와서 어디로 갔는지(장·절).' + R },
+      { id: 'l4', label: '오늘날 모습', q: '성경 지명 「{이름}」의 오늘날 모습과 발굴(고고학)로 알려진 것을 알려 줘. 성경 기록과 이어지는 점과 아직 모르는 점을 나눠서.' + R },
+      { id: 'l5', label: '목장 나눔 질문', q: '성경 지명 「{이름}」과 그곳의 사건으로 목장 성경공부 나눔 질문 5개를 만들어 줘. 관찰 2, 해석 1, 적용 2. 질문마다 장·절.' + R },
+      { id: 'lf', label: '직접 묻기', q: '성경 지명 「{이름}」에 대해 묻습니다.\n\n[여기에 궁금한 것을 적으세요]' + R }
+    ]
+  };
+  function TPL() { try { var v = JSON.parse(localStorage.getItem('kjm_ai_tpl') || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  function TPLset(v) { try { localStorage.setItem('kjm_ai_tpl', JSON.stringify(v)); } catch (e) {} }
+  function ctxVals(o) {
+    var V = ver(), B = bk(o.b), chap = B.name + ' ' + o.c + '장', head;
+    if (o.kind === 'verse') { var t = vt(o.b, o.c, o.v); head = B.name + ' ' + o.c + ':' + o.v + ' (' + V + ') "' + (t[0] ? t[0].t : '') + '"'; }
+    else head = chap + ' (' + V + ')';
+    return { '{본문}': head, '{장}': chap, '{이름}': o.name || '', '{성경}': V };
+  }
+  function fill(t, X) { Object.keys(X).forEach(function (k) { if (X[k]) t = t.split(k).join(X[k]); }); return t; }
+  function unfill(t, X) { ['{본문}', '{장}', '{이름}', '{성경}'].forEach(function (k) { if (X[k]) t = t.split(X[k]).join(k); }); return t; }
   function kindsFor(o) {
-    var V = ver(), B = bk(o.b), ref = B.name + ' ' + o.c + (o.kind === 'verse' ? ':' + o.v : '장');
-    if (o.kind === 'dict') return [{ id: 'dict', label: '사전 항목 풀이', q: o.prompt }];
-    if (o.kind === 'person' || o.kind === 'place') {
-      var N = o.name, P = o.kind === 'person';
-      return P ? [
-        { id: 'who', label: '인물 소개', q: '성경 인물 「' + N + '」을 소개해 줘.\n1. 누구인지 두세 문장으로\n2. 성경에 나오는 주요 장면을 시대 차례로 (장·절 표시)\n3. 가족·관계된 사람' + rules(V) },
-        { id: 'story', label: '이야기 흐름', q: '성경 인물 「' + N + '」의 이야기를 처음부터 끝까지 흐름대로 정리해 줘. 장면마다 장·절을 붙여 줘.' + rules(V) },
-        { id: 'group', label: '목장 나눔 질문', q: '성경 인물 「' + N + '」으로 목장(소그룹) 성경공부 나눔 질문 5개를 만들어 줘. 관찰 2개, 해석 1개, 적용 2개. 처음 온 분도 답할 수 있게 쉬운 말로. 질문마다 읽을 장·절을 붙여 줘.' + rules(V) },
-        { id: 'free', label: '직접 묻기', q: '성경 인물 「' + N + '」에 대해 묻습니다.\n\n[여기에 궁금한 것을 적으세요]' + rules(V) }
-      ] : [
-        { id: 'where', label: '어떤 곳인가', q: '성경 지명 「' + N + '」은 어떤 곳인지 알려 줘.\n1. 위치(지금의 어느 나라·지역)와 땅의 모습\n2. 이름의 뜻\n3. 오늘날 남아 있는 유적' + rules(V) },
-        { id: 'events', label: '이곳의 사건', q: '성경 지명 「' + N + '」에서 일어난 일을 시대 차례로 정리해 줘. 사건마다 장·절을 붙여 줘.' + rules(V) },
-        { id: 'group', label: '목장 나눔 질문', q: '성경 지명 「' + N + '」과 그곳의 사건으로 목장 성경공부 나눔 질문 5개를 만들어 줘. 관찰 2, 해석 1, 적용 2. 질문마다 장·절.' + rules(V) },
-        { id: 'free', label: '직접 묻기', q: '성경 지명 「' + N + '」에 대해 묻습니다.\n\n[여기에 궁금한 것을 적으세요]' + rules(V) }
-      ];
-    }
-    var quote = '';
-    if (o.kind === 'verse') { var t = vt(o.b, o.c, o.v); quote = ref + ' (' + V + ') "' + (t[0] ? t[0].t : '') + '"'; }
-    var head = o.kind === 'verse' ? quote : ref + ' (' + V + ')';
-    var K = [];
-    if (o.kind === 'verse') K.push({ id: 'mean', label: '이 절의 뜻', q: head + '\n\n이 절의 뜻을 쉬운 말로 풀어 줘.\n1. 핵심 뜻을 먼저 두세 문장으로\n2. 앞뒤 문맥(이 절이 들어 있는 단락)\n3. 함께 읽을 구절' + rules(V) });
-    K.push({ id: 'sum', label: '이 장 요약', q: B.name + ' ' + o.c + '장을 요약해 줘.\n1. 흐름을 단락별로 (절 범위 표시)\n2. 나오는 인물과 장소\n3. 이 장의 열쇠 구절' + rules(V) });
-    K.push({ id: 'bg', label: '배경·지리', q: head + '\n\n이 말씀이 나온 때와 곳의 배경을 알려 줘. 누가 누구에게 언제 어디서 한 말(일)인지, 그때의 상황과 땅의 모습.' + rules(V) });
-    if (o.kind === 'verse') K.push({ id: 'orig', label: '원어로 깊이', q: head + '\n\n이 절의 중요한 낱말을 원어(구약은 히브리어, 신약은 헬라어)로 풀어 줘. 낱말마다 스트롱 번호(H/G번호), 원어 표기, 음역, 기본 뜻.' + rules(V) });
-    K.push({ id: 'group', label: '목장 나눔 질문', q: head + '\n\n목장(소그룹) 성경공부에서 쓸 나눔 질문 5개를 만들어 줘. 관찰 2개, 해석 1개, 적용 2개. 처음 온 분도 답할 수 있게 쉬운 말로.' + rules(V) });
-    K.push({ id: 'free', label: '직접 묻기', q: head + '\n\n[여기에 궁금한 것을 적으세요]' + rules(V) });
-    return K;
+    if (o.kind === 'dict') return [{ id: 'dict', label: '사전 항목 풀이', q: o.prompt, dq: o.prompt, nosave: 1 }];
+    var L = o.kind === 'person' ? SLOTS.person : o.kind === 'place' ? SLOTS.place : SLOTS.text, X = ctxVals(o), T = TPL();
+    return L.map(function (s) { var u = T[s.id]; return { id: s.id, label: (u && u.label) || s.label, dlabel: s.label, q: fill(u && u.q ? u.q : s.q, X), dq: fill(s.q, X), mine: !!u }; });
   }
   function getPick() { try { return localStorage.getItem(PICK) || 'gemini'; } catch (e) { return 'gemini'; } }
   function copyText(t) {
@@ -27486,7 +27507,7 @@ function openPilsaApp() {
   window.kjmAiAsk = function (o) {
     css(); close();
     ST = { o: o, K: kindsFor(o), tab: o.tab || 'ask' };
-    ST.kind = (ST.K.find(function (k) { return k.id === (o.kind === 'chapter' ? 'sum' : ''); }) || ST.K[0]).id;
+    ST.kind = (ST.K.find(function (k) { return k.id === (o.kind === 'chapter' ? 'v2' : ''); }) || ST.K[0]).id;
     ST.q = (ST.K.find(function (k) { return k.id === ST.kind; }) || ST.K[0]).q;
     var ov = document.createElement('div'); ov.id = 'kjm-ai-ov';
     ov.innerHTML = '<div id="kjm-ai" role="dialog" aria-label="AI에게 묻기"></div>';
@@ -27508,11 +27529,18 @@ function openPilsaApp() {
       + '<div class="ai-tabs"><button class="ai-tab' + (ST.tab === 'ask' ? ' on' : '') + '" data-ai="tab" data-t="ask">묻기</button><button class="ai-tab' + (ST.tab === 'chk' ? ' on' : '') + '" data-ai="tab" data-t="chk">🔎 AI 답 확인</button></div>';
     if (ST.tab === 'ask') {
       h += '<div class="ai-b">'
-        + (ST.K.length > 1 ? '<div class="ai-l">무엇을 물을까요?</div><div class="ai-chips">' + ST.K.map(function (k) { return '<button class="ai-chip' + (k.id === ST.kind ? ' on' : '') + '" data-ai="kind" data-k="' + k.id + '">' + esc(k.label) + '</button>'; }).join('') + '</div>' : '')
-        + '<label class="ai-l" for="kjm-ai-q">보낼 질문 <span style="font-weight:400;color:#6b7280">— 고쳐서 보내도 됩니다</span></label>'
+        + (ST.K.length > 1 ? '<div class="ai-l">무엇을 물을까요? <span style="font-weight:400;color:#6b7280">— ⭐ 는 내가 고쳐 저장한 질문지</span></div><div class="ai-chips">' + ST.K.map(function (k, i) { return '<button class="ai-chip' + (k.id === ST.kind ? ' on' : '') + '" data-ai="kind" data-k="' + k.id + '">' + (/f$/.test(k.id) ? '' : (i + 1) + '. ') + (k.mine ? '⭐ ' : '') + esc(k.label) + '</button>'; }).join('') + '</div>' : '')
+        + '<label class="ai-l" for="kjm-ai-q">보낼 질문 <span style="font-weight:400;color:#6b7280">— 고쳐서 보내도 되고, 고친 것을 저장해 두면 다음부터 그대로 나옵니다</span></label>'
         + '<textarea id="kjm-ai-q" rows="8">' + esc(ST.q) + '</textarea>'
+        + (function () { var k = (ST.K.find(function (k) { return k.id === ST.kind; }) || ST.K[0]); if (k.nosave) return '';
+            return '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><label for="kjm-ai-nm" style="font-size:12.5px;color:#374151">질문지 이름</label>'
+              + '<input id="kjm-ai-nm" value="' + esc(k.label) + '" maxlength="16" style="flex:1;min-width:120px;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;font:inherit;font-size:13px">'
+              + '<button class="ai-go2" data-ai="save" style="padding:8px 12px">⭐ 저장</button>'
+              + (k.mine ? '<button class="ai-go2" data-ai="reset" style="padding:8px 12px;border-color:#94a3b8;color:#475569">↺ 기본으로</button>' : '')
+              + '</div>' + (ST.msg ? '<div class="ai-note" style="color:#047857">' + esc(ST.msg) + '</div>' : ''); })()
         + '<div class="ai-l">어디에 물을까요?</div><div class="ai-ais">' + AIS.map(function (a) { return '<button class="ai-ai' + (a.id === A.id ? ' on' : '') + '" data-ai="pick" data-p="' + a.id + '"><b>' + a.name + '</b><small>' + a.sub + '</small></button>'; }).join('') + '</div>'
         + '<button class="ai-go" data-ai="go">질문 복사하고 ' + A.name + ' 열기</button>'
+        + (ST.sent ? '<div class="ai-warn" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46">✅ ' + esc(ST.sent) + '로 보냈습니다. 다른 질문도 이어서 보낼 수 있습니다. 답을 받으면 <a href="#" data-ai="tab" data-t="chk" style="color:#047857;font-weight:700">🔎 AI 답 확인</a>에 붙여 넣어 보세요.</div>' : '')
         + '<div class="ai-note">질문이 복사되고 ' + A.name + '가 새 창으로 열립니다.' + (A.id === 'gemini' ? ' 입력창에 붙여넣기(Ctrl+V, 폰은 길게 눌러 붙여넣기)만 하세요.' : ' 질문이 입력창에 들어가 있지 않으면 붙여넣기 하세요.') + ' 고른 AI는 이 기기에 기억합니다. 답을 받으면 「🔎 AI 답 확인」에 붙여 넣어 장·절을 확인할 수 있습니다.</div>'
         + '<div class="ai-warn">AI 답변은 틀릴 수 있습니다. 성경 본문과 목사님 말씀으로 꼭 확인하세요. 질문에는 이 기기의 성경 본문(' + esc(ver()) + ')만 들어가고 개인 정보는 들어가지 않습니다.</div></div>';
     } else {
@@ -27526,11 +27554,26 @@ function openPilsaApp() {
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('#kjm-ai [data-ai]'); if (!t || !ST) return;
+    if (t.tagName === 'A') e.preventDefault();
     var a = t.dataset.ai, qa = document.getElementById('kjm-ai-q'), an = document.getElementById('kjm-ai-a');
     if (qa) ST.q = qa.value; if (an) ST.ans = an.value;
     if (a === 'x') return close();
     if (a === 'tab') { ST.tab = t.dataset.t; return draw(); }
-    if (a === 'kind') { ST.kind = t.dataset.k; ST.q = (ST.K.find(function (k) { return k.id === ST.kind; }) || ST.K[0]).q; return draw(); }
+    ST.msg = '';
+    if (a === 'save' || a === 'reset') {
+      var k0 = (ST.K.find(function (k) { return k.id === ST.kind; }) || ST.K[0]), T = TPL(), X = ctxVals(ST.o), nm = document.getElementById('kjm-ai-nm');
+      if (a === 'save') {
+        var lab = (nm && nm.value.trim()) || k0.dlabel;
+        T[k0.id] = { label: lab, q: unfill(ST.q, X) }; TPLset(T);
+        ST.msg = '⭐ 「' + lab + '」 질문지를 저장했습니다. 다음부터 이 내용으로 나오고, 장·절과 본문은 그때그때 바뀝니다.';
+      } else {
+        delete T[k0.id]; TPLset(T); ST.q = k0.dq; ST.msg = '↺ 「' + k0.dlabel + '」 질문지를 처음 내용으로 되돌렸습니다.';
+      }
+      if (ST.ed) delete ST.ed[k0.id];
+      var keep = ST.kind; ST.K = kindsFor(ST.o); ST.kind = keep; if (a === 'reset') ST.q = (ST.K.find(function (k) { return k.id === keep; }) || ST.K[0]).q;
+      return draw();
+    }
+    if (a === 'kind') { ST.ed = ST.ed || {}; ST.ed[ST.kind] = ST.q; ST.kind = t.dataset.k; ST.q = ST.ed[ST.kind] != null ? ST.ed[ST.kind] : (ST.K.find(function (k) { return k.id === ST.kind; }) || ST.K[0]).q; ST.sent = ''; return draw(); }   // (b-66) 고친 질문은 종류를 바꿔도 남김
     if (a === 'pick') { try { localStorage.setItem(PICK, t.dataset.p); } catch (x) {} return draw(); }
     if (a === 'go') {
       var A = AIS.find(function (x) { return x.id === getPick(); }) || AIS[0], q = ST.q;
@@ -27538,7 +27581,7 @@ function openPilsaApp() {
       copyText(q).then(function (ok) {
         try { showToast(ok ? '📋 질문을 복사했습니다 — ' + A.name + ' 입력창에 붙여넣기 하세요' : '복사가 막혔습니다 — 질문 칸을 길게 눌러 복사하세요', ok ? 'success' : 'warn', 5000); } catch (x) {}
       });
-      ST.tab = 'chk'; draw(); return;
+      ST.sent = A.name; draw(); return;   // (b-66 kjm 「바뀌면서 질문을 못해?」) 보낸 뒤에도 「묻기」에 그대로 — 다른 질문을 이어서 보낼 수 있게
     }
     if (a === 'chk') return check();
     if (a === 'goto') { var b = +t.dataset.b, c = +t.dataset.c, v = +t.dataset.v || 1; close(); try { navigateToBibleVerse(b, c, v); } catch (x) {} return; }
