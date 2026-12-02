@@ -20097,7 +20097,7 @@ window.kjmQuoteCredit = function () {
         if (titleEl) titleEl.textContent = `바이블 맵 스터디`;   // (b20261008-4 kjm 「5」) 옛 이름: 성경 66권 인터랙티브 독서 지도
         // 판 딱지 — 어느 map.html이 돌고 있는지 눈으로 가릴 수 있게 붙인다.
         // 고칠 때마다 이 숫자를 올릴 것
-        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-77`;
+        if (subEl)   subEl.textContent   = `읽고, 찾아가고, 원어로 깊이 · b20261114-78`;
         document.title = `바이블 맵 스터디`;
       }
     }
@@ -26914,7 +26914,7 @@ window.RoutePlay = (function () {
  * ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   var LOG = 'kjm_read_log', PLAN = 'kjm_read_plan', LASTBK = 'kjm_last_backup', SNOOZE = 'kjm_bk_snooze', SEEN = 'kjm_bk_seen';
-  var BUILD = 'b20261114-77';
+  var BUILD = 'b20261114-78';
   function ls(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); }
@@ -27210,7 +27210,7 @@ window.RoutePlay = (function () {
  * fetch 로 받아 iframe srcdoc 에 넣는다 → 서비스워커 일반 요청 길로 캐시되어, 한 번 본 책은 인터넷 없이도 열린다.
  * 들어가는 곳: 읽을 자리 줄 📄 단추(지금 읽는 책) · 📚 도우미 「책 소개」의 「📄 한 장 정리 보기」 */
 (function () {
-  var VER = 'b20261114-77';   // (b-77) AI 답 확인 고침: 한 문장에 댄 장·절을 모두 보고 이름 확인(모세 출 40:21) · 댄 구절에 없는 말 ⚠(지성소) · 한 글자 다른 표기(엘르아살→엘리아살) · 인물/지명 구분 · 「사사」 제외 · 소제목 줄은 어긴 문장에서 뺌 · 출처 줄을 기기 성경에 맞춤 · (b-76) 📖 성경 안에서만 답하기(켜기 칸, 어긴 문장 표시) · ⚠ 앱이 확인 못 한 출처 모아 보기 · 장만 적은 것(시편 23편·로마서 8장)도 확인 · 확인 한도 200 · (b-75) AI 직접 묻기를 넓게(이 책·구약·신약·성경 전체) 물으면 이 절·이 장 앱 자료를 붙이지 않음 · 창 제목도 범위로 · 인물 대조는 가장 가까운 장·절 하나와만, 「3:15에서」의 조사 「에서」를 인물로 보지 않음 · 「이사야로 봄」 조사 · (b-74) AI 자료 출처 표기: 앱 자료·AI 답 확인·저장 문서에 STEPBible TIPNR·OpenBible.info·Strong's·개역한글 · 【성경 밖】은 출처(누구의 주장·전승)도 적게 · (b-73) 앱과 AI 교차 검증: 인물·지명을 앱 사전·본문과 맞춤(표기 다름·이 절에 없음) · 원어 번호를 앱 원어 사전과 맞춤 · 📎 앱 자료 붙이기(원어 번호·인물·지명·관련 구절) · 두 AI 답 장·절 비교 · (b-72) AI 답 확인: 【성경 밖】【견해 다름】 표시 모아 보기 · 따옴표 인용을 본문과 맞춰 봄(같음/조금 다름/다름) · 🧪 다른 AI로 검사 · (b-71) AI 직접 묻기 범위 고르기: 이 절·이 장·이 책 전체·구약 전체·신약 전체·성경 전체 · (b-70) AI 질문지 10번 「설교·강해 개요」 → 「본문 구조 살피기」(설교문·개요는 쓰지 않게) · (b-69) AI 질문지 11번 「절별 해설」 · 주석 창 「🤖 절별 요약」(지금 주석의 이 장 글을 넣어 절별 요약) · (b-68) AI 답 확인: 질문·AI 답·장절 확인을 📄 Word 문서·📝 글 파일로 저장, 📋 모두 복사 · (b-67) AI에게 묻기 질문지 10개(인물·지명 6개) — 이름·질문 고쳐 ⭐ 저장, ↺ 기본으로, 백업에 포함 · (b-66) AI에게 묻기: 보낸 뒤에도 「묻기」 탭에 머묾(이어서 질문), 고친 질문은 종류를 바꿔도 남김 · (b-65) 🤖 AI에게 묻기(장 제목·절 메뉴·인물·지명·사전 → Gemini·ChatGPT·Claude) + 🔎 AI 답 확인(장·절 찾아 본문 대조) · (b-64) 지구촌교회 채널 이름을 「지구촌교회(Global Mission Church)」로(휴대폰 검색에 다른 지구촌교회가 섞이지 않게) · (b-63) ▶ 영상 믿을 만한 채널 맨 앞에 지구촌교회(@lovejiguchon) · (b-62) 공개 화면의 「개역개정」 안내 글 정리(성경 DB 미로드 등, 개역개정S 안내는 관리자만) · 책 고르기 칸 최소 너비·두 줄 · (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
+  var VER = 'b20261114-78';   // (b-78) AI 답 확인에 「이 답을 받은 질문」 칸(검사·문서에 엉뚱한 질문이 들어가지 않게) · 이름 없음 안내를 부드럽게(왕·그·내가) · 책 이름(예레미야·요한) 빼기 · 「이리」 빼기 · 되풀이 없앰 · 짧은 낱말 따옴표는 인용 검사에서 뺌 · (b-77) AI 답 확인 고침: 한 문장에 댄 장·절을 모두 보고 이름 확인(모세 출 40:21) · 댄 구절에 없는 말 ⚠(지성소) · 한 글자 다른 표기(엘르아살→엘리아살) · 인물/지명 구분 · 「사사」 제외 · 소제목 줄은 어긴 문장에서 뺌 · 출처 줄을 기기 성경에 맞춤 · (b-76) 📖 성경 안에서만 답하기(켜기 칸, 어긴 문장 표시) · ⚠ 앱이 확인 못 한 출처 모아 보기 · 장만 적은 것(시편 23편·로마서 8장)도 확인 · 확인 한도 200 · (b-75) AI 직접 묻기를 넓게(이 책·구약·신약·성경 전체) 물으면 이 절·이 장 앱 자료를 붙이지 않음 · 창 제목도 범위로 · 인물 대조는 가장 가까운 장·절 하나와만, 「3:15에서」의 조사 「에서」를 인물로 보지 않음 · 「이사야로 봄」 조사 · (b-74) AI 자료 출처 표기: 앱 자료·AI 답 확인·저장 문서에 STEPBible TIPNR·OpenBible.info·Strong's·개역한글 · 【성경 밖】은 출처(누구의 주장·전승)도 적게 · (b-73) 앱과 AI 교차 검증: 인물·지명을 앱 사전·본문과 맞춤(표기 다름·이 절에 없음) · 원어 번호를 앱 원어 사전과 맞춤 · 📎 앱 자료 붙이기(원어 번호·인물·지명·관련 구절) · 두 AI 답 장·절 비교 · (b-72) AI 답 확인: 【성경 밖】【견해 다름】 표시 모아 보기 · 따옴표 인용을 본문과 맞춰 봄(같음/조금 다름/다름) · 🧪 다른 AI로 검사 · (b-71) AI 직접 묻기 범위 고르기: 이 절·이 장·이 책 전체·구약 전체·신약 전체·성경 전체 · (b-70) AI 질문지 10번 「설교·강해 개요」 → 「본문 구조 살피기」(설교문·개요는 쓰지 않게) · (b-69) AI 질문지 11번 「절별 해설」 · 주석 창 「🤖 절별 요약」(지금 주석의 이 장 글을 넣어 절별 요약) · (b-68) AI 답 확인: 질문·AI 답·장절 확인을 📄 Word 문서·📝 글 파일로 저장, 📋 모두 복사 · (b-67) AI에게 묻기 질문지 10개(인물·지명 6개) — 이름·질문 고쳐 ⭐ 저장, ↺ 기본으로, 백업에 포함 · (b-66) AI에게 묻기: 보낸 뒤에도 「묻기」 탭에 머묾(이어서 질문), 고친 질문은 종류를 바꿔도 남김 · (b-65) 🤖 AI에게 묻기(장 제목·절 메뉴·인물·지명·사전 → Gemini·ChatGPT·Claude) + 🔎 AI 답 확인(장·절 찾아 본문 대조) · (b-64) 지구촌교회 채널 이름을 「지구촌교회(Global Mission Church)」로(휴대폰 검색에 다른 지구촌교회가 섞이지 않게) · (b-63) ▶ 영상 믿을 만한 채널 맨 앞에 지구촌교회(@lovejiguchon) · (b-62) 공개 화면의 「개역개정」 안내 글 정리(성경 DB 미로드 등, 개역개정S 안내는 관리자만) · 책 고르기 칸 최소 너비·두 줄 · (b-61) 머리에 ✍ 필사 단추(지금 장을 필사 앱에서) · 필사 앱에 넣은 성경 DB도 함께 씀 · (b-60) 앱자료 받기: 한글 원어사전·어절 원어 분석도 기기에 실제로 없으면 다시 받음 · (b-59) 앱자료 받기: 마스터 성경이 공개 기본 개역한글로 바뀌어 있으면 기록과 상관없이 다시 받음 · (b-58) 개역한글 기본 성경을 압축판(bible_krv.bdb.gz)으로 받음 · (b-57) 성경 DB가 없으면 개역한글(bible_krv.bdb, 공개 저작물)을 받아 씀 · 번역 단추 이름을 넣은 DB에 맞춤(개역한글/개역개정) · (b-56) 출처 줄 성경 인용 표기를 개역한글판으로(기기 개역개정 DB일 때만 개역개정판) · (b-55) 공개 모드는 Esri 지도 숨김(OSM·OpenTopoMap만), 관리자 모드는 그대로 · (b-54) 연대기 v20 — 빠진 지명 154곳 이음(요단 등) · (b-53) 장절 「요 3 16」 띄어쓰기 검색 · (b20261114-48 kjm 「한장성경 빈약」) 창세기 셋째 장 — 판을 올려 새 파일을 받게 함 · (b-49) 인물 「배울 점」→ 개역한글 핵심 구절 · (b-50) 66권 모두 셋째 장 · (b-51) 사실 재점검 고침 · (b-52) 3차 점검 고침
   var css = document.createElement('style');
   css.textContent = ''
     + '#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}'
@@ -27587,7 +27587,9 @@ function openPilsaApp() {
         + '<div class="ai-note">질문이 복사되고 ' + A.name + '가 새 창으로 열립니다.' + (A.id === 'gemini' ? ' 입력창에 붙여넣기(Ctrl+V, 폰은 길게 눌러 붙여넣기)만 하세요.' : ' 질문이 입력창에 들어가 있지 않으면 붙여넣기 하세요.') + ' 고른 AI는 이 기기에 기억합니다. 답을 받으면 「🔎 AI 답 확인」에 붙여 넣어 장·절을 확인할 수 있습니다.</div>'
         + '<div class="ai-warn">AI 답변은 틀릴 수 있습니다. 성경 본문과 목사님 말씀으로 꼭 확인하세요. 질문에는 이 기기의 성경 본문(' + esc(ver()) + ')만 들어가고 개인 정보는 들어가지 않습니다.</div></div>';
     } else {
-      h += '<div class="ai-b"><label class="ai-l" for="kjm-ai-a">AI 답을 여기에 붙여 넣으세요</label>'
+      h += '<div class="ai-b"><label class="ai-l" for="kjm-ai-aq">이 답을 받은 질문 <span style="font-weight:400;color:#6b7280">— ' + (ST.askedQ ? '이 창에서 보낸 질문입니다' : '다른 곳에서 받은 답이면 그때 보낸 질문을 붙여 넣으세요') + '</span></label>'
+        + '<textarea id="kjm-ai-aq" rows="3" placeholder="예) 법궤 이동경로를 찾아줘 (비워 두면 「다른 AI로 검사」에 질문 없이 답만 보냅니다)">' + esc(ST.askedQ || '') + '</textarea>'
+        + '<label class="ai-l" for="kjm-ai-a">AI 답을 여기에 붙여 넣으세요</label>'
         + '<textarea id="kjm-ai-a" rows="7" placeholder="예) 「독생자」는 하나뿐인 아들이라는 뜻입니다… (요 1:14, 요일 4:9)">' + esc(ST.ans || '') + '</textarea>'
         + '<details' + (ST.ans2 ? ' open' : '') + ' style="font-size:13px"><summary style="cursor:pointer;color:#4338ca;font-weight:700">➕ 다른 AI 답도 붙여 넣어 비교하기</summary><textarea id="kjm-ai-a2" rows="5" style="margin-top:6px" placeholder="같은 질문을 다른 AI에 물어 받은 답">' + esc(ST.ans2 || '') + '</textarea></details>'
         + '<button class="ai-go" data-ai="chk">장·절 찾아 본문과 맞춰 보기</button><div id="kjm-ai-res" style="display:flex;flex-direction:column;gap:8px"></div>'
@@ -27604,7 +27606,7 @@ function openPilsaApp() {
     var t = e.target.closest && e.target.closest('#kjm-ai [data-ai]'); if (!t || !ST) return;
     if (t.tagName === 'A') e.preventDefault();
     var a = t.dataset.ai, qa = document.getElementById('kjm-ai-q'), an = document.getElementById('kjm-ai-a'), an2 = document.getElementById('kjm-ai-a2');
-    if (qa) ST.q = qa.value; if (an) ST.ans = an.value; if (an2) ST.ans2 = an2.value;
+    if (qa) ST.q = qa.value; if (an) ST.ans = an.value; if (an2) ST.ans2 = an2.value; var aq0 = document.getElementById('kjm-ai-aq'); if (aq0) ST.askedQ = aq0.value;
     if (a === 'strict') { try { localStorage.setItem(STK, t.checked ? '1' : '0'); } catch (x) {} ST.q = withApp(ST.q, ST.o); return draw(); }   // (b-76)
     if (a === 'app') { try { localStorage.setItem(APPK, t.checked ? '1' : '0'); } catch (x) {} ST.q = withApp(ST.q, ST.o); draw(); if (t.checked) refreshApp(); return; }   // (b-73)
     if (a === 'x') return close();
@@ -27632,7 +27634,7 @@ function openPilsaApp() {
       copyText(q).then(function (ok) {
         try { showToast(ok ? '📋 질문을 복사했습니다 — ' + A.name + ' 입력창에 붙여넣기 하세요' : '복사가 막혔습니다 — 질문 칸을 길게 눌러 복사하세요', ok ? 'success' : 'warn', 5000); } catch (x) {}
       });
-      ST.sent = A.name; draw(); return;   // (b-66 kjm 「바뀌면서 질문을 못해?」) 보낸 뒤에도 「묻기」에 그대로 — 다른 질문을 이어서 보낼 수 있게
+      ST.sent = A.name; ST.askedQ = q; draw(); return;   // (b-66 kjm 「바뀌면서 질문을 못해?」) 보낸 뒤에도 「묻기」에 그대로 — 다른 질문을 이어서 보낼 수 있게
     }
     if (a === 'chk') return check();
     if (a === 'verify') {   // (b-72) 다른 AI로 검사
@@ -27668,9 +27670,10 @@ function openPilsaApp() {
   function ro(w) { var c = String(w || '').charCodeAt(String(w || '').length - 1) - 0xAC00; if (c < 0 || c > 11171) return '으로'; var j = c % 28; return (j === 0 || j === 8) ? '로' : '으로'; }   // 받침 없거나 ㄹ → 로
   function eun(w) { var c = String(w || '').charCodeAt(String(w || '').length - 1) - 0xAC00; return (c >= 0 && c <= 11171 && c % 28) ? '은' : '는'; }
   function wideScope() { return ST && ST.kind === 'vf' && /^(book|ot|nt|all)$/.test(scopeOf(ST.q || '', ST.o) || ''); }
+  function EQ() { return String(ST.askedQ || '').trim(); }   // (b-78) 이 답을 받은 질문 — 이 창에서 보냈거나 사용자가 붙여 넣은 것만
   function parseRefs(txt, q) {   // AI 답에서 장·절 찾기 (b-73 두 답 비교에도 씀)
     var re = refRe(), m, last = null, seen = {}, refs = [], occ = [];
-    var wide = ST.kind === 'vf' && /^(ot|nt|all)$/.test(scopeOf(q || '', ST.o) || '');   // (b-71) 구약·신약·성경 전체로 물었으면 물어본 책으로 짐작하지 않음
+    var wide = /^(ot|nt|all)$/.test(scopeOf(q || '', ST.o) || '');   // (b-71) 구약·신약·성경 전체로 물었으면 물어본 책으로 짐작하지 않음
     re.lastIndex = 0;
     while ((m = re.exec(txt))) {
       var pre = txt.charAt(m.index - 1);
@@ -27700,7 +27703,7 @@ function openPilsaApp() {
   function check() {
     var an = document.getElementById('kjm-ai-a'), out = document.getElementById('kjm-ai-res'); if (!an || !out) return;
     var an2 = document.getElementById('kjm-ai-a2'); if (an2) ST.ans2 = an2.value;
-    ST.ans = an.value; var txt = ST.ans, P = parseRefs(txt, ST.q), refs = P.refs, occ = P.occ, seen = P.seen;
+    ST.ans = an.value; var aq = document.getElementById('kjm-ai-aq'); if (aq) ST.askedQ = aq.value; var txt = ST.ans, P = parseRefs(txt, EQ()), refs = P.refs, occ = P.occ, seen = P.seen;
     quotesTo(txt, occ, seen);
     ST.chkList = []; ST.marks = marks(txt);
     var mk = marksHtml(ST.marks);
@@ -27740,6 +27743,7 @@ function openPilsaApp() {
   function quotesTo(txt, occ, seen) {   // 따옴표 말마다: 바로 뒤(15자 안)에 오는 장·절, 없으면 바로 앞(15자 안)의 장·절에 붙인다
     var QRE = /["“”「『']([^"“”「」『』'\n]{4,300})["”“」』']/g, m;
     while ((m = QRE.exec(txt))) {
+      if (m[1].replace(/\s+/g, '').length < 8) continue;   // (b-78) 「하나님의 궤」 같은 짧은 낱말 따옴표는 인용이 아님
       var qs = m.index, qe = qs + m[0].length, best = null, bd = 99;
       occ.forEach(function (o) { var d = o.a - qe; if (d >= 0 && d <= 15 && d < bd) { bd = d; best = o; } });
       if (!best) occ.forEach(function (o) { var d = qs - o.b; if (d >= 0 && d <= 15 && d < bd) { bd = d; best = o; } });
@@ -27776,7 +27780,7 @@ function openPilsaApp() {
     return '아래는 다른 AI가 성경 질문에 한 답입니다. 성경(' + ver() + ') 기준으로 검사해 줘.\n'
       + '1. 성경 본문과 어긋나는 곳\n2. 장·절이 틀리거나 본문을 잘못 옮긴 곳\n3. 성경 근거 없이 단정한 곳(전승·학설인데 성경처럼 말한 곳)\n4. 교회마다 견해가 다른데 한쪽만 말한 곳\n'
       + '곳마다 원래 문장을 옮기고, 왜 문제인지와 바른 장·절을 적어 줘. 문제가 없으면 「문제 없음」이라고 말해 줘. 쉬운 한국어로.\n\n'
-      + '[원래 질문]\n' + (ST.q || '') + '\n\n[검사할 AI 답]\n' + String(ST.ans || '').trim();
+      + '[원래 질문]\n' + (EQ() || '(원래 질문을 알 수 없음 — 질문이 무엇이었는지 짐작하지 말고, 답 안의 성경 내용만 검사해 줘)') + '\n\n[검사할 AI 답]\n' + String(ST.ans || '').trim();
   }
   /* ===== (b20261114-73 kjm 「앱과 AI 교차 검증」 1·2·3·4) =====
    * 1) 인명·지명: 답에서 앱 사전(인물·지명)에 있는 이름을 찾고, 같은 문장의 장·절에 그 이름이 정말 나오는지 앱 자료·본문으로 맞춰 봄. 본문 표기가 다르면 알림
@@ -27795,7 +27799,7 @@ function openPilsaApp() {
     NIX = Object.keys(M).map(function (n) { return M[n]; }).sort(function (a, b) { return b.n.length - a.n.length; }); NIXK = k;
     return NIX;
   }
-  var NAME_STOP = { '사사': 1, '선지자': 1, '에서': 1, '이라': 1, '다만': 1, '아니': 1, '그러나': 1, '하나': 1, '바로': 1, '사랑': 1, '은혜': 1, '평강': 1, '소망': 1 };
+  var NAME_STOP = { '이리': 1, '사사': 1, '선지자': 1, '에서': 1, '이라': 1, '다만': 1, '아니': 1, '그러나': 1, '하나': 1, '바로': 1, '사랑': 1, '은혜': 1, '평강': 1, '소망': 1 };
   var PART = /^(께서|에게서|에게|에서|으로|이라|이며|이여|이나|처럼|까지|부터|은|는|이|가|을|를|의|에|와|과|도|로|께|만|아|야|여|라)/;
   function nameAt(txt, i, n) { if (/[가-힣]/.test(txt.charAt(i - 1))) return false; var post = txt.substr(i + n.length, 4); return !/^[가-힣]/.test(post) || PART.test(post); }
   var AB2ID = null;
@@ -27823,8 +27827,7 @@ function openPilsaApp() {
     }
     sents.forEach(function (S) {
       var rs = P.occ.filter(function (o) { return o.a >= S.a && o.b <= S.b; }); if (!rs.length) return;
-      var R = []; rs.forEach(function (o) { var r = P.seen[o.k]; if (r && R.indexOf(r) < 0 && textOf(r)) R.push(r); }); if (!R.length) return;
-      var labs = R.map(function (r) { return r.lab; }).join(', ');
+      var R0 = []; rs.forEach(function (o) { var r = P.seen[o.k]; if (r && R0.indexOf(r) < 0 && textOf(r)) R0.push(r); }); if (!R0.length) return;
       var taken = [];
       IX.forEach(function (E) {
         var i = S.s.indexOf(E.n);
@@ -27836,6 +27839,12 @@ function openPilsaApp() {
         }
         if (i < 0) return;
         if (/[0-9)\]」』"”]/.test(txt.charAt(S.a + i - 1)) || NAME_STOP[E.n]) return;   // (b-75) 「3:15에서」의 「에서」 같은 조사는 이름이 아님
+        /* (b-78) 장·절이 많은 긴 줄(「한 줄 경로」 따위)은 이름 앞뒤 40자 안의 장·절만, 없으면 가장 가까운 것 하나 */
+        var gi0 = S.a + i, g1 = gi0 + E.n.length, dist = function (o) { return o.a >= g1 ? o.a - g1 : gi0 - o.b + 0.5; };
+        var nearO = R0.length <= 4 ? rs.slice() : rs.filter(function (o) { return dist(o) <= 40; }); if (!nearO.length) nearO = rs.slice().sort(function (x, y) { return dist(x) - dist(y); }).slice(0, 1);
+        var R = []; nearO.forEach(function (o) { var r = P.seen[o.k]; if (r && R.indexOf(r) < 0 && textOf(r)) R.push(r); }); if (!R.length) return;
+        var labs = R.map(function (r) { return r.lab; }).join(', ');
+        if (R0.some(function (r) { return r.B.name.indexOf(E.n) === 0; })) return;   // (b-78) 「예레미야 3:16」의 예레미야, 「요한계시록」의 요한 — 책 이름(쓴 사람)
         var id = E.n + '|' + labs; if (done[id] || out.length >= 200) return; done[id] = 1;
         /* (b-76 kjm 「모세는 출 40:21에 있는데」) 그 문장에 댄 장·절을 모두 본다 */
         var k = kindOf(E, R), hit = null;
@@ -27854,7 +27863,8 @@ function openPilsaApp() {
           if (vs.length) where.push(r.B.name + ' ' + r.c + '장 ' + vs.slice(0, 6).join('·') + '절');
           else if (E.L.some(function (p) { return placeHas(p, r.B.id, r.c); })) where.push(r.B.name + ' ' + r.c + '장 다른 절');
         });
-        out.push({ n: E.n, k: k, lab: labs, st: 'no', note: '댄 구절에는 이 말이 없습니다' + (where.length ? ' — ' + where.join(', ') + '에 나옵니다' : '') + '. AI가 본문에 없는 말을 넣었거나 장·절을 잘못 댔을 수 있습니다' });
+        where = where.filter(function (w, j, a) { return a.indexOf(w) === j; });
+        out.push({ n: E.n, k: k, lab: labs, st: 'no', note: '댄 구절에는 이 이름이 없습니다' + (where.length ? ' — ' + where.join(', ') + '에 나옵니다' : '') + '. 본문에는 이름 대신 「왕」「그」「내가」 같은 말로 나올 수 있으니 본문을 읽어 보세요. 그런 말도 없으면 AI가 덧붙인 말입니다' });
       });
     });
     /* 앱 사전에 없는 이름 — 한 글자만 다른 사전 이름이 장·절 본문에 있으면 「혹시 ○○?」 (느브갓네살 → 느부갓네살) */
@@ -27872,7 +27882,7 @@ function openPilsaApp() {
     });
     return out;
   }
-  var NST = { ok: ['✅', '#047857'], spell: ['✏ 표기 다름', '#b45309'], no: ['⚠ 댄 구절에 없는 말', '#c2410c'] };
+  var NST = { ok: ['✅', '#047857'], spell: ['✏ 표기 다름', '#b45309'], no: ['⚠ 댄 구절에 이름 없음', '#b45309'] };
   function stripMk(s) { return String(s || '').normalize('NFD').replace(/[̀-֑ͯ-ׇ]/g, '').replace(/[ʼʽ'’`]/g, '').toLowerCase(); }
   function snEntry(code) { try { if (strongDict && strongDict[code]) return strongDict[code]; var r = StrongEngine.lookup(code); return r && r.lemma ? r : null; } catch (e) { return null; } }
   function snNorm(L, n, s) { return L + String(+n).padStart(4, '0') + (s || ''); }
@@ -27930,7 +27940,7 @@ function openPilsaApp() {
     } else ST.xStrong = [];
     var cb = document.getElementById('kjm-ai-cmp-res'), t2 = String(ST.ans2 || '').trim(); ST.xCmp = null;
     if (cb && t2) {
-      var Q = parseRefs(t2, ST.q), A = {}, Bm = {}; P.refs.forEach(function (r) { A[r.key] = r.lab; }); Q.refs.forEach(function (r) { Bm[r.key] = r.lab; });
+      var Q = parseRefs(t2, EQ()), A = {}, Bm = {}; P.refs.forEach(function (r) { A[r.key] = r.lab; }); Q.refs.forEach(function (r) { Bm[r.key] = r.lab; });
       var both = [], onlyA = [], onlyB = [];
       Object.keys(A).forEach(function (k) { (Bm[k] ? both : onlyA).push(A[k]); }); Object.keys(Bm).forEach(function (k) { if (!A[k]) onlyB.push(Bm[k]); });
       ST.xCmp = { both: both, a: onlyA, b: onlyB };
@@ -28028,7 +28038,7 @@ function openPilsaApp() {
     push(txt.length); return out;
   }
   function strictHtml(txt, P) {   // 성경 안에서만 답하라고 했을 때: 【성경 밖】 문장, 장·절 없는 문장
-    ST.xStrict = null; if (String(ST.q || '').indexOf(SH) < 0) return '';
+    ST.xStrict = null; if (EQ().indexOf(SH) < 0) return '';
     var S = sentencesOf(txt).filter(function (x) {
       var ln = txt.slice(txt.lastIndexOf('\n', x.a - 1) + 1).split('\n')[0].trim();   // (b-76) 「### 1. 광야 시대 …」 같은 소제목 줄은 셈하지 않음
       if (/^#{1,6}\s/.test(ln) || /^\*\*[^*]+\*\*:?$/.test(ln) || (/^\d+[.)]\s/.test(ln) && ln.length < 40 && !/[다요]\.?$/.test(ln))) return false;
@@ -28077,7 +28087,7 @@ function openPilsaApp() {
     var fname = ('AI답_' + ttl.replace(/\s*·.*$/, '').replace(/[\\/:*?"<>|\s]+/g, '_') + '_' + day.replace(/-/g, '')).slice(0, 80);
     if (kind === 'txt' || kind === 'cpall') {
       var t = '■ AI 답 — ' + ttl + '\n' + day + ' ' + tm + ' · ' + ai + (k.label ? ' · 질문지: ' + k.label : '') + '\n\n'
-        + '■ 물은 질문\n' + (ST.q || '') + '\n\n■ AI 답\n' + ans + '\n\n'
+        + '■ 물은 질문\n' + (EQ() || '(받은 질문을 적지 않음)') + '\n\n■ AI 답\n' + ans + '\n\n'
         + '■ 장·절 확인 (' + ver() + ') — ' + L.length + '곳 중 본문 있음 ' + okN + '\n'
         + ((ST.marks || []).length ? '■ AI가 표시한 곳\n' + ST.marks.map(function (x) { return (x.t === 'out' ? '[성경 밖] ' : x.t === 'data' ? '[자료와 다름] ' : '[견해 다름] ') + x.s; }).join('\n') + '\n\n' : '')
         + (L.length ? L.map(function (x) { return (x.ok ? '✅ ' : '❌ ') + x.lab + (x.guess ? ' (책 이름이 없어 ' + x.guess + ro(x.guess) + ' 봄)' : '') + '\n' + (x.qs || []).map(function (q) { return '   ' + (q.st === 'same' ? '인용 맞음' : q.st === 'near' ? '⚠ 인용 조금 다름' : '⚠ 인용 다름') + ': "' + q.q + '"\n'; }).join('') + (x.ok ? x.vs.map(function (v) { return '   ' + v.v + ' ' + v.t; }).join('\n') : '   이 장·절은 ' + ver() + '에 없습니다.'); }).join('\n') : '(찾은 장·절 없음)')
@@ -28089,7 +28099,7 @@ function openPilsaApp() {
     var h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc('AI 답 — ' + ttl) + '</title>'
       + '<style>body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:11pt;line-height:1.6;color:#1f2937}h1{font-size:16pt;color:#312e81;margin:0 0 4pt}h2{font-size:12.5pt;color:#1e2a3a;border-bottom:1px solid #cbd5e1;padding-bottom:2pt;margin:16pt 0 6pt}.m{color:#6b7280;font-size:9.5pt}.q{background:#f8fafc;border:1px solid #e2e8f0;padding:8pt}.ok{color:#047857;font-weight:bold}.bad{color:#b91c1c;font-weight:bold}.v{margin:2pt 0 8pt 14pt}.w{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;padding:6pt;font-size:9.5pt;margin-top:14pt}</style></head><body>'
       + '<h1>AI 답 — ' + esc(ttl) + '</h1><div class="m">' + day + ' ' + tm + ' · ' + esc(ai) + (k.label ? ' · 질문지: ' + esc(k.label) : '') + '</div>'
-      + '<h2>물은 질문</h2><div class="q">' + p(ST.q || '') + '</div>'
+      + '<h2>물은 질문</h2><div class="q">' + p(EQ() || '(받은 질문을 적지 않음)') + '</div>'
       + '<h2>AI 답</h2><div>' + p(ans) + '</div>'
       + '<h2>장·절 확인 (' + esc(ver()) + ') — ' + L.length + '곳 중 본문 있음 ' + okN + '</h2>'
       + ((ST.marks || []).length ? '<h2>AI가 표시한 곳</h2>' + ST.marks.map(function (x) { return '<div style="background:#fff7ed;border-left:3pt solid #f97316;padding:3pt 6pt;margin:3pt 0">' + (x.t === 'out' ? '[성경 밖] ' : x.t === 'data' ? '[자료와 다름] ' : '[견해 다름] ') + esc(x.s) + '</div>'; }).join('') + '<h2>장·절 확인 (계속)</h2>' : '')
@@ -28106,7 +28116,7 @@ function openPilsaApp() {
     if (N.length) { o += sec('인물·지명 맞춰 보기 (앱 사전)'); N.forEach(function (x) { o += ln(NST[x.st][0] + ' ' + x.k + ' 「' + x.n + '」 — ' + x.lab + (x.note ? ' · ' + x.note : '')); }); }
     if (S.length) { o += sec('원어 번호 맞춰 보기 (앱 원어 사전)'); S.forEach(function (x) { o += ln(SST[x.st][0] + ' · ' + x.code + (x.e ? ' · ' + x.e.lemma + ' ' + (x.e.xlit || '') + (x.ko ? ' ' + x.ko : '') + ' — ' + String(x.e.gloss || '').slice(0, 90) : '') + (x.vin ? ' · ' + x.vin : '')); }); }
     if (a2) { o += sec('다른 AI 답'); o += H ? '<div>' + esc(a2).replace(/\n/g, '<br>') + '</div>' : a2 + '\n'; }
-    var K = ['txt']; if (N.length) K.push('P', 'L'); if (S.length) { K.push('sn'); if (typeof krvnMorph !== 'undefined' && krvnMorph) K.push('krvn'); } if (String(ST.q || '').indexOf('관련 구절(출처') >= 0) K.push('xr');
+    var K = ['txt']; if (N.length) K.push('P', 'L'); if (S.length) { K.push('sn'); if (typeof krvnMorph !== 'undefined' && krvnMorph) K.push('krvn'); } if (EQ().indexOf('관련 구절(출처') >= 0) K.push('xr');
     o += sec('자료 출처') + ln(srcLine(K).replace(/^출처: /, '')) + ln('AI 답: ' + (ST.sent || 'AI') + ' (AI가 만든 글 — 틀릴 수 있음)');
     if (C) { o += sec('두 AI 답 비교 — 장·절'); o += ln('두 답 모두: ' + (C.both.join(', ') || '없음')); o += ln('첫째 답에만: ' + (C.a.join(', ') || '없음')); o += ln('둘째 답에만: ' + (C.b.join(', ') || '없음')); }
     return o;
