@@ -167,8 +167,30 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
     hc: { file: 'murray_hc.json', name: '그리스도 안에서 거룩함', by: '앤드루 머레이 『그리스도 안에서 거룩함』(1887) · 31일, 날짜의 일에 맞춰 매달 되풀이', d31: true },
     dl: { file: 'bagster_dl.json', name: '날마다의 빛', by: '새뮤얼 백스터 엮음 『날마다의 빛』(1875)', ap: true },
     sp: { file: 'murray_sp.json', name: '기도의 학교', by: '앤드루 머레이 『그리스도와 함께 기도의 학교에서』(1885) · 31과, 날짜의 일에 맞춰 매달 되풀이', d31: true },
-    ab: { file: 'murray_ab.json', name: '그리스도 안에 거하라', by: '앤드루 머레이 『그리스도 안에 거하라』(1895) · 31일, 날짜의 일에 맞춰 매달 되풀이', d31: true }
+    ab: { file: 'murray_ab.json', name: '그리스도 안에 거하라', by: '앤드루 머레이 『그리스도 안에 거하라』(1895) · 31일, 날짜의 일에 맞춰 매달 되풀이', d31: true },
+    oh: { file: 'meyer_odh.json', name: '매일의 강해', by: 'F. B. 마이어 『매일의 강해』(1898) · 성경 1189장, 장마다 한 편 — 날마다 한 장씩 이어 읽기', ch: true }
   };
+  /* (2026-12-03 kjm) 『매일의 강해』는 날짜가 아니라 성경 차례(창 1장 → 계 22장). cur = {m:'ch', d:번호}.
+     「오늘」 = 날이 바뀌면 어제 읽던 장의 다음 장(처음이면 창 1장). 큰 장 표시를 누르면 「요 3」처럼 장으로 건너뛴다. */
+  var AB = ['창','출','레','민','신','수','삿','룻','삼상','삼하','왕상','왕하','대상','대하','스','느','에','욥','시','잠','전','아','사','렘','애','겔','단','호','욜','암','옵','욘','미','나','합','습','학','슥','말','마','막','눅','요','행','롬','고전','고후','갈','엡','빌','골','살전','살후','딤전','딤후','딛','몬','히','약','벧전','벧후','요일','요이','요삼','유','계'];
+  function chName(x) { return AB[x.b - 1] + ' ' + x.c + (x.b === 19 ? '편' : '장'); }
+  function chToday() {
+    var N = (DATA.oh || []).length || 1, day = new Date().toDateString(), o = null;
+    try { o = JSON.parse(ls('devo_oh_day')); } catch (e) {}
+    if (o && o.day === day) return o.i % N;
+    var last = null; try { last = JSON.parse(ls('devo_last_oh')); } catch (e) {}
+    var i = (o && typeof o.i === 'number') ? (last && last.m === 'ch' && last.d >= o.i ? last.d + 1 : o.i + 1) % N : 0;
+    if (!o && last && last.m === 'ch') i = (last.d + 1) % N;
+    ls('devo_oh_day', JSON.stringify({ day: day, i: i })); return i;
+  }
+  function chJump() {
+    var s = window.prompt('어느 장으로 갈까요? (예: 요 3, 시 23, 창 1)'); if (!s) return;
+    var m = String(s).replace(/\s+/g, '').match(/^([가-힣]+)(\d+)/); if (!m) return;
+    var b = AB.indexOf(m[1]) + 1, c = +m[2], D = DATA.oh || [];
+    if (!b) { var full = ['창세기','출애굽기','레위기','민수기','신명기','여호수아','사사기','룻기','사무엘상','사무엘하','열왕기상','열왕기하','역대상','역대하','에스라','느헤미야','에스더','욥기','시편','잠언','전도서','아가','이사야','예레미야','예레미야애가','에스겔','다니엘','호세아','요엘','아모스','오바댜','요나','미가','나훔','하박국','스바냐','학개','스가랴','말라기','마태복음','마가복음','누가복음','요한복음','사도행전','로마서','고린도전서','고린도후서','갈라디아서','에베소서','빌립보서','골로새서','데살로니가전서','데살로니가후서','디모데전서','디모데후서','디도서','빌레몬서','히브리서','야고보서','베드로전서','베드로후서','요한일서','요한이서','요한삼서','유다서','요한계시록']; b = full.indexOf(m[1]) + 1; }
+    for (var i = 0; i < D.length; i++) if (D[i].b === b && D[i].c === c) { show(i); return; }
+    toast('그 장을 찾지 못했습니다');
+  }
   var MD = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   var $ = function (s) { return document.querySelector(s); };
   var root = document.documentElement;
@@ -200,10 +222,11 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
   }
 
   /* ── 날짜 ── */
-  function todayKey() { var t = new Date(); return { m: t.getMonth() + 1, d: t.getDate(), p: t.getHours() < 15 ? 'a' : 'e' }; }
+  function todayKey() { if (B().ch) return { m: 'ch', d: chToday() }; var t = new Date(); return { m: t.getMonth() + 1, d: t.getDate(), p: t.getHours() < 15 ? 'a' : 'e' }; }
   function B() { return BOOKS[book] || BOOKS.me; }
   function find(k) {
     var D = DATA[book] || [];
+    if (B().ch) return k && k.m === 'ch' && D[k.d] ? k.d : -1;
     for (var i = 0; i < D.length; i++) {
       var x = D[i];
       if (B().d31 ? x.d === k.d : (x.m === k.m && x.d === k.d && (!B().ap || x.p === k.p))) return i;
@@ -212,6 +235,7 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
   }
   function step(k, dir) {
     var m = k.m, d = k.d, p = k.p || 'a';
+    if (B().ch) { var N = (DATA[book] || []).length || 1; return { m: 'ch', d: (d + dir + N) % N }; }
     if (B().d31) return { m: m, d: dir > 0 ? d % 31 + 1 : (d + 29) % 31 + 1, p: p };
     function nx() { d++; if (d > MD[m - 1]) { d = 1; m = m % 12 + 1; } }
     function pv() { d--; if (d < 1) { m = (m + 10) % 12 + 1; d = MD[m - 1]; } }
@@ -219,7 +243,7 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
     if (dir > 0) { if (p === 'a') p = 'e'; else { p = 'a'; nx(); } } else { if (p === 'e') p = 'a'; else { p = 'e'; pv(); } }
     return { m: m, d: d, p: p };
   }
-  function label(x) { return B().d31 ? '제' + x.d + '일' : x.m + '월 ' + x.d + '일' + (B().ap ? (x.p === 'a' ? ' 아침' : ' 저녁') : ''); }
+  function label(x) { if (B().ch) return x && x.b ? chName(x) : ''; return B().d31 ? '제' + x.d + '일' : x.m + '월 ' + x.d + '일' + (B().ap ? (x.p === 'a' ? ' 아침' : ' 저녁') : ''); }
 
   /* ── 그리기 ── */
   function vvs(x) { return (x.vv && x.vv.length) ? x.vv : [x]; }
@@ -357,10 +381,11 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
     if (window._sayStop) window._sayStop();
     var D = DATA[book] || [], x = D[i];
     if (!x) { $('#main').innerHTML = '<div class="empty">이 날의 묵상이 없습니다. 「오늘」을 눌러 보세요.</div>'; return; }
-    cur = { m: x.m, d: x.d, p: x.p || 'a' };
+    cur = B().ch ? { m: 'ch', d: i } : { m: x.m, d: x.d, p: x.p || 'a' };
     ls('devo_last_' + book, JSON.stringify(cur));
     var when;
-    if (B().d31) when = '<span class="big">' + x.d + '</span><span class="unit">일째</span>';
+    if (B().ch) when = '<span class="big" role="button" tabindex="0" title="눌러서 다른 장으로" style="cursor:pointer">' + esc(chName(x)) + '</span><span class="unit">' + (i + 1) + ' / ' + D.length + '</span>';
+    else if (B().d31) when = '<span class="big">' + x.d + '</span><span class="unit">일째</span>';
     else when = '<span class="big" aria-label="' + x.m + '월 ' + x.d + '일">' + x.m + '.' + x.d + '</span>';
     if (B().ap) when += '<span class="ap" role="group" aria-label="아침 저녁"><button data-p="a" aria-pressed="' + (x.p === 'a') + '">아침</button><button data-p="e" aria-pressed="' + (x.p === 'e') + '">저녁</button></span>';
     var h = '<div class="when">' + when + '</div><div class="author">' + esc(B().by) + '</div>';
@@ -372,8 +397,9 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
     h += '<div class="foot">한글 번역 © kjm · 원문은 저작권이 끝난 책입니다. · 성구: ' + (KR ? '개역개정(이 기기에 넣은 성경 DB)' : '성경전서 개역한글판(대한성서공회, 공개 저작물)') + '</div>';
     $('#main').innerHTML = h;
     $('#main').querySelectorAll('.ap button').forEach(function (b) { b.onclick = function () { var k = { m: cur.m, d: cur.d, p: b.dataset.p }; var j = find(k); if (j >= 0) show(j, true); }; });
-    var tk = todayKey(), isToday = B().d31 ? tk.d === x.d : (tk.m === x.m && tk.d === x.d);
-    $('#today').innerHTML = '<b>오늘</b>' + (isToday ? '읽는 중' : label(tk).replace(/ (아침|저녁)$/, ''));
+    if (B().ch) { var bg = $('#main .when .big'); if (bg) { bg.onclick = chJump; bg.onkeydown = function (e) { if (e.key === 'Enter') chJump(); }; } }
+    var tk = todayKey(), isToday = B().ch ? tk.d === i : B().d31 ? tk.d === x.d : (tk.m === x.m && tk.d === x.d);
+    $('#today').innerHTML = '<b>오늘</b>' + (isToday ? '읽는 중' : B().ch ? label(D[tk.d]) : label(tk).replace(/ (아침|저녁)$/, ''));
     if (!keepScroll) window.scrollTo(0, 0);
   }
   function go(dir) { if (book === 'qt') { QT.move(dir); return; } if (!cur) return; var k = step(cur, dir), i = find(k); if (i >= 0) show(i); }
@@ -670,6 +696,54 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('./devo_sw.js', { scope: './devo' }).catch(function () {});
   }
+})();
+</script>
+<script>
+/* (2026-12-03 성경지도 b-122와 같은 뒤로가기 · kjm 「핸드폰 앱 뒤로가기 없어…이전 메뉴로」) 폰 ◁(브라우저 뒤로) = 맨 위에 열린 창 하나 닫기.
+   창 안에 「← 목록/돌아가기」가 보이면 그것부터(사전 낱말 카드 → 목록), 없으면 그 창의 ✕/닫기.
+   열린 창이 없을 때만 원래대로(앱 나감). 창을 ✕로 닫으면 남은 표시는 저절로 거둠 */
+(function () {
+  var guarded = false, ign = 0, tm = null;
+  var XT = /^(✕|×|✖|❌|X|닫기|건너뛰기)$/;
+  function shown(el) {
+    for (var e = el; e && e !== document.body; e = e.parentElement) { var s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return false; }
+    var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0;
+  }
+  function isBack(b) { var t = (b.textContent || '').trim(); return (/^←/.test(t) && !/이전/.test(t)) || /(^|-)back(-|$)/.test(b.id || '') || (typeof b.className === 'string' && b.className.split(/\s+/).some(function (c) { return /(^|-)h?back$/.test(c); })); }
+  function isClose(b) { var t = (b.textContent || '').trim(), k = (b.id || '') + ' ' + (typeof b.className === 'string' ? b.className : ''); return XT.test(t) || /(^|[\s_-])(close|x)([\s_-]|$)/i.test(k) && t.length <= 4; }
+  function owner(b) { for (var e = b.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') return e; return null; }
+  function z(e) { for (; e && e !== document.body; e = e.parentElement) { var v = parseInt(getComputedStyle(e).zIndex, 10); if (!isNaN(v)) return v; } return 0; }
+  function top() {
+    var ff = window.kjmBackFirst && window.kjmBackFirst(); if (ff) return ff;   // 앱마다 먼저 닫을 것(서랍 메뉴 등)
+    var mg = document.querySelector('.menu-group.open');   // 머리줄 ⋯·동기화 ▾ 같은 펼친 메뉴가 먼저
+    if (mg) return { o: mg, btn: { click: function () { mg.classList.remove('open'); } } };
+    var best = null, bz = -1e9, i = 0;
+    document.querySelectorAll('button,[role=button]').forEach(function (b) {
+      i++; if (!isClose(b) && !isBack(b)) return; var o = owner(b); if (!o || !shown(b)) return;
+      var r = o.getBoundingClientRect(); if (r.width < 120 || r.height < 80) return;   // 작은 알림·떠 있는 단추는 빼고 창만
+      var zz = z(o); if (zz > bz || (zz === bz && best && (best.o.compareDocumentPosition(o) & 4))) { bz = zz; best = { o: o }; }
+    });
+    if (!best) return (window.kjmBackLast && window.kjmBackLast()) || null;   // 창이 없으면 앱마다의 앞 화면(탭) 기록
+    var bs = best.o.querySelectorAll('button,[role=button]'), back = null, x = null;
+    for (var j = 0; j < bs.length; j++) { var b = bs[j]; if (owner(b) !== best.o || !shown(b)) continue; if (!back && isBack(b)) back = b; if (!x && isClose(b)) x = b; }
+    return { o: best.o, btn: back || x };
+  }
+  function check() {
+    tm = null; var t = top();
+    if (t && !guarded) { try { history.pushState({ kjmBack: 1 }, ''); guarded = true; } catch (e) { } }
+    else if (!t && guarded) { guarded = false; ign++; try { history.back(); } catch (e) { ign--; } }
+  }
+  function later() { if (!tm) tm = setTimeout(check, 250); }
+  window.addEventListener('popstate', function () {
+    if (ign) { ign--; return; }
+    if (!guarded) return; guarded = false;
+    var t = top(); if (t && t.btn) { try { t.btn.click(); } catch (e) { } }
+    later();
+  });
+  document.addEventListener('click', later, true);
+  document.addEventListener('keyup', later, true);
+  try { new MutationObserver(later).observe(document.body, { childList: true }); } catch (e) { }
+  window.kjmBackTop = top;   // 시험용
 })();
 </script>
 </body>
