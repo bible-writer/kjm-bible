@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 Mobile v1-20 (음성입력)</title>
+<title>성경 필사 Mobile v1-21 (음성입력)</title>
+<!-- v1-21 (2026-12-03): 폰 ◁ 뒤로가기 = 서랍 메뉴 닫기 → 앞에 보던 탭으로 -->
 <!-- v1-20 (2026-11-30): 본문 성경 고르기(기기에 있는 성경 중에서, 기억함) -->
 <!-- v1-19 (2026-11-30): 필사 칸 「⌨ 화면 키보드 켬/끔」 (끄면 실제 키보드로만 입력) -->
 <!-- v1-18 (2026-11-30): 📲 홈 화면에 설치 단추 -->
@@ -4268,6 +4269,68 @@ if ('serviceWorker' in navigator) {
     if (a && IDS.indexOf(a.id) >= 0) { a.blur(); setTimeout(function () { a.focus(); }, 60); }   // 바뀐 설정을 바로 적용
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+})();
+</script>
+<script>
+/* (2026-12-03 성경지도 b-122와 같은 뒤로가기 · kjm 「핸드폰 앱 뒤로가기 없어…이전 메뉴로」) 폰 ◁(브라우저 뒤로) = 맨 위에 열린 창 하나 닫기.
+   창 안에 「← 목록/돌아가기」가 보이면 그것부터(사전 낱말 카드 → 목록), 없으면 그 창의 ✕/닫기.
+   열린 창이 없을 때만 원래대로(앱 나감). 창을 ✕로 닫으면 남은 표시는 저절로 거둠 */
+(function () {
+  var guarded = false, ign = 0, tm = null;
+  var XT = /^(✕|×|✖|❌|X|닫기|건너뛰기)$/;
+  function shown(el) {
+    for (var e = el; e && e !== document.body; e = e.parentElement) { var s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return false; }
+    var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0;
+  }
+  function isBack(b) { var t = (b.textContent || '').trim(); return (/^←/.test(t) && !/이전/.test(t)) || /(^|-)back(-|$)/.test(b.id || '') || (typeof b.className === 'string' && b.className.split(/\s+/).some(function (c) { return /(^|-)h?back$/.test(c); })); }
+  function isClose(b) { var t = (b.textContent || '').trim(), k = (b.id || '') + ' ' + (typeof b.className === 'string' ? b.className : ''); return XT.test(t) || /(^|[\s_-])(close|x)([\s_-]|$)/i.test(k) && t.length <= 4; }
+  function owner(b) { for (var e = b.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).position === 'fixed') return e; return null; }
+  function z(e) { for (; e && e !== document.body; e = e.parentElement) { var v = parseInt(getComputedStyle(e).zIndex, 10); if (!isNaN(v)) return v; } return 0; }
+  function top() {
+    var ff = window.kjmBackFirst && window.kjmBackFirst(); if (ff) return ff;   // 앱마다 먼저 닫을 것(서랍 메뉴 등)
+    var mg = document.querySelector('.menu-group.open');   // 머리줄 ⋯·동기화 ▾ 같은 펼친 메뉴가 먼저
+    if (mg) return { o: mg, btn: { click: function () { mg.classList.remove('open'); } } };
+    var best = null, bz = -1e9, i = 0;
+    document.querySelectorAll('button,[role=button]').forEach(function (b) {
+      i++; if (!isClose(b) && !isBack(b)) return; var o = owner(b); if (!o || !shown(b)) return;
+      var r = o.getBoundingClientRect(); if (r.width < 120 || r.height < 80) return;   // 작은 알림·떠 있는 단추는 빼고 창만
+      var zz = z(o); if (zz > bz || (zz === bz && best && (best.o.compareDocumentPosition(o) & 4))) { bz = zz; best = { o: o }; }
+    });
+    if (!best) return (window.kjmBackLast && window.kjmBackLast()) || null;   // 창이 없으면 앱마다의 앞 화면(탭) 기록
+    var bs = best.o.querySelectorAll('button,[role=button]'), back = null, x = null;
+    for (var j = 0; j < bs.length; j++) { var b = bs[j]; if (owner(b) !== best.o || !shown(b)) continue; if (!back && isBack(b)) back = b; if (!x && isClose(b)) x = b; }
+    return { o: best.o, btn: back || x };
+  }
+  function check() {
+    tm = null; var t = top();
+    if (t && !guarded) { try { history.pushState({ kjmBack: 1 }, ''); guarded = true; } catch (e) { } }
+    else if (!t && guarded) { guarded = false; ign++; try { history.back(); } catch (e) { ign--; } }
+  }
+  function later() { if (!tm) tm = setTimeout(check, 250); }
+  window.addEventListener('popstate', function () {
+    if (ign) { ign--; return; }
+    if (!guarded) return; guarded = false;
+    var t = top(); if (t && t.btn) { try { t.btn.click(); } catch (e) { } }
+    later();
+  });
+  document.addEventListener('click', later, true);
+  document.addEventListener('keyup', later, true);
+  try { new MutationObserver(later).observe(document.body, { childList: true }); } catch (e) { }
+  window.kjmBackTop = top;   // 시험용
+})();
+</script>
+<script>
+/* (2026-12-03 kjm 「이전 메뉴로」) 필사 모바일: ◁ = 서랍 메뉴 닫기 → 그다음은 바로 앞에 보던 탭(암송·필사·묵상·기도…)으로 */
+(function () {
+  if (typeof window.switchTab !== 'function') return;
+  var stack = [], goingBack = false, orig = window.switchTab;
+  window.switchTab = function (tab) {
+    var a = document.querySelector('.m-section.active'), prev = a ? a.id.replace(/^tab-/, '') : null;
+    if (!goingBack && prev && prev !== tab) { stack.push(prev); if (stack.length > 20) stack.shift(); }
+    goingBack = false; return orig.apply(this, arguments);
+  };
+  window.kjmBackFirst = function () { var d = document.getElementById('drawer'); return d && d.classList.contains('open') ? { o: d, btn: { click: function () { closeDrawer(); } } } : null; };
+  window.kjmBackLast = function () { return stack.length ? { o: document.body, btn: { click: function () { var t = stack.pop(); goingBack = true; window.switchTab(t); } } } : null; };
 })();
 </script>
 </body>
