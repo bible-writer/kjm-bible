@@ -47,6 +47,7 @@ The English originals are in the public domain. The Korean translations of them 
 | Holy in Christ | murray_hc.json | Andrew Murray, 1887 (Project Gutenberg #26990) |
 | With Christ in the School of Prayer | murray_sp.json | Andrew Murray, 1885 (CCEL) |
 | Abide in Christ | murray_ab.json | Andrew Murray, 1895 (archive.org) |
+| Our Daily Homily (한글 「매일의 강해」) | meyer_odh.json | F. B. Meyer, 1898, Fleming H. Revell (archive.org) — 한글 번역 © kjm (2026-12-03) |
 | Daily Light on the Daily Path | bagster_dl.json | Samuel Bagster & Sons, 1875 |
 | Figures of Speech Used in the Bible | bullinger_fig.json | E. W. Bullinger, 1898 |
 | Nave's Topical Bible | concord_topic.json | Orville J. Nave, 1896 |
