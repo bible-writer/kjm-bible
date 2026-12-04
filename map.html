@@ -8834,7 +8834,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-156`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-157`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13367,7 +13367,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-156"
+var BUILD="b20261114-157"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13589,7 +13589,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-156"
+<script>(function(){var VER="b20261114-157"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14380,7 +14380,8 @@ add(p.name_ko,"P",p);(p.aliases_ko||[]).forEach(function(a){add(a,"P",p)})})
 L.forEach(function(p){add(String(p.name||"").split(/[\(\[\{]/)[0].trim(),"L",p)})
 NIX=Object.keys(M).map(function(n){return M[n]}).sort(function(a,b){return b.n.length-a.n.length})
 NIXK=k
-return NIX}var NAME_COMMON={"입다":1,"갈래":1,"우시":1,"가나":1,"누가":1,"후사":1,"아이":1,"아비":1,"에바":1,"그룹":1,"에봇":1,"세겔":1,"수가":1,"성소":1,"노가":1,"사일":1,"시비":1,"이대":1,"부와":1,"발라":1}
+return NIX}var NAME_VERB={"다한":1,"바란":1}
+var NAME_COMMON={"입다":1,"갈래":1,"우시":1,"가나":1,"누가":1,"후사":1,"아이":1,"아비":1,"에바":1,"그룹":1,"에봇":1,"세겔":1,"수가":1,"성소":1,"노가":1,"사일":1,"시비":1,"이대":1,"부와":1,"발라":1}
 var NAME_STOP={"대해":1,"동방":1,"남방":1,"북방":1,"광야":1,"평지":1,"길로":1,"이리":1,"사사":1,"선지자":1,"에서":1,"이라":1,"다만":1,"아니":1,"그러나":1,"하나":1,"바로":1,"사랑":1,"은혜":1,"평강":1,"소망":1,"아님":1,"우리":1,"너희":1,"말라":1,"하라":1,"인도":1,"말고":1,"이루":1,"하소":1,"바라":1,"사마":1,"도우":1,"사모":1,"갈라":1,"고아":1,"하물":1,"이시":1,"사함":1,"기르":1,"세마":1,"아달":1,"모사":1,"수하":1,"아나":1,"요하":1,"아라":1,"아르":1,"이스마":1,"히스기":1,"레바":1,"아말":1,"아히":1,"요아":1,"웃시":1,"하나니":1,"아나니":1,"스마":1,"브나":1,"소고":1,"고레":1}
 var PART=/^(께서|에게서|에게|에서|으로|이라|이며|이여|이나|처럼|까지|부터|은|는|이|가|을|를|의|에|와|과|도|로|께|만|아|야|여)/
 function nameAt(txt,i,n){if(/[가-힣]/.test(txt.charAt(i-1)))return false
@@ -14432,6 +14433,7 @@ var inRef=rs.some(function(o){return gi>=o.a&&gi<o.b})
 if(!clash&&!inRef&&nameAt(txt,gi,E.n)){for(var j=S.s.indexOf(E.n);j>=0;j=S.s.indexOf(E.n,j+1)){var gj=S.a+j
 if(!taken.some(function(t){return gj<t[1]&&gj+E.n.length>t[0]}))taken.push([gj,gj+E.n.length])}break}i=S.s.indexOf(E.n,i+1)}if(i<0)return
 if(/[0-9)\]」』"”]/.test(txt.charAt(S.a+i-1))||NAME_STOP[E.n])return
+if(NAME_VERB[E.n]&&(/[을를]\s*$/.test(txt.slice(Math.max(0,S.a+i-4),S.a+i))||/^\s*(것|뒤|후|만큼|대로|바|끝|다음|적|때)/.test(txt.substr(S.a+i+E.n.length,6))))return
 var gi0=S.a+i,g1=gi0+E.n.length,dist=function(o){return o.a>=g1?o.a-g1:gi0-o.b+.5}
 var nearO=R0.length<=4?rs.slice():rs.filter(function(o){return dist(o)<=40})
 if(!nearO.length)nearO=rs.slice().sort(function(x,y){return dist(x)-dist(y)}).slice(0,1)
