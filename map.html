@@ -6529,7 +6529,9 @@ return item.id!=null&&(ev===null||ev.length)?`<a class="link-btn kjm-tt-open" hr
 const mk=raw.match(/^(.*?)\s*\(([^)]+)\)\s*$/)
 const t=mk&&/[가-힣]/.test(mk[2])?mk[2].trim()+" ("+mk[1].trim()+")":raw
 const sc=String(strong||"").trim()
-let q='성경사전 항목 "'+t+'"에 대해 설명해 줘. '+bookLabel+"의 해당 항목을 바탕으로 성경 본문 근거와 함께 한국어로 정리해 줘.\n\n"+"이렇게 정리해 줘.\n"+"1. 핵심 뜻을 먼저 간결히\n"+"2. 스트롱 코드(히브리어 H번호 / 헬라어 G번호)를 반드시 제시하고, "+"각 코드마다 원어 표기와 음역과 기본 뜻을 붙여 줘"+(sc?" (이 항목의 스트롱 코드는 "+sc+" 이다. 맞는지 확인하고 빠진 것이 있으면 보태 줘)":"")+"\n"+"3. 성경 본문 근거를 개역한글 장·절로 제시\n"+"4. 사전에 없는 배경이나 최근 연구가 있으면 덧붙이되 사전 내용과 구분해서 표시\n"+"5. 지명·인명은 개역한글 표기를 따를 것 (애굽, 앗수르, 유브라데 등)"
+const VN=function(){try{const l=translationRegistry&&translationRegistry.master&&translationRegistry.master.label
+if(l&&!/마스터|성경 DB/.test(l))return String(l).replace(/\s*성경$/,"")}catch(e){}return"개역한글"}()
+let q='성경사전 항목 "'+t+'"에 대해 설명해 줘. '+bookLabel+"의 해당 항목을 바탕으로 성경 본문 근거와 함께 한국어로 정리해 줘.\n\n"+"이렇게 정리해 줘.\n"+"1. 핵심 뜻을 먼저 간결히\n"+"2. 스트롱 코드(히브리어 H번호 / 헬라어 G번호)를 반드시 제시하고, "+"각 코드마다 원어 표기와 음역과 기본 뜻을 붙여 줘"+(sc?" (이 항목의 스트롱 코드는 "+sc+" 이다. 맞는지 확인하고 빠진 것이 있으면 보태 줘)":"")+"\n"+"3. 성경 본문 근거를 "+VN+" 장·절로 제시\n"+"4. 사전에 없는 배경이나 최근 연구가 있으면 덧붙이되 사전 내용과 구분해서 표시\n"+"5. 지명·인명은 "+VN+" 표기를 따를 것 (애굽, 앗수르, 유브라데 등)"
 const b=String(body||"").trim()
 if(b)q+="\n\n[사전 원문]\n"+b
 return q}async function sendToGemini(question){if(window.kjmAiAsk){window.kjmAiAsk({kind:"dict",prompt:question})
@@ -8832,7 +8834,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-152`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-154`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13365,7 +13367,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-152"
+var BUILD="b20261114-154"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13587,7 +13589,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-152"
+<script>(function(){var VER="b20261114-154"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -13679,7 +13681,7 @@ if(v1)q+=' AND CAST("'+s.verse+'" AS INTEGER) BETWEEN '+ +v1+" AND "+ +(v2||v1)
 q+=' ORDER BY CAST("'+s.verse+'" AS INTEGER)'
 var r=sqliteDbInstance.exec(q)
 if(!r.length)return[]
-return r[0].values.map(function(w){return{v:+w[0],t:String(w[1]||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim()}})}catch(e){return[]}}function rules(V){return"\n\n[답할 때 지킬 것]\n- 근거는 반드시 성경 장·절로 적을 것 ("+V+' 기준)\n- 성경에 없거나 본문과 다른 내용(전승·학설·추측·사람의 해석)은 그 문장 앞에 【성경 밖】을 붙이고, 누구의 주장인지·어떤 전승이나 문헌인지 출처를 함께 적을 것(모르면 「출처 불확실」)\n- 교회마다 견해가 다른 문제는 한쪽만 말하지 말고 여러 견해를 소개하고, 그 문장 앞에 【견해 다름】을 붙일 것\n- 성경 말씀을 옮길 때는 "" 따옴표 안에 '+V+" 그대로 적고 바로 뒤에 책 이름과 장·절을 붙일 것\n- 지명·인명은 "+V+" 표기를 따를 것\n- 쉬운 한국어로 답할 것\n- 답이 길어 한 번에 다 못 쓰면 끝에 「(계속)」이라고만 적고 멈출 것 (중간에 줄이거나 빼지 말 것)"}var R='\n\n[답할 때 지킬 것]\n- 근거는 반드시 성경 장·절로 적을 것 ({성경} 기준)\n- 성경에 없거나 본문과 다른 내용(전승·학설·추측·사람의 해석)은 그 문장 앞에 【성경 밖】을 붙이고, 누구의 주장인지·어떤 전승이나 문헌인지 출처를 함께 적을 것(모르면 「출처 불확실」)\n- 교회마다 견해가 다른 문제는 한쪽만 말하지 말고 여러 견해를 소개하고, 그 문장 앞에 【견해 다름】을 붙일 것\n- 성경 말씀을 옮길 때는 "" 따옴표 안에 {성경} 그대로 적고 바로 뒤에 책 이름과 장·절을 붙일 것\n- 지명·인명은 {성경} 표기를 따를 것\n- 쉬운 한국어로 답할 것\n- 답이 길어 한 번에 다 못 쓰면 끝에 「(계속)」이라고만 적고 멈출 것 (중간에 줄이거나 빼지 말 것)'
+return r[0].values.map(function(w){return{v:+w[0],t:String(w[1]||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim()}})}catch(e){return[]}}function rules(V){return"\n\n[답할 때 지킬 것]\n- 근거는 반드시 성경 장·절로 적을 것 ("+V+' 기준)\n- 성경에 없거나 본문과 다른 내용(전승·학설·추측·사람의 해석)은 그 문장 앞에 【성경 밖】을 붙이고, 누구의 주장인지·어떤 전승이나 문헌인지 출처를 함께 적을 것(모르면 「출처 불확실」)\n- 교회마다 견해가 다른 문제는 한쪽만 말하지 말고 여러 견해를 소개하고, 그 문장 앞에 【견해 다름】을 붙일 것\n- 성경 말씀을 옮길 때는 "" 따옴표 안에 '+V+" 그대로 적고 바로 뒤에 책 이름과 장·절을 붙일 것\n- 지명·인명은 "+V+" 표기를 따를 것\n- 쉬운 한국어로 답할 것\n- 한자는 쓰지 말고 한글로만 쓸 것\n- 답이 길어 한 번에 다 못 쓰면 끝에 「(계속)」이라고만 적고 멈출 것 (중간에 줄이거나 빼지 말 것)"}var R='\n\n[답할 때 지킬 것]\n- 근거는 반드시 성경 장·절로 적을 것 ({성경} 기준)\n- 성경에 없거나 본문과 다른 내용(전승·학설·추측·사람의 해석)은 그 문장 앞에 【성경 밖】을 붙이고, 누구의 주장인지·어떤 전승이나 문헌인지 출처를 함께 적을 것(모르면 「출처 불확실」)\n- 교회마다 견해가 다른 문제는 한쪽만 말하지 말고 여러 견해를 소개하고, 그 문장 앞에 【견해 다름】을 붙일 것\n- 성경 말씀을 옮길 때는 "" 따옴표 안에 {성경} 그대로 적고 바로 뒤에 책 이름과 장·절을 붙일 것\n- 지명·인명은 {성경} 표기를 따를 것\n- 쉬운 한국어로 답할 것\n- 한자는 쓰지 말고 한글로만 쓸 것\n- 답이 길어 한 번에 다 못 쓰면 끝에 「(계속)」이라고만 적고 멈출 것 (중간에 줄이거나 빼지 말 것)'
 var SLOTS={text:[{id:"v1",label:"본문의 뜻",q:"{본문}\n\n이 본문의 뜻을 쉬운 말로 풀어 줘.\n1. 핵심 뜻을 먼저 두세 문장으로\n2. 앞뒤 문맥(이 본문이 들어 있는 단락)\n3. 함께 읽을 구절"+R},{id:"v2",label:"이 장 요약",q:"{장}을 요약해 줘.\n1. 흐름을 단락별로 (절 범위 표시)\n2. 나오는 인물과 장소\n3. 이 장의 열쇠 구절"+R},{id:"v3",label:"배경·지리",q:"{본문}\n\n이 말씀이 나온 때와 곳의 배경을 알려 줘. 누가 누구에게 언제 어디서 한 말(일)인지, 그때의 상황과 땅의 모습."+R},{id:"v4",label:"나오는 인물",q:"{장}에 나오는 인물을 정리해 줘. 인물마다 누구인지, 서로 어떤 관계인지, 이 장에서 한 일(절 표시)."+R},{id:"v5",label:"원어로 깊이",q:"{본문}\n\n이 본문의 중요한 낱말을 원어(구약은 히브리어, 신약은 헬라어)로 풀어 줘. 낱말마다 스트롱 번호(H/G번호), 원어 표기, 음역, 기본 뜻."+R},{id:"v6",label:"함께 읽을 구절",q:"{본문}\n\n이 본문과 함께 읽으면 좋은 성경 구절을 찾아 줘. 같은 뜻, 같은 사건, 예언과 성취로 나누고, 구절마다 왜 함께 읽는지 한 줄씩."+R},{id:"v7",label:"목장 나눔 질문",q:"{본문}\n\n목장(소그룹) 성경공부에서 쓸 나눔 질문 5개를 만들어 줘. 관찰 2개, 해석 1개, 적용 2개. 처음 온 분도 답할 수 있게 쉬운 말로."+R},{id:"v8",label:"묵상·적용",q:"{본문}\n\n이 본문으로 묵상을 도와줘. 아래 차례로.\n1. 본문 요약: 본문 내용을 서너 줄로 (절 표시)\n2. 연구와 묵상: 이 본문에서 보이는 하나님(예수님)과 사람의 모습, 어려운 말 풀이\n3. 붙잡은 말씀: 오늘 마음에 새길 한 구절 (본문 그대로, 장·절)\n4. 느낌과 묵상: 이 말씀이 나에게 주는 깨달음\n5. 적용과 결단: 오늘 실천할 일 한 가지 (구체적으로)\n6. 기도: 서너 줄 (근거 표시 없이)"+R},{id:"v9",label:"어린이에게 설명",q:"{본문}\n\n이 본문을 초등학생도 알아듣게 설명해 줘. 쉬운 낱말과 짧은 문장으로, 생활 속 예를 하나 들어서."+R},{id:"v10",label:"본문 구조 살피기",q:"{본문}\n\n이 본문을 깊이 살펴볼 수 있게 도와줘.\n1. 단락 나누기와 흐름 (절 범위)\n2. 되풀이되는 말, 대조되는 말, 이어 주는 말(그러므로, 그러나 등)\n3. 본문의 중심 주제 한 문장\n4. 스스로 더 묵상해 볼 질문 세 가지\n\n설교문이나 설교 개요는 쓰지 말 것"+R},{id:"v11",label:"절별 해설",q:"{장}을 절마다 풀어 줘.\n- 1절부터 마지막 절까지 절 번호를 붙여 차례로\n- 절마다 두세 줄: 핵심 뜻, 앞뒤 흐름과의 관계\n- 단락이 바뀌는 곳에는 단락 제목을 한 줄로"+R},{id:"vf",label:"직접 묻기",q:"{본문}\n\n[여기에 궁금한 것을 적으세요]"+R}],person:[{id:"p1",label:"인물 소개",q:"성경 인물 「{이름}」을 소개해 줘.\n1. 누구인지 두세 문장으로\n2. 성경에 나오는 주요 사건을 시대 차례로 (장·절 표시)\n3. 가족·관계된 사람"+R},{id:"p2",label:"생애 흐름",q:"성경 인물 「{이름}」의 생애와 한 일을 처음부터 끝까지 성경 기록 차례대로 정리해 줘. 사건마다 장·절을 붙여 줘."+R},{id:"p3",label:"성품과 교훈",q:"성경 인물 「{이름}」의 좋은 점과 약한 점, 그리고 오늘 우리가 배울 교훈을 정리해 줘. 근거 장·절과 함께."+R},{id:"p4",label:"가족·관계",q:"성경 인물 「{이름}」의 가족(부모·형제·자녀)과 가까운 사람들을 정리해 줘. 관계마다 장·절."+R},{id:"p5",label:"목장 나눔 질문",q:"성경 인물 「{이름}」으로 목장(소그룹) 성경공부 나눔 질문 5개를 만들어 줘. 관찰 2개, 해석 1개, 적용 2개. 질문마다 읽을 장·절."+R},{id:"pf",label:"직접 묻기",q:"성경 인물 「{이름}」에 대해 묻습니다.\n\n[여기에 궁금한 것을 적으세요]"+R}],place:[{id:"l1",label:"어떤 곳인가",q:"성경 지명 「{이름}」은 어떤 곳인지 알려 줘.\n1. 위치(지금의 어느 나라·지역)와 땅의 모습\n2. 이름의 뜻\n3. 오늘날 남아 있는 유적"+R},{id:"l2",label:"이곳의 사건",q:"성경 지명 「{이름}」에서 일어난 일을 시대 차례로 정리해 줘. 사건마다 장·절을 붙여 줘."+R},{id:"l3",label:"지나간 사람들",q:"성경 지명 「{이름}」을 지나가거나 머문 사람들을 정리해 줘. 누가, 왜, 어디서 와서 어디로 갔는지(장·절)."+R},{id:"l4",label:"오늘날 모습",q:"성경 지명 「{이름}」의 오늘날 모습과 발굴(고고학)로 알려진 것을 알려 줘. 성경 기록과 이어지는 점과 아직 모르는 점을 나눠서."+R},{id:"l5",label:"목장 나눔 질문",q:"성경 지명 「{이름}」과 그곳의 사건으로 목장 성경공부 나눔 질문 5개를 만들어 줘. 관찰 2, 해석 1, 적용 2. 질문마다 장·절."+R},{id:"lf",label:"직접 묻기",q:"성경 지명 「{이름}」에 대해 묻습니다.\n\n[여기에 궁금한 것을 적으세요]"+R}]}
 function TPL(){try{var v=JSON.parse(localStorage.getItem("kjm_ai_tpl")||"null")
 return v&&typeof v==="object"?v:{}}catch(e){return{}}}function TPLset(v){try{localStorage.setItem("kjm_ai_tpl",JSON.stringify(v))}catch(e){}}function MYQ(){try{var v=JSON.parse(localStorage.getItem("kjm_ai_myq")||"[]")
@@ -14139,7 +14141,7 @@ ST.chkList=[]
 ST.marks=marks(txt)
 var mk=marksHtml(ST.marks)
 var xc='<div id="kjm-ai-nm-res"></div><div id="kjm-ai-sn-res"></div><div id="kjm-ai-cmp-res"></div>'
-mk=contHtml(txt)+closedHtml(txt,P)+strictHtml(txt,P)+srcsHtml(txt)+numsHtml(txt,P)+famHtml(txt)+claimHtml(txt,P)+mk
+mk=contHtml(txt)+hanjaHtml(txt)+closedHtml(txt,P)+strictHtml(txt,P)+srcsHtml(txt)+numsHtml(txt,P)+famHtml(txt)+claimHtml(txt,P)+mk
 if(isOurQ(txt)){out.innerHTML='<div class="ai-warn" style="background:#fff5f5;border-color:#fecaca;color:#991b1b">붙여 넣은 글이 <b>AI 답이 아니라 앱이 보낸 질문</b>이에요. AI 화면에서 <b>답</b>을 복사해 와서 다시 붙여 넣으세요. (질문을 확인하면 질문 속 규칙 글이 「어긴 곳」으로 잘못 잡힙니다)</div>'
 ST.chkList=[]
 ST.marks=[]
@@ -14335,7 +14337,10 @@ var V=norm(vt0.join(" ")),miss=clWords(S).filter(function(w){return V.indexOf(w)
 if(miss.length)bad.push({s:S.trim(),miss:miss,ref:lab.join(", "),v:vt0.join(" ")})})
 ST.xClaim=bad
 if(!bad.length)return""
-return'<div class="ai-warn" style="background:#fefce8;border-color:#fde68a;color:#854d0e"><b>📜 「성경이 이렇게 말한다」는데 댄 절에 없는 말 '+bad.length+'</b> <span style="font-weight:400">— AI의 풀이를 성경 말씀처럼 말했을 수 있습니다. 본문을 읽어 보세요</span>'+bad.map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#713f12">댄 절('+esc(b.ref)+")에 없는 말: 「"+esc(b.miss.join("」 「"))+'」<br><span style="color:#57534e">답: '+esc(b.s.slice(0,160))+'</span><br><span style="color:#78716c">본문: '+esc(b.v.slice(0,160))+"</span></div>"}).join("")+"</div>"}function contHtml(txt){var t=String(txt||"").replace(/\s+$/,""),k=/\(\s*계속\s*\)$|\[\s*계속\s*\]$/.test(t)?"mark":/([,，、·]|\s(및|와|과|그리고|또는))$/.test(t)?"cut":""
+return'<div class="ai-warn" style="background:#fefce8;border-color:#fde68a;color:#854d0e"><b>📜 「성경이 이렇게 말한다」는데 댄 절에 없는 말 '+bad.length+'</b> <span style="font-weight:400">— AI의 풀이를 성경 말씀처럼 말했을 수 있습니다. 본문을 읽어 보세요</span>'+bad.map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#713f12">댄 절('+esc(b.ref)+")에 없는 말: 「"+esc(b.miss.join("」 「"))+'」<br><span style="color:#57534e">답: '+esc(b.s.slice(0,160))+'</span><br><span style="color:#78716c">본문: '+esc(b.v.slice(0,160))+"</span></div>"}).join("")+"</div>"}function hanjaHtml(txt){var H=(String(txt||"").match(/[\u3400-\u9fff\uf900-\ufaff]+/g)||[]).filter(function(w,i,A){return A.indexOf(w)===i})
+ST.xHanja=H
+if(!H.length)return""
+return'<div class="ai-warn" style="background:#f8fafc;border-color:#cbd5e1;color:#334155"><b>🔤 한자가 들어 있습니다 '+H.length+'곳</b> <span style="font-weight:400">— 한글로만 쓰라고 했습니다: '+esc(H.slice(0,12).join(" · "))+"</span></div>"}function contHtml(txt){var t=String(txt||"").replace(/\s+$/,""),k=/\(\s*계속\s*\)$|\[\s*계속\s*\]$/.test(t)?"mark":/([,，、·]|\s(및|와|과|그리고|또는))$/.test(t)?"cut":""
 ST.xCont=k
 if(!k)return""
 return'<div class="ai-warn" style="background:#eff6ff;border-color:#bfdbfe;color:#1e40af"><b>⏩ 답이 끝나지 않았습니다</b> <span style="font-weight:400">— '+(k==="mark"?"AI가 끝에 「(계속)」이라고 적었습니다":"답이 「"+esc(t.slice(-12))+"」에서 끊겼습니다")+". AI에게 「계속」이라고 보내 뒷부분을 받은 뒤, 앞부분과 함께 붙여 넣어 다시 확인하세요</span></div>"}function quoteCmp(q,vs){var Q=norm(q).replace(/(하니라|이니라|니라|라)$/,""),V=norm(vs.map(function(x){return x.t}).join(""))
@@ -14371,7 +14376,7 @@ add(p.name_ko,"P",p);(p.aliases_ko||[]).forEach(function(a){add(a,"P",p)})})
 L.forEach(function(p){add(String(p.name||"").split(/[\(\[\{]/)[0].trim(),"L",p)})
 NIX=Object.keys(M).map(function(n){return M[n]}).sort(function(a,b){return b.n.length-a.n.length})
 NIXK=k
-return NIX}var NAME_COMMON={"갈래":1,"우시":1,"가나":1,"누가":1,"후사":1,"아이":1,"아비":1,"에바":1,"그룹":1,"에봇":1,"세겔":1,"수가":1,"성소":1,"노가":1,"사일":1,"시비":1,"이대":1,"부와":1,"발라":1}
+return NIX}var NAME_COMMON={"입다":1,"갈래":1,"우시":1,"가나":1,"누가":1,"후사":1,"아이":1,"아비":1,"에바":1,"그룹":1,"에봇":1,"세겔":1,"수가":1,"성소":1,"노가":1,"사일":1,"시비":1,"이대":1,"부와":1,"발라":1}
 var NAME_STOP={"대해":1,"동방":1,"남방":1,"북방":1,"광야":1,"평지":1,"길로":1,"이리":1,"사사":1,"선지자":1,"에서":1,"이라":1,"다만":1,"아니":1,"그러나":1,"하나":1,"바로":1,"사랑":1,"은혜":1,"평강":1,"소망":1,"아님":1,"우리":1,"너희":1,"말라":1,"하라":1,"인도":1,"말고":1,"이루":1,"하소":1,"바라":1,"사마":1,"도우":1,"사모":1,"갈라":1,"고아":1,"하물":1,"이시":1,"사함":1,"기르":1,"세마":1,"아달":1,"모사":1,"수하":1,"아나":1,"요하":1,"아라":1,"아르":1,"이스마":1,"히스기":1,"레바":1,"아말":1,"아히":1,"요아":1,"웃시":1,"하나니":1,"아나니":1,"스마":1,"브나":1,"소고":1,"고레":1}
 var PART=/^(께서|에게서|에게|에서|으로|이라|이며|이여|이나|처럼|까지|부터|은|는|이|가|을|를|의|에|와|과|도|로|께|만|아|야|여)/
 function nameAt(txt,i,n){if(/[가-힣]/.test(txt.charAt(i-1)))return false
@@ -14677,7 +14682,7 @@ if(seg.trim()){var lead=seg.length-seg.replace(/^\s+/,"").length
 out.push({a:a+lead,b:b,s:seg.trim()})}}while(m=re.exec(txt)){var b=m[0]==="\n"?m.index:m.index+1
 push(b)
 a=m.index+1}push(txt.length)
-return out}function prayerSecs(txt){var out=[],re=/^[ \t#>*]*(?:\d{1,2}[.)]\s*)?\**\s*(?:[가-힣]{1,5}\s){0,2}기도(?:\s*제목)?\s*\**\s*[:：]?(?=\s|$)/gm,m
+return out}function prayerSecs(txt){var out=[],re=/^[ \t#>*\-]*(?:\d{1,2}[.)]\s*)?\**\s*(?:[가-힣]{1,5}\s){0,2}기도(?:\s*제목)?\s*\**\s*[:：]?\s*\**(?=\s|$)/gm,m
 while(m=re.exec(txt)){var a=m.index,rest=txt.slice(a+m[0].length),n=/\n[ \t#>*]*\**\s*\d{1,2}[.)]\s/.exec(rest)
 out.push([a,n?a+m[0].length+n.index:txt.length])}return out}function strictHtml(txt,P){ST.xStrict=null
 if(at(EQ(),SH)<0)return""
@@ -14704,12 +14709,12 @@ return/【\s*성경\s*밖\s*】|성경 밖 내용/.test(x.s)&&!/자료\s*[:：]\
 ST.xStrict={noRef:noRef.map(function(x){return x.s}),out:outS.map(function(x){return x.s})}
 if(!noRef.length&&!outS.length)return'<div class="ai-ref" style="border-color:#a7f3d0;background:#ecfdf5"><b style="color:#047857">📖 성경 안에서만 답하기 — 지켰습니다</b><span style="font-size:12.5px">모든 문장에 장·절이 있고 【성경 밖】 표시가 없습니다. 장·절이 맞는지는 아래에서 확인하세요.</span></div>'
 return'<div class="ai-l" style="color:#b91c1c">📖 성경 안에서만 답하라고 했는데 어긴 곳 '+(noRef.length+outS.length)+"</div>"+outS.map(function(x){return'<div class="ai-ref bad"><b style="color:#b91c1c">성경 밖 내용을 말함</b><span>'+esc(x.s.slice(0,300))+"</span></div>"}).join("")+noRef.slice(0,50).map(function(x){return'<div class="ai-ref" style="border-color:#fdba74;background:#fff7ed"><b style="color:#c2410c">장·절 없이 말한 문장</b><span>'+esc(x.s.slice(0,300))+"</span></div>"}).join("")}var APPSRC=/STEPBible|OpenBible|편별 한 줄|Strong|스트롱|개역한글|바이블 맵 스터디|앱 자료|(인물|지명|용어)\s*사전|인물·지명 사전|자료\s*[:：]|성경사건연대기|연대기|책 소개|한 장 정리|한 장으로 보는 성경|주제별 성경|네이브|비유법|불링거|사복음서 대조|도량형|스펄전|머레이|아침과 저녁|믿음의 수표책|그리스도 안에 거하라|그리스도 안에서 거룩|기도의 학교|묵상 글/
-var META2=/(앱 자료|자료|본문|이 장|성경|구절)[^.。]{0,40}(없습니다|않습니다|말할 수 없습니다|알 수 없습니다)\.?\s*$|(말씀드립니다|정리합니다|살펴봅니다|이렇습니다|다음과 같습니다)\.?\s*$/
+var META2=/^\**\s*(출처|제목|소제목)\s*\**\s*[:：]|(앱 자료|자료|본문|이 장|성경|구절)[^.。]{0,40}(없습니다|않습니다|말할 수 없습니다|알 수 없습니다)\.?\s*$|(말씀드립니다|정리합니다|살펴봅니다|이렇습니다|다음과 같습니다)\.?\s*$/
 function metaS(s){return/^(※|\*(?!\*))/.test(String(s).trim())||META2.test(String(s).trim())||/붙여 주신 규칙|규칙 가운데|이번 답은|다시 물어보|물어보시면|물어 보시면|(만들었|정리했|골랐|모았|풀어 썼|꾸몄)습니다\.?\s*$|(수 있게|수 있도록|있도록) 했습니다\.?\s*$|(실린|주신|넣은|앱의?|위의?)\s*(본문|자료)에\s*없습니다|(적혀|나와|기록되어) 있지 않(음|습니다|다)\.?\s*$|(성경에|기록이) 없(음|습니다|다)\.?\s*$|(위치|출처) 불확실\.?\s*$/.test(s)}function metaX(txt,x){var ln=txt.slice(txt.lastIndexOf("\n",x.a-1)+1).split("\n")[0]
 return metaS(x.s)||/^\s*※/.test(ln)||headLn(ln)}function headLn(ln){ln=String(ln||"").trim()
 if(!ln||ln.length>32||/\d+:\d+|자료\s*[:：]/.test(ln))return false
 return/^(\d{1,2}|[①-⑳])[.)]\s/.test(ln)||/\?$/.test(ln)}var SRCRE=/https?:\/\/|www\.|에 따르면|에 의하면|의 주장|에서는 .{0,10}(본다|말한다|설명한다)|라고 주장|박사|교수|신학자|학자들?|역사가|주석(가|서|에)|사전에|백과 ?사전|요세푸스|탈무드|미쉬나|외경|위경|마카비|에녹서|전승에|전통적으로|(?:^|[^가-힣])(?:교부|칼빈|칼뱅|루터|웨슬리)|어거스틴|아우구스티누스|매튜 ?헨리|『[^』]{2,40}』|《[^》]{2,40}》/
-function srcsHtml(txt){var S=sentencesOf(txt).filter(function(x){return!metaX(txt,x)&&SRCRE.test(x.s.replace(/(본문|성경|말씀|이 장|이 절|구절)에 (따르면|의하면)/g,""))&&!(APPSRC.test(x.s)&&!/https?:\/\/|www\./.test(x.s.replace(/https?:\/\/[^\s]*openbible[^\s]*/gi,"")))})
+function srcsHtml(txt){var S=sentencesOf(txt).filter(function(x){return!metaX(txt,x)&&SRCRE.test(x.s.replace(/(본문|성경|말씀|이 장|이 절|구절)에 (따르면|의하면)/g,"").replace(/사전에 없는|사전 내용과 구분/g,""))&&!(APPSRC.test(x.s)&&!/https?:\/\/|www\./.test(x.s.replace(/https?:\/\/[^\s]*openbible[^\s]*/gi,"")))})
 var U=(txt.match(/https?:\/\/[^\s)」』>\]"']+/g)||[]).filter(function(u,i,a){return a.indexOf(u)===i})
 ST.xSrcs={s:S.map(function(x){return x.s}),u:U}
 if(!S.length&&!U.length)return""
