@@ -8834,7 +8834,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-154`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-156`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13367,7 +13367,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-154"
+var BUILD="b20261114-156"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13589,7 +13589,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-154"
+<script>(function(){var VER="b20261114-156"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14218,6 +14218,10 @@ any=true}else return null}return any?tot+sec+d:null}var NUMRE=/((?:[일이삼사
 function numsIn(t){var out=[],m
 NUMRE.lastIndex=0
 while(m=NUMRE.exec(t)){var raw=m[1],a=m.index,pre=t.charAt(a-1),v=null
+if(raw.length>1&&/[일이삼사오육륙칠팔구]$/.test(raw)&&/[가-힣]/.test(t.charAt(a+raw.length))&&/^(?:[을를이가은는의과와에도](?![가-힣])|으로|로|까지|부터|이나|이요|이라|이니|이며|이고|이오|이요)/.test(t.slice(a+raw.length-1))){raw=raw.slice(0,-1)
+NUMRE.lastIndex=a+raw.length}if(/^천사/.test(t.slice(a,a+2))&&/^천사$|^천사[가-힣]/.test(t.slice(a,a+3))&&raw==="천사")continue
+if(raw==="만"&&t.charAt(a+1)==="세")continue
+if(raw==="열"&&/[을를]\s*$/.test(t.slice(Math.max(0,a-6),a)))continue
 if(pre&&/[가-힣0-9]/.test(pre))continue
 if(/^\d/.test(raw)){var mm=/^([\d,]+)\s?만(?:\s?([\d,]+)\s?천)?/.exec(raw)
 v=mm?+mm[1].replace(/,/g,"")*1e4+(mm[2]?+mm[2].replace(/,/g,"")*1e3:0):+raw.replace(/,/g,"")}else if(NKN1[raw])v=NKN1[raw]
@@ -14687,7 +14691,7 @@ while(m=re.exec(txt)){var a=m.index,rest=txt.slice(a+m[0].length),n=/\n[ \t#>*]*
 out.push([a,n?a+m[0].length+n.index:txt.length])}return out}function strictHtml(txt,P){ST.xStrict=null
 if(at(EQ(),SH)<0)return""
 var S=sentencesOf(txt).filter(function(x){var ln=txt.slice(txt.lastIndexOf("\n",x.a-1)+1).split("\n")[0].trim()
-if(/^\|/.test(ln)||/^[\s|:\-–]+$/.test(ln)||/^#{1,6}\s/.test(ln)||/^\*\*[^*]+\*\*:?$/.test(ln)||/^\d+[.)]\s/.test(ln)&&ln.length<40&&!/[다요]\.?$/.test(ln))return false
+if(/^\|/.test(ln)||/^[\s|:\-–]+$/.test(ln)||/^#{1,6}\s/.test(ln)||/^[-*•·]?\s*\*\*[^*]+\*\*\s*[:：]?$/.test(ln)||/^[-*•·]?\s*\*\*[^*]+[:：]\*\*$/.test(ln)||/^\d+[.)]\s/.test(ln)&&ln.length<40&&!/[다요]\.?$/.test(ln))return false
 return x.s.length>=15&&/[가-힣]/.test(x.s)&&!/^[#*\-\d\s.]*[가-힣\s]{1,14}[:：]?$/.test(x.s)})
 var allR=P.refs.filter(function(r){return r.chap})
 var noRef=S.filter(function(x){var tp=/^[ \t]*\n?[ \t]*[(（][^()（）\n]{0,80}[)）]/.exec(txt.slice(x.b)),xe=x.b+(tp?tp[0].length:0)
@@ -14709,12 +14713,12 @@ return/【\s*성경\s*밖\s*】|성경 밖 내용/.test(x.s)&&!/자료\s*[:：]\
 ST.xStrict={noRef:noRef.map(function(x){return x.s}),out:outS.map(function(x){return x.s})}
 if(!noRef.length&&!outS.length)return'<div class="ai-ref" style="border-color:#a7f3d0;background:#ecfdf5"><b style="color:#047857">📖 성경 안에서만 답하기 — 지켰습니다</b><span style="font-size:12.5px">모든 문장에 장·절이 있고 【성경 밖】 표시가 없습니다. 장·절이 맞는지는 아래에서 확인하세요.</span></div>'
 return'<div class="ai-l" style="color:#b91c1c">📖 성경 안에서만 답하라고 했는데 어긴 곳 '+(noRef.length+outS.length)+"</div>"+outS.map(function(x){return'<div class="ai-ref bad"><b style="color:#b91c1c">성경 밖 내용을 말함</b><span>'+esc(x.s.slice(0,300))+"</span></div>"}).join("")+noRef.slice(0,50).map(function(x){return'<div class="ai-ref" style="border-color:#fdba74;background:#fff7ed"><b style="color:#c2410c">장·절 없이 말한 문장</b><span>'+esc(x.s.slice(0,300))+"</span></div>"}).join("")}var APPSRC=/STEPBible|OpenBible|편별 한 줄|Strong|스트롱|개역한글|바이블 맵 스터디|앱 자료|(인물|지명|용어)\s*사전|인물·지명 사전|자료\s*[:：]|성경사건연대기|연대기|책 소개|한 장 정리|한 장으로 보는 성경|주제별 성경|네이브|비유법|불링거|사복음서 대조|도량형|스펄전|머레이|아침과 저녁|믿음의 수표책|그리스도 안에 거하라|그리스도 안에서 거룩|기도의 학교|묵상 글/
-var META2=/^\**\s*(출처|제목|소제목)\s*\**\s*[:：]|(앱 자료|자료|본문|이 장|성경|구절)[^.。]{0,40}(없습니다|않습니다|말할 수 없습니다|알 수 없습니다)\.?\s*$|(말씀드립니다|정리합니다|살펴봅니다|이렇습니다|다음과 같습니다)\.?\s*$/
+var META2=/\?\s*$|^[(（]\s*출처|(옮깁니다|드리겠습니다|뺐습니다|좋습니다|아래와 같습니다)\.?\s*$|^\**\s*(출처|제목|소제목)\s*\**\s*[:：]|(앱 자료|자료|본문|이 장|성경|구절)[^.。]{0,40}(없습니다|않습니다|말할 수 없습니다|알 수 없습니다)\.?\s*$|(말씀드립니다|정리합니다|살펴봅니다|이렇습니다|다음과 같습니다)\.?\s*$/
 function metaS(s){return/^(※|\*(?!\*))/.test(String(s).trim())||META2.test(String(s).trim())||/붙여 주신 규칙|규칙 가운데|이번 답은|다시 물어보|물어보시면|물어 보시면|(만들었|정리했|골랐|모았|풀어 썼|꾸몄)습니다\.?\s*$|(수 있게|수 있도록|있도록) 했습니다\.?\s*$|(실린|주신|넣은|앱의?|위의?)\s*(본문|자료)에\s*없습니다|(적혀|나와|기록되어) 있지 않(음|습니다|다)\.?\s*$|(성경에|기록이) 없(음|습니다|다)\.?\s*$|(위치|출처) 불확실\.?\s*$/.test(s)}function metaX(txt,x){var ln=txt.slice(txt.lastIndexOf("\n",x.a-1)+1).split("\n")[0]
 return metaS(x.s)||/^\s*※/.test(ln)||headLn(ln)}function headLn(ln){ln=String(ln||"").trim()
 if(!ln||ln.length>32||/\d+:\d+|자료\s*[:：]/.test(ln))return false
 return/^(\d{1,2}|[①-⑳])[.)]\s/.test(ln)||/\?$/.test(ln)}var SRCRE=/https?:\/\/|www\.|에 따르면|에 의하면|의 주장|에서는 .{0,10}(본다|말한다|설명한다)|라고 주장|박사|교수|신학자|학자들?|역사가|주석(가|서|에)|사전에|백과 ?사전|요세푸스|탈무드|미쉬나|외경|위경|마카비|에녹서|전승에|전통적으로|(?:^|[^가-힣])(?:교부|칼빈|칼뱅|루터|웨슬리)|어거스틴|아우구스티누스|매튜 ?헨리|『[^』]{2,40}』|《[^》]{2,40}》/
-function srcsHtml(txt){var S=sentencesOf(txt).filter(function(x){return!metaX(txt,x)&&SRCRE.test(x.s.replace(/(본문|성경|말씀|이 장|이 절|구절)에 (따르면|의하면)/g,"").replace(/사전에 없는|사전 내용과 구분/g,""))&&!(APPSRC.test(x.s)&&!/https?:\/\/|www\./.test(x.s.replace(/https?:\/\/[^\s]*openbible[^\s]*/gi,"")))})
+function srcsHtml(txt){var S=sentencesOf(txt).filter(function(x){return!metaX(txt,x)&&SRCRE.test(x.s.replace(/(본문|성경|말씀|이 장|이 절|구절|자료|앱 자료|용어 사전|인물 사전|지명 사전|주석|한 장 정리)에 (따르면|의하면)/g,"").replace(/사전에 없는|사전 내용과 구분/g,""))&&!(APPSRC.test(x.s)&&!/https?:\/\/|www\./.test(x.s.replace(/https?:\/\/[^\s]*openbible[^\s]*/gi,"")))})
 var U=(txt.match(/https?:\/\/[^\s)」』>\]"']+/g)||[]).filter(function(u,i,a){return a.indexOf(u)===i})
 ST.xSrcs={s:S.map(function(x){return x.s}),u:U}
 if(!S.length&&!U.length)return""
@@ -14911,6 +14915,7 @@ rows.slice().sort(function(a,b){return a.t.length-b.t.length}).forEach(function(
 r.k=take
 left-=take})
 return rows.map(function(r){return r.h+(r.k<r.t.length?r.t.slice(0,r.k)+"… (길어서 여기까지)":r.t)}).join("\n")+tail}var PSL={3:["대적이 많아도 주는 나의 방패","3:3"],4:["평안히 눕고 자게 하시는 여호와","4:8"],5:["아침에 드리는 기도, 주의 집에 들어감","5:3"],6:["눈물로 침상을 띄우는 탄식","6:6"],7:["억울한 자가 의로우신 재판장께 호소","7:8"],9:["열방을 심판하시는 하나님께 감사","9:8"],10:["숨으신 듯한 하나님께 가난한 자의 부르짖음","10:1"],11:["터가 무너질 때에도 여호와께 피함","11:3"],12:["거짓 입술 가운데 순결한 주의 말씀","12:6"],13:["「어느 때까지니이까」 탄식에서 신뢰로","13:5"],14:["하나님이 없다 하는 어리석은 자","14:1"],15:["주의 장막에 거할 자는 누구인가","15:1"],16:["주는 나의 복, 생명의 길을 보이심","16:11"],17:["눈동자 같이 지켜 달라는 기도","17:8"],18:["나의 반석 나의 요새, 건지심의 노래","18:2"],20:["환난 날에 왕을 위한 기도","20:1"],21:["왕이 주의 힘으로 기뻐함","21:1"],24:["영광의 왕이 들어가시리로다","24:7"],25:["주를 우러러보며 길을 가르쳐 달라 함","25:4"],26:["완전함에 행한 자가 판단을 구함","26:1"],27:["여호와는 나의 빛, 그 집에 거하기 원함","27:4"],28:["잠잠하지 마소서, 응답 받은 찬송","28:6"],29:["우렛소리 같은 여호와의 소리","29:3"],30:["저녁의 울음이 아침의 기쁨으로","30:5"],31:["내 영을 주의 손에 부탁함","31:5"],33:["새 노래로 찬양, 말씀으로 지으신 하나님","33:6"],34:["여호와의 선하심을 맛보아 알라","34:8"],35:["나와 다투는 자와 다투소서","35:1"],36:["생명의 원천이 주께 있음","36:9"],37:["악인을 불평하지 말고 여호와를 의뢰하라","37:5"],38:["죄로 인한 고통 속의 회개","38:18"],39:["인생의 날이 손 넓이만 함","39:5"],40:["기다리고 기다렸더니 새 노래를 주심","40:3"],41:["가난한 자를 돌보는 자의 복, 제1권의 끝","41:1"],44:["옛 구원을 기억하며 지금의 버림받음을 호소","44:23"],45:["왕의 혼인을 노래함","45:1"],47:["온 땅의 큰 왕께 손뼉 치라","47:1"],48:["큰 왕의 성 시온","48:2"],49:["재물을 의지하는 자의 어리석음","49:6"],50:["제사보다 감사를 원하시는 하나님","50:14"],52:["자랑하는 강포한 자와 푸른 감람나무","52:8"],53:["하나님이 없다 하는 어리석은 자(14편과 거의 같음)","53:1"],54:["주의 이름으로 구원하소서","54:1"],55:["비둘기 같이 날개가 있다면, 짐을 여호와께 맡기라","55:22"],56:["두려운 날에 주를 의지함, 눈물을 병에 담으심","56:8"],57:["주의 날개 그늘 아래 피함","57:1"],58:["불의한 재판관들에 대한 심판","58:11"],59:["원수에게서 건지시는 나의 산성","59:9"],60:["버리신 듯하나 하나님을 의지하여 용감히 행함","60:12"],61:["나보다 높은 바위에 인도하소서","61:2"],62:["잠잠히 하나님만 바람","62:1"],63:["마른 땅에서 주를 갈망함","63:1"],64:["숨은 악인의 꾀에서 지켜 주심","64:2"],65:["땅을 돌보사 풍성하게 하심","65:9"],66:["온 땅이여 하나님께 즐거운 소리를","66:1"],67:["주의 길을 땅 위에, 열방이 주를 찬송하게","67:2"],68:["하나님이 일어나사, 고아의 아버지","68:5"],69:["물이 영혼까지 차오른 고난의 부르짖음","69:1"],70:["속히 나를 도우소서","70:1"],71:["늙을 때에도 버리지 마소서","71:9"],74:["원수가 성소를 불사름, 언약을 돌아보소서","74:20"],75:["높이는 일은 하나님께로부터","75:7"],76:["시온에서 원수를 꺾으신 두려우신 하나님","76:7"],77:["환난의 밤에 옛적 주의 일을 기억함","77:11"],79:["열방이 예루살렘을 황폐케 함, 주의 이름을 위하여 도우소서","79:9"],80:["이스라엘의 목자여, 포도나무를 돌아보소서","80:14"],81:["절기의 노래, 내 말을 들었더라면","81:13"],82:["신들 가운데 심판하시는 하나님","82:1"],83:["주를 대적하여 서로 언약한 나라들","83:5"],84:["주의 장막이 어찌 그리 사랑스러운지","84:1"],85:["다시 살리사 주의 백성을 기쁘게 하소서","85:6"],86:["곤고한 자가 일심으로 경외하기를 구함","86:11"],87:["시온, 열방이 거기서 났다 하리라","87:5"],88:["흑암 속 응답 없는 탄식","88:18"],92:["안식일의 찬송, 종려나무 같은 의인","92:12"],93:["여호와께서 통치하시니","93:1"],94:["보수하시는 하나님, 악인을 심판하소서","94:1"],101:["인자와 공의로 집을 다스리겠다는 왕의 다짐","101:1"],102:["고난 중의 기도, 주는 영원하시다","102:12"],104:["창조하신 세계를 노래함","104:24"],105:["아브라함 언약을 기억하신 역사","105:9"],108:["내 마음을 정하였사오니(57·60편과 겹침)","108:1"],109:["대적의 저주 앞에 공의를 구함","109:26"],111:["여호와의 행사가 크시도다","111:2"],112:["여호와를 경외하는 자의 복","112:1"],113:["낮은 자를 일으키시는 여호와","113:7"],114:["출애굽 때 바다가 보고 도망함","114:3"],115:["영광을 주의 이름에만, 헛된 우상","115:4"],116:["사망의 줄에서 건지심, 구원의 잔","116:13"],117:["모든 나라들아 여호와를 찬양하라, 가장 짧은 시편","117:1"],118:["버린 돌이 머릿돌이 됨","118:22"],135:["우상과 다른 살아 계신 하나님 찬송","135:15"],136:["그 인자하심이 영원함이로다","136:1"],138:["전심으로 감사, 낮은 자를 굽어보심","138:6"],140:["강포한 자에게서 보전하소서","140:1"],141:["내 입 앞에 파수꾼을 세우소서","141:3"],142:["굴에서 부르짖는 기도","142:1"],143:["주의 뜻을 행하도록 가르치소서","143:10"],144:["싸우게 하시는 반석, 복된 백성","144:15"]}
+var PSTN={3:["다윗","압살롬"],4:["다윗"],5:["다윗"],6:["다윗"],7:["다윗","구시"],8:["다윗"],9:["다윗"],11:["다윗"],12:["다윗"],13:["다윗"],14:["다윗"],15:["다윗"],16:["다윗"],17:["다윗"],18:["다윗","사울"],19:["다윗"],20:["다윗"],21:["다윗"],22:["다윗"],23:["다윗"],24:["다윗"],25:["다윗"],26:["다윗"],27:["다윗"],28:["다윗"],29:["다윗"],30:["다윗"],31:["다윗"],32:["다윗"],34:["다윗","아비멜렉"],35:["다윗"],36:["다윗"],37:["다윗"],38:["다윗"],39:["다윗","여두둔"],40:["다윗"],41:["다윗"],42:["고라"],44:["고라"],45:["고라"],46:["고라"],47:["고라"],48:["고라"],49:["고라"],50:["아삽"],51:["다윗","밧세바","나단"],52:["다윗","도엑","사울","아히멜렉"],53:["다윗"],54:["다윗","사울"],55:["다윗"],56:["다윗","가드"],57:["다윗","사울"],58:["다윗"],59:["다윗","사울"],60:["다윗","아람","요압","에돔","소금 골짜기"],61:["다윗"],62:["다윗","여두둔"],63:["다윗","유다"],64:["다윗"],65:["다윗"],68:["다윗"],69:["다윗"],70:["다윗"],72:["솔로몬"],73:["아삽"],74:["아삽"],75:["아삽"],76:["아삽"],77:["아삽","여두둔"],78:["아삽"],79:["아삽"],80:["아삽"],81:["아삽"],82:["아삽"],83:["아삽"],84:["고라"],85:["고라"],86:["다윗"],87:["고라"],88:["고라","헤만"],89:["에단"],90:["모세"],101:["다윗"],103:["다윗"],108:["다윗"],109:["다윗"],110:["다윗"],122:["다윗"],124:["다윗"],127:["솔로몬"],131:["다윗"],133:["다윗"],138:["다윗"],139:["다윗"],140:["다윗"],141:["다윗"],142:["다윗"],143:["다윗"],144:["다윗"],145:["다윗"]}
 function closedBlock(o){var D=[],V=ver(),CAP=16e3
 CML=0
 function add(h,t){t=String(t||"").trim()
@@ -14936,7 +14941,9 @@ var N=chNames(o.b,o.c,OR)
 if(W.P)add("인물 사전 ("+SRC.P+") — 이 장의 인물",persons(N.P,o.b,o.c))
 if(W.L)add("지명 사전 ("+SRC.L+") — 이 장의 지명",places(N.L))
 if(W.L&&N.LI.length)add("지명 사전 — 이 장 본문에 이름은 없고 풀이로 이어진 곳 (본문에 나오는 이름처럼 쓰지 말 것)",N.LI.map(function(y){return"· "+y.n+" — "+y.x.r+" "+y.x.n+" ("+y.x.k+")"}).join("\n"))
+if(o.b===19&&PSTN[o.c])add("시편 "+o.c+"편 표제에 나오는 이름 (표제의 이름만, 표제 글은 아님)",PSTN[o.c].join(", "))
 if(W.T)add("용어 사전 — 이 장에 나오는 낱말",terms(chT))
+if(false)add("시편 "+o.c+"편 표제에 나오는 이름 (표제의 이름만, 표제 글은 아님)",PSTN[o.c].join(", "))
 if(W.X&&o.kind==="verse"){var X=xrefs(o.b,o.c,o.v,8)
 if(X.length)add("관련 구절 ("+SRC.xr+")",X.join(", "))}if(W.X&&o.kind==="chapter"){var XC=chXrefs(o.b,o.c,12,OR)
 if(XC.length)add("관련 구절 — 이 장의 절과 뜻이 이어진 곳, 절마다 많이 추천된 차례 ("+SRC.xr+")",XC.join("\n"))}if(W.C){var many=CMK[ST&&ST.kind]&&CMX.list.length&&CMX.key.split(":")[0]===String(o.b),done=0
@@ -15026,7 +15033,7 @@ items.push("숫자 「"+m[0]+(/^\s*(년|규빗|세겔|달란트|km|킬로|미터
 if(k.length<2)return
 if(!ogData)ogData=ogNorm(U0)
 if(ogData.indexOf(k)<0&&items.indexOf("원어 「"+w+"」")<0)items.push("원어 「"+w+"」")})
-if(SRCRE.test(x.s.replace(/(본문|성경|말씀|이 장|이 절|구절)에 (따르면|의하면)/g,""))&&!APPSRC.test(x.s))items.push("다른 출처")
+if(SRCRE.test(x.s.replace(/(본문|성경|말씀|이 장|이 절|구절|자료|앱 자료|용어 사전|인물 사전|지명 사전|주석|한 장 정리)에 (따르면|의하면)/g,""))&&!APPSRC.test(x.s))items.push("다른 출처")
 items=items.filter(function(t,i,A){return A.indexOf(t)===i})
 if(items.length)bad.push({s:x.s.replace(/\*\*/g,""),it:items})})
 ST.xClosed=bad.map(function(x){return x.it.join(" · ")+" — "+x.s})
