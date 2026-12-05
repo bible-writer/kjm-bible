@@ -3808,7 +3808,7 @@ return 3}
 matchedItems=placeDatabase.filter(p=>p.name&&nsv(p.name).includes(nval)||p.orig&&nsv(p.orig).includes(nval)||p.modern&&nsv(p.modern).includes(nval)||p.verse&&p.verse.toLowerCase().includes(val)).sort((a,b)=>acRank(a)-acRank(b)||(a.name||"").localeCompare(b.name||"","ko")).slice(0,8)}if(matchedItems.length>0){acList.innerHTML=""
 matchedItems.forEach(item=>{const idx=item.id||placeDatabase.indexOf(item)+1
 const li=document.createElement("li")
-li.innerHTML=`\n            <div class="ac-title">[${idx}] ${item.name} <span style="color:#94a3b8;font-size:11px;">${item.orig||""}</span></div>\n            <div class="ac-sub">${item.modern||""} ${item.verse?"· "+item.verse:""}</div>\n          `
+li.innerHTML=`\n            <div class="ac-title">[${escHtml(idx)}] ${escHtml(item.name)} <span style="color:#94a3b8;font-size:11px;">${escHtml(item.orig||"")}</span></div>\n            <div class="ac-sub">${escHtml(item.modern||"")} ${item.verse?"· "+escHtml(item.verse):""}</div>\n          `
 li.onclick=()=>{searchBox.value=""
 BibleGeoEngine.flyToPlace(item)
 acList.style.display="none"}
@@ -3979,12 +3979,12 @@ return}const q=(filterText||"").trim().toLowerCase()
 let matched=[]
 if(!q){matched=placeDatabase.slice(0,50)}else if(/^\d+$/.test(q)){const num=parseInt(q)
 const _t=placeDatabase.find(p=>p.id===num)
-if(_t)matched=[_t]}else{matched=placeDatabase.filter(p=>p.name&&p.name.toLowerCase().includes(q)||p.modern&&p.modern.toLowerCase().includes(q)||p.country&&p.country.toLowerCase().includes(q)||p.region&&p.region.toLowerCase().includes(q)||p.verse&&p.verse.toLowerCase().includes(q))}if(matched.length===0){box.innerHTML=`<div style="padding:15px; text-align:center; color:#dc2626;">'${q}'에 해당하는 지명을 찾을 수 없습니다.</div>`
+if(_t)matched=[_t]}else{matched=placeDatabase.filter(p=>p.name&&p.name.toLowerCase().includes(q)||p.modern&&p.modern.toLowerCase().includes(q)||p.country&&p.country.toLowerCase().includes(q)||p.region&&p.region.toLowerCase().includes(q)||p.verse&&p.verse.toLowerCase().includes(q))}if(matched.length===0){box.innerHTML=`<div style="padding:15px; text-align:center; color:#dc2626;">'${escHtml(q)}'에 해당하는 지명을 찾을 수 없습니다.</div>`
 return}matched.forEach(p=>{const originalIdx=placeDatabase.indexOf(p)
 const dispId=p.id||originalIdx+1
 const itemDiv=document.createElement("div")
 itemDiv.className="link-candidate-item"+(currentSelectedTargetIndex===originalIdx?" selected":"")
-itemDiv.innerHTML=`\n          <div class="lc-main">[${dispId}] ${p.name}</div>\n          <div class="lc-sub">${p.modern||"-"}${p.country?" · "+p.country:""}${p.region?" · "+p.region:""}</div>\n        `
+itemDiv.innerHTML=`\n          <div class="lc-main">[${escHtml(dispId)}] ${escHtml(p.name)}</div>\n          <div class="lc-sub">${escHtml(p.modern||"-")}${p.country?" · "+escHtml(p.country):""}${p.region?" · "+escHtml(p.region):""}</div>\n        `
 itemDiv.onclick=()=>{currentSelectedTargetIndex=originalIdx
 document.querySelectorAll(".link-candidate-item").forEach(el=>el.classList.remove("selected"))
 itemDiv.classList.add("selected")
@@ -4449,7 +4449,7 @@ console.log(`[주석 매핑 진단] ${p}페이지 텍스트 조각 샘플:`,cont
 if(onProgress)onProgress(done,pdfDoc.numPages)}}console.log(`[주석 매핑 진단] 총 매핑된 절 수: ${Object.keys(verseMap).length}`)
 return verseMap}async function addCommentaryItem(name,bookId,file,onProgress){const bookObj=BIBLE_BOOKS.find(b=>b.id===bookId)
 const arrayBuffer=await file.arrayBuffer()
-const pdfDoc=await pdfjsLib.getDocument({data:arrayBuffer}).promise
+const pdfDoc=await pdfjsLib.getDocument({data:arrayBuffer,isEvalSupported:false}).promise
 const verseMap=await extractVerseMapFromPdf(pdfDoc,bookObj,onProgress)
 const db=await openCommentaryDB()
 const record={name:name,bookId:bookId,type:"pdf",sourceType:"pdf",pdfBlob:file,verseMap:verseMap,pageCount:pdfDoc.numPages,createdAt:Date.now()}
@@ -4763,7 +4763,7 @@ document.getElementById("commentary-pdf-wrap").style.display="flex"
 this._pdfCache=this._pdfCache||new Map
 if(this._pdfCache.has(itemId)){this.currentPdfDoc=this._pdfCache.get(itemId)}else{showToast("주석을 읽는 중…","info")
 const arrayBuffer=await item.pdfBlob.arrayBuffer()
-this.currentPdfDoc=await pdfjsLib.getDocument({data:arrayBuffer}).promise
+this.currentPdfDoc=await pdfjsLib.getDocument({data:arrayBuffer,isEvalSupported:false}).promise
 this._pdfCache.set(itemId,this.currentPdfDoc)
 while(this._pdfCache.size>2){const oldest=this._pdfCache.keys().next().value
 const doc=this._pdfCache.get(oldest)
@@ -8836,7 +8836,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-166`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-167`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13369,7 +13369,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-166"
+var BUILD="b20261114-167"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13591,7 +13591,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-166"
+<script>(function(){var VER="b20261114-167"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
