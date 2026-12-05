@@ -8836,7 +8836,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-160`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-162`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13329,7 +13329,7 @@ e.stopPropagation()
 window.kjmTimeTravel(t.dataset.pid,t.dataset.pname)},true)
 try{if(window.loadChronology)setTimeout(function(){window.loadChronology()},4e3)}catch(e){}var RSEA={"바울 1차 선교여행":["실루기아>살라미","바보>버가","앗달리아>안디옥(귀환)"],"바울 2차 선교여행":["드로아>빌립보","고린도>에베소","에베소>가이사랴"],"바울 3차 선교여행":["드로아(복귀)>미둘레네","미둘레네>밀레도","밀레도>로도","로도>두로","두로>가이사랴"],"바울 로마 호송 항해":["*"]}
 var RLAND={"바울 로마 호송 항해":["보디올>로마"]}
-var RBIB={"출애굽 (이집트→가나안)":"애굽을 떠난 지 셋째 달에 시내 광야에 이름(출 19:1). 호렙(시내산)에서 가데스 바네아까지는 열하룻길(신 1:2) — 이 지도로 직선 약 235km, 하루 20km 남짓.","에스라 귀환 (바벨론→예루살렘)":"첫째 달 초하루에 바벨론을 떠나 다섯째 달 초하루에 예루살렘에 이름(스 7:9) — 약 넉 달. 직선 약 1,380km, 쉬는 날까지 넣어 하루 11km 꼴.","바울 로마 호송 항해":"멜리데에서 석 달을 지낸 뒤 다시 배를 탐(행 28:11). 보디올에서 로마까지는 걸어감(행 28:13-16).","야곱 여정 (브엘세바→하란→세겜)":"라반이 이레 길을 쫓아와 길르앗 산에서 야곱을 따라잡음(창 31:23).","다윗의 도피길 (사울을 피해)":"사울에게 쫓겨 여러 해를 떠돌았고, 블레셋 땅 시글락에서는 한 해 넉 달을 지냄(삼상 27:7).","엘리야의 길":"갈멜에서 이스르엘까지 아합의 수레보다 앞서 달림(왕상 18:46, 직선 약 30km). 브엘세바에서 광야로 하룻길을 간 뒤 사십 주야를 걸어 호렙에 이름(왕상 19:4-8, 직선 약 310km).","언약궤의 길":"블레셋 땅에 일곱 달(삼상 6:1), 기럇여아림에 스무 해(삼상 7:2) 머문 뒤 다윗이 예루살렘으로 모셔 옴(삼하 6장)."}
+var RBIB={"출애굽 (이집트→가나안)":"애굽을 떠난 지 셋째 달에 시내 광야에 이름(출 19:1). 호렙(시내산)에서 가데스 바네아까지는 열하룻길(신 1:2) — 이 지도로 직선 약 235km, 하루 20km 남짓.","에스라 귀환 (바벨론→예루살렘)":"정월 첫날 바벨론에서 길을 나서 다섯째 달 첫날 예루살렘에 닿음(스 7:9) — 약 넉 달. 직선 약 1,380km, 쉬는 날까지 넣어 하루 11km 꼴.","바울 로마 호송 항해":"멜리데에서 석 달을 지낸 뒤 다시 배를 탐(행 28:11). 보디올에서 로마까지는 걸어감(행 28:13-16).","야곱 여정 (브엘세바→하란→세겜)":"라반이 이레 길을 쫓아와 길르앗 산에서 야곱을 따라잡음(창 31:23).","다윗의 도피길 (사울을 피해)":"사울에게 쫓겨 여러 해를 떠돌았고, 블레셋 땅 시글락에서는 한 해 넉 달을 지냄(삼상 27:7).","엘리야의 길":"갈멜에서 이스르엘까지 아합의 수레보다 앞서 달림(왕상 18:46, 직선 약 30km). 브엘세바에서 광야로 하룻길을 간 뒤 사십 주야를 걸어 호렙에 이름(왕상 19:4-8, 직선 약 310km).","언약궤의 길":"블레셋 땅에 일곱 달(삼상 6:1), 기럇여아림에 스무 해(삼상 7:2) 머문 뒤 다윗이 예루살렘으로 모셔 옴(삼하 6장)."}
 function hvKm(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2)
 var h=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y
 return 12742*Math.asin(Math.sqrt(h))}function rShort(n){return String(n||"").replace(/\s*\(.*?\)\s*/g,function(m){return/복귀|귀환/.test(m)?m.trim():""}).trim()}window.kjmRouteInfo=function(name){var R
@@ -13369,7 +13369,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-160"
+var BUILD="b20261114-162"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13591,7 +13591,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-160"
+<script>(function(){var VER="b20261114-162"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14194,9 +14194,12 @@ if(K&&o.kind!=="dict")L.push({ic:"🙏",t:(o.kind==="person"||o.kind==="place"?o
 ST.nextList=L.slice(0,3)
 box.innerHTML=!ST.nextList.length?"":'<div style="border:2px solid #6366f1;background:#eef2ff;border-radius:12px;padding:10px 12px;margin:6px 0"><div class="ai-l" style="color:#312e81;margin:0 0 6px">➡ 이어서 물어보기 <span style="font-weight:400;color:#6b7280">— 이 답에서 앱이 골랐어요. 누르면 새 질문이 열립니다</span></div><div style="display:flex;flex-direction:column;gap:6px">'+ST.nextList.map(function(x,i){return'<button class="ai-go2" data-ai="next" data-i="'+i+'" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border-color:#a5b4fc"><b style="color:#3730a3">'+x.ic+" "+esc(x.t)+'</b><small style="color:#6b7280;font-weight:400">'+esc(x.s)+"</small></button>"}).join("")+"</div></div>"}var QST={para:["💬 풀어 쓴 말(성경 인용 아님) —","#475569"],app:["📚 앱 자료(사전 설명) 글을 옮김 —","#047857"],same:["✅","#047857"],near:["⚠ 조금 다름(다른 번역이거나 줄여 옮김) —","#b45309"],diff:["⚠ 본문과 다르게 옮김 —","#c2410c"]}
 function quotesTo(txt,occ,seen){var QRE=/["“”「『']([^"“”「」『』'\n]{4,300})["”“」』']/g,m
-while(m=QRE.exec(txt)){if(m[1].replace(/\s+/g,"").length<8)continue
+while(m=QRE.exec(txt)){if(m[1].replace(/\s+/g,"").length<4)continue
 var qs=m.index,qe=qs+m[0].length,best=null,bd=99
-occ.forEach(function(o){var d=o.a-qe
+occ.forEach(function(o){var d=qs-o.b
+if(!best&&d>=0&&d<=3&&!/[\n]/.test(txt.slice(o.b,qs))){best=o
+bd=-1}})
+if(!best)occ.forEach(function(o){var d=o.a-qe
 if(d>=0&&d<=80&&d<bd&&(d<=15||!/[\n.!?。]/.test(txt.slice(qe,o.a)))){bd=d
 best=o}})
 if(!best)occ.forEach(function(o){var d=qs-o.b
@@ -14221,7 +14224,9 @@ function numsIn(t){var out=[],m
 NUMRE.lastIndex=0
 while(m=NUMRE.exec(t)){var raw=m[1],a=m.index,pre=t.charAt(a-1),v=null
 var dayU=""
-if(/[십백천만]\s?일$/.test(raw)&&/^(을|를|이(?![가-힣])|간|동안|만에|째|과|와|은|는|의|도|까지|이요|이라|이니|이며|이나|에|\s(동안|만에|밤|주야|사이|안에|후에|뒤에)|\s[일이삼사오육칠팔구십백]*(야|밤|주야))/.test(t.slice(a+raw.length))){raw=raw.slice(0,-1)
+if(/[십백천만]\s?일$/.test(raw)&&(/월\s*$/.test(t.slice(Math.max(0,a-3),a))||/^[」』"”'\)]/.test(t.slice(a+raw.length))&&/월\s*$/.test(t.slice(Math.max(0,a-3),a)))){raw=raw.slice(0,-1)
+NUMRE.lastIndex=a+raw.length
+dayU="일"}else if(/[십백천만]\s?일$/.test(raw)&&/^(을|를|이(?![가-힣])|간|동안|만에|째|과|와|은|는|의|도|까지|이요|이라|이니|이며|이나|에|\s(동안|만에|밤|주야|사이|안에|후에|뒤에)|\s[일이삼사오육칠팔구십백]*(야|밤|주야))/.test(t.slice(a+raw.length))){raw=raw.slice(0,-1)
 NUMRE.lastIndex=a+raw.length
 dayU="일"}if(/\s$/.test(raw)&&/[십백천만]/.test(raw)){raw=raw.replace(/\s+$/,"")
 NUMRE.lastIndex=a+raw.length}if(dayU)raw=raw.replace(/\s+$/,"")
@@ -14235,13 +14240,15 @@ v=mm?+mm[1].replace(/,/g,"")*1e4+(mm[2]?+mm[2].replace(/,/g,"")*1e3:0):+raw.repl
 else if(/^(열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)/.test(raw)){var p2=raw.replace(/\s/g,""),tens=Object.keys(NKN10).filter(function(k){return p2.indexOf(k)===0})[0]
 v=NKN10[tens]+(NKN1[p2.slice(tens.length)]||0)}else{if(!/[십백천만]/.test(raw))continue
 v=sinoVal(raw)}if(v==null||isNaN(v))continue
-var nx=t.charAt(a+raw.length),after=t.slice(a+raw.length).replace(/^\s+/,""),unit=(after.match(/^(명|사람|줄|승|대|마리|년|해|날|달|세|살|번|배|규빗|세겔|달란트|리|가지|지파|부대|개|그릇|병거|마병|보병|척|일 동안)(?![가-힣])|^(명|사람|줄|승|마리|년|해|달|세|살|번|배|규빗|세겔|달란트|지파|개)(?=[을를이가은는의과와에도만])/)||[])[1]||(after.match(/^(명|사람|줄|승|마리|년|해|달|세|살|번|배|규빗|세겔|달란트|지파|개)(?=[을를이가은는의과와에도만])/)||[])[1]||(after.match(/^(일|세|살|년)(?=[을를이가은는의과와에도](?![가-힣])|였|이었|이라|이요|이니|이며|이고|이나|나|요|라|니|에|간|째|\s|$)/)||[])[1]||(after.match(/^(인)(?=[을를이가은는의과와에도]|\s|$)/)||[])[1]||dayU||""
+var nx=t.charAt(a+raw.length),after=t.slice(a+raw.length).replace(/^\s+/,""),unit=(after.match(/^(명|사람|줄|승|대|마리|년|해|날|달|세|살|번|배|규빗|세겔|달란트|리|가지|지파|부대|개|그릇|병거|마병|보병|척|일 동안)(?![가-힣])|^(명|사람|줄|승|마리|년|해|달|세|살|번|배|규빗|세겔|달란트|지파|개)(?=[을를이가은는의과와에도만입]|\s|$)/)||[])[1]||(after.match(/^(명|사람|줄|승|마리|년|해|달|세|살|번|배|규빗|세겔|달란트|지파|개)(?=[을를이가은는의과와에도만입]|\s|$)/)||[])[1]||(after.match(/^(일|세|살|년)(?=[을를이가은는의과와에도](?![가-힣])|였|이었|이라|이요|이니|이며|이고|이나|나|요|라|니|에|간|째|\s|$)/)||[])[1]||(after.match(/^(인|제자|사도)(?=[을를이가은는의과와에도]|\s|$)/)||[])[1]||dayU||""
 if(/[가-힣]/.test(nx)&&!unit&&!/^[을를이가은는의과와에도](?![가-힣])|^(으로|로|까지|부터|이나|이요|이라|이니|이며|이고|이오|라고|라는|이라고|이라는|이란|란)/.test(t.slice(a+raw.length)))continue
 if(/^(만일|오만|일일|이이|만이|천이|백이)$/.test(raw.replace(/\s/g,"")))continue
 if(/^\d/.test(raw)&&!unit)continue
 if(unit==="년"&&/(주전|기원전|주후|BC|AD|B\.C|A\.D)\s*$/.test(t.slice(Math.max(0,a-8),a)))continue
 if(NKN1[raw]&&!unit)continue
-out.push({v:v,raw:raw.trim(),unit:unit,a:a})}return out}function numNoun(t,a){var m=/([가-힣]+)\s+$/.exec(t.slice(Math.max(0,a-14),a))
+out.push({v:v,raw:raw.trim(),unit:unit,a:a})}var SM=/(^|[^가-힣])([일이삼사오육칠팔구])\s?(규빗|세겔|달란트|에바|오멜|힌|척|스아)(?![가-힣])/g,sm
+while(sm=SM.exec(t)){var sa=sm.index+sm[1].length
+if(!out.some(function(o){return o.a===sa}))out.push({v:NKD[sm[2]],raw:sm[2],unit:sm[3],a:sa})}return out}function numNoun(t,a){var m=/([가-힣]+)\s+$/.exec(t.slice(Math.max(0,a-14),a))
 if(!m)return""
 if(/^(나이|길이|높이|넓이|깊이|둘레)$/.test(m[1]))return""
 if(!/(이|가|은|는)$/.test(m[1])||m[1].length<2)return""
@@ -14404,8 +14411,9 @@ add(p.name_ko,"P",p);(p.aliases_ko||[]).forEach(function(a){add(a,"P",p)})})
 L.forEach(function(p){add(String(p.name||"").split(/[\(\[\{]/)[0].trim(),"L",p)})
 NIX=Object.keys(M).map(function(n){return M[n]}).sort(function(a,b){return b.n.length-a.n.length})
 NIXK=k
-return NIX}var NAME_VERB={"다한":1,"바란":1}
-var NAME_COMMON={"다르다":1,"입다":1,"갈래":1,"우시":1,"가나":1,"누가":1,"후사":1,"아이":1,"아비":1,"에바":1,"그룹":1,"에봇":1,"세겔":1,"수가":1,"성소":1,"노가":1,"사일":1,"시비":1,"이대":1,"부와":1,"발라":1}
+return NIX}var PL_ALIAS={"벧르홉":["르홉"],"르홉":["벧르홉"]}
+var NAME_VERB={"다한":1,"바란":1}
+var NAME_COMMON={"가함":1,"사함":1,"고임":1,"다르다":1,"입다":1,"갈래":1,"우시":1,"가나":1,"누가":1,"후사":1,"아이":1,"아비":1,"에바":1,"그룹":1,"에봇":1,"세겔":1,"수가":1,"성소":1,"노가":1,"사일":1,"시비":1,"이대":1,"부와":1,"발라":1}
 var NAME_STOP={"대해":1,"동방":1,"남방":1,"북방":1,"광야":1,"평지":1,"길로":1,"이리":1,"사사":1,"선지자":1,"에서":1,"이라":1,"다만":1,"아니":1,"그러나":1,"하나":1,"바로":1,"사랑":1,"은혜":1,"평강":1,"소망":1,"아님":1,"우리":1,"너희":1,"말라":1,"하라":1,"인도":1,"말고":1,"이루":1,"하소":1,"바라":1,"사마":1,"도우":1,"사모":1,"갈라":1,"고아":1,"하물":1,"이시":1,"사함":1,"기르":1,"세마":1,"아달":1,"모사":1,"수하":1,"아나":1,"요하":1,"아라":1,"아르":1,"이스마":1,"히스기":1,"레바":1,"아말":1,"아히":1,"요아":1,"웃시":1,"하나니":1,"아나니":1,"스마":1,"브나":1,"소고":1,"고레":1}
 var PART=/^(께서|에게서|에게|에서|으로|이라|이며|이여|이나|처럼|까지|부터|은|는|이|가|을|를|의|에|와|과|도|로|께|만|아|야|여)/
 function nameAt(txt,i,n){if(/[가-힣]/.test(txt.charAt(i-1)))return false
@@ -14482,7 +14490,7 @@ return!!hit})
 if(hit){out.push({n:E.n,k:k,lab:hit.lab,st:"ok",note:"",b:hit.B.id,c:hit.c,v:hit.v1})
 return}var alt="",altR=null,recs=E.P.concat(E.L),sameRec=false
 R.some(function(r){var T=textOf(r)
-recs.forEach(function(p){[p.name_ko||String(p.name||"").split(/[\(\[\{]/)[0].trim()].concat(p.aliases_ko||[]).forEach(function(a){if(!alt&&a&&a!==E.n&&a.length>=2&&T.indexOf(a)>=0){alt=a
+recs.forEach(function(p){var b0=p.name_ko||String(p.name||"").split(/[\(\[\{]/)[0].trim();[b0].concat(p.aliases_ko||[]).concat(PL_ALIAS[b0]||[]).forEach(function(a){if(!alt&&a&&a!==E.n&&a.length>=2&&T.indexOf(a)>=0){alt=a
 altR=r
 sameRec=true}})})
 return!!alt})
@@ -14545,7 +14553,8 @@ return}G[gk]=x
 res.push(x)})
 res.forEach(function(x){if(x.st!=="pron")return
 if(x.vv){x.vv.sort(function(a,b){return parseInt(a,10)-parseInt(b,10)})
-x.lab=bk(x.b).name+" "+x.c+":"+x.vv.join("·")}x.note="이 절"+(!x.vv||x.vv.length>1?"들":"")+"에는 이름 대신 "+(x.k==="지명"?"「바다」「그 땅」「그곳」 같은 말로 나옵니다. 이름은 "+x.where+"에 있습니다. AI가 앞뒤 흐름으로 이름을 밝혀 쓴 것이니, 같은 곳인지 본문을 읽어 보세요":isGroup(x.n)?"「너희」「우리」「그들」「그 사람들」 같은 말로 나옵니다. 이름은 "+x.where+"에 있습니다. AI가 앞뒤 흐름으로 백성(족속) 이름을 밝혀 쓴 것이라 대개 맞지만, 본문을 읽어 보세요":"「그」「그 여인」「내가」「너희」 같은 말로 나옵니다. 이름은 "+x.where+"에 있습니다. AI가 앞뒤 흐름으로 이름을 밝혀 쓴 것이라 대개 맞지만, 같은 사람인지 본문을 읽어 보세요")})
+x.lab=bk(x.b).name+" "+x.c+":"+x.vv.join("·")}x.note="이 절"+(!x.vv||x.vv.length>1?"들":"")+"에는 이름 대신 "+(x.k==="지명"?"「그 땅」「그곳」「그 성읍」 같은 말로 나옵니다. 이름은 "+x.where+"에 있습니다. AI가 앞뒤 흐름으로 이름을 밝혀 쓴 것이니, 같은 곳인지 본문을 읽어 보세요":isGroup(x.n)?"「너희」「우리」「그들」「그 사람들」 같은 말로 나옵니다. 이름은 "+x.where+"에 있습니다. AI가 앞뒤 흐름으로 백성(족속) 이름을 밝혀 쓴 것이라 대개 맞지만, 본문을 읽어 보세요":function(){var ps=famIdx().nm[x.n]||[],fem=ps.length&&ps.every(function(p){return p.type==="Female"})
+return fem?"「그」「그 여인」「내가」「너」":"「그」「그 사람」「왕」「내가」「너」"}()+" 같은 말로 나옵니다. 이름은 "+x.where+"에 있습니다. AI가 앞뒤 흐름으로 이름을 밝혀 쓴 것이라 대개 맞지만, 같은 사람인지 본문을 읽어 보세요")})
 return res}var NST={ok:["✅","#047857"],spell:["✏ 표기 다름","#b45309"],no:["⚠ 댄 구절에 이름 없음","#b45309"],pron:["💬 이름 대신 다른 말","#475569"],data:["📚 앱 자료에서 옴","#047857"],alias:["✅ 다른 이름","#047857"],qtext:["✅ 질문 본문에 있음","#047857"],interp:["🔎 풀이로 이어진 곳","#6d28d9"]}
 function stripMk(s){return String(s||"").normalize("NFD").replace(/[̀-֑ͯ-ׇ]/g,"").replace(/[ʼʽ'’`]/g,"").toLowerCase()}function snEntry(code){try{if(strongDict&&strongDict[code])return strongDict[code]
 var r=StrongEngine.lookup(code)
