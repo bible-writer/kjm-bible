@@ -635,7 +635,7 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
       var d = new Date(day + 'T12:00:00');
       var h = '<div class="when"><span class="big">' + (d.getMonth() + 1) + '.' + d.getDate() + '</span><span class="unit">' + WD[d.getDay()] + '요일' + (day === today() ? ' · 오늘' : '') + '</span></div>'
         + '<div class="author">✍️ QT 노트 · 성경지도 묵상 창의 QT 노트와 같은 노트입니다</div>'
-        + '<div class="qt-top"><select class="qt-mt" aria-label="QT 방식"><option value="4"' + (S === M4 ? ' selected' : '') + '>본문 중심 4단계</option><option value="6"' + (S === M6 ? ' selected' : '') + '>생명의 삶 6단계</option></select>'
+        + '<div class="qt-top"><select class="qt-mt" aria-label="QT 방식"><option value="4"' + (S === M4 ? ' selected' : '') + '>본문 중심 4단계</option><option value="6"' + (S === M6 ? ' selected' : '') + '>묵상 6단계</option></select>'
         + '<button class="qt-list">🗂 지난 노트</button></div>'
         + '<div class="qt-pick"><select class="qt-bk" aria-label="책">' + NM.map(function (x, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === b ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>'
         + '<select class="qt-ch" aria-label="장">' + chOpts(b, c) + '</select>'
@@ -645,7 +645,7 @@ nav.bar #say[aria-pressed="true"] b{color:var(--ac)}
         + '<div class="qt-hint">' + ((KR || PUB) ? '' : '본문 글은 성경지도(map.html)를 한 번 열면 여기 함께 보입니다. ') + (S === M6 ? '본문을 읽으며 와닿는 말씀을 붙잡고, 적용과 나눔까지 이어 가 보세요.' : '1단계는 본문에 쓰인 대로, 2–4단계는 내 말로 적습니다.') + '</div>'
         + S.map(function (x) { return '<div class="qt-step"><div class="t">' + esc(x.t) + '</div><ul>' + x.q.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul><textarea class="qt-' + x.k + '" rows="4">' + esc(n[x.k] || '') + '</textarea></div>'; }).join('')
         + '<div class="qt-bar"><span class="st">' + (n.at ? '✔ 저장됨 ' + n.at.slice(0, 16).replace('T', ' ') : '쓰면 저절로 저장됩니다') + '</span><button class="qt-copy">📋 복사</button></div>'
-        + '<div class="foot">본문 중심 4단계(권호 『본문 중심의 말씀 묵상』, 두란노 2022) · 생명의 삶 6단계(두란노) — 단계 이름만 참고하고 질문은 새로 씀 · 노트는 이 기기에만 저장됩니다(성경지도 ⋯ 백업에 함께 담김).</div>';
+        + '<div class="foot">본문 중심 4단계(권호 『본문 중심의 말씀 묵상』, 두란노 2022) · 묵상 6단계 — 질문은 새로 씀 · 노트는 이 기기에만 저장됩니다(성경지도 ⋯ 백업에 함께 담김).</div>';
       var m = $('#main'); m.innerHTML = h;
       m.querySelectorAll('textarea').forEach(function (t) { t.addEventListener('input', later); });
       var bk = m.querySelector('.qt-bk'), ch = m.querySelector('.qt-ch'), vi = m.querySelector('.qt-v');
