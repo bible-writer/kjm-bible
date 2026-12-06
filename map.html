@@ -8846,7 +8846,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-177`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-178`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13379,7 +13379,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-177"
+var BUILD="b20261114-178"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13601,7 +13601,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-177"
+<script>(function(){var VER="b20261114-178"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -15044,7 +15044,7 @@ var META2=/\?\s*$|^[(（]\s*출처|(옮깁니다|드리겠습니다|뺐습니다
 function metaS(s){return/^(※|\*(?!\*))/.test(String(s).trim())||META2.test(String(s).trim())||/붙여 주신 규칙|규칙 가운데|이번 답은|다시 물어보|물어보시면|물어 보시면|(만들었|정리했|골랐|모았|풀어 썼|꾸몄)습니다\.?\s*$|(수 있게|수 있도록|있도록) 했습니다\.?\s*$|(실린|주신|넣은|앱의?|위의?)\s*(본문|자료)에\s*없습니다|(적혀|나와|기록되어) 있지 않(음|습니다|다)\.?\s*$|(성경에|기록이) 없(음|습니다|다)\.?\s*$|(위치|출처) 불확실\.?\s*$/.test(s)}function metaX(txt,x){var ln=txt.slice(txt.lastIndexOf("\n",x.a-1)+1).split("\n")[0]
 return metaS(x.s)||/^\s*※/.test(ln)||headLn(ln)}function headLn(ln){ln=String(ln||"").trim()
 if(!ln||ln.length>32||/\d+:\d+|자료\s*[:：]/.test(ln))return false
-return/^(\d{1,2}|[①-⑳])[.)]\s/.test(ln)||/\?$/.test(ln)}var SRCRE=/https?:\/\/|www\.|에 따르면|에 의하면|의 주장|에서는 .{0,10}(본다|말한다|설명한다)|라고 주장|박사|교수|신학자|학자들?|역사가|주석(가|서|에)|사전에|백과 ?사전|요세푸스|탈무드|미쉬나|외경|위경|마카비|에녹서|전승에|전통적으로|(?:^|[^가-힣])(?:교부|칼빈|칼뱅|루터|웨슬리)|어거스틴|아우구스티누스|매튜 ?헨리|『[^』]{2,40}』|《[^》]{2,40}》/
+return/^(\d{1,2}|[①-⑳])[.)]\s/.test(ln)||/\?$/.test(ln)}var SRCRE=/https?:\/\/|www\.|에 따르면|에 의하면|의 주장|에서는 .{0,10}(본다|말한다|설명한다)|라고 주장|박사|교수|신학자|학자들?|(?<!의\s?)역사가(?!\s?(?:이루|일어|시작|나타|계속|있|없|됩|되|아니|펼|진행|임하|드러))|주석(가|서|에)|사전에|백과 ?사전|요세푸스|탈무드|미쉬나|외경|위경|마카비|에녹서|전승에|전통적으로|(?:^|[^가-힣])(?:교부|칼빈|칼뱅|루터|웨슬리)|어거스틴|아우구스티누스|매튜 ?헨리|『[^』]{2,40}』|《[^》]{2,40}》/
 function srcsHtml(txt){var isDict=/\[사전 원문\]/.test(EQ())
 var S=sentencesOf(txt).filter(function(x){return!metaX(txt,x)&&SRCRE.test((isDict?x.s.replace(/(이스턴|스미스|힛치콕|히치콕)?\s*(성경\s*)?사전(에서|에|은|는|의)?\s*(따르면|의하면|말한|설명하는)?/g,""):x.s).replace(/(본문|성경|말씀|이 장|이 절|구절|자료|앱 자료|용어 사전|인물 사전|지명 사전|주석|한 장 정리)에 (따르면|의하면)/g,"").replace(/사전에 없는|사전 내용과 구분/g,""))&&!(APPSRC.test(x.s)&&!/https?:\/\/|www\./.test(x.s.replace(/https?:\/\/[^\s]*openbible[^\s]*/gi,"")))})
 var U=(txt.match(/https?:\/\/[^\s)」』>\]"']+/g)||[]).filter(function(u,i,a){return a.indexOf(u)===i})
