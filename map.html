@@ -2887,7 +2887,7 @@ rawdictCatFilter=btn.dataset.cat
 renderRawDictResults(true)})})
 loadRawDictionaries()})
 var hebKoDict=null
-const STRONGKO_VER="0.4.7"
+const STRONGKO_VER="0.4.8"
 var strongKoDict=null,strongKoLoading=null
 function ensureStrongKo(){if(strongKoDict)return Promise.resolve(strongKoDict)
 if(strongKoLoading)return strongKoLoading
@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-189`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-190`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -10677,7 +10677,7 @@ let at=txt
 while(at.nextElementSibling&&at.nextElementSibling.tagName==="BUTTON")at=at.nextElementSibling
 at.insertAdjacentElement("afterend",b)})})}return{apply:apply,load:load}}()
 </script>
-<script>(function(){var BOOKS={me:{file:"./spurgeon_me.json",name:"아침과 저녁",icon:"🌅",ap:true,by:"스펄전",foot:"C. H. 스펄전 『아침과 저녁』(1865–68) · 한글 번역 © kjm"},fc:{file:"./spurgeon_fc.json",name:"믿음의 수표책",icon:"📜",ap:false,by:"스펄전",foot:"C. H. 스펄전 『믿음의 수표책』(1888) · 한글 번역 © kjm"},hc:{file:"./murray_hc.json",name:"그리스도 안에서 거룩함",icon:"🕊️",ap:false,d31:true,by:"앤드루 머레이",foot:"앤드루 머레이 『그리스도 안에서 거룩함』(1887) · 31일 묵상, 날짜의 「일」에 맞춰 매달 되풀이 · 한글 번역 © kjm"},dw:{file:"./meyer_dw.json",drive:"meyer_dw.json",priv:true,name:"날마다의 동행",icon:"👣",ap:false,by:"F. B. 마이어",foot:"F. B. 마이어 『날마다의 동행』(Our Daily Walk) · 한글 번역 © kjm · 관리자 전용(판권 확인 전, 구글 드라이브 비공개 파일)"},dl:{file:"./bagster_dl.json",name:"날마다의 빛",icon:"🕯️",ap:true,by:"새뮤얼 백스터 엮음",foot:"새뮤얼 백스터 엮음 『날마다의 빛』(Daily Light on the Daily Path, 1875) · 한글 편집 © kjm"},sp:{file:"./murray_sp.json",name:"기도의 학교",icon:"🙏",ap:false,d31:true,by:"앤드루 머레이",foot:"앤드루 머레이 『그리스도와 함께 기도의 학교에서』(1885) · 31과, 날짜의 「일」에 맞춰 매달 되풀이 · 한글 번역 © kjm"},ab:{file:"./murray_ab.json",name:"그리스도 안에 거하라",icon:"🍇",ap:false,d31:true,by:"앤드루 머레이",foot:"앤드루 머레이 『그리스도 안에 거하라』(1895) · 31일 묵상, 날짜의 「일」에 맞춰 매달 되풀이 · 한글 번역 © kjm"},oh:{file:"./meyer_odh.json?v=v140",name:"매일의 강해",icon:"📘",ap:false,ch:true,by:"F. B. 마이어",foot:"F. B. 마이어 『매일의 강해』(Our Daily Homily, 1898) · 성경 1189장, 장마다 한 편 · 한글 번역 © kjm"}}
+<script>(function(){var BOOKS={me:{file:"./spurgeon_me.json",name:"아침과 저녁",icon:"🌅",ap:true,by:"스펄전",foot:"C. H. 스펄전 『아침과 저녁』(1865–68) · 한글 번역 © kjm"},fc:{file:"./spurgeon_fc.json",name:"믿음의 수표책",icon:"📜",ap:false,by:"스펄전",foot:"C. H. 스펄전 『믿음의 수표책』(1888) · 한글 번역 © kjm"},hc:{file:"./murray_hc.json",name:"그리스도 안에서 거룩함",icon:"🕊️",ap:false,d31:true,by:"앤드루 머레이",foot:"앤드루 머레이 『그리스도 안에서 거룩함』(1887) · 31일 묵상, 날짜의 「일」에 맞춰 매달 되풀이 · 한글 번역 © kjm"},dw:{file:"./meyer_dw.json",drive:"meyer_dw.json",priv:true,name:"날마다의 동행",icon:"👣",ap:false,by:"F. B. 마이어",foot:"F. B. 마이어 『날마다의 동행』(Our Daily Walk) · 한글 번역 © kjm · 관리자 전용(판권 확인 전, 구글 드라이브 비공개 파일)"},dl:{file:"./bagster_dl.json",name:"날마다의 빛",icon:"🕯️",ap:true,by:"새뮤얼 백스터 엮음",foot:"새뮤얼 백스터 엮음 『날마다의 빛』(Daily Light on the Daily Path, 1875) · 한글 편집 © kjm"},sp:{file:"./murray_sp.json",name:"기도의 학교",icon:"🙏",ap:false,d31:true,by:"앤드루 머레이",foot:"앤드루 머레이 『그리스도와 함께 기도의 학교에서』(1885) · 31과, 날짜의 「일」에 맞춰 매달 되풀이 · 한글 번역 © kjm"},ab:{file:"./murray_ab.json",name:"그리스도 안에 거하라",icon:"🍇",ap:false,d31:true,by:"앤드루 머레이",foot:"앤드루 머레이 『그리스도 안에 거하라』(1895) · 31일 묵상, 날짜의 「일」에 맞춰 매달 되풀이 · 한글 번역 © kjm"},oh:{file:"./meyer_odh.json?v=v141",name:"매일의 강해",icon:"📘",ap:false,ch:true,by:"F. B. 마이어",foot:"F. B. 마이어 『매일의 강해』(Our Daily Homily, 1898) · 성경 1189장, 장마다 한 편 · 한글 번역 © kjm"}}
 var bookId="me",D=null,cur=null,ST={}
 var QT=function(){var KEY="kjm_qt_notes",day=null,T=null
 var M4=[{k:"s1",t:"1. 본문 파악 — 무엇이 쓰여 있나",q:["누가 누구에게 말하고, 무슨 일이 일어나나요?","되풀이되거나 눈에 띄는 말은 무엇인가요?","이 본문에서 하나님(예수님)은 어떤 분으로 나오나요?"]},{k:"s2",t:"2. 오늘과 연결 — 그때의 뜻이 오늘 나에게",q:["처음 들은 사람들에게 이 말씀은 무슨 뜻이었을까요?","같은 진리가 오늘 내 삶·가정·교회·일터의 어디에 닿나요?","하나님에 대해, 나에 대해 새로 깨달은 것은?"]},{k:"s3",t:"3. 적용 — 오늘 할 일 하나",q:["오늘(이번 주) 실제로 할 일 한 가지를 적으세요.","누구에게, 언제, 어떻게? 작고 분명하게."]},{k:"s4",t:"4. 기도와 기록 — 말씀으로 드리는 기도",q:["깨달은 것을 감사·회개·간구로 하나님께 아뢰세요.","오늘 마음에 새길 한 구절을 적어 두세요."]}]
@@ -11148,7 +11148,7 @@ parts.push(seg.join(" "))}if(!bad)out=out.slice(0,q[0])+parts.join(" … ")+out.
 krvDef._memo.set(e,memo)}memo[field]=[t,out]
 return out}catch(err){return t}}</script>
 <script>(function(){var DATA=null,P=null,curEra=-1,curSub=-1,curT="",VIEW="list",KO=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말"]
-function load(){if(!P)P=fetch("./chronology.json?v=v22",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){DATA=j
+function load(){if(!P)P=fetch("./chronology.json?v=v23",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){DATA=j
 window._chronoData=j
 return j}).catch(function(){return null})
 return P}window.loadChronology=load
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-189"
+var BUILD="b20261114-190"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-189"
+<script>(function(){var VER="b20261114-190"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -15252,7 +15252,7 @@ if(!w&&id==="vf")w="PLTXCOHIGMFYUD"}var o={}
 w.split("").forEach(function(c){o[c]=1})
 return o}var EX={ch:null,sa:null,tp:null,bf:null,op:{},opd:{},dv:null},EXP=null
 function gj(u){return fetch(u,{cache:"force-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}function loadExtra(b){var ps=[]
-if(!EXP)EXP=Promise.all([gj("./chronology.json?v=v22"),gj("./study_aids.json"),gj("./concord_topic.json"),gj("./bullinger_fig.json"),gj("./spurgeon_me.json"),gj("./spurgeon_fc.json"),gj("./murray_ab.json"),gj("./murray_hc.json"),gj("./murray_sp.json"),gj("./meyer_odh.json?v=v140")]).then(function(a){EX.ch=a[0]
+if(!EXP)EXP=Promise.all([gj("./chronology.json?v=v23"),gj("./study_aids.json?v=108"),gj("./concord_topic.json?v=124"),gj("./bullinger_fig.json?v=136"),gj("./spurgeon_me.json"),gj("./spurgeon_fc.json"),gj("./murray_ab.json?v=103"),gj("./murray_hc.json?v=104"),gj("./murray_sp.json"),gj("./meyer_odh.json?v=v141")]).then(function(a){EX.ch=a[0]
 EX.sa=a[1]
 EX.tp=a[2]
 EX.bf=a[3]
