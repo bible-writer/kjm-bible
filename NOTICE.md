@@ -16,12 +16,12 @@ The materials in this repository (bible-writer/kjm-bible) are based on the sourc
 
 ## 2. 성경 본문 인용 · Bible Quotations
 
-- 공개 파일(사전 잠금본·묵상집)의 번역문 안에 인용된 성경 구절은 **성경전서 개역한글판(대한성서공회, 저작권 보호기간 만료 — 공개 저작물)**입니다. 기기에 개역개정 성경 DB를 직접 넣은 경우에만, 앱이 그 DB에서 같은 자리의 개역개정 글을 꺼내 보여 줍니다(공개 파일에는 장·절·글자 위치만 있음). 번역본끼리 견주려고 「개역개정 「…」」처럼 밝혀 적은 짧은 인용은 **개역개정판 © 대한성서공회**이며, 출처와 함께 짧게 인용한 것으로 위 1의 저작권에 포함되지 않습니다. (2026-11-01)
-  Bible verses quoted in the public translations are from the **Korean Revised Version (개역한글판, 1961), Korean Bible Society — public domain**. Only when a user installs their own 개역개정 Bible database does the app show 개역개정 text, taken from that local database (the public files contain only book/chapter/verse/character positions). A few short quotations explicitly labelled 「개역개정 …」 for version comparison are **© Korean Bible Society** and are quoted briefly with references; they are not covered by section 1.
+- 공개 파일(사전 잠금본·묵상집·지도 앱)의 번역문 안에 인용된 성경 구절은, 번역본끼리 견준 짧은 인용까지 모두 **성경전서 개역한글판(대한성서공회, 저작권 보호기간 만료 — 공개 저작물)**입니다. 사용자가 자기 기기에 다른 성경 DB를 직접 넣은 경우에만, 앱이 그 DB에서 같은 자리의 글을 꺼내 보여 줍니다(공개 파일에는 장·절·글자 위치만 있음). 그렇게 보이는 글의 저작권은 그 DB의 권리자에게 있습니다. (2026-11-01, 2026-12-07 고침)
+  Bible verses quoted in the public files — including short quotations used to compare versions — are all from the **Korean Revised Version (개역한글판, 1961), Korean Bible Society — public domain**. Only when a user installs another Bible database on their own device does the app show the text at the same place from that local database (the public files contain only book/chapter/verse/character positions); that text remains under its owner's copyright.
 - `bible_krv.bdb` (압축판 `bible_krv.bdb.gz`) 는 **성경전서 개역한글판 전체 본문(대한성서공회, 1961, 저작권 보호기간 만료 — 공개 저작물)**입니다. 기기에 성경 DB가 없을 때 앱이 이 파일을 받아 씁니다(map b20261114-57, 2026-11-29).
   `bible_krv.bdb` (gzip copy `bible_krv.bdb.gz`) contains the full text of the **Korean Revised Version (개역한글판, 1961, Korean Bible Society — public domain)**. The app loads it when no Bible database is on the device.
-- 개역개정판 성경 본문 전체는 이 저장소에 올리지 않습니다.
-  The full text of the 개역개정판 is not included in this repository.
+- 개역한글판 말고 다른 한국어 성경 본문은 이 저장소에 올리지 않습니다.
+  No Korean Bible text other than the 개역한글판 is included in this repository.
 
 ## 3. 원문 사전 — 퍼블릭 도메인 · Source Dictionaries — Public Domain
 
@@ -89,10 +89,10 @@ These materials remain under their original CC BY 4.0 terms. Korean content adde
 ### 4-1-1. 앱에 들어 있는 영어·히브리어 성경 — 공개 저작물 · Built-in English and Hebrew Bibles — Public Domain (2026-11-29)
 
 - KJV (1769) · ASV (1901) · YLT (1898) · WEB (World English Bible) · BSB (Berean Standard Bible, 2023년부터 공개 저작물 · public domain since 2023) · 델리치 히브리어 신약 · Delitzsch Hebrew New Testament (1877/1902).
-- 한국어 역본(개역개정·새번역·공동번역 등)은 앱에 들어 있지 않으며, 사용자가 자기 기기에 넣은 DB만 읽습니다(위 4-2).
-  Korean versions (개역개정, 새번역, 공동번역, etc.) are not included; the app reads only databases users install on their own device (see 4-2).
-- 앱 창 아래 출처 줄의 성경 인용 표기는 공개 파일 기준 「개역한글판(공개 저작물)」이고, 기기에 개역개정 DB를 넣어 그 글로 바꿔 보일 때만 「개역개정판 © 대한성서공회 (이 기기의 성경 DB)」로 바뀝니다(map b20261114-56).
-  The credit line under app windows reads "개역한글판 (public domain)" for the public files, and switches to "개역개정판 © Korean Bible Society (this device's DB)" only when the app shows text from a 개역개정 database installed on the user's device.
+- 개역한글판 말고 다른 한국어 역본은 앱에 들어 있지 않으며, 사용자가 자기 기기에 넣은 DB만 읽습니다(아래 4-2).
+  Other Korean versions are not included; the app reads only databases users install on their own device (see 4-2).
+- 앱 창 아래 출처 줄의 성경 인용 표기는 공개 파일 기준 「개역한글판(공개 저작물)」이고, 기기에 넣은 성경 DB의 글로 바꿔 보일 때만 「(그 DB 이름)판 © 대한성서공회 (이 기기의 성경 DB)」로 바뀝니다. 이름을 알 수 없으면 「이 기기의 성경 DB」로 적습니다(map b20261114-56·187).
+  The credit line under app windows reads "개역한글판 (public domain)" for the public files, and switches to "(that database's name) © Korean Bible Society (this device's DB)" only when the app shows text from a Bible database installed on the user's device; if the name is unknown it reads "this device's Bible DB".
 
 ## 4-2. 상표와 역본 이름 · Trademarks and Version Names
 

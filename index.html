@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 + QT (v179)</title>
+<title>성경 필사 + QT (v180)</title>
+<!-- v180 (2026-12-07): 공개판에서 다른 역본 이름 뺌 — 기기에 넣은 성경은 저장된 이름(없으면 「그 밖의 성경」)으로, 사이트 자동 받기 파일은 bible.bdb -->
   <!-- PWA 설정 -->
   <link rel="manifest" href="manifest-writing.json">
   <meta name="theme-color" content="#6366f1">
@@ -7207,7 +7208,7 @@ function extractVersesFromChapterText(chapterText, start, end) {
 // 이유: 긴 장은 stroke 누적 시 펜 인식 속도 저하 가능
 // 권장: 키보드 모드 또는 절 단위 모드
 //
-// 한국 교회에서 자주 필사되는 60절 이상 긴 장 (개역개정 기준)
+// 한국 교회에서 자주 필사되는 60절 이상 긴 장 (우리말 성경 기준)
 const LONG_CHAPTERS = {
   '시편': [78, 89, 119],          // 72절, 52절, 176절
   '민수기': [7, 26],              // 89절, 65절
@@ -13663,7 +13664,7 @@ const PRESET_VERSES = [{"ref":"여호수아 1:8","text":"이 율법책을 네 �
 
 // v170 (2026-11-15 kjm): 제목·표지의 한자 제목을 한글 「성경필사」로.
 // v169 (2026-11-14 kjm): 기본 암송 구절 글은 공개 파일이라 개역한글판(대한성서공회, 공개 저작물)으로 넣었다.
-// 이 기기에 성경 DB(.bdb)를 올려 두었으면 같은 장절을 그 DB에서 꺼내 보인다 → 개역개정 DB면 개역개정으로 읽고·외우고·듣는다.
+// 이 기기에 성경 DB(.bdb)를 올려 두었으면 같은 장절을 그 DB에서 꺼내 보인다 → 다른 성경 DB면 그 성경으로 읽고·외우고·듣는다.
 let _presetLive = null;
 function memDB() { return (window._bdbLoaded && window._bibleDB) ? window._bibleDB : null; }
 function memDbVerse(db, b, c, v) {
@@ -13820,7 +13821,7 @@ function getBookNum(name) {
 
 // ── 성경 DB 함께 쓰기 (2026-11-30 kjm 「db는 통합으로 사용」) ──
 // 같은 사이트(bible-writer.github.io)의 지도 앱·필사 PC판·필사 폰판은 기기 저장소를 같이 볼 수 있다.
-// 세 곳 중 넣어 둔 성경 DB를 찾아 쓴다: 개역개정 등 따로 넣은 DB가 있으면 그것, 없으면 개역한글.
+// 세 곳 중 넣어 둔 성경 DB를 찾아 쓴다: 따로 넣은 다른 성경 DB가 있으면 그것, 없으면 개역한글.
 // 아무 데도 없으면 지도 저장소의 공개 개역한글판(bible_krv.bdb.gz, 공개 저작물)을 받아 쓴다.
 function _kjmIdbGet(name, store, key) {
   return new Promise(res => {
@@ -13846,7 +13847,6 @@ function kjmBdbKind(SQL, buf) {
     const t = r && r[0] && r[0].values[0] ? String(r[0].values[0][0] || '') : '';
     if (!t) return null;
     if (t.indexOf('하나님의 신은 수면에') >= 0) return '개역한글';
-    if (t.indexOf('하나님의 영은 수면 위에') >= 0) return '개역개정';
     return 'other';
   } catch (e) { return null; }
 }
@@ -14017,7 +14017,7 @@ async function kjmPickChangeT(label) {
 function updateSourceTitleLabel(version) {
   const el = document.getElementById('sourceTitleLabel');
   if (!el) return;
-  // v173: 성경 DB를 아직 안 넣었으면 「성경 DB 없음」 (전에는 늘 「개역개정4」로 보였음)
+  // v173: 성경 DB를 아직 안 넣었으면 「성경 DB 없음」 (전에는 늘 다른 판 이름으로 보였음)
   const name = version || (window._bdbLoaded ? (localStorage.getItem('bible_dbVersion') || '성경') : '성경 DB 없음');
   el.textContent = '📖 본문 (' + name + ')';
 }
@@ -14041,16 +14041,16 @@ async function initBibleDBT() {
 
   // IDB에 없으면 사이트에서 자동 fetch 시도 (Netlify 배포 시)
   try {
-    const res = await fetch('개역개정.bdb');
+    const res = await fetch('bible.bdb');
     if (!res.ok) throw new Error('fetch fail');
     const ct = (res.headers.get('Content-Type') || '').toLowerCase();
     if (ct.includes('text/html')) throw new Error('html');
     const buf = await res.arrayBuffer();
     if (buf.byteLength < 1024) throw new Error('too small');
-    const ok = await openBibleDBT(buf, '개역개정');
+    const ok = await openBibleDBT(buf, '기기 성경');
     if (ok) {
-      try { await saveBdbToBdbIDB(buf, '개역개정'); } catch(e) {}
-      updateBdbStatusT('✅ 개역개정 자동 로드됨');
+      try { await saveBdbToBdbIDB(buf, '기기 성경'); } catch(e) {}
+      updateBdbStatusT('✅ 기기 성경 자동 로드됨');
       return true;
     }
   } catch(e) {
@@ -14722,7 +14722,7 @@ async function ttsFromBdb(parsed, btn) {
       const SQL = await window.initSqlJs({
         locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${file}`
       });
-      const res = await fetch('개역개정.bdb');
+      const res = await fetch('bible.bdb');
       const buf = await res.arrayBuffer();
       window._bibleDB = new SQL.Database(new Uint8Array(buf));
       window._bdbLoaded = true;
