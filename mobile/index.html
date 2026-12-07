@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>성경 필사 Mobile v1-21 (음성입력)</title>
+<title>성경 필사 Mobile v1-22 (음성입력)</title>
+<!-- v1-22 (2026-12-07): 공개판에서 다른 역본 이름 뺌 — 기기에 넣은 성경은 저장된 이름으로, 사이트 자동 받기 파일은 bible.bdb·bible.db -->
 <!-- v1-21 (2026-12-03): 폰 ◁ 뒤로가기 = 서랍 메뉴 닫기 → 앞에 보던 탭으로 -->
 <!-- v1-20 (2026-11-30): 본문 성경 고르기(기기에 있는 성경 중에서, 기억함) -->
 <!-- v1-19 (2026-11-30): 필사 칸 「⌨ 화면 키보드 켬/끔」 (끄면 실제 키보드로만 입력) -->
@@ -1658,7 +1659,7 @@ const QUIZ_RATE = {1:0.18, 2:0.33, 3:0.55};
 
 
 // v169 (2026-11-14 kjm): 기본 암송 구절 글은 공개 파일이라 개역한글판(대한성서공회, 공개 저작물)으로 넣었다.
-// 이 기기에 성경 DB(.bdb)를 올려 두었으면 같은 장절을 그 DB에서 꺼내 보인다 → 개역개정 DB면 개역개정으로 읽고·외우고·듣는다.
+// 이 기기에 성경 DB(.bdb)를 올려 두었으면 같은 장절을 그 DB에서 꺼내 보인다 → 다른 성경 DB면 그 성경으로 읽고·외우고·듣는다.
 let _presetLive = null;
 function memDB() { return (typeof _dbReady !== "undefined" && _dbReady && _bibleDB) ? _bibleDB : null; }
 function memDbVerse(db, b, c, v) {
@@ -1890,7 +1891,7 @@ function closeQuiz() {
 
 // ── 성경 DB 함께 쓰기 (2026-11-30 kjm 「db는 통합으로 사용」) ──
 // 같은 사이트(bible-writer.github.io)의 지도 앱·필사 PC판·필사 폰판은 기기 저장소를 같이 볼 수 있다.
-// 세 곳 중 넣어 둔 성경 DB를 찾아 쓴다: 개역개정 등 따로 넣은 DB가 있으면 그것, 없으면 개역한글.
+// 세 곳 중 넣어 둔 성경 DB를 찾아 쓴다: 따로 넣은 다른 성경 DB가 있으면 그것, 없으면 개역한글.
 // 아무 데도 없으면 지도 저장소의 공개 개역한글판(bible_krv.bdb.gz, 공개 저작물)을 받아 쓴다.
 function _kjmIdbGet(name, store, key) {
   return new Promise(res => {
@@ -1916,7 +1917,6 @@ function kjmBdbKind(SQL, buf) {
     const t = r && r[0] && r[0].values[0] ? String(r[0].values[0][0] || '') : '';
     if (!t) return null;
     if (t.indexOf('하나님의 신은 수면에') >= 0) return '개역한글';
-    if (t.indexOf('하나님의 영은 수면 위에') >= 0) return '개역개정';
     return 'other';
   } catch (e) { return null; }
 }
@@ -2037,7 +2037,7 @@ async function initBibleDB() {
   } catch(e) { console.error('initBibleDB:', e); }
 
   // v1-6: IDB에 bdb 없으면 사이트에서 자동 다운로드 시도
-  // 사이트 루트에 /개역개정.bdb 또는 /bible.bdb 가 있으면 자동 로드
+  // 사이트 루트에 /bible.bdb 또는 /bible.db 가 있으면 자동 로드
   try {
     return await autoFetchBdb();
   } catch(e) {
@@ -2050,9 +2050,8 @@ async function initBibleDB() {
 async function autoFetchBdb() {
   // 사이트에 있을 수 있는 파일명들을 순서대로 시도
   const candidates = [
-    { url: '개역개정.bdb', version: '개역개정' },
-    { url: 'bible.bdb', version: '개역개정' },
-    { url: 'bible.db', version: '개역개정' }
+    { url: 'bible.bdb', version: '기기 성경' },
+    { url: 'bible.db', version: '기기 성경' }
   ];
 
   const statusEl = document.getElementById('dbLoadStatus');
