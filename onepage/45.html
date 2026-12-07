@@ -84,13 +84,13 @@ addEventListener('beforeprint',function(){document.querySelectorAll('[data-mv]')
 </script>
 <script>
 (function(){try{if(localStorage.getItem('kjm_krv_cache')!=='1'||!window.indexedDB)return;
-var els=[].slice.call(document.querySelectorAll('[data-krv]'));if(!els.length)return;
+var els=[].slice.call(document.querySelectorAll('[data-krv],[data-krvp]'));if(!els.length)return;
 var rq=indexedDB.open('kjmKrv',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('b');};
 rq.onsuccess=function(){try{var st=rq.result.transaction('b','readonly').objectStore('b'),bs={};
-els.forEach(function(el){bs[el.getAttribute('data-krv').split('.')[0]]=1;});
+els.forEach(function(el){bs[(el.getAttribute('data-krv')||el.getAttribute('data-krvp')).split('.')[0]]=1;});
 var ks=Object.keys(bs),got={},n=0;ks.forEach(function(b){var g=st.get(+b);g.onsuccess=function(){got[b]=g.result;if(++n===ks.length)put();};g.onerror=function(){if(++n===ks.length)put();};});
-function put(){var ok=0;els.forEach(function(el){var k=el.getAttribute('data-krv').split('.'),bk=got[k[0]],t=bk&&bk[k[1]+':'+k[2]];if(t){el.textContent=t;ok++;}});
-if(ok===els.length)[].forEach.call(document.querySelectorAll('[data-krvl]'),function(x){x.textContent='개역개정';});}
+function put(){var ok=0;els.forEach(function(el){var k=(el.getAttribute('data-krv')||el.getAttribute('data-krvp')).split('.'),bk=got[k[0]],t=bk&&bk[k[1]+':'+k[2]];if(t&&k.length>3)t=t.slice(+k[3],+k[4]);if(t){el.textContent=t;ok++;}});
+if(ok===els.length)[].forEach.call(document.querySelectorAll('[data-krvl]'),function(x){var n='';try{n=localStorage.getItem('kjm_krv_name')||'';}catch(e){}x.textContent=n||'이 기기의 성경';});}
 }catch(e){}};}catch(e){}})();
 </script>
 </body></html>
