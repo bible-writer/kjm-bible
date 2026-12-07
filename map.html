@@ -8846,7 +8846,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-184`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-185`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13379,7 +13379,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-184"
+var BUILD="b20261114-185"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13601,7 +13601,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-184"
+<script>(function(){var VER="b20261114-185"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14433,8 +14433,14 @@ if(!out.some(function(o){return o.a===sa}))out.push({v:NKD[sm[2]],raw:sm[2],unit
 if(!m)return""
 if(/^(나이|길이|높이|넓이|깊이|둘레)$/.test(m[1]))return""
 if(!/(이|가|은|는)$/.test(m[1])||m[1].length<2)return""
-return m[1].slice(0,-1)}function numsHtml(txt,P){var bad=[]
-sentencesOf(txt).forEach(function(x){var rs=P.occ.filter(function(o){return o.a>=x.a&&o.a<=x.b+40&&txt.slice(x.b,o.a).indexOf("\n")<0})
+return m[1].slice(0,-1)}function occNear(txt,P,x){var rs=P.occ.filter(function(o){return o.a>=x.a&&o.a<=x.b+40&&txt.slice(x.b,o.a).indexOf("\n")<0})
+if(!rs.length)return rs
+var end=Math.max.apply(null,rs.map(function(o){return o.b})),more=true
+while(more){more=false
+P.occ.forEach(function(o){if(rs.indexOf(o)<0&&o.a>=end&&o.a-end<=4&&/^\s*,\s*$/.test(txt.slice(end,o.a))){rs.push(o)
+end=o.b
+more=true}})}return rs}function numsHtml(txt,P){var bad=[]
+sentencesOf(txt).forEach(function(x){var rs=occNear(txt,P,x)
 if(!rs.length)return
 var vt0=[]
 rs.forEach(function(o){var r=P.seen[o.k]
@@ -14518,7 +14524,7 @@ var A=null,r2=/^\s+/.exec(nx)
 if(r2)A=famName(S,end+r2[0].length,false)
 var rc=/^(?:였던|이었던|이던|인)\s+/.exec(nx)
 if(rc){A=famName(S,end+rc[0].length,false)
-if(!A)continue}if(A&&new RegExp("^"+A+"의\\s?(?:(?:맏|첫째|둘째|셋째|넷째|막내|친|이복|배다른)\\s?)?("+Object.keys(FREL).join("|")+")").test(S.slice(end+r2[0].length)))continue
+if(!A)continue}if(A&&new RegExp("^"+A+"의\\s?(?:(?:맏|첫째|둘째|셋째|넷째|막내|친|이복|배다른)\\s?)?("+Object.keys(FREL).join("|")+")").test(S.slice(end+(rc||r2)[0].length)))continue
 var bi0=m.index-B.length,pm0=/[(（]\s*$/.exec(S.slice(0,bi0))
 if(pm0){A=famName(S,bi0-pm0[0].length,true)
 if(!A)continue}if(!A&&!pm0){var pre0=S.slice(0,m.index-B.length),cut0=Math.max(pre0.lastIndexOf(","),pre0.lastIndexOf("，"),pre0.lastIndexOf("; ")),pre=cut0>=0?pre0.slice(cut0+1):pre0,sm=/([가-힣]{2,6})(?:은|는|이|가)\s/.exec(pre)
@@ -14546,7 +14552,7 @@ return out}var CL_SAY=/(성경|본문|말씀|신약|구약)[은이가]?\s.{0,40}
 function claimHtml(txt,P){var bad=[]
 sentencesOf(txt).forEach(function(x){var S=txt.slice(x.a,x.b)
 if(!CL_SAY.test(S)||/[「『“"]/.test(S)||/\?\s*$|[까니]\s*[(（][^)）]*[)）]\s*\??\s*$/.test(S.trim()))return
-var rs=P.occ.filter(function(o){return o.a>=x.a&&o.a<=x.b+40&&txt.slice(x.b,o.a).indexOf("\n")<0})
+var rs=occNear(txt,P,x)
 if(!rs.length)return
 var vt0=[],lab=[]
 rs.forEach(function(o){var r=P.seen[o.k]
