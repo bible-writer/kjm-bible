@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-198`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-199`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-198"
+var BUILD="b20261114-199"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-198"
+<script>(function(){var VER="b20261114-199"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14009,7 +14009,7 @@ if(!L.length)return""
 return'<div class="ai-warn" style="background:#f0f9ff;border-color:#bae6fd;color:#075985"><b>📂 지난번에 확인한 답 '+L.length+'개</b> <span style="font-weight:400">— 누르면 불러와서 다시 봅니다</span><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">'+L.map(function(x,i){var K1=(ST.K||[]).find(function(k){return k.id===x.kind}),nm=K1?K1.label:x.e.kn||(x.kind?"내 질문":"지난 답")
 return'<div style="display:flex;gap:6px;align-items:center"><button class="ai-go2" data-ai="hload" data-i="'+i+'" style="flex:1;text-align:left;padding:6px 10px">'+esc(nm)+' <small style="font-weight:400;color:#64748b">'+whenKo(x.e.t)+'</small></button><button class="ai-go2" data-ai="hdel" data-i="'+i+'" title="이 답 지우기" style="padding:6px 10px;border-color:#94a3b8;color:#475569">지우기</button></div>'}).join("")+"</div></div>"}()+'<div style="display:flex;align-items:center;gap:8px"><label class="ai-l" for="kjm-ai-a" style="flex:1">AI 답을 여기에 붙여 넣으세요</label><button class="ai-go2" data-ai="paste" style="padding:6px 12px">📋 붙여넣기</button></div>'+'<textarea id="kjm-ai-a" rows="7" placeholder="예) 「독생자」는 하나뿐인 아들이라는 뜻입니다… (요 1:14, 요일 4:9)">'+esc(ST.ans||"")+"</textarea>"+"<details"+(ST.ans2?" open":"")+' style="font-size:13px"><summary style="cursor:pointer;color:#4338ca;font-weight:700">➕ 다른 AI 답도 붙여 넣어 비교하기</summary><button class="ai-go2" data-ai="paste2" style="padding:6px 12px;margin-top:6px">📋 붙여넣기</button><textarea id="kjm-ai-a2" rows="5" style="margin-top:6px" placeholder="같은 질문을 다른 AI에 물어 받은 답">'+esc(ST.ans2||"")+"</textarea></details>"+'<button class="ai-go" data-ai="chk">장·절 찾아 본문과 맞춰 보기</button><div id="kjm-ai-res" style="display:flex;flex-direction:column;gap:8px"></div>'+'<div id="kjm-ai-next"></div>'+'<div class="ai-l" style="margin-top:4px">🧪 다른 AI로 검사 <span style="font-weight:400;color:#6b7280">— 질문과 이 답을 함께 보내 어긋난 곳을 찾게 합니다'+(ST.sent?" (답한 AI: "+esc(ST.sent)+")":"")+"</span></div>"+'<div class="ai-ais">'+AIS.map(function(a){var me=ST.sent===a.name
 return'<button class="ai-ai" data-ai="verify" data-p="'+a.id+'"'+(me?' style="opacity:.55"':"")+"><b>"+a.name+"</b><small>"+(me?"답한 AI":"검사 맡기기")+"</small></button>"}).join("")+"</div>"+function(){var on=ST.vAi||ST.vOpen||String(ST.vr||"").trim()
-return'<button class="ai-go2" id="kjm-ai-vopen" data-ai="vopen" style="'+(on?"display:none;":"")+'padding:6px 12px;border-color:#a5b4fc">🧪 검사 결과가 있으면 — 붙여 넣어 답과 견주어 보기</button>'+'<div id="kjm-ai-vbox" class="ai-vbox"'+(on?"":' style="display:none"')+'><div style="display:flex;align-items:center;gap:8px"><label class="ai-l" for="kjm-ai-vr" style="flex:1">🧪 다른 AI 검사 결과를 여기에 붙여 넣으세요</label><button class="ai-go2" data-ai="pastev" style="padding:6px 12px">📋 붙여넣기</button></div>'+'<textarea id="kjm-ai-vr" rows="5" placeholder="「🧪 다른 AI로 검사」로 받은 검사 결과를 붙여 넣으면, 지적한 문장을 AI 답에서 찾아 앱 알림과 견주어 봅니다">'+esc(ST.vr||"")+"</textarea>"+'<button class="ai-go" data-ai="vcmp">🧪 검사 결과와 AI 답 견주어 보기</button><div id="kjm-ai-vres" style="display:flex;flex-direction:column;gap:8px"></div></div>'}()+'<div class="ai-l" style="margin-top:4px">답을 문서로 남기기 <span style="font-weight:400;color:#6b7280">— 질문, AI 답, 장·절 확인, 다른 AI 검사 결과가 함께 들어갑니다</span></div>'+'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><button class="ai-go2" data-ai="view" style="background:#eef2ff">👁 한눈에 보기</button><button class="ai-go2" data-ai="cpans">📋 답만 복사</button><button class="ai-go2" data-ai="cpres">📋 확인 결과 복사</button><button class="ai-go2" data-ai="doc">📄 Word 문서</button><button class="ai-go2" data-ai="txt">📝 글 파일(.txt)</button><button class="ai-go2" data-ai="cpall">📋 모두 복사</button></div><div class="ai-note">👁 한눈에 보기 — 저장하지 않고 이 화면에서 질문·답·확인 결과를 문서 모양으로 봅니다. 글을 눌러 끌면 골라 복사할 수 있습니다.</div>'+'<div class="ai-note">답에 나온 장·절을 찾아 이 앱의 성경('+esc(ver())+") 본문을 옆에 보여 줍니다. ❌ 는 성경에 없는 장·절입니다. 본문이 AI 설명과 맞는지는 직접 읽어 보고 판단하세요.</div></div>"}box.innerHTML=h
+return'<button class="ai-go2" id="kjm-ai-vopen" data-ai="vopen" style="'+(on?"display:none;":"")+'padding:6px 12px;border-color:#a5b4fc">🧪 검사 결과가 있으면 — 붙여 넣어 답과 견주어 보기</button>'+'<div id="kjm-ai-vbox" class="ai-vbox"'+(on?"":' style="display:none"')+'><div id="kjm-ai-vparts"></div><div style="display:flex;align-items:center;gap:8px"><label class="ai-l" for="kjm-ai-vr" style="flex:1">🧪 다른 AI 검사 결과를 여기에 붙여 넣으세요</label><button class="ai-go2" data-ai="pastev" style="padding:6px 12px">📋 붙여넣기</button></div>'+'<textarea id="kjm-ai-vr" rows="5" placeholder="「🧪 다른 AI로 검사」로 받은 검사 결과를 붙여 넣으면, 지적한 문장을 AI 답에서 찾아 앱 알림과 견주어 봅니다">'+esc(ST.vr||"")+"</textarea>"+'<button class="ai-go" data-ai="vcmp">🧪 검사 결과와 AI 답 견주어 보기</button><div id="kjm-ai-vres" style="display:flex;flex-direction:column;gap:8px"></div></div>'}()+'<div class="ai-l" style="margin-top:4px">답을 문서로 남기기 <span style="font-weight:400;color:#6b7280">— 질문, AI 답, 장·절 확인, 다른 AI 검사 결과가 함께 들어갑니다</span></div>'+'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><button class="ai-go2" data-ai="view" style="background:#eef2ff">👁 한눈에 보기</button><button class="ai-go2" data-ai="cpans">📋 답만 복사</button><button class="ai-go2" data-ai="cpres">📋 확인 결과 복사</button><button class="ai-go2" data-ai="doc">📄 Word 문서</button><button class="ai-go2" data-ai="txt">📝 글 파일(.txt)</button><button class="ai-go2" data-ai="cpall">📋 모두 복사</button></div><div class="ai-note">👁 한눈에 보기 — 저장하지 않고 이 화면에서 질문·답·확인 결과를 문서 모양으로 봅니다. 글을 눌러 끌면 골라 복사할 수 있습니다.</div>'+'<div class="ai-note">답에 나온 장·절을 찾아 이 앱의 성경('+esc(ver())+") 본문을 옆에 보여 줍니다. ❌ 는 성경에 없는 장·절입니다. 본문이 AI 설명과 맞는지는 직접 읽어 보고 판단하세요.</div></div>"}box.innerHTML=h
 aiNav(box)
 if(ST.tab==="chk"&&ST.ans){check()
 if(String(ST.vr||"").trim())vDraw()}}document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#kjm-ai [data-ai]")
@@ -14132,21 +14132,31 @@ else{if(tx!==ST.ans){ST.vr=""
 ST.xV=null}ST.ans=tx}ST.offer=false
 ST.tab="chk"
 draw()
-if(two)check()},function(){try{showToast("붙여넣기가 막혔습니다 — 칸을 길게 눌러 붙여 넣으세요","warn",4e3)}catch(x){}})}catch(x){try{showToast("이 브라우저는 붙여넣기 단추를 쓸 수 없습니다 — 칸을 길게 눌러 붙여 넣으세요","warn",4e3)}catch(y){}}return}if(a==="verify"){if(!String(ST.ans||"").trim()){try{showToast("AI 답을 먼저 붙여 넣으세요","warn")}catch(x){}return}var VA=AIS.find(function(x){return x.id===t.dataset.p})||AIS[0],vq=verifyQ()
+if(two)check()},function(){try{showToast("붙여넣기가 막혔습니다 — 칸을 길게 눌러 붙여 넣으세요","warn",4e3)}catch(x){}})}catch(x){try{showToast("이 브라우저는 붙여넣기 단추를 쓸 수 없습니다 — 칸을 길게 눌러 붙여 넣으세요","warn",4e3)}catch(y){}}return}if(a==="verify"){if(!String(ST.ans||"").trim()){try{showToast("AI 답을 먼저 붙여 넣으세요","warn")}catch(x){}return}var VA=AIS.find(function(x){return x.id===t.dataset.p})||AIS[0],vq=verifyQ(),VN=vAtt()
+ST.vN=VN.P.length
+var vp=document.getElementById("kjm-ai-vparts")
+if(vp)vp.innerHTML=ST.vN>1?'<div class="ai-note" style="background:#fffbeb;border-color:#fde68a">답에 나온 다른 장·절 본문('+VN.n+"절)이 길어 검사 글을 "+ST.vN+"개로 나눴습니다. <b>1/"+ST.vN+'</b>은 방금 보냈어요. 결과를 받아 아래 칸에 붙여 넣은 뒤 이어서 보내세요 — 다음 결과는 📋 붙여넣기를 누르면 앞 결과 뒤에 이어 붙습니다.</div><div class="ai-ais">'+Array.apply(null,Array(ST.vN-1)).map(function(_,i){return'<button class="ai-go2" data-ai="vpart" data-k="'+(i+2)+'" data-p="'+VA.id+'" style="padding:8px 12px">🧪 나눠 검사 '+(i+2)+"/"+ST.vN+" 보내기</button>"}).join("")+"</div>":""
 window.open(VA.url(vq),"_blank","noopener")
 ST.vAi=VA.name
 ST.vWait=true
 var vb=document.getElementById("kjm-ai-vbox"),vo=document.getElementById("kjm-ai-vopen")
 if(vb)vb.style.display=""
 if(vo)vo.style.display="none"
-copyText(vq,"검사 질문").then(function(ok){try{showToast(ok?"📋 검사 질문(원래 질문 + AI 답)을 복사했습니다 — "+VA.name+" 입력창에 붙여넣기 하세요":"복사가 막혔습니다",ok?"success":"warn",5e3)}catch(x){}})
+copyText(vq,"검사 질문").then(function(ok){try{showToast(ok?"📋 검사 질문(원래 질문 + AI 답"+(VN.n?" + 다른 장·절 본문 "+VN.n+"절":"")+(ST.vN>1?", 1/"+ST.vN:"")+")을 복사했습니다 — "+VA.name+" 입력창에 붙여넣기 하세요":"복사가 막혔습니다",ok?"success":"warn",5e3)}catch(x){}})
+return}if(a==="vpart"){var VP=AIS.find(function(x){return x.id===t.dataset.p})||AIS[0],kq=verifyQ(+t.dataset.k)
+window.open(VP.url(kq),"_blank","noopener")
+ST.vWait=true
+t.style.opacity=".55"
+t.textContent="✓ "+t.textContent.replace(/^✓ /,"")
+copyText(kq,"검사 질문").then(function(ok){try{showToast(ok?"📋 나눠 검사 "+t.dataset.k+"/"+(ST.vN||"?")+"를 복사했습니다 — "+VP.name+" 입력창에 붙여넣기 하세요":"복사가 막혔습니다",ok?"success":"warn",5e3)}catch(x){}})
 return}if(a==="vopen"){ST.vOpen=true
 var vb1=document.getElementById("kjm-ai-vbox")
 if(vb1)vb1.style.display=""
 t.style.display="none"
 var vr1=document.getElementById("kjm-ai-vr")
 if(vr1)try{vr1.focus()}catch(x){}return}if(a==="vcmp"||a==="pastev"){var vgo=function(tx){tx=String(tx||"")
-if(!tx.trim()){try{showToast(a==="pastev"?"복사된 글이 없습니다 — 다른 AI의 검사 결과를 먼저 복사하세요":"다른 AI 검사 결과를 먼저 붙여 넣으세요","warn")}catch(x){}return}if(tx.indexOf("[검사할 AI 답]")>=0||isOurQ(tx)){try{showToast("붙여 넣은 글은 검사 결과가 아니라 앱이 보낸 검사 질문이에요 — 다른 AI 화면에서 검사 결과를 복사해 오세요","warn",6e3)}catch(x){}return}if(!String(ST.ans||"").trim()){try{showToast("AI 답을 먼저 붙여 넣으세요","warn")}catch(x){}return}if(tx.trim()===String(ST.ans).trim()){try{showToast("붙여 넣은 글이 AI 답과 같아요 — 검사 결과를 복사해 오세요","warn",5e3)}catch(x){}return}ST.vr=tx
+if(!tx.trim()){try{showToast(a==="pastev"?"복사된 글이 없습니다 — 다른 AI의 검사 결과를 먼저 복사하세요":"다른 AI 검사 결과를 먼저 붙여 넣으세요","warn")}catch(x){}return}if(tx.indexOf("[검사할 AI 답]")>=0||isOurQ(tx)){try{showToast("붙여 넣은 글은 검사 결과가 아니라 앱이 보낸 검사 질문이에요 — 다른 AI 화면에서 검사 결과를 복사해 오세요","warn",6e3)}catch(x){}return}if(!String(ST.ans||"").trim()){try{showToast("AI 답을 먼저 붙여 넣으세요","warn")}catch(x){}return}if(tx.trim()===String(ST.ans).trim()){try{showToast("붙여 넣은 글이 AI 답과 같아요 — 검사 결과를 복사해 오세요","warn",5e3)}catch(x){}return}if(a==="pastev"&&ST.vN>1&&String(ST.vr||"").trim()&&ST.vr.indexOf(tx.trim())<0){tx=ST.vr.trim()+"\n\n──────── (이어진 검사)\n\n"+tx
+try{showToast("앞 검사 결과 뒤에 이어 붙였습니다","success")}catch(x){}}ST.vr=tx
 var vr2=document.getElementById("kjm-ai-vr")
 if(vr2)vr2.value=tx
 vDraw()
@@ -14690,7 +14700,33 @@ return"diff"}function marks(txt){var out=[]
 String(txt).split(/\n+/).forEach(function(line){line.replace(/([.!?。])\s+/g,"$1").split("").forEach(function(sn){var t=/【\s*주석\s*】/.test(sn)||/【\s*성경\s*밖\s*】|\[\s*성경\s*밖\s*\]/.test(sn)&&/자료\s*[:：]\s*(주석|묵상)/.test(line)?"comm":/【\s*성경\s*밖\s*】|\[\s*성경\s*밖\s*\]|성경 밖 내용/.test(sn)?"out":/【\s*견해\s*다름\s*】|\[\s*견해\s*다름\s*\]/.test(sn)?"view":/【\s*자료와\s*다름\s*】|\[\s*자료와\s*다름\s*\]/.test(sn)?"data":""
 if(t)out.push({t:t,s:sn.trim().slice(0,300)})})})
 return out}function marksHtml(M){if(!M.length)return'<div class="ai-note">AI가 【성경 밖】·【견해 다름】으로 표시한 곳은 없습니다. (AI가 표시를 빠뜨릴 수도 있습니다)</div>'
-return'<div class="ai-l">AI가 표시한 곳 '+M.length+"곳</div>"+M.map(function(x){return'<div class="ai-ref" style="border-color:#fdba74;background:#fff7ed"><b style="color:#c2410c">'+(x.t==="comm"?"📚 주석·묵상 글에서 온 풀이 (앱 자료 — 어긴 것 아님)":x.t==="out"?"🟧 성경 밖 내용":x.t==="data"?"🟦 앱 자료와 다르게 말함":"🟨 견해가 갈리는 내용")+"</b><span>"+esc(x.s)+"</span></div>"}).join("")}function verifyQ(){return"아래는 다른 AI가 성경 질문에 한 답입니다. "+(aiV()===DEVV?"사용자 기기의 성경(번역본 이름은 짐작하지 말 것. [원래 질문]에 〔성경 본문〕이 있으면 그 글이 기준) 기준으로":"성경("+ver()+") 기준으로")+" 검사해 줘.\n"+"번역본마다 낱말이 다릅니다. 인터넷에서 찾은 다른 번역본과 낱말만 다르고 뜻이 같으면 틀림으로 보지 말 것. 띄어쓰기·문장부호만 다른 것도 문제로 삼지 말 것.\n"+"1. 성경 본문과 어긋나는 곳\n2. 장·절이 틀리거나 본문을 잘못 옮긴 곳\n3. 성경 근거 없이 단정한 곳(전승·학설인데 성경처럼 말한 곳)\n4. 교회마다 견해가 다른데 한쪽만 말한 곳\n"+"[원래 질문]에 붙은 자료(인물 사전 등)는 도움 자료일 뿐 검사 범위를 좁히지 않아. 자료 두 가지를 이으면 나오는 사실(예: A의 아들이 B, B의 아들이 C → A는 C의 할아버지)이나 다른 성경 구절로 확인되는 사실은 「근거 부족」이 아니라 「맞음」으로 보고 그 구절을 적어 줘. 「확인할 수 없음」은 성경 전체에서도 찾을 수 없을 때만 써.\n"+"뜻을 바꾸지 않는 작은 표현 차이는 문제로 세지 말고 「참고」로만 적어 줘.\n"+"곳마다 원래 문장을 옮기고, 왜 문제인지와 바른 장·절을 적어 줘. 문제가 없으면 「문제 없음」이라고 말해 줘. 쉬운 한국어로.\n"+function(){var L=[],X=ST.xStrict||{};(X.noRef||[]).forEach(function(s){L.push("[장·절 없음] "+s)});(X.lead||[]).forEach(function(s){L.push("[장·절 없는 짧은 문장] "+s)});(ST.xNums||[]).forEach(function(b){L.push("[숫자 「"+b.n+"」] "+b.s)});(ST.xNames||[]).forEach(function(x){if(x&&x.st==="no")L.push("[이름 「"+x.n+"」이 댄 구절에 없음] "+(x.lab||""))})
+return'<div class="ai-l">AI가 표시한 곳 '+M.length+"곳</div>"+M.map(function(x){return'<div class="ai-ref" style="border-color:#fdba74;background:#fff7ed"><b style="color:#c2410c">'+(x.t==="comm"?"📚 주석·묵상 글에서 온 풀이 (앱 자료 — 어긴 것 아님)":x.t==="out"?"🟧 성경 밖 내용":x.t==="data"?"🟦 앱 자료와 다르게 말함":"🟨 견해가 갈리는 내용")+"</b><span>"+esc(x.s)+"</span></div>"}).join("")}function vAtt(){var o=ST.o||{},R
+try{R=parseRefs(String(ST.ans||""),EQ())}catch(e){return{P:[],skip:[],n:0}}var inQ=function(b,c,v){if(!(o.kind==="verse"||o.kind==="chapter")||+b!==+o.b||+c!==+o.c)return false
+return!(o.kind==="chapter"&&o.r)||v>=o.r[0]&&v<=o.r[1]}
+var seen={},blocks=[],skip=[],n=0;(R&&R.refs||[]).forEach(function(r){if(!r||!r.B)return
+if(r.chap){if(!inQ(r.B.id,r.c,1))skip.push(r.lab+" (장 전체)")
+return}var v1=+r.v1,v2=+(r.v2||r.v1)
+if(!v1)return
+if(inQ(r.B.id,r.c,v1)&&inQ(r.B.id,r.c,v2))return
+if(v2-v1+1>30){skip.push(r.lab+" ("+(v2-v1+1)+"절)")
+return}var t=vt(r.B.id,r.c,v1,v2).filter(function(x){var k=r.B.id+"."+r.c+"."+x.v
+if(seen[k]||inQ(r.B.id,r.c,+x.v))return false
+seen[k]=1
+return true})
+if(t.length){n+=t.length
+blocks.push("〔"+r.lab+"〕\n"+t.map(function(x){return x.v+" "+x.t}).join("\n"))}})
+var P=[],cur="",MAX=12e3
+blocks.forEach(function(b){if(cur&&cur.length+b.length+1>MAX){P.push(cur)
+cur=""}cur+=(cur?"\n":"")+b})
+if(cur)P.push(cur)
+return{P:P,skip:skip.filter(function(x,i,A){return A.indexOf(x)===i}),n:n}}function verifyQ(k){var A=vAtt(),N=A.P.length,ans=String(ST.ans||"").trim()
+k=+k||1
+var head="[답에 나온 다른 장·절의 본문 · "+aiV()+"]"
+if(k>1&&k<=N)return"아래는 앞에서 보낸 성경 답 검사의 이어짐("+k+"/"+N+")이야. 앞 검사와 같은 기준으로, 아래 [이번에 볼 장·절의 본문]에 있는 장·절을 댄 문장만 검사해 줘.\n"+"1. 성경 본문과 어긋나는 곳\n2. 장·절이 틀리거나 본문을 잘못 옮긴 곳\n3. 성경 근거 없이 단정한 곳\n"+"본문 글이 기준이야. 번역본마다 낱말이 다르니 인터넷에서 찾은 다른 번역본과 낱말만 다르고 뜻이 같으면 틀림으로 보지 말 것. 뜻을 바꾸지 않는 작은 표현 차이는 「참고」로만.\n"+"곳마다 원래 문장을 옮기고 판정(맞음·틀림·고칠 만함)과 이유를 적어 줘. 이번 장·절을 대지 않은 문장은 판정하지 마. 쉬운 한국어로.\n\n"+"[검사할 AI 답]\n"+ans+"\n\n[이번에 볼 장·절의 본문 · "+aiV()+"]\n"+A.P[k-1]
+var att=N?"\n\n"+head+"\n"+A.P[0]:""
+if(N>1)att+="\n\n(다른 장·절 본문이 길어 검사 글을 "+N+"개로 나눴어. 이 글에 본문이 없는 다른 장·절은 이어지는 검사 글에서 볼 테니, 그 장·절을 댄 문장은 이번에 판정하지 말고 건너뛰어 줘)"
+if(A.skip.length)att+="\n\n(범위가 넓어 본문을 붙이지 않은 장·절: "+A.skip.slice(0,12).join(", ")+")"
+return verifyQ0().replace("번역본마다 낱말이 다릅니다.",(N?"맨 끝 「답에 나온 다른 장·절의 본문」은 사용자 기기의 성경에서 꺼낸 글이야. 그 장·절은 이 글이 기준이고, 인터넷에서 찾은 다른 번역본 글보다 이 글을 먼저 따를 것. ":"")+"번역본마다 낱말이 다릅니다.")+att}function verifyQ0(){return"아래는 다른 AI가 성경 질문에 한 답입니다. "+(aiV()===DEVV?"사용자 기기의 성경(번역본 이름은 짐작하지 말 것. [원래 질문]에 〔성경 본문〕이 있으면 그 글이 기준) 기준으로":"성경("+ver()+") 기준으로")+" 검사해 줘.\n"+"번역본마다 낱말이 다릅니다. 인터넷에서 찾은 다른 번역본과 낱말만 다르고 뜻이 같으면 틀림으로 보지 말 것. 띄어쓰기·문장부호만 다른 것도 문제로 삼지 말 것.\n"+"1. 성경 본문과 어긋나는 곳\n2. 장·절이 틀리거나 본문을 잘못 옮긴 곳\n3. 성경 근거 없이 단정한 곳(전승·학설인데 성경처럼 말한 곳)\n4. 교회마다 견해가 다른데 한쪽만 말한 곳\n"+"[원래 질문]에 붙은 자료(인물 사전 등)는 도움 자료일 뿐 검사 범위를 좁히지 않아. 자료 두 가지를 이으면 나오는 사실(예: A의 아들이 B, B의 아들이 C → A는 C의 할아버지)이나 다른 성경 구절로 확인되는 사실은 「근거 부족」이 아니라 「맞음」으로 보고 그 구절을 적어 줘. 「확인할 수 없음」은 성경 전체에서도 찾을 수 없을 때만 써.\n"+"뜻을 바꾸지 않는 작은 표현 차이는 문제로 세지 말고 「참고」로만 적어 줘.\n"+"곳마다 원래 문장을 옮기고, 왜 문제인지와 바른 장·절을 적어 줘. 문제가 없으면 「문제 없음」이라고 말해 줘. 쉬운 한국어로.\n"+function(){var L=[],X=ST.xStrict||{};(X.noRef||[]).forEach(function(s){L.push("[장·절 없음] "+s)});(X.lead||[]).forEach(function(s){L.push("[장·절 없는 짧은 문장] "+s)});(ST.xNums||[]).forEach(function(b){L.push("[숫자 「"+b.n+"」] "+b.s)});(ST.xNames||[]).forEach(function(x){if(x&&x.st==="no")L.push("[이름 「"+x.n+"」이 댄 구절에 없음] "+(x.lab||""))})
 L=L.filter(function(s,i,A){return A.indexOf(s)===i}).slice(0,20).map(function(s){return"- "+String(s).replace(/\s+/g," ").slice(0,220)})
 return"5. 아래 [앱이 의심한 곳]은 하나하나 따로 판정해 줘(맞음·틀림·알 수 없음). 인터넷 검색을 할 수 있으면 검색해서 확인하고, 근거로 삼은 글의 제목과 주소를 적어 줘. 검색 결과와 성경 본문이 다르면 성경 본문을 따르고, 검색으로 확인하지 못했으면 그렇다고 적어 줘.\n\n"+"아래 [원래 질문] 안의 규칙(「인터넷 검색 쓰지 말 것」 등)은 처음 답한 AI에게 준 것이야. 검사하는 너는 검색해도 돼.\n\n"+"[앱이 의심한 곳]\n"+(L.length?L.join("\n"):"(없음 — 앱이 맞춰 본 이름·숫자·장·절에서는 어긋난 곳을 찾지 못함. 풀이 말이 성경과 맞는지를 살펴 줘)")+"\n\n"}()+"[원래 질문]\n"+(EQ()||"(원래 질문을 알 수 없음 — 질문이 무엇이었는지 짐작하지 말고, 답 안의 성경 내용만 검사해 줘)")+"\n\n[검사할 AI 답]\n"+String(ST.ans||"").trim()}function byName(n,nm){var A=n==="P"?dbArr("P").filter(function(p){return p.name_ko===nm||(p.aliases_ko||[]).indexOf(nm)>=0}):dbArr("L").filter(function(p){return String(p.name||"").split(/[\(\[\{]/)[0].trim()===nm})
 var vc=function(p){return+p.verse_count||(n==="P"?(p.verses||[]).length:String(p.verse||"").split(/;\s*/).filter(Boolean).length)}
