@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-200`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-201`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-200"
+var BUILD="b20261114-201"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-200"
+<script>(function(){var VER="b20261114-201"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -15672,25 +15672,39 @@ if(!s){var L=t.split("\n")
 for(var i=0;i<L.length;i++){var x=L[i].replace(/[*#>_•\-]/g,"").trim()
 if(x&&x.length<=24&&/문제|맞|틀|수정|고치|고쳐|오류|부족|불가|어긋|주의|권장|정확|잘못|단정|과장/.test(x)){s=x
 break}}}if(!s)s=t.replace(/「[^」]*」|"[^"]*"|“[^”]*”/g,"")
-s=s.replace(/(틀렸다고|틀린 것은|틀린 건|틀리지는|틀리지|잘못은|잘못이|잘못된 것은|오류는|오류가)\s*[^,.]{0,14}?(없|아니|않)[가-힣]*/g," ")
+s=s.replace(/(어긋나는 내용은|어긋나는 것은|어긋난 것은|틀렸다고|틀린 것은|틀린 건|틀리지는|틀리지|잘못은|잘못이|잘못된 것은|오류는|오류가)\s*[^,.]{0,14}?(없|아니|아닙|않)[가-힣]*/g," ")
 var soft=/보완|필요합니다|권장|좋겠|좋습니다|참고|주의|조금|표현|강한|과장|구분|정확하게|더 정확/,hard=/부정확|틀림|틀렸|틀린|틀립|오류|어긋|잘못|근거\s*(?:가\s*)?(?:부족|없)|확인\s*(?:할 수 없|불가|되지 않|안 됨)|없는 내용|수정\s*필요|고쳐야|정확하지 않|단정/,ok=/문제\s*없|맞습니다|맞음|맞아요|정확합니다|올바릅|옳습니다|일치합니다|바르게/
 if(hard.test(s)&&!/권장/.test(s))return"bad"
-if(soft.test(s)&&!(ok.test(s)&&!/고치|수정|주의|권장/.test(s)))return"soft"
+if(soft.test(s)&&!(ok.test(s)&&!/고치|수정|주의|권장|다듬|보완|좋습니다|좋겠|다만/.test(s)))return"soft"
 if(ok.test(s))return"ok"
 return""}function vItems(vr){var L=String(vr||"").replace(/\r/g,"").split("\n"),its=[],cur=null
 var HEAD=function(l){var t=l.trim()
 if(/^#{1,6}\s/.test(t))return true
 var u=t.replace(/^[#*_\s]+/,"")
 if(/^[①-⑳]/.test(u))return true
+if(/^[■▶【]/.test(t)&&vNorm(t).length<40)return true
 if(/^\*\*\s*원래\s*문장[^*]{0,12}\*\*$/.test(t))return true
+if(!/^>/.test(t)&&/^(원래\s*문장|원문|답의\s*문장)\s*\d*\s*[:：]/.test(t.replace(/^[-*•·\d.)\s_]+/,"").replace(/\*\*/g,"")))return true
 return false}
+var tb=[]
+L=L.filter(function(l){var t=l.trim()
+if(!/^\|.*\|$/.test(t))return true
+if(/^\|[\s:\-|]+\|$/.test(t))return false
+var c=t.slice(1,-1).split("|").map(function(x){return x.replace(/\*\*|__|<br\s*\/?>/g," ").trim()}),bi=-1,bl=0
+c.forEach(function(x,i){var n=vNorm(x).length
+if(n>bl){bl=n
+bi=i}})
+if(bl>=8){var rest=c.filter(function(x,i){return i!==bi}).join(" / ")
+tb.push({head:rest.slice(0,60),q:[c[bi].replace(/^[「"“]|[」"”]$/g,"")],v:vVerdict(rest),why:rest.slice(0,200),tbl:1})}return false})
 L.forEach(function(l){if(!cur||HEAD(l)){cur={head:l,lines:[]}
 its.push(cur)}else cur.lines.push(l)})
 return its.map(function(it){var q=[],fix=false,all=[it.head].concat(it.lines),bq=null
-all.forEach(function(l,i){var t=l.trim(),lab=t.replace(/[*_>]/g,"").trim()
+all.forEach(function(l,i){var t=l.trim(),lab=(/^>/.test(t)?t:t.replace(/^[-*•·\s]+|^\d{1,2}[.)]\s+/g,"")).replace(/[*_>]/g,"").trim()
 if(/^(바른|고친|수정|정확한|바꾸|권하는|추천|이렇게|다음처럼|대안)/.test(lab)||/(바른|고친|수정한|정확한)\s*(표현|문장)|다음처럼|이렇게 (?:쓰|고치|바꾸)/.test(lab))fix=true
 if(/^(원래|원문|답의|해당)\s*(문장|표현|글)?/.test(lab)&&!/^원래 질문/.test(lab)){fix=false
-var inl=lab.replace(/^(원래|원문|답의|해당)\s*(문장|표현|글)?\s*\d*\s*[:：]?\s*/,"")
+var inl=lab.replace(/^(원래|원문|답의|해당)\s*(문장|표현|글)?\s*\d*\s*[:：]?\s*/,""),qm=/^[「"“]([^」"”]{4,400})[」"”]/.exec(inl)
+if(qm)inl=qm[1]
+else inl=inl.split(/\s+[—–-]\s+(?=판정)|\s*판정\s*[:：]/)[0]
 if(vNorm(inl).length>=6)q.push(inl.replace(/^[「"“]|[」"”]$/g,""))}if(/^>/.test(t)){if(!fix){if(bq&&i===bq.i+1)bq.s+=" "+t.replace(/^>\s?/,"")
 else{bq={i:i,s:t.replace(/^>\s?/,"")}
 q.push(bq)}}else bq=null
@@ -15699,28 +15713,32 @@ q=q.map(function(x){return typeof x==="string"?x:x.s})
 if(!q.length){var m,re=/「([^」]{4,200})」/g
 while(m=re.exec(it.head))q.push(m[1])}var body=it.lines.filter(function(l){return!/^\s*>/.test(l)}).join("\n")
 var why=body.split("\n").map(function(l){return l.replace(/^[\s*#>_•\-]+|\*\*/g,"").trim()}).filter(function(l){return l&&!/^(이유|판정|원래|바른|고친|수정 필요|문제 없음|근거 부족)\s*[:：]?\s*\.?$/.test(l)&&!/^판정\s*[:：]/.test(l)&&!/^(원래|바른|고친)\s*(문장|표현)/.test(l)&&l.length>8})
-return{head:it.head.replace(/^[#*_\s]+|[*_\s]+$/g,""),q:q.filter(function(x){return vNorm(x).length>=4}),v:vVerdict(it.head+"\n"+body),why:why.slice(0,2).join(" ").slice(0,200)}}).filter(function(x){return x.q.length})}function vSents(ans){var out=[]
+return{head:it.head.replace(/^[#*_\s]+|[*_\s]+$/g,""),q:q.filter(function(x){return vNorm(x).length>=4}),v:vVerdict(it.head+"\n"+body),why:why.slice(0,2).join(" ").slice(0,200)}}).filter(function(x){return x.q.length}).concat(tb)}function vSents(ans){var out=[]
 String(ans||"").replace(/\r/g,"").split("\n").forEach(function(l,li){var re=/[^.!?。]+(?:[.!?。]+(?=\s|$)|$)/g,m,s=l,k=0,pos=0
 var parts=[]
 var buf=""
 for(var i=0;i<s.length;i++){buf+=s[i]
 if(/[.!?。]/.test(s[i])&&(i+1>=s.length||/\s/.test(s[i+1]))&&!/\d$/.test(buf.slice(0,-1))){parts.push(buf)
 buf=""}}if(buf)parts.push(buf)
-parts.forEach(function(p){if(p.trim())out.push({li:li,s:p,n:vNorm(p)})})})
+var hd=/^\s*#{1,6}\s/.test(l)||/^\s*\*\*[^*]+\*\*\s*$/.test(l)||/^\s*[▶■]/.test(l)&&vNorm(l).length<30||/^\s*\d{1,2}[.)]\s/.test(l)&&!/[.!?。)]\s*$/.test(l.trim())&&vNorm(l).length<30
+parts.forEach(function(p){if(p.trim())out.push({li:li,s:p,n:vNorm(p),h:hd})})})
 return out}function vMatch(ans,vr){var S=vSents(ans),I=vItems(vr),hit={},miss=[]
 S.forEach(function(x){x.b=vBig(x.n)})
 I.forEach(function(it){var got=[]
+var RF=((it.head||"")+" "+(it.why||"")).match(/\d+:\d+/g)||[]
 it.q.forEach(function(q){var qn=vNorm(q),qb=vBig(qn)
 if(qb.$n<3)return
-var best=-1,bs=0
-S.forEach(function(x,i){if(x.b.$n<3)return
+var best=-1,bs=0,ties=[]
+S.forEach(function(x,i){if(x.b.$n<3||x.h)return
 var c=vCov(qb,x.b),sc=c/Math.min(qb.$n,x.b.$n)
 if(x.n.indexOf(qn)>=0)sc=1
-if(qb.$n>x.b.$n*1.3){if(x.b.$n>=6&&c/x.b.$n>=.8)got.push(i)}else if(sc>bs){bs=sc
-best=i}})
-if(best>=0&&bs>=.72)got.push(best)})
+if(qb.$n>x.b.$n*1.3){if(x.b.$n>=6&&(qn.indexOf(x.n)>=0||c/x.b.$n>=.92))got.push(i)}else if(sc>bs+.02){bs=sc
+best=i
+ties=[i]}else if(sc>=bs-.02&&sc>=.72)ties.push(i)})
+if(ties.length>1&&RF.length){var tb2=ties.filter(function(i){return RF.some(function(r){return S[i].s.indexOf(r)>=0})})
+if(tb2.length)best=tb2[0]}if(best>=0&&bs>=.72)got.push(best)})
 got=got.filter(function(x,i,A){return A.indexOf(x)===i})
-if(!got.length){if(it.v==="bad"||it.v==="soft")miss.push(it)
+if(!got.length){if((it.v==="bad"||it.v==="soft")&&!it.tbl)miss.push(it)
 return}got.forEach(function(i){var h=hit[i]||(hit[i]={v:"",why:[],head:[]})
 var rank={bad:3,soft:2,ok:1,"":0}
 if(rank[it.v]>rank[h.v])h.v=it.v
