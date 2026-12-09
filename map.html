@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-207`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-208`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-207"
+var BUILD="b20261114-208"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-207"
+<script>(function(){var VER="b20261114-208"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -13732,7 +13732,8 @@ if(o.kind==="verse"){var t=vt(o.b,o.c,o.v)
 head=B.name+" "+o.c+":"+o.v+" ("+V+') "'+(t[0]?t[0].t:"")+'"'}else head=chap+" ("+V+")"
 return{"{본문}":head,"{장}":chap,"{이름}":o.name||"","{성경}":V}}function fill(t,X){Object.keys(X).forEach(function(k){if(X[k])t=t.split(k).join(X[k])})
 if(X["{성경}"]===DEVV&&t.indexOf("[답할 때 지킬 것]")>=0&&t.indexOf(DEVNOTE)<0)t=t.replace("[답할 때 지킬 것]","[답할 때 지킬 것]"+DEVNOTE)
-return joFix(t,X["{이름}"])}function joFix(t,nm){if(!nm)return t
+return joFix(t,X["{이름}"])}function jw(w,a,b){var t=String(w||"").trim(),c=t.charCodeAt(t.length-1)
+return c>=44032&&c<=55203?(c-44032)%28?a:b:a+"("+b+")"}function joFix(t,nm){if(!nm)return t
 var c=nm.charCodeAt(nm.length-1)
 if(c<44032||c>55203)return t
 var jong=(c-44032)%28,has=jong>0,rieul=jong===8
@@ -13755,7 +13756,7 @@ return""}function setScope(q,o,from,to){var H=scopeHeads(o)
 if(!H[to])return q
 if(from&&H[from]&&q.indexOf(H[from])===0)return H[to]+q.slice(H[from].length)
 return H[to]+"\n\n"+q}var QB=null
-try{fetch("qbank.json?v=125",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.slots)QB=j}).catch(function(){})}catch(e){}function qbFlags(o){if(!QB||!o.b||!o.c)return[]
+try{fetch("qbank.json?v=126",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.slots)QB=j}).catch(function(){})}catch(e){}function qbFlags(o){if(!QB||!o.b||!o.c)return[]
 var k=o.b+"."+o.c,out=[]
 if(o.kind==="verse"&&o.v){Object.keys(QB.flags).forEach(function(f){if((QB.flags[f][k]||[]).some(function(r){return o.v>=r[0]&&o.v<=r[1]}))out.push(f)})
 return out}if(o.r){Object.keys(QB.flags).forEach(function(f){var n=0;(QB.flags[f][k]||[]).forEach(function(r){n+=Math.max(0,Math.min(r[1],o.r[1])-Math.max(r[0],o.r[0])+1)})
@@ -13793,7 +13794,7 @@ if(U.nature.indexOf(ty)>=0)t.push("nature")
 return U.order.filter(function(x){return t.indexOf(x)>=0})}return[]}function qbPickN(id,o,tags){var S=o.kind==="person"?QB&&QB.pslots:QB&&QB.lslots
 if(!S||!S[id])return null
 for(var i=0;i<tags.length;i++){var v=S[id][tags[i]]
-if(v)return{src:tags[i],label:v.label,q:v.q+R}}return{src:"일반"}}function qbWhere(src,o){var W={narrative:"역사서",psalm:"시편·애가",wisdom:"욥기·잠언·전도서·아가",prophets:"예언서",gospels:"복음서",epistles:"서신서",rev:"요한계시록",parable:"비유가 있는 장",miracle:"기적이 있는 장",list:"명단·계보 장",law:"율법 장",worship:"성막·성전 장"}
+if(v)return{src:tags[i],label:v.label,q:v.q+R}}return{src:"일반"}}function qbWhere(src,o){var W={narrative:"역사서",psalm:"시편·애가",wisdom:"욥기·잠언·전도서·아가",prophets:"예언서",gospels:"복음서",epistles:"서신서",rev:"요한계시록",parable:"비유가 있는 장",miracle:"기적이 있는 장",list:"이름 기록·계보 장",law:"율법 장",worship:"성막·성전 장"}
 var WP={jesus:"예수님",group:"무리·지파",few:"몇 번만 나오는 인물",king:"왕",ruler:"다른 나라 통치자",prophet:"선지자",priest:"제사장",judge:"사사",apostle:"사도",woman:"여인",many:"많이 나오는 인물","일반":"그 밖의 인물"}
 var WL={few:"한두 번 나오는 곳",paul:"바울이 들른 성읍",city:"큰 성읍",land:"나라·땅",nature:"산·강·골짜기","일반":"그 밖의 곳"}
 return(o.kind==="person"?WP:o.kind==="place"?WL:W)[src]||src}function qbDef(o){var T=o.kind==="person"?QB&&QB.ptags:o.kind==="place"?QB&&QB.ltags:null,tags=T?qbTags(o):[]
@@ -14656,7 +14657,7 @@ continue}if(!found.length)continue
 bad.push({s:S.trim(),a:A,b:B,rel:relw,real:found})}})
 ST.xRel=bad
 try{window.__kjmXRel=bad}catch(e){}if(!bad.length)return""
-return'<div class="ai-warn" style="background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6"><b>👪 가족 관계가 앱 인물 사전과 다른 곳 '+bad.length+'</b> <span style="font-weight:400">— 인물 사전의 가족 칸으로 맞춰 봄</span>'+bad.map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#4c1d95">답: 「'+esc(b.a)+"」은 「"+esc(b.b)+"의 "+esc(b.rel)+"」 · 인물 사전: "+esc(b.a)+"은 "+esc(b.b)+"의 "+esc(b.real.join(", "))+'<br><span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span>"+webQ(b.s)+"</div>"}).join("")+"</div>"}var CL_ST=/^(한다|된다|했다|하였다|자체|직접|이렇게|그렇게|하나님|여호와|하시|하셨|하였|하는|하고|있는|있었|없는|그것|이것|것이|것은|것을|때문|위해|위하여|통해|대해|모든|많은|다른|가장|매우|아주|그리고|그러나|하지만|또한|이는|이때|그때|따라|대한|함께|우리|그들|그는|그가|자신|자기|이후|먼저|다시|같은|이런|그런|어떤|말씀|본문|성경|기록|구절|내용|사건|말합|보여|의미|부분|입니다|됩니다|합니다|습니다|되었|되어|되고|하게|하여|하신|사람|분명|라고|있습니|이루어)/
+return'<div class="ai-warn" style="background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6"><b>👪 가족 관계가 앱 인물 사전과 다른 곳 '+bad.length+'</b> <span style="font-weight:400">— 인물 사전의 가족 칸으로 맞춰 봄</span>'+bad.map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#4c1d95">답: 「'+esc(b.a)+"」"+jw(b.a,"은","는")+" 「"+esc(b.b)+"의 "+esc(b.rel)+"」 · 인물 사전: "+esc(b.a)+jw(b.a,"은","는")+" "+esc(b.b)+"의 "+esc(b.real.join(", "))+'<br><span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span>"+webQ(b.s)+"</div>"}).join("")+"</div>"}var CL_ST=/^(한다|된다|했다|하였다|자체|직접|이렇게|그렇게|하나님|여호와|하시|하셨|하였|하는|하고|있는|있었|없는|그것|이것|것이|것은|것을|때문|위해|위하여|통해|대해|모든|많은|다른|가장|매우|아주|그리고|그러나|하지만|또한|이는|이때|그때|따라|대한|함께|우리|그들|그는|그가|자신|자기|이후|먼저|다시|같은|이런|그런|어떤|말씀|본문|성경|기록|구절|내용|사건|말합|보여|의미|부분|입니다|됩니다|합니다|습니다|되었|되어|되고|하게|하여|하신|사람|분명|라고|있습니|이루어)/
 var CL_EN=/(한다고|된다고|다고|으로부터|에게서|에서는|으로는|이라는|이라고|라고|이라|라는|께서|에게|에서|으로|부터|까지|처럼|보다|이며|이고|이나|이요|하고|하며|하여|하게|했기|했습니다|하셨습니다|하였습니다|합니다|입니다|됩니다|습니다|였습니다|었습니다|았습니다|셨습니다|니다|했고|했다|한다|하신|하는|하던|되어|되었|되고|된|한|할|함|은|는|이|가|을|를|의|와|과|도|에|로|만|들)$/
 function clWords(S){var out=[]
 S.replace(/\([^)]*\)/g," ").split(/[^가-힣]+/).forEach(function(w){var x=w,k=0
@@ -14756,7 +14757,7 @@ if(k>1&&k<=N)return"아래는 앞에서 보낸 성경 답 검사의 이어짐("+
 var att=N?"\n\n"+head+"\n"+A.P[0]:""
 if(N>1)att+="\n\n(다른 장·절 본문이 길어 검사 글을 "+N+"개로 나눴어. 이 글에 본문이 없는 다른 장·절은 이어지는 검사 글에서 볼 테니, 그 장·절을 댄 문장은 이번에 판정하지 말고 건너뛰어 줘)"
 if(A.skip.length)att+="\n\n(범위가 넓어 본문을 붙이지 않은 장·절: "+A.skip.slice(0,12).join(", ")+")"
-return verifyQ0().replace("번역본마다 낱말이 다릅니다.",(N?"맨 끝 「답에 나온 다른 장·절의 본문」은 사용자 기기의 성경에서 꺼낸 글이야. 그 장·절은 이 글이 기준이고, 인터넷에서 찾은 다른 번역본 글보다 이 글을 먼저 따를 것. ":"")+"번역본마다 낱말이 다릅니다.")+att}function verifyQ0(){return"아래는 다른 AI가 성경 질문에 한 답입니다. "+(aiV()===DEVV?"사용자 기기의 성경(번역본 이름은 짐작하지 말 것. [원래 질문]에 〔성경 본문〕이 있으면 그 글이 기준) 기준으로":"성경("+ver()+") 기준으로")+" 검사해 줘.\n"+"번역본마다 낱말이 다릅니다. 인터넷에서 찾은 다른 번역본과 낱말만 다르고 뜻이 같으면 틀림으로 보지 말 것. 띄어쓰기·문장부호만 다른 것도 문제로 삼지 말 것.\n"+"1. 성경 본문과 어긋나는 곳\n2. 장·절이 틀리거나 본문을 잘못 옮긴 곳\n3. 성경 근거 없이 단정한 곳(전승·학설인데 성경처럼 말한 곳)\n4. 교회마다 견해가 다른데 한쪽만 말한 곳\n"+"[원래 질문]에 붙은 자료(인물 사전 등)는 도움 자료일 뿐 검사 범위를 좁히지 않아. 자료 두 가지를 이으면 나오는 사실(예: A의 아들이 B, B의 아들이 C → A는 C의 할아버지)이나 다른 성경 구절로 확인되는 사실은 「근거 부족」이 아니라 「맞음」으로 보고 그 구절을 적어 줘. 「확인할 수 없음」은 성경 전체에서도 찾을 수 없을 때만 써.\n"+"뜻을 바꾸지 않는 작은 표현 차이는 문제로 세지 말고 「참고」로만 적어 줘.\n"+"처음 AI는 [원래 질문]의 본문과 자료 안에서만 답하라는 규칙을 받았어. 그래서 ① 댄 절의 본문에 적힌 대로 옮긴 말(예: 본문이 「ㄱ은 ㄴ을 낳고」인데 「ㄴ은 ㄱ의 아들」이라 쓴 것)은 다른 성경과 견주면 사이에 세대가 더 있더라도 「틀림」이 아니라 「맞음」으로 보고, 보탤 것은 「참고」로 적어 줘. ② 「앱 자료에 없습니다」라고 한 곳도 규칙을 지킨 것이니 「틀림」으로 세지 말고, 성경 다른 곳에 있는 내용은 「참고(보충)」로 적어 줘. 「틀림」은 본문·성경과 어긋나게 말한 곳에만 써.\n"+"곳마다 원래 문장을 옮기고, 왜 문제인지와 바른 장·절을 적어 줘. 문제가 없으면 「문제 없음」이라고 말해 줘. 쉬운 한국어로.\n"+'쓰는 모양: 지적마다 「원래 문장: "(답의 문장을 바꾸지 말고 그대로)"」, 다음 줄에 「판정: 틀림·참고·맞음 가운데 하나 — 이유」, 틀림이면 다음 줄에 「바른 표현: …」.\n'+function(){var L=[],X=ST.xStrict||{};(X.noRef||[]).forEach(function(s){L.push("[장·절 없음] "+s)});(X.lead||[]).forEach(function(s){L.push("[장·절 없는 짧은 문장] "+s)});(ST.xNums||[]).forEach(function(b){L.push("[숫자 「"+b.n+"」] "+b.s)});(ST.xNames||[]).forEach(function(x){if(x&&x.st==="no")L.push("[이름 「"+x.n+"」이 댄 구절에 없음] "+(x.lab||""))});(ST.xLoose||[]).slice(0,10).forEach(function(x){L.push("[근거 구절에 없는 "+x.it.join(" · ")+"] "+x.s)})
+return verifyQ0().replace("번역본마다 낱말이 다릅니다.",(N?"맨 끝 「답에 나온 다른 장·절의 본문」은 사용자 기기의 성경에서 꺼낸 글이야. 그 장·절은 이 글이 기준이고, 인터넷에서 찾은 다른 번역본 글보다 이 글을 먼저 따를 것. ":"")+"번역본마다 낱말이 다릅니다.")+att}function verifyQ0(){return"아래는 다른 AI가 성경 질문에 한 답입니다. "+(aiV()===DEVV?"사용자 기기의 성경(번역본 이름은 짐작하지 말 것. [원래 질문]에 〔성경 본문〕이 있으면 그 글이 기준) 기준으로":"성경("+ver()+") 기준으로")+" 검사해 줘.\n"+"번역본마다 낱말이 다릅니다. 인터넷에서 찾은 다른 번역본과 낱말만 다르고 뜻이 같으면 틀림으로 보지 말 것. 띄어쓰기·문장부호만 다른 것도 문제로 삼지 말 것.\n"+"1. 성경 본문과 어긋나는 곳\n2. 장·절이 틀리거나 본문을 잘못 옮긴 곳\n3. 성경 근거 없이 단정한 곳(전승·학설인데 성경처럼 말한 곳)\n4. 교회마다 견해가 다른데 한쪽만 말한 곳\n"+"[원래 질문]에 붙은 자료(인물 사전 등)는 도움 자료일 뿐 검사 범위를 좁히지 않아. 자료 두 가지를 이으면 나오는 사실(예: A의 아들이 B, B의 아들이 C → A는 C의 할아버지)이나 다른 성경 구절로 확인되는 사실은 「근거 부족」이 아니라 「맞음」으로 보고 그 구절을 적어 줘. 「확인할 수 없음」은 성경 전체에서도 찾을 수 없을 때만 써.\n"+"뜻을 바꾸지 않는 작은 표현 차이는 문제로 세지 말고 「참고」로만 적어 줘.\n"+"처음 AI는 [원래 질문]의 본문과 자료 안에서만 답하라는 규칙을 받았어. 그래서 ① 댄 절의 본문에 적힌 대로 옮긴 말(예: 본문이 「ㄱ은 ㄴ을 낳고」인데 「ㄴ은 ㄱ의 아들」이라 쓴 것)은 다른 성경과 견주면 사이에 세대가 더 있더라도 「틀림」이 아니라 「맞음」으로 보고, 보탤 것은 「참고」로 적어 줘. ② 「앱 자료에 없습니다」라고 한 곳도 규칙을 지킨 것이니 「틀림」으로 세지 말고, 성경 다른 곳에 있는 내용은 「참고(보충)」로 적어 줘. 「틀림」은 본문·성경과 어긋나게 말한 곳에만 써.\n"+"곳마다 원래 문장을 옮기고, 왜 문제인지와 바른 장·절을 적어 줘. 문제가 없으면 「문제 없음」이라고 말해 줘. 쉬운 한국어로.\n"+'쓰는 모양: 지적마다 「원래 문장: "(답의 문장을 바꾸지 말고 그대로)"」, 다음 줄에 「판정: 틀림·참고·맞음 가운데 하나 — 이유」, 틀림이면 다음 줄에 「바른 표현: …」.\n'+function(){var L=[],X=ST.xStrict||{};(X.noRef||[]).forEach(function(s){L.push("[장·절 없음] "+s)});(X.lead||[]).forEach(function(s){L.push("[장·절 없는 짧은 문장] "+s)});(ST.xNums||[]).forEach(function(b){L.push("[숫자 「"+b.n+"」] "+b.s)});(ST.xNames||[]).forEach(function(x){if(x&&x.st==="no")L.push("[이름 「"+x.n+"」"+jw(x.n,"이","가")+" 댄 구절에 없음] "+(x.lab||""))});(ST.xLoose||[]).slice(0,10).forEach(function(x){L.push("[근거 구절에 없는 "+x.it.join(" · ")+"] "+x.s)})
 L=L.filter(function(s,i,A){return A.indexOf(s)===i}).slice(0,20).map(function(s){return"- "+String(s).replace(/\s+/g," ").slice(0,220)})
 return"5. 아래 [앱이 의심한 곳]은 하나하나 따로 판정해 줘(맞음·틀림·알 수 없음). 인터넷 검색을 할 수 있으면 검색해서 확인하고, 근거로 삼은 글의 제목과 주소를 적어 줘. 검색 결과와 성경 본문이 다르면 성경 본문을 따르고, 검색으로 확인하지 못했으면 그렇다고 적어 줘.\n\n"+"아래 [원래 질문] 안의 규칙(「인터넷 검색 쓰지 말 것」 등)은 처음 답한 AI에게 준 것이야. 검사하는 너는 검색해도 돼.\n\n"+"[앱이 의심한 곳]\n"+(L.length?L.join("\n"):"(없음 — 앱이 맞춰 본 이름·숫자·장·절에서는 어긋난 곳을 찾지 못함. 풀이 말이 성경과 맞는지를 살펴 줘)")+"\n\n"}()+"[원래 질문]\n"+(EQ()||"(원래 질문을 알 수 없음 — 질문이 무엇이었는지 짐작하지 말고, 답 안의 성경 내용만 검사해 줘)")+"\n\n[검사할 AI 답]\n"+String(ST.ans||"").trim()}function byName(n,nm){var A=n==="P"?dbArr("P").filter(function(p){return p.name_ko===nm||(p.aliases_ko||[]).indexOf(nm)>=0}):dbArr("L").filter(function(p){return String(p.name||"").split(/[\(\[\{]/)[0].trim()===nm})
 var vc=function(p){return+p.verse_count||(n==="P"?(p.verses||[]).length:String(p.verse||"").split(/;\s*/).filter(Boolean).length)}
