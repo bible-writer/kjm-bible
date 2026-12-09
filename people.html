@@ -320,8 +320,8 @@ function buildPeopleData(PD, PLD) {
   const pvs = new Map(P.map(p => [p.id, new Set((p.verses || []).map(v => v.book + "." + v.chapter + "." + v.verse))]));
   const plen = new Map(); PL.forEach(q => { if (!plen.has(q.orig)) plen.set(q.orig, []); plen.get(q.orig).push(q); });
   const toks = sx => String(sx || "").split(/\s*[,+]\s*/).map(t => t.trim()).filter(Boolean).map(t => {
-    const m = /^(.*?)@([^\s()]+)/.exec(t);
-    return m ? [m[1].trim(), m[2].split("-")[0]] : [t, null];
+    const m = /^(.*?)@([^\s()]+)/.exec(t), u = /\(\?\)/.test(t);   // (2026-12-10 kjm 「추측」) 「(?)」 = 본문이 직접 말하지 않는 추측 기록
+    return m ? [m[1].trim(), m[2].split("-")[0], u] : [t, null, u];
   });
   function resolve(n, r) {
     if (r && key.has(n + "|" + r)) return ["p", key.get(n + "|" + r)];
@@ -348,14 +348,16 @@ function buildPeopleData(PD, PLD) {
   const ENKO = {}; P.forEach(p => { ENKO[p.name_en] = p.name_ko; }); ENKO["Jozadak"] = "요사닥"; ENKO["Hammelech(the king)"] = "왕(함멜렉)";
   const REL = new Map(P.map(p => [p.id, { parents: [], children: [], spouses: [], childPlaces: [], parentPlaces: [], xparents: [], xchildren: [], xspouses: [] }]));
   const add = (a, x) => { if (!a.includes(x)) a.push(x); };
+  const UNC = new Map(P.map(p => [p.id, new Set()]));
   const BACK = [];
   P.forEach(p => {
     const R = REL.get(p.id);
     [["parents", "parents", "parentPlaces"], ["offspring", "children", "childPlaces"], ["partners", "spouses", null]].forEach(([f, tgt, ptg]) => {
-      toks(p[f]).forEach(([n, r]) => {
+      toks(p[f]).forEach(([n, r, u]) => {
         const [k, o] = resolve(n, r);
         if (k === "p") {
           if (o.id === p.id) return;
+          if (u) { UNC.get(p.id).add(o.id); UNC.get(o.id).add(p.id); }
           add(R[tgt], o.id);
           BACK.push([o.id, { parents: "children", children: "parents", spouses: "spouses" }[tgt], p.id]);
         } else if (k === "l" && ptg) add(R[ptg], String(o.name).replace(/\s*\(.*\)$/, ""));
@@ -378,7 +380,7 @@ function buildPeopleData(PD, PLD) {
       books: [...new Set(vs.map(v => v[0]))].sort((a, b) => a - b),
       parents: R.parents.map(x => ID.get(x)), children: R.children.map(x => ID.get(x)), spouses: R.spouses.map(x => ID.get(x)),
       childPlaces: R.childPlaces, xparents: R.xparents, xchildren: R.xchildren, xspouses: R.xspouses, parentPlaces: R.parentPlaces,
-      tribe: tribe(p.tribe), aliases: p.aliases_ko || [],
+      tribe: tribe(p.tribe), aliases: p.aliases_ko || [], unc: [...UNC.get(p.id)].map(x => ID.get(x)),
       refs: vs.map(v => kref(v[0], v[1], v[2])), verseCount: vs.length,
       brief: p.briefest_ko || "", short: p.short_ko || p.brief_ko || "", ustrong: p.ustrong || ""
     };
@@ -604,7 +606,7 @@ function buildPeopleData(PD, PLD) {
     const BIBLE_VERSES = window.__BV;
     const FULL_PEOPLE = FULL_BIBLE_DATA.people;
     // ★ 인물사전에서 나중에 고칠 곳 (2026-12-09 kjm 「오류난곳은 별표표시로 해둬」)
-    const ISSUES = window.__ADMIN ? {"르호보암": ["자녀 자리에 지명 「드고아」가 들어가 있음 — 르호보암은 드고아를 건축했을 뿐(대하 11:6) 그 아비가 아님"],"마길": ["자녀 「길르앗」이 사람이 아닌 지명으로 이어져 있음 — 민 26:29의 길르앗은 마길의 아들(사람)"],"노아": ["배우자가 「나아마 (야발의 자매)」로 이어져 있음 — 성경에 없는 전승. 성경은 「노아의 아내」라고만 기록"],"나아마 (야발의 자매)": ["노아의 아내로 이어져 있음 — 성경에 없는 전승"],"귀환 지도자(Asen)": ["인물사전에 한글 이름이 비어 있음(느 7:24)"],"거인(Rapha)": ["인물사전에 한글 이름이 비어 있음(삼하 21:16) — 「라바」는 개역한글에서 「거인」으로 옮긴 말"],"바스훌": ["부모 「말기야」(대상 9:12)가 인물사전에 따로 실려 있지 않음"],"예수아 (제사장 가문(스 2:36))": ["부모 「요사닥」(스 10:18)이 인물사전에 따로 실려 있지 않음"],"왕": ["「함멜렉(왕)」이 사람 이름으로 들어가 있음(렘 36:26) — 자녀 「말기야」도 인물사전에 따로 없음"],"말기야 (왕의 아들)": ["부모가 「왕(함멜렉)」으로 적혀 있음(렘 38:6)"]} : {};
+    const ISSUES = window.__ADMIN ? {"르호보암": ["자녀 자리에 지명 「드고아」가 들어가 있음 — 르호보암은 드고아를 건축했을 뿐(대하 11:6) 그 아비가 아님"],"마길": ["자녀 「길르앗」이 사람이 아닌 지명으로 이어져 있음 — 민 26:29의 길르앗은 마길의 아들(사람)"],"귀환 지도자(Asen)": ["인물사전에 한글 이름이 비어 있음(느 7:24)"],"거인(Rapha)": ["인물사전에 한글 이름이 비어 있음(삼하 21:16) — 「라바」는 개역한글에서 「거인」으로 옮긴 말"],"바스훌": ["부모 「말기야」(대상 9:12)가 인물사전에 따로 실려 있지 않음"],"예수아 (제사장 가문(스 2:36))": ["부모 「요사닥」(스 10:18)이 인물사전에 따로 실려 있지 않음"],"왕": ["「함멜렉(왕)」이 사람 이름으로 들어가 있음(렘 36:26) — 자녀 「말기야」도 인물사전에 따로 없음"],"말기야 (왕의 아들)": ["부모가 「왕(함멜렉)」으로 적혀 있음(렘 38:6)"]} : {};
     const star = (id) => ISSUES[id] ? ' <span title="인물사전에서 고칠 곳" class="text-rose-600">★</span>' : "";
     // 핵심 계보 → 1189장 전체 (첫 구절이 같은 사람으로 이음)
     const CORE_TO_FULL = {"adam": "아담", "cain": "가인", "abel": "아벨", "seth": "셋", "enosh": "에노스", "kenan": "게난", "mahalalel": "마할랄렐", "jared": "야렛", "enoch": "에녹", "methuselah": "므두셀라", "lamech_seth": "라멕", "noah": "노아", "ham": "함", "japheth": "야벳", "shem": "셈", "arphaxad": "아르박삿", "shelah": "셀라", "eber": "에벨", "peleg": "벨렉", "reu": "르우", "serug": "스룩", "nahor_sr": "나홀 (스룩의 아들)", "terah": "데라", "nahor_jr": "나홀", "haran": "하란", "lot": "롯", "abraham": "아브라함", "ishmael": "이스마엘", "isaac": "이삭", "esau": "에서", "jacob_patriarch": "이스라엘", "reuben": "르우벤", "simeon": "시므온", "levi": "레위", "judah": "유다", "issachar": "잇사갈", "zebulun": "스불론", "dan": "단", "naphtali": "납달리", "gad": "갓", "asher": "아셀", "joseph_patriarch": "요셉", "benjamin": "베냐민", "perez": "베레스", "zerah": "세라", "hezron": "헤스론", "ram": "람", "amminadab": "암미나답", "nahshon": "나손", "salmon": "살몬", "boaz": "보아스", "obed": "오벳", "jesse": "이새", "david": "다윗", "solomon": "솔로몬", "rehoboam": "르호보암", "abijah": "아비야", "asa": "아사", "jehoshaphat": "여호사밧", "joram": "여호람", "uzziah": "웃시야", "jotham": "요담", "ahaz": "아하스", "hezekiah": "히스기야", "manasseh": "므낫세 (유다의 왕)", "amon": "아몬", "josiah": "요시야", "jeconiah": "여호야긴", "shealtiel": "스알디엘", "zerubbabel": "스룹바벨", "abiud": "아비훗 (스룹바벨의 아들)", "eliakim": "엘리아김 (아비훗의 아들)", "azor": "아소르", "zadok": "사독 (아소르의 아들)", "achim": "아킴", "eliud": "엘리웃", "eleazar": "엘르아살 (엘리웃의 아들)", "matthan": "맛단 (엘르아살의 아들)", "jacob_mat1": "야곱", "joseph_husband_mary": "요셉 (마리아의 남편)", "jesus": "예수"};
@@ -1404,12 +1406,13 @@ function buildPeopleData(PD, PLD) {
     function renderFullDetailPanel(person) {
       // 인명(눌러서 이동) · 지명 · 지파 · 사전에 없는 이름을 색으로 나눠 보임
       const tip = (id) => { const q = fullMap.get(id); return (q && q.brief ? q.brief : "인명").replace(/"/g, "&quot;"); };
-      const chip = (id) => `
-        <button type="button" data-jump-full="${id}" title="${tip(id)}${ISSUES[id] ? " ★ 고칠 곳" : ""}" class="jump-full-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-amber-100 text-slate-800 border border-stone-200 transition"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${id}${ISSUES[id] ? '<span class="text-rose-600">★</span>' : ""}</button>
+      const isU = (id) => (person.unc || []).includes(id);
+      const chip = (id, u) => `
+        <button type="button" data-jump-full="${id}" title="${tip(id)}${ISSUES[id] ? " ★ 고칠 곳" : ""}" class="jump-full-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 hover:bg-amber-100 text-slate-800 border border-stone-200 transition"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${id}${ISSUES[id] ? '<span class="text-rose-600">★</span>' : ""}${u ? '<span title="본문이 직접 말하지 않는 사전 기록" class="text-[10px] font-semibold text-amber-700">추측</span>' : ""}</button>
       `;
       const placeChip = (nm) => `<span title="지명" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-900 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${nm}<span class="text-[10px] text-emerald-700">지명</span></span>`;
       const textChip = (nm) => `<span title="인물사전에 따로 실리지 않은 이름" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white text-slate-500 border border-dashed border-stone-300">${nm}<span class="text-[10px] text-slate-400">사전에 없음</span></span>`;
-      const listOf = (ids, places, texts) => [...(ids || []).map(chip), ...(places || []).map(placeChip), ...(texts || []).map(textChip)];
+      const listOf = (ids, places, texts) => [...(ids || []).map(id => chip(id, isU(id))), ...(places || []).map(placeChip), ...(texts || []).map(textChip)];
       const siblings = (() => {
         const set = new Set();
         person.parents.forEach(pid => { const pa = fullMap.get(pid); if (pa) pa.children.forEach(c => { if (c !== person.id) set.add(c); }); });
@@ -1458,7 +1461,7 @@ function buildPeopleData(PD, PLD) {
             <div>
               <div class="text-xs font-semibold text-slate-500 mb-1.5">형제자매 (${siblings.length})</div>
               <div class="flex flex-wrap gap-1.5 mb-3">
-                ${siblings.length ? siblings.map(chip).join("") : `<span class="text-xs text-slate-400">같은 부모를 둔 사람 없음</span>`}
+                ${siblings.length ? siblings.map(id => chip(id)).join("") : `<span class="text-xs text-slate-400">같은 부모를 둔 사람 없음</span>`}
               </div>
               <div class="text-xs font-semibold text-slate-500 mb-1.5">배우자 (${person.spouses.length + (person.xspouses || []).length})</div>
               <div class="flex flex-wrap gap-1.5">
@@ -1470,6 +1473,7 @@ function buildPeopleData(PD, PLD) {
               <div class="flex flex-wrap gap-1.5">
                 ${(() => { const L = listOf(person.children, person.childPlaces, person.xchildren); return L.length ? L.join("") : `<span class="text-xs text-slate-400">추출된 자녀 없음</span>`; })()}
               </div>
+              ${[...person.parents, ...person.children, ...person.spouses].some(isU) ? `<div class="text-[11px] text-slate-400 mt-1">「추측」은 성경 본문이 직접 말하지 않고 사전이 짐작해 이은 가족입니다.</div>` : ""}
               ${(person.childPlaces || []).length ? `<div class="text-[11px] text-slate-400 mt-1">초록 칸은 「○○의 아비」처럼 성읍이 자녀 자리에 적힌 곳입니다.</div>` : ""}
             </div>
             <div>

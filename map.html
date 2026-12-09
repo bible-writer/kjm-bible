@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-215`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-216`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-215"
+var BUILD="b20261114-216"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-215"
+<script>(function(){var VER="b20261114-216"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14604,13 +14604,20 @@ if(!m[a])m[a]=p;(byN[p.name_en]=byN[p.name_en]||[]).push(p)
 if(/^Unnamed/.test(p.name_en))return;[p.name_ko].concat(p.aliases_ko||[]).forEach(function(k){if(k&&k.length>=2)(nm[k]=nm[k]||[]).push(p)})})
 FIX_={m:m,byN:byN,nm:nm,n:P.length}
 return FIX_}function famOf(p,f){var K=famIdx(),out=[]
-String(p&&p[f]||"").split(/[,+]/).forEach(function(t){t=t.replace(/\([^)]*\)/g,"").trim()
+String(p&&p[f]||"").split(/[,+]/).forEach(function(t){var unc=/\(\?\)/.test(t)
+t=t.replace(/\([^)]*\)/g,"").trim()
 if(!t)return
 var mm=/^(.+?)@([^-]+(?:\.\d+)?)/.exec(t)
 if(!mm)return
 var q=K.m[mm[1]+"@"+mm[2]]||((K.byN[mm[1]]||[]).length===1?K.byN[mm[1]][0]:null)
-if(q&&out.indexOf(q)<0)out.push(q)})
-return out}function famRels(a,b){var r=[],has=function(L,x){return L.indexOf(x)>=0}
+if(q&&out.indexOf(q)<0)out.push(q)
+if(q&&unc)FUNC_[p.id+">"+q.id]=1})
+return out}var FUNC_={}
+function famUnc(a,b){["parents","offspring","siblings","partners"].forEach(function(f){famOf(a,f)
+famOf(b,f)})
+if(FUNC_[a.id+">"+b.id]||FUNC_[b.id+">"+a.id])return true
+var A=famOf(a,"parents"),B=famOf(b,"parents")
+return A.some(function(x){return B.indexOf(x)>=0&&(FUNC_[a.id+">"+x.id]||FUNC_[b.id+">"+x.id])})}function famRels(a,b){var r=[],has=function(L,x){return L.indexOf(x)>=0}
 var kidB=famOf(b,"offspring"),parB=famOf(b,"parents"),kidA=famOf(a,"offspring"),parA=famOf(a,"parents")
 if(has(kidB,a)||has(parA,b))r.push("kid")
 if(has(parB,a)||has(kidA,b))r.push("par")
@@ -14796,7 +14803,7 @@ else ok++
 return}var Kd=famIdx(),CA=Kd.nm[a]||[],CB=Kd.nm[b2]||[]
 if(CA.length===1&&CB.length===1&&CA[0]!==CB[0]){var Rd=famRels(CA[0],CB[0])
 if(Rd.indexOf("sib")>=0){ok++
-return}var dad=function(p){return famOf(p,"parents").filter(function(x){return x.type!=="Female"&&!/^(Unnamed|husband_of)/.test(x.name_en)})}
+return}var dad=function(p){return famOf(p,"parents").filter(function(x){return x.type!=="Female"&&!/^(Unnamed|husband_of)/.test(x.name_en)&&!FUNC_[p.id+">"+x.id]})}
 var DA=dad(CA[0]),DB=dad(CB[0])
 if(!Rd.length&&DA.length&&DB.length){if(!document.body.classList.contains("admin-mode"))return
 bad.push({s:S,msg:"★ 고칠 곳(관리자) — 답: 「"+a+"」"+jw(a,"과","와")+" 「"+b2+"」"+jw(b2,"은","는")+" 형제 · 인물 사전: "+a+jw(a,"은","는")+" "+DA.map(function(x){return x.name_ko}).join("·")+"의 자녀, "+b2+jw(b2,"은","는")+" "+DB.map(function(x){return x.name_ko}).join("·")+"의 자녀 — 형제 기록 없음 (본문으로 확인해 사전이 틀렸으면 사전을 고칠 것)"})
@@ -14907,16 +14914,18 @@ if(!A)continue}if(!A&&!pm0){var pre0=S.slice(0,m.index-B.length),cut0=Math.max(p
 if(sm){var a0=famName(pre,sm.index,false)
 if(a0&&pre.indexOf(a0)===sm.index&&sm[1].indexOf(a0)===0)A=a0}}if(!A||A===B)continue
 var cA=K.nm[A]||[],cB=K.nm[B]||[],found=[],any=false
+var unc=false
 cA.forEach(function(a){cB.forEach(function(b){var r=famRels(a,b)
 if(r.indexOf(kind)>=0)any=true
+if(r.length&&famUnc(a,b))unc=true
 r.forEach(function(k){var w=famLab(k,a)
 if(found.indexOf(w)<0)found.push(w)})})})
 if(any){ok++
 continue}if(!found.length)continue
-bad.push({s:S.trim(),a:A,b:B,rel:relw,real:found})}})
+bad.push({s:S.trim(),a:A,b:B,rel:relw,real:found,unc:unc})}})
 ST.xRel=bad
 try{window.__kjmXRel=bad}catch(e){}if(!bad.length)return""
-return'<div class="ai-warn" style="background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6"><b>👪 가족 관계가 앱 인물 사전과 다른 곳 '+bad.length+'</b> <span style="font-weight:400">— 인물 사전의 가족 칸으로 맞춰 봄</span>'+bad.map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#4c1d95">답: 「'+esc(b.a)+"」"+jw(b.a,"은","는")+" 「"+esc(b.b)+"의 "+esc(b.rel)+"」 · 인물 사전: "+esc(b.a)+jw(b.a,"은","는")+" "+esc(b.b)+"의 "+esc(b.real.join(", "))+'<br><span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span>"+webQ(b.s)+"</div>"}).join("")+"</div>"}var CL_ST=/^(한다|된다|했다|하였다|자체|직접|이렇게|그렇게|하나님|여호와|하시|하셨|하였|하는|하고|있는|있었|없는|그것|이것|것이|것은|것을|때문|위해|위하여|통해|대해|모든|많은|다른|가장|매우|아주|그리고|그러나|하지만|또한|이는|이때|그때|따라|대한|함께|우리|그들|그는|그가|자신|자기|이후|먼저|다시|같은|이런|그런|어떤|말씀|본문|성경|기록|구절|내용|사건|말합|보여|의미|부분|입니다|됩니다|합니다|습니다|되었|되어|되고|하게|하여|하신|사람|분명|라고|있습니|이루어)/
+return'<div class="ai-warn" style="background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6"><b>👪 가족 관계가 앱 인물 사전과 다른 곳 '+bad.length+'</b> <span style="font-weight:400">— 인물 사전의 가족 칸으로 맞춰 봄</span>'+bad.map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#4c1d95">답: 「'+esc(b.a)+"」"+jw(b.a,"은","는")+" 「"+esc(b.b)+"의 "+esc(b.rel)+"」 · 인물 사전: "+esc(b.a)+jw(b.a,"은","는")+" "+esc(b.b)+"의 "+esc(b.real.join(", "))+(b.unc?' <b style="color:#b45309">(추측 — 본문이 직접 말하지 않는 사전 기록)</b>':"")+'<br><span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span>"+webQ(b.s)+"</div>"}).join("")+"</div>"}var CL_ST=/^(한다|된다|했다|하였다|자체|직접|이렇게|그렇게|하나님|여호와|하시|하셨|하였|하는|하고|있는|있었|없는|그것|이것|것이|것은|것을|때문|위해|위하여|통해|대해|모든|많은|다른|가장|매우|아주|그리고|그러나|하지만|또한|이는|이때|그때|따라|대한|함께|우리|그들|그는|그가|자신|자기|이후|먼저|다시|같은|이런|그런|어떤|말씀|본문|성경|기록|구절|내용|사건|말합|보여|의미|부분|입니다|됩니다|합니다|습니다|되었|되어|되고|하게|하여|하신|사람|분명|라고|있습니|이루어)/
 var CL_EN=/(한다고|된다고|다고|으로부터|에게서|에서는|으로는|이라는|이라고|라고|이라|라는|께서|에게|에서|으로|부터|까지|처럼|보다|이며|이고|이나|이요|하고|하며|하여|하게|했기|했습니다|하셨습니다|하였습니다|합니다|입니다|됩니다|습니다|였습니다|었습니다|았습니다|셨습니다|니다|했고|했다|한다|하신|하는|하던|되어|되었|되고|된|한|할|함|은|는|이|가|을|를|의|와|과|도|에|로|만|들)$/
 function clWords(S){var out=[]
 S.replace(/\([^)]*\)/g," ").split(/[^가-힣]+/).forEach(function(w){var x=w,k=0
@@ -14956,7 +14965,7 @@ if(!found.length)continue
 var a0=txt.lastIndexOf("\n",m.index)+1,e0=txt.indexOf("\n",m.index)
 bad.push({a:A,b:B,real:found,s:txt.slice(a0,e0<0?txt.length:e0).trim()})}ST.xWho=bad
 if(!bad.length)return""
-return'<div class="ai-warn" style="background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6"><b>👥 다른 사람을 같은 사람처럼 적은 곳 '+bad.length+'곳</b> <span style="font-weight:400">— 「이름(이름)」으로 적었는데 앱 인물 사전에는 두 사람이 아버지와 자식입니다</span>'+bad.map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#4c1d95">답: 「'+esc(b.a)+"("+esc(b.b)+")」 · 인물 사전: "+esc(b.a)+eun(b.a)+" "+esc(b.b)+"의 "+esc(b.real.join(", "))+'<br><span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span>"+webQ(b.s)+"</div>"}).join("")+"</div>"}function missHtml(txt){var q=EQ(),it=[],mm,A=[]
+return'<div class="ai-warn" style="background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6"><b>👥 다른 사람을 같은 사람처럼 적은 곳 '+bad.length+'곳</b> <span style="font-weight:400">— 「이름(이름)」으로 적었는데 앱 인물 사전에는 두 사람이 아버지와 자식입니다</span>'+bad.map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#4c1d95">답: 「'+esc(b.a)+"("+esc(b.b)+")」 · 인물 사전: "+esc(b.a)+eun(b.a)+" "+esc(b.b)+"의 "+esc(b.real.join(", "))+(b.unc?' <b style="color:#b45309">(추측 — 본문이 직접 말하지 않는 사전 기록)</b>':"")+'<br><span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span>"+webQ(b.s)+"</div>"}).join("")+"</div>"}function missHtml(txt){var q=EQ(),it=[],mm,A=[]
 if(mm=/\n이름 뜻 「([^」]+)」: ([^\n(]+)/.exec(q))A.push([new RegExp("(?:^|[^가-힣])(?:"+mm[1].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?:의|라는|이라는)?\\s*)?이름(?:의)?\\s*뜻[^.\\n]{0,25}(나오지 않|없|알 수 없|기록되어 있지 않)"),"이름 뜻 — "+mm[2].trim()+" (히치콕 성경이름사전)"])
 var lo=[]
 q.replace(/\n(?:지명 「[^」]+」) · 오늘날 ([^\n]+)/g,function(_,w){lo.push(w.trim())
