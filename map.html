@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-214`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-215`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-214"
+var BUILD="b20261114-215"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-214"
+<script>(function(){var VER="b20261114-215"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14793,7 +14793,14 @@ else ok++
 return}var T=treeOrd(a,b2)
 if(T){if(ord&&(T.old==="a"?"old":"young")!==ord)bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"은","는")+" 「"+b2+"」의 "+(ord==="old"?"형":"동생")+" · 가계도·본문: "+T.why+(T.why.indexOf("(")<0?" ("+rk(T.ref)+")":"")})
 else ok++
-return}var fa=fathers(a),fb=fathers(b2)
+return}var Kd=famIdx(),CA=Kd.nm[a]||[],CB=Kd.nm[b2]||[]
+if(CA.length===1&&CB.length===1&&CA[0]!==CB[0]){var Rd=famRels(CA[0],CB[0])
+if(Rd.indexOf("sib")>=0){ok++
+return}var dad=function(p){return famOf(p,"parents").filter(function(x){return x.type!=="Female"&&!/^(Unnamed|husband_of)/.test(x.name_en)})}
+var DA=dad(CA[0]),DB=dad(CB[0])
+if(!Rd.length&&DA.length&&DB.length){if(!document.body.classList.contains("admin-mode"))return
+bad.push({s:S,msg:"★ 고칠 곳(관리자) — 답: 「"+a+"」"+jw(a,"과","와")+" 「"+b2+"」"+jw(b2,"은","는")+" 형제 · 인물 사전: "+a+jw(a,"은","는")+" "+DA.map(function(x){return x.name_ko}).join("·")+"의 자녀, "+b2+jw(b2,"은","는")+" "+DB.map(function(x){return x.name_ko}).join("·")+"의 자녀 — 형제 기록 없음 (본문으로 확인해 사전이 틀렸으면 사전을 고칠 것)"})
+return}}var fa=fathers(a),fb=fathers(b2)
 if(fa.length!==1||fb.length!==1)return
 if(samePer(fa[0].p,fb[0].p)){ok++
 return}if(samePer(fa[0].p,b2)||samePer(fb[0].p,a))return
