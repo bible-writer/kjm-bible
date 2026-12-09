@@ -1,3 +1,4 @@
+// 성경지도 PWA Service Worker v4.8.0 (b20261114-213: 1189장 족보 탐색기 people.html 도 오프라인으로)
 // 성경지도 PWA Service Worker v4.7.0 (b20261114-18: 자료 파일은 바뀌었을 때만 받기)
 // (v4.7.0) .json 자료는 cache:'no-cache' — 브라우저가 서버에 「바뀌었나?」만 묻고(ETag·Last-Modified), 그대로면 304로 끝나 다시 받지 않는다.
 //   옛 사본을 내주는 일은 없다(늘 서버에 확인). map.html 은 예전처럼 no-store + ?t=.
@@ -5,7 +6,7 @@
 // [변경] 네트워크 우선 요청에 cache:'no-store'를 명시해, 서비스워커의 "네트워크 우선" 의도와
 // 달리 브라우저 자체 HTTP 캐시에서 오래된 사본을 받아오던 문제를 해결함.
 // (fetch()만 쓰면 서비스워커 Cache API는 우회해도 브라우저 HTTP 캐시는 그대로 거칠 수 있음)
-const CACHE_NAME = 'bible-map-v4.7.0';
+const CACHE_NAME = 'bible-map-v4.8.0';
 
 // 핵심 캐시 대상
 const CORE_ASSETS = [
@@ -13,6 +14,12 @@ const CORE_ASSETS = [
   './manifest.json',
   './placeDatabase.json',
   './personDatabase.json',
+  // (v4.8.0) 족보 탐색기 — 화면 · 공개 성경 본문 · 그림 라이브러리
+  './people.html',
+  './bible_krv.bdb.gz?v=1',
+  'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js',
+  'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.wasm',
   // CDN 라이브러리
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
@@ -109,7 +116,7 @@ self.addEventListener('fetch', event => {
       fetch(fresh.toString(), { cache: 'no-store' }).then(r => {
         if (r.ok) { const c = r.clone(); caches.open(CACHE_NAME).then(ca => ca.put(clean, c)); }
         return r.ok ? r : caches.match(clean).then(m => m || r);
-      }).catch(() => caches.match(clean).then(m => m || caches.match('./map.html')))
+      }).catch(() => caches.match(clean).then(m => m || (url.pathname.endsWith('/people.html') ? new Response('<meta charset="utf-8"><p style="font-family:sans-serif;padding:20px">족보 탐색기는 인터넷에 한 번 연결해 열어 두어야 오프라인에서 볼 수 있습니다.</p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }) : caches.match('./map.html'))))
     );
     return;
   }

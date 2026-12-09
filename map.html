@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-211`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-213`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -12808,7 +12808,7 @@ h+=sec("🌳 가계도 인물",pr.map(function(p){return'<div class="ad-row" dat
 L.innerHTML=h||'<div class="ad-note">「'+esc(w)+"」 — 도우미에서 찾지 못했습니다. 본문 검색이나 📗 성구사전도 써 보십시오.</div>"}draw()}function help(){M.querySelectorAll(".ad-tabs button").forEach(function(b){b.classList.remove("on")})
 bar('<button class="ad-chip ad-hb">← 돌아가기</button><span class="ad-k">📚 성경 도우미 쓰는 법</span>')
 M.querySelector(".ad-hb").onclick=function(){render()}
-var H=[["📖 책 소개","66권마다 저자·기록 연대·받는 이·중심 주제·줄거리·짜임·핵심 구절·이 책에서 보는 그리스도, 그리고 주요 인물·지명·핵심 낱말. 짜임 줄을 누르면 그 본문이 펼쳐지고, 장절을 누르면 본문 그 자리로 갑니다."],["🔎 책 찾기","찾기 칸에 책 이름·줄임말(「롬」「갈」), 사람(「요셉」), 지명(「갈멜」), 낱말(「새 언약」)을 넣으면 그 책이 나옵니다. Enter 를 누르면 첫 책이 열리고, Esc 는 지웁니다. 「📚 66권」은 율법서·역사서·시가서·선지서·복음서·서신서 갈래로 66권을 한눈에 보여 줍니다. 책 머리의 인물·지명·낱말 단추를 누르면 그 낱말이 나오는 다른 책을 찾습니다."],["🕊 사복음서 대조","예수님의 생애 220 사건을 차례대로. 줄을 누르면 네 복음서 본문이 나란히 나옵니다. 「오병이어」「변화산」「주기도문」 같은 별명으로도 찾습니다."],["🔎 찾기","맨 앞 탭. 흔히 부르는 이름(탕자 · 오병이어 · 산상수훈 · 변화산 · 바디매오 · 사자굴 등, 줄 옆 노란 글씨)으로도 찾습니다. 낱말 하나로 도우미 전체를 한꺼번에 찾습니다 — 책 소개 · 사복음서 사건 · 비유·기적 · 왕과 선지자 · 메시아 예언 · 도량형 · 암송 구절 · 가계도 인물. 결과를 누르면 그 탭으로 가서 그 줄만 보여 줍니다(예: 「달란트」 → 비유와 도량형, 「다윗」 → 책 소개·왕·예언·가계도)."],["✨ 비유·기적","예수님의 비유 48 · 기적 35 · 구약 기적 44 · 사도들의 기적 22. 줄을 누르면 본문이 펼쳐집니다. 찾기 탭에서 왔을 때는 그 낱말이 든 줄만 보이고, 위의 「… ✕」를 누르면 모두 보입니다."],["👑 왕과 선지자","통일 왕국 · 북이스라엘 · 유다의 왕 42명을 차례대로. 다스린 해(틸레 연대) · 「여호와 보시기에」 선/악 · 본문 · 같은 때 활동한 선지자가 나옵니다. 「선지자」를 고르면 사무엘부터 세례 요한까지 23명과 그때의 왕. 장절을 누르면 본문으로 갑니다."],["✡ 메시아 예언","구약의 메시아 예언과 신약의 성취 44쌍을 오심 · 사역 · 고난 주간 · 부활과 그 뒤로 나눴습니다. 줄을 누르면 예언 본문과 성취 본문이 나란히 펼쳐집니다."],["⚖ 도량형·화폐·시간","규빗·에바·세겔·달란트·데나리온·제삼시·히브리 달과 절기 등 74 낱말의 관계와 오늘날 어림값. 찾기 칸에 낱말을 넣으면 그 줄만 보입니다."],["▶ 영상",'도우미의 사건·비유·기적·왕·선지자·메시아 예언 줄마다 붙은 ▶ 를 누르면 그 본문(예: "누가복음 15")으로 믿을 만한 채널 안에서 찾습니다. 책 소개 끝 「▶ 영상으로 보기」는 골라 둔 바이블프로젝트 한국어 개요 영상. 본문 장 제목 옆 「▶ 영상」 · 인물 창 · 지명 창의 ▶ 는 믿을 만한 채널 안에서 찾고, ⚙ 로 채널을 넣고 뺄 수 있습니다.'],["🌳 가계도","인물 이름을 넣고 Enter. 윗대 6대 · 배우자 · 형제 · 자녀 · 손주가 나옵니다. 이름을 누르면 그 사람 중심으로 다시 그리고, 「인물 설명 열기」는 인물 창을 엽니다(넓은 화면에서는 도우미 옆에 나란히). 본문이 「○○의 아버지」라 한 곳이 성읍이면 초록 📍 단추로 나오고, 누르면 지도에서 그 성읍을 보여 줍니다(도우미를 다시 열면 가계도로 돌아옴). 인명 사전에 따로 없는 사람은 「사전에 없음」 줄에 이름만 보입니다."],["🔢 절 번호 메뉴","본문에서 절 번호를 누르면 🔖 책갈피 · 🧠 암송에 넣기 · 🔗 관주·주제 · 📋 이 절 복사 · 📚 도우미 열기가 나옵니다(낭독 막대가 켜져 있을 때는 낭독 동작)."],["🔖 책갈피","넣은 절이 성경 차례/넣은 차례로 모입니다. 📝 메모를 달 수 있고, 본문 절 번호 옆에 🔖 가 붙습니다."],["🧠 암송","내 암송과 기본 암송 268구절. 보기 → 1단계(넷 중 하나) → 2단계(절반) → 3단계(모두, 첫 글자 힌트)로 빈칸이 늘어납니다. 밑줄을 누르면 그 낱말이 보이고, 다 외우면 ✅ 외웠음."],["💾 저장과 백업","책갈피·암송은 이 기기(브라우저)에 저장되며, ⋯ 메뉴의 「백업」 파일에도 함께 들어갑니다. 다른 기기에서 백업을 복원하면 합쳐집니다."],["ℹ️ 알아 두기","성경 본문은 이 기기에 연 성경 DB에서 꺼내 보입니다(도우미 자료에는 장절만 있음). 책 소개·대조표 제목·풀이는 우리말로 새로 쓴 것이고, 저자·연대는 전통적 견해를 먼저 적고 다른 견해를 짧게 함께 적었습니다. 가계도는 STEPBible TIPNR(CC BY 4.0) 자료입니다."]]
+var H=[["📖 책 소개","66권마다 저자·기록 연대·받는 이·중심 주제·줄거리·짜임·핵심 구절·이 책에서 보는 그리스도, 그리고 주요 인물·지명·핵심 낱말. 짜임 줄을 누르면 그 본문이 펼쳐지고, 장절을 누르면 본문 그 자리로 갑니다."],["🔎 책 찾기","찾기 칸에 책 이름·줄임말(「롬」「갈」), 사람(「요셉」), 지명(「갈멜」), 낱말(「새 언약」)을 넣으면 그 책이 나옵니다. Enter 를 누르면 첫 책이 열리고, Esc 는 지웁니다. 「📚 66권」은 율법서·역사서·시가서·선지서·복음서·서신서 갈래로 66권을 한눈에 보여 줍니다. 책 머리의 인물·지명·낱말 단추를 누르면 그 낱말이 나오는 다른 책을 찾습니다."],["🕊 사복음서 대조","예수님의 생애 220 사건을 차례대로. 줄을 누르면 네 복음서 본문이 나란히 나옵니다. 「오병이어」「변화산」「주기도문」 같은 별명으로도 찾습니다."],["🔎 찾기","맨 앞 탭. 흔히 부르는 이름(탕자 · 오병이어 · 산상수훈 · 변화산 · 바디매오 · 사자굴 등, 줄 옆 노란 글씨)으로도 찾습니다. 낱말 하나로 도우미 전체를 한꺼번에 찾습니다 — 책 소개 · 사복음서 사건 · 비유·기적 · 왕과 선지자 · 메시아 예언 · 도량형 · 암송 구절 · 가계도 인물. 결과를 누르면 그 탭으로 가서 그 줄만 보여 줍니다(예: 「달란트」 → 비유와 도량형, 「다윗」 → 책 소개·왕·예언·가계도)."],["✨ 비유·기적","예수님의 비유 48 · 기적 35 · 구약 기적 44 · 사도들의 기적 22. 줄을 누르면 본문이 펼쳐집니다. 찾기 탭에서 왔을 때는 그 낱말이 든 줄만 보이고, 위의 「… ✕」를 누르면 모두 보입니다."],["👑 왕과 선지자","통일 왕국 · 북이스라엘 · 유다의 왕 42명을 차례대로. 다스린 해(틸레 연대) · 「여호와 보시기에」 선/악 · 본문 · 같은 때 활동한 선지자가 나옵니다. 「선지자」를 고르면 사무엘부터 세례 요한까지 23명과 그때의 왕. 장절을 누르면 본문으로 갑니다."],["✡ 메시아 예언","구약의 메시아 예언과 신약의 성취 44쌍을 오심 · 사역 · 고난 주간 · 부활과 그 뒤로 나눴습니다. 줄을 누르면 예언 본문과 성취 본문이 나란히 펼쳐집니다."],["⚖ 도량형·화폐·시간","규빗·에바·세겔·달란트·데나리온·제삼시·히브리 달과 절기 등 74 낱말의 관계와 오늘날 어림값. 찾기 칸에 낱말을 넣으면 그 줄만 보입니다."],["▶ 영상",'도우미의 사건·비유·기적·왕·선지자·메시아 예언 줄마다 붙은 ▶ 를 누르면 그 본문(예: "누가복음 15")으로 믿을 만한 채널 안에서 찾습니다. 책 소개 끝 「▶ 영상으로 보기」는 골라 둔 바이블프로젝트 한국어 개요 영상. 본문 장 제목 옆 「▶ 영상」 · 인물 창 · 지명 창의 ▶ 는 믿을 만한 채널 안에서 찾고, ⚙ 로 채널을 넣고 뺄 수 있습니다.'],["🌳 가계도","인물 이름을 넣고 Enter. 윗대 6대 · 배우자 · 형제 · 자녀 · 손주가 나옵니다. 「🌳 1189장 족보 탐색기 ↗」는 온 성경 인물 족보 나무·두 사람 잇기를 새 창으로 엽니다. 이름을 누르면 그 사람 중심으로 다시 그리고, 「인물 설명 열기」는 인물 창을 엽니다(넓은 화면에서는 도우미 옆에 나란히). 본문이 「○○의 아버지」라 한 곳이 성읍이면 초록 📍 단추로 나오고, 누르면 지도에서 그 성읍을 보여 줍니다(도우미를 다시 열면 가계도로 돌아옴). 인명 사전에 따로 없는 사람은 「사전에 없음」 줄에 이름만 보입니다."],["🔢 절 번호 메뉴","본문에서 절 번호를 누르면 🔖 책갈피 · 🧠 암송에 넣기 · 🔗 관주·주제 · 📋 이 절 복사 · 📚 도우미 열기가 나옵니다(낭독 막대가 켜져 있을 때는 낭독 동작)."],["🔖 책갈피","넣은 절이 성경 차례/넣은 차례로 모입니다. 📝 메모를 달 수 있고, 본문 절 번호 옆에 🔖 가 붙습니다."],["🧠 암송","내 암송과 기본 암송 268구절. 보기 → 1단계(넷 중 하나) → 2단계(절반) → 3단계(모두, 첫 글자 힌트)로 빈칸이 늘어납니다. 밑줄을 누르면 그 낱말이 보이고, 다 외우면 ✅ 외웠음."],["💾 저장과 백업","책갈피·암송은 이 기기(브라우저)에 저장되며, ⋯ 메뉴의 「백업」 파일에도 함께 들어갑니다. 다른 기기에서 백업을 복원하면 합쳐집니다."],["ℹ️ 알아 두기","성경 본문은 이 기기에 연 성경 DB에서 꺼내 보입니다(도우미 자료에는 장절만 있음). 책 소개·대조표 제목·풀이는 우리말로 새로 쓴 것이고, 저자·연대는 전통적 견해를 먼저 적고 다른 견해를 짧게 함께 적었습니다. 가계도는 STEPBible TIPNR(CC BY 4.0) 자료입니다."]]
 var L=M.querySelector(".ad-l")
 L.innerHTML='<div style="line-height:1.75;font-size:14px">'+H.map(function(h){return'<div style="margin:0 0 11px"><b style="color:#4c3a1e">'+h[0]+"</b><br>"+esc(h[1])+"</div>"}).join("")+"</div>"
 L.scrollTop=0}function bar(h){M.querySelector(".ad-bar").innerHTML=h||""
@@ -13045,7 +13045,7 @@ kid.forEach(function(k){rel(k,"offspring").forEach(function(g){if(gk.indexOf(g)<
 if(gk.length)tree+='<div class="ad-gen"><span class="lab">손주</span>'+gk.slice(0,40).map(function(p){return chipX(p,"자손")}).join(" ")+(gk.length>40?" …":"")+"</div>"}if(oKi.pl.length)tree+='<div class="ad-gen"><span class="lab">'+(PBUILT[pKey(me)]?"세운 성읍":"📍 성읍")+"</span>"+oKi.pl.map(plBtn).join(" ")+' <small class="ad-k">'+(PBUILT[pKey(me)]?"자녀가 아니라 건축한 성읍("+PBUILT[pKey(me)]+")":"본문의 「~의 아버지」는 이 성읍을 세우거나 다스린 조상이라는 뜻")+"</small></div>"
 tree+="</div>"
 h+=tree
-h+='<div class="ad-box" style="margin-top:12px"><b>'+esc(pName(me))+"</b> "+esc(me.description_ko||"")+(me.first_ref?' <span class="ad-k">처음 나오는 곳</span>'+refChips(me.name_en==="Jesus"&&/^Isa\.7\.14/.test(me.first_ref)?"40.1.1.1":osisRef(me.first_ref)):"")+(me.name_en==="Jesus"&&/@Mat\.1\./.test(String(me.parents||""))?'<div class="ad-k" style="margin-top:4px">윗대는 마태복음 1장(요셉 쪽, 다윗 왕가) 계보입니다. 누가복음 3:23-38 계보(헬리…)는 마리아 쪽으로 보는 견해가 많습니다.</div>':"")+' <button class="ad-btn" data-act="pcard" data-pid="'+me.id+'">인물 설명 열기</button></div>'
+h+='<div class="ad-box" style="margin-top:12px"><b>'+esc(pName(me))+"</b> "+esc(me.description_ko||"")+(me.first_ref?' <span class="ad-k">처음 나오는 곳</span>'+refChips(me.name_en==="Jesus"&&/^Isa\.7\.14/.test(me.first_ref)?"40.1.1.1":osisRef(me.first_ref)):"")+(me.name_en==="Jesus"&&/@Mat\.1\./.test(String(me.parents||""))?'<div class="ad-k" style="margin-top:4px">윗대는 마태복음 1장(요셉 쪽, 다윗 왕가) 계보입니다. 누가복음 3:23-38 계보(헬리…)는 마리아 쪽으로 보는 견해가 많습니다.</div>':"")+' <button class="ad-btn" data-act="pcard" data-pid="'+me.id+'">인물 설명 열기</button>'+' <a class="ad-btn" href="./people.html#p'+me.id+'" target="_blank" rel="noopener" title="1189장 전체 족보 나무 · 두 사람 잇기 · 권별 인물 (새 창)" style="text-decoration:none;display:inline-block">🌳 1189장 족보 탐색기 ↗</a></div>'
 if(PNOTE[pKey(me)])h+='<div class="ad-note" style="padding:4px 2px">ℹ️ '+esc(PNOTE[pKey(me)])+"</div>"
 h+='<div class="ad-src">인명 사전의 가족 칸(STEPBible TIPNR, CC BY 4.0)으로 그립니다. 윗대는 아버지 쪽으로 따라갑니다. (?)는 자료나 본문으로 확실하지 않은 관계입니다.</div>'
 L.innerHTML=h}draw()}var OSIS=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-211"
+var BUILD="b20261114-213"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-211"
+<script>(function(){var VER="b20261114-213"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14643,7 +14643,7 @@ if(N[n]&&FJO.indexOf(r)>=0)return[n,r]}return[null,null]}var FNUM=/^([일이삼�
 function chFacts(b,c,v1,v2){var key=b+"-"+c+"-"+(v1||"")+"-"+(v2||"")+"-"+ver()
 factNames()
 if(FCACHE[key])return FCACHE[key]
-var R=[],N=[]
+var R=[],N=[],X=[],L2=[],lastP=null
 vt(b,c,v1,v2).forEach(function(x){var t=x.t,W=t.replace(/[,.;:?!()\[\]「」『』"“”‘’]/g," ").split(/\s+/).filter(Boolean),S=W.map(fsp)
 for(var i=0;i<W.length;i++){var n=S[i][0],r=S[i][1]
 if(!n||!/^(은|는|이|가)$/.test(r))continue
@@ -14679,7 +14679,15 @@ j++
 continue}if(aa&&/^(을|를)$/.test(rr)){kids.push(aa)
 j++
 ok=true
-break}break}if(ok&&kids.length&&/^낳/.test(W[j]||""))R.push({v:x.v,p:n,k:kids,mo:mo,age:age})}var mb=/([가-힣]+)에게서 (?:[가-힣]+ ){0,4}?([가-힣]+?)(?:가|이) 나시/.exec(t)
+break}break}if(ok&&kids.length&&/^낳/.test(W[j]||""))R.push({v:x.v,p:n,k:kids,mo:mo,age:age})}var R0n=R.filter(function(r){return r.v===x.v&&r.p})
+if(R0n.length)lastP=R0n[R0n.length-1].p
+for(var i2=0;i2<W.length;i2++){var a2=S[i2]
+if(!a2[0])continue
+if(a2[1]==="의"&&/^(아내|남편|아들|딸|형제|아우|형|누이)$/.test(W[i2+1]||"")){var c3=S[i2+2]||[null,null]
+if(c3[0]&&c3[0]!==a2[0]&&!(c3[1]===""&&/^(왕|사람|자손|족속|여인|여자|백성|땅)/.test(W[i2+3]||""))&&!(c3[1]==="의"&&/^(아내|남편|아들|딸|형제|아우|형|누이|손자|손녀)/.test(W[i2+3]||""))&&!(i2>0&&/의$/.test(W[i2-1])&&/^(딸|아들|손녀|손자|아내)/.test(W[i2-1].replace(/^[가-힣]+의$/,"")||"")))X.push({v:x.v,a:a2[0],rel:W[i2+1],b:c3[0]})}if(/^(은|는|이|가)$/.test(a2[1])&&(i2===0||/(요|고|며|라|니|,)$/.test(W[i2-1]))&&S[i2+1]&&S[i2+1][0]&&S[i2+1][1]==="의"){var rw=/^(아내|남편|아들|딸|형제|아우|형|누이)(이요|이니|이라|이며|이었|이더라|요|이)/.exec(W[i2+2]||"")
+if(rw&&S[i2+1][0]!==a2[0])X.push({v:x.v,a:S[i2+1][0],rel:rw[1],b:a2[0]})}}var lm=/(?:^|\s)([가-힣]+?)(?:은|는|이|가)\s+(?:[가-힣]+\s){0,2}?((?:[일이삼사오육칠팔구십백천]+\s?)+)\s?세를\s?(?:살|향수)/.exec(t)
+if(lm){var sj=/^(그|저)$/.test(lm[1])?lastP:factNames()[lm[1]]?lm[1]:null,lv=(numsIn(lm[2].trim()+" 세")[0]||{}).v
+if(sj&&lv)L2.push({v:x.v,p:sj,age:lm[2].trim()+" 세",val:lv})}var mb=/([가-힣]+)에게서 (?:[가-힣]+ ){0,4}?([가-힣]+?)(?:가|이) 나시/.exec(t)
 if(mb&&fsp(mb[1])[0]&&factNames()[mb[2]])R.push({v:x.v,p:null,k:[mb[2]],mo:fsp(mb[1])[0],age:null})
 numsIn(t).forEach(function(u){if(!u.unit){var um=/^\s?(대|세|년|명|날|해|달)(?:요|이요|이라|이니|라|니|며|이며|에|를|을|가|이|는|은|이었|였)?(?![가-힣])/.exec(t.slice(u.a+u.raw.length))
 if(um)u={v:u.v,raw:u.raw,unit:um[1],a:u.a}}if(!/^(세|살|년|해|대|명|날|일|달|번|배|규빗|세겔|달란트|지파)$/.test(u.unit||""))return
@@ -14688,8 +14696,10 @@ var pre=t.slice(0,u.a),rg=/((?:[가-힣]+으로 [가-힣]+(?:한|할) )?[가-힣
 if(tr&&!factNames()[tr[1]])tr=null
 var who=rg?rg[1]+"~"+rg[2]+" ":u.unit==="명"&&tr?tr[1]+" 지파 ":""
 N.push({v:x.v,s:(who+lab).replace(/\s+/g," ").trim(),val:u.v,unit:u.unit,who:rg?"":tr?tr[1]:""})})})
-return FCACHE[key]={R:R,N:N}}function factText(b,c,v1,v2){var F=chFacts(b,c,v1,v2),L=[]
+return FCACHE[key]={R:R,N:N,X:X,L:L2}}function factText(b,c,v1,v2){var F=chFacts(b,c,v1,v2),L=[]
 if(F.R.length)L.push("낳음: "+F.R.slice(0,80).map(function(r){return(r.p?r.p+"→":"")+r.k.join("·")+(r.mo?"(어머니 "+r.mo+")":"")+(r.age?"["+r.age+"에]":"")+"("+r.v+")"}).join(" · "))
+if(F.X&&F.X.length)L.push("관계: "+F.X.slice(0,60).map(function(r){return r.b+"="+r.a+"의 "+r.rel+"("+r.v+")"}).join(" · "))
+if(F.L&&F.L.length)L.push("산 나이: "+F.L.map(function(r){return r.p+" "+r.age+"("+r.v+")"}).join(" · "))
 var G={},GO=[]
 F.N.forEach(function(n){if(!G[n.s]){G[n.s]=[]
 GO.push(n.s)}if(G[n.s].indexOf(n.v)<0)G[n.s].push(n.v)})
@@ -14697,8 +14707,11 @@ if(GO.length)L.push("수: "+GO.slice(0,60).map(function(s){return s+"("+G[s].joi
 return L.join("\n")}try{window.__kjmFacts=function(b,c,v1,v2){return chFacts(b,c,v1,v2)}}catch(e){}try{window.__kjmNums=function(t){return numsIn(t)}}catch(e){}function factHtml(txt){var o=ST&&ST.o
 if(!o||o.kind!=="chapter"&&o.kind!=="verse")return""
 var F=chFacts(o.b,o.c)
-if(!F.R.length&&!F.N.length)return""
+if(!F.R.length&&!F.N.length&&!(F.X||[]).length)return""
 var PAR={},AGE={}
+var VTC=null
+function VTo(){return VTC||(VTC=vt(o.b,o.c))}var SP={},LIFE={};(F.X||[]).forEach(function(r){if(/^(아들|딸)$/.test(r.rel))(PAR[r.b]=PAR[r.b]||[]).push({p:r.a,mo:null,v:r.v})
+if(/^(아내|남편)$/.test(r.rel)){(SP[r.b]=SP[r.b]||[]).push({n:r.a,v:r.v});(SP[r.a]=SP[r.a]||[]).push({n:r.b,v:r.v})}});(F.L||[]).forEach(function(r){LIFE[r.p]=r})
 F.R.forEach(function(r){r.k.forEach(function(k){var kk=k.replace(/와 그의 형제$/,"");(PAR[kk]=PAR[kk]||[]).push({p:r.p,mo:r.mo,v:r.v})
 if(r.age&&r.p)AGE[r.p+">"+kk]={age:r.age,v:r.v}})})
 var bad=[],ok=0,seen={}
@@ -14711,12 +14724,40 @@ if(L.some(function(x){return x.p===par||x.mo===par})){ok++
 var A=AGE[key]
 if(age!=null&&A){var fv=(numsIn(A.age)[0]||{}).v
 if(fv!=null&&fv!==age)bad.push({s:S,msg:"「"+par+"」"+jw(par,"이","가")+" 「"+kid+"」"+jw(kid,"을","를")+" 낳은 나이: 답 "+age+"세 · 본문 "+A.age+" ("+o.c+":"+A.v+")"})}return}if(L.some(function(x){return x.p&&new RegExp(x.p+"(과|와)\\s*"+par+"의").test(S)})){ok++
-return}if(L.some(function(x){return x.p&&vt(o.b,o.c).some(function(y){return y.t.indexOf(x.p)>=0&&y.t.indexOf(par)>=0&&/아내|동침|취하|맞아/.test(y.t)})})){ok++
-return}bad.push({s:S,msg:"답: 「"+par+"」"+jw(par,"이","가")+" 「"+kid+"」의 아버지(어머니) · 이 장 본문: "+L.map(function(x){return(x.p||x.mo)+"→"+kid+" ("+o.c+":"+x.v+")"}).join(", ")})}var N=factNames()
-sentencesOf(txt).forEach(function(x){var S=txt.slice(x.a,x.b),W=S.replace(/[,.;:?!()\[\]「」『』"“”‘’*]/g," ").split(/\s+/).filter(Boolean),Sp=W.map(fsp)
+return}if(L.some(function(x){return x.p&&VTo().some(function(y){return y.t.indexOf(x.p)>=0&&y.t.indexOf(par)>=0&&/아내|동침|취하|맞아/.test(y.t)})})){ok++
+return}var VT=VTo()
+if(VT.some(function(y,yi){if(y.t.indexOf(par)<0||!/(모친|어머니)/.test(y.t))return false
+var nb=VT.slice(Math.max(0,yi-2),yi+3).map(function(z){return z.t}).join(" ")
+return nb.indexOf(kid)>=0||L.some(function(x){return x.p&&nb.indexOf(x.p)>=0})})){ok++
+return}bad.push({s:S,msg:"답: 「"+par+"」"+jw(par,"이","가")+" 「"+kid+"」의 아버지(어머니) · 이 장 본문: "+L.map(function(x){return(x.p||x.mo)+"→"+kid+" ("+o.c+":"+x.v+")"}).join(", ")})}var N=factNames(),cur=null
+function spChk(S,a,b2){var L=SP[a]
+if(!L||a===b2)return
+var key="S"+a+">"+b2
+if(seen[key])return
+seen[key]=1
+if(L.some(function(x){return x.n===b2})){ok++
+return}var pk=(PAR[a]||[]).some(function(x){return x.p===b2||x.mo===b2})?"부모":(PAR[b2]||[]).some(function(x){return x.p===a||x.mo===a})?"자녀":""
+if(pk)bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"은","는")+" 「"+b2+"」의 짝 · 이 장 본문: "+b2+jw(b2,"은","는")+" "+a+"의 "+pk+", "+a+"의 짝은 "+L.map(function(x){return x.n+" ("+o.c+":"+x.v+")"}).join(", ")})}function lifeChk(S,a){var Lf=LIFE[a]
+if(!Lf||!/(죽|살았|살고|향수|생을)/.test(S))return
+var key="L"+a
+if(seen[key])return
+numsIn(S).forEach(function(u){if(seen[key]||!/^(세|살)$/.test(u.unit||""))return
+var after=S.slice(u.a,u.a+u.raw.length+12)
+if(!/(죽|살|향수|생을)/.test(after))return
+seen[key]=1
+if(u.v===Lf.val)ok++
+else bad.push({s:S,msg:"「"+a+"」"+jw(a,"이","가")+" 산 나이: 답 "+u.v+"세 · 본문 "+Lf.age+" ("+o.c+":"+Lf.v+")"})})}sentencesOf(txt).forEach(function(x){var S0=txt.slice(x.a,x.b).trim(),hm=/^(?:#+\s*)?(?:\d+\s*[).]\s*|■\s*|[-•*]\s*)?([가-힣]{1,8})(?:\s*[\(（][^)）]*[\)）])?\s*:?$/.exec(S0)
+if(hm&&fsp(hm[1])[0]===hm[1]){cur=hm[1]
+return}var lb=/^(?:[-•*]\s*)?(관계|가족 관계|누구인가|이 장에서 한 일|한 일|역할|가족)\s*[:：]\s*/.exec(S0),nb=/^(?:[-•*]\s*)?([가-힣]{1,8})\s*[:：]\s*/.exec(S0)
+if(lb&&cur)S0=cur+"는 "+S0.slice(lb[0].length)
+else if(nb&&fsp(nb[1])[0]===nb[1]){cur=nb[1]
+S0=nb[1]+"는 "+S0.slice(nb[0].length)}var S=S0,W=S.replace(/[,.;:?!()\[\]「」『』"“”‘’*]/g," ").split(/\s+/).filter(Boolean),Sp=W.map(fsp)
 for(var i=0;i<W.length;i++){var a=Sp[i]
 if(a[0]&&/^(은|는|이|가)$/.test(a[1])){var j=i+1,age=null,g=0
-while(j<W.length&&g<4){var nn=numsIn(W[j]+" ")[0]
+for(var LL=1;LL<=3&&age==null;LL++){if(j+LL-1<W.length&&/세(에|때|되|된)?$/.test(W[j+LL-1])&&!/^\d/.test(W[j])){var nn2=numsIn(W.slice(j,j+LL).join(" ")+" ")[0]
+if(nn2&&/^(세|살)$/.test(nn2.unit||"")){age=nn2.v
+j+=LL
+g++}}}while(j<W.length&&g<4){var nn=numsIn(W[j]+" ")[0]
 if(nn&&/^(세|살)$/.test(nn.unit||"")||/^\d+세(에|때)?$/.test(W[j])){age=nn?nn.v:parseInt(W[j],10)
 j++
 g++
@@ -14725,8 +14766,17 @@ g++
 continue}break}var b2=Sp[j]||[null,null]
 if(b2[0]&&/^(을|를)$/.test(b2[1])&&/^낳/.test(W[j+1]||""))chk(S,a[0],b2[0],age)
 var c2=Sp[i+1]||[null,null]
-if(c2[0]&&c2[1]==="의"&&/^(아들|딸)/.test(W[i+2]||"")&&!/^(아들|딸)들/.test(W[i+2]||""))chk(S,c2[0],a[0],null)
-if(c2[0]&&c2[1]==="의"&&/^(아버지|부친|어머니|모친)/.test(W[i+2]||""))chk(S,a[0],c2[0],null)}if(a[0]&&a[1]==="의"&&/^(아들|딸)$/.test(W[i+1]||"")&&Sp[i+2]&&Sp[i+2][0]&&!/^(왕|사람|자손|족속)/.test(W[i+3]||""))chk(S,a[0],Sp[i+2][0],null)}F.N.forEach(function(n){if(!n.who||n.unit!=="명"||S.indexOf(n.who)<0)return
+var PRED=function(w,nx){return/^(아들|딸|아버지|부친|어머니|모친)(이|입니다|이며|이고|이요|였|이었|인|이다|이자|로서|으로|$)/.test(w||"")&&(!/^(아들|딸|아버지|부친|어머니|모친)$/.test(w||"")||!nx||/^(입니다|이다|이며|이고|이요|였|이었|이자|마태|창세|\d)/.test(nx))}
+if(c2[0]&&c2[1]==="의"&&/^(아들|딸)/.test(W[i+2]||"")&&!/^(아들|딸)들/.test(W[i+2]||"")&&PRED(W[i+2],W[i+3]))chk(S,c2[0],a[0],null)
+if(c2[0]&&c2[1]==="의"&&/^(아버지|부친|어머니|모친)/.test(W[i+2]||"")&&PRED(W[i+2],W[i+3]))chk(S,a[0],c2[0],null)}if(a[0]&&a[1]==="의"&&/^(아들|딸)$/.test(W[i+1]||"")&&Sp[i+2]&&Sp[i+2][0]&&!/^(왕|사람|자손|족속)/.test(W[i+3]||""))chk(S,a[0],Sp[i+2][0],null)}var subj=function(){for(var q=0;q<Math.min(W.length,3);q++){var z=Sp[q]
+if(z[0]&&/^(은|는|이|가)$/.test(z[1]))return z[0]}return null}()
+if(subj){var CR=/([가-힣]+)의\s?(아들|딸|아버지|어머니|아내|남편)(?=이며|이고|이자|입니다|이다|이요|이었|으로|로서|이니|이라|였|인|\s*[,(（])/g,cm
+while(cm=CR.exec(S)){var nm2=fsp(cm[1]+"의")[0],subj2=subj
+var pre2=S.slice(0,cm.index),sm2,SR=/(^|[\s,])([가-힣]{1,8})(은|는|이|가)\s/g
+while(sm2=SR.exec(pre2)){if(fsp(sm2[2]+sm2[3])[0]===sm2[2])subj2=sm2[2]}if(!nm2||nm2===subj2)continue
+if(/^(아들|딸)$/.test(cm[2]))chk(S,nm2,subj2,null)
+else if(/^(아버지|어머니)$/.test(cm[2]))chk(S,subj2,nm2,null)
+else spChk(S,subj2,nm2)}lifeChk(S,subj)}F.N.forEach(function(n){if(!n.who||n.unit!=="명"||S.indexOf(n.who)<0)return
 numsIn(S).forEach(function(u){if(u.unit==="명"&&u.v!==n.val&&Math.abs(S.indexOf(n.who)-u.a)<25&&!seen["N"+n.who+u.v]){seen["N"+n.who+u.v]=1
 bad.push({s:S,msg:n.who+" 지파 수: 답 "+u.v.toLocaleString()+"명 · 본문 "+n.s+" ("+o.c+":"+n.v+")"})}})})})
 ST.xFact=bad
