@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-213`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-214`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-213"
+var BUILD="b20261114-214"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-213"
+<script>(function(){var VER="b20261114-214"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14683,7 +14683,7 @@ break}break}if(ok&&kids.length&&/^낳/.test(W[j]||""))R.push({v:x.v,p:n,k:kids,m
 if(R0n.length)lastP=R0n[R0n.length-1].p
 for(var i2=0;i2<W.length;i2++){var a2=S[i2]
 if(!a2[0])continue
-if(a2[1]==="의"&&/^(아내|남편|아들|딸|형제|아우|형|누이)$/.test(W[i2+1]||"")){var c3=S[i2+2]||[null,null]
+if(a2[1]==="의"&&/^(아내|남편|아들|딸|형제|아우|형|누이)$/.test(W[i2+1]||"")&&!(i2>0&&/^(그|그의|자기|저의|제|네|내|나의|너의|너희|우리)$/.test(W[i2-1]))){var c3=S[i2+2]||[null,null]
 if(c3[0]&&c3[0]!==a2[0]&&!(c3[1]===""&&/^(왕|사람|자손|족속|여인|여자|백성|땅)/.test(W[i2+3]||""))&&!(c3[1]==="의"&&/^(아내|남편|아들|딸|형제|아우|형|누이|손자|손녀)/.test(W[i2+3]||""))&&!(i2>0&&/의$/.test(W[i2-1])&&/^(딸|아들|손녀|손자|아내)/.test(W[i2-1].replace(/^[가-힣]+의$/,"")||"")))X.push({v:x.v,a:a2[0],rel:W[i2+1],b:c3[0]})}if(/^(은|는|이|가)$/.test(a2[1])&&(i2===0||/(요|고|며|라|니|,)$/.test(W[i2-1]))&&S[i2+1]&&S[i2+1][0]&&S[i2+1][1]==="의"){var rw=/^(아내|남편|아들|딸|형제|아우|형|누이)(이요|이니|이라|이며|이었|이더라|요|이)/.exec(W[i2+2]||"")
 if(rw&&S[i2+1][0]!==a2[0])X.push({v:x.v,a:S[i2+1][0],rel:rw[1],b:a2[0]})}}var lm=/(?:^|\s)([가-힣]+?)(?:은|는|이|가)\s+(?:[가-힣]+\s){0,2}?((?:[일이삼사오육칠팔구십백천]+\s?)+)\s?세를\s?(?:살|향수)/.exec(t)
 if(lm){var sj=/^(그|저)$/.test(lm[1])?lastP:factNames()[lm[1]]?lm[1]:null,lv=(numsIn(lm[2].trim()+" 세")[0]||{}).v
@@ -14707,7 +14707,6 @@ if(GO.length)L.push("수: "+GO.slice(0,60).map(function(s){return s+"("+G[s].joi
 return L.join("\n")}try{window.__kjmFacts=function(b,c,v1,v2){return chFacts(b,c,v1,v2)}}catch(e){}try{window.__kjmNums=function(t){return numsIn(t)}}catch(e){}function factHtml(txt){var o=ST&&ST.o
 if(!o||o.kind!=="chapter"&&o.kind!=="verse")return""
 var F=chFacts(o.b,o.c)
-if(!F.R.length&&!F.N.length&&!(F.X||[]).length)return""
 var PAR={},AGE={}
 var VTC=null
 function VTo(){return VTC||(VTC=vt(o.b,o.c))}var SP={},LIFE={};(F.X||[]).forEach(function(r){if(/^(아들|딸)$/.test(r.rel))(PAR[r.b]=PAR[r.b]||[]).push({p:r.a,mo:null,v:r.v})
@@ -14746,7 +14745,97 @@ var after=S.slice(u.a,u.a+u.raw.length+12)
 if(!/(죽|살|향수|생을)/.test(after))return
 seen[key]=1
 if(u.v===Lf.val)ok++
-else bad.push({s:S,msg:"「"+a+"」"+jw(a,"이","가")+" 산 나이: 답 "+u.v+"세 · 본문 "+Lf.age+" ("+o.c+":"+Lf.v+")"})})}sentencesOf(txt).forEach(function(x){var S0=txt.slice(x.a,x.b).trim(),hm=/^(?:#+\s*)?(?:\d+\s*[).]\s*|■\s*|[-•*]\s*)?([가-힣]{1,8})(?:\s*[\(（][^)）]*[\)）])?\s*:?$/.exec(S0)
+else bad.push({s:S,msg:"「"+a+"」"+jw(a,"이","가")+" 산 나이: 답 "+u.v+"세 · 본문 "+Lf.age+" ("+o.c+":"+Lf.v+")"})})}var SIBT={};(F.X||[]).forEach(function(r){if(/^(형제|아우|형|누이)$/.test(r.rel))SIBT[r.a+"|"+r.b]=r})
+function fathers(n){var L=(PAR[n]||[]).filter(function(x){return x.p}),o2=[]
+L.forEach(function(x){if(!o2.some(function(y){return y.p===x.p}))o2.push(x)})
+return o2}function samePer(x,y){if(x===y)return true
+var K=famIdx(),A=K.nm[x]||[],B=K.nm[y]||[]
+return A.some(function(p){return B.indexOf(p)>=0})}var ORDT={2750:[1,"1.10.15"],2885:[1,"1.22.21"],2157:[1,"1.25.13"],876:[1,"1.27.1"],2438:[1,"1.35.23"],801:[1,"1.36.15"],870:[1,"1.38.6"],2124:[1,"4.3.2"],1867:[1,"6.17.1"],1577:[1,"7.8.20"],734:[1,"9.17.13"],226:[1,"10.3.2"],611:[2,"10.3.3"],58:[3,"10.3.3"],96:[4,"10.3.4"],2666:[5,"10.3.4"],1321:[6,"10.3.5"],46:[1,"11.16.34"],1515:[1,"13.2.25"],2399:[1,"13.2.25"],2002:[1,"13.2.42"],1228:[1,"13.2.50"],1465:[2,"13.3.15"],3003:[3,"13.3.15"],1637:[1,"13.6.28"],481:[1,"13.8.1"],328:[2,"13.8.1"],156:[3,"13.8.1"],10:[1,"13.8.30"],2866:[1,"13.8.39"],1586:[2,"13.8.39"],804:[3,"13.8.39"],318:[1,"13.9.5"],1966:[1,"13.9.31"],190:[2,"13.23.19"],1364:[3,"13.23.19"],1504:[4,"13.23.19"],1532:[1,"13.24.23"],2975:[1,"13.26.2"],1427:[2,"13.26.2"],2957:[3,"13.26.2"],1412:[4,"13.26.2"],707:[5,"13.26.3"],1452:[6,"13.26.3"],760:[7,"13.26.3"],2624:[1,"13.26.4"],1483:[2,"13.26.4"],1602:[3,"13.26.4"],2461:[4,"13.26.4"],2187:[5,"13.26.4"],212:[6,"13.26.5"],1308:[7,"13.26.5"],2337:[8,"13.26.5"],2710:[1,"13.26.10"],1177:[2,"13.26.11"],2813:[3,"13.26.11"],2972:[4,"13.26.11"],1059:[6,"16.3.30"],1922:[1,"6.17.1"],2754:[2,"1.29.33"],1808:[3,"1.29.34"],1734:[4,"1.29.35"],636:[5,"1.30.6"],2143:[6,"1.30.8"],914:[7,"1.30.11"],329:[8,"1.30.13"],1309:[9,"1.30.18"],2970:[10,"1.30.20"],1694:[11,"1.30.24"],510:[12,"1.35.18"],583:[1,"1.4.1"],12:[2,"1.4.2"],2506:[3,"1.4.25"],1307:[2,"1.25.26"],2251:[2,"1.38.4"],2596:[3,"1.38.5"],865:[2,"1.41.52"],952:[1,"2.2.22"],775:[2,"2.18.4"],30:[2,"4.3.2"],43:[2,"13.2.13"],2688:[3,"13.2.13"],2185:[4,"13.2.14"],2395:[5,"13.2.14"],2263:[6,"13.2.15"],1993:[1,"9.18.17"],646:[99,"9.17.14"],739:[50,"13.3.5"],806:[50,"13.3.5"],814:[50,"13.3.5"],819:[50,"13.3.5"],844:[50,"13.3.5"],1240:[50,"13.3.5"],1397:[50,"13.3.5"],2148:[50,"13.3.5"],2173:[50,"13.3.5"],2209:[50,"13.3.5"],2543:[50,"13.3.5"],2724:[50,"13.3.5"],2772:[50,"13.3.5"],1756:[2,"1.25.13"],78:[3,"1.25.13"],2042:[4,"1.25.13"],2090:[5,"1.25.13"],680:[6,"1.25.13"],1938:[7,"1.25.13"],990:[8,"1.25.13"],2817:[9,"1.25.13"],1580:[10,"1.25.13"],2142:[11,"1.25.13"],724:[3,"4.3.2"],1315:[4,"4.3.2"],1757:[12,"13.1.29"],36:[2,"13.6.28"]},OPAIR=[[583,12,"1.4.2"],[1694,510,"1.42.4"],[1599,49,"10.23.18"],[1599,313,"10.23.24"],[977,1794,"13.20.5"],[601,2738,"13.4.11"],[876,1307,"39.1.2"],[2147,1628,"13.11.38"],[785,646,"13.27.18"],[1801,2394,"1.29.16"],[1993,2068,"9.14.49"]]
+function rk(r){var q=String(r).split("."),bb=null
+try{bb=BIBLE_BOOKS.find(function(x){return x.id===+q[0]})}catch(e){}return(bb?bb.name+" ":"")+q[1]+":"+q[2]}function shareP(pa,pb){var A=famOf(pa,"parents"),B=famOf(pb,"parents")
+return A.some(function(x){return B.indexOf(x)>=0})}function treeOrd(a,b2){var K=famIdx(),CA=K.nm[a]||[],CB=K.nm[b2]||[],r=null
+CA.forEach(function(pa){CB.forEach(function(pb){if(r||pa===pb)return
+var pr=OPAIR.filter(function(q){return String(q[0])===String(pa.id)&&String(q[1])===String(pb.id)||String(q[0])===String(pb.id)&&String(q[1])===String(pa.id)})[0]
+if(pr){r={old:String(pr[0])===String(pa.id)?"a":"b",ref:pr[2],why:String(pr[0])===String(pa.id)?b2+"의 형 "+a:a+"의 형 "+b2}
+return}if(!shareP(pa,pb))return
+var oa=ORDT[String(pa.id)],ob=ORDT[String(pb.id)],ON=["","장자","둘째","셋째","넷째","다섯째","여섯째","일곱째","여덟째","아홉째","열째","열한째","열두째"]
+ON[99]="막내"
+ON[50]="예루살렘에서 남(헤브론 여섯 아들 다음)"
+if(oa&&ob&&oa[0]!==ob[0])r={old:oa[0]<ob[0]?"a":"b",ref:(oa[0]<ob[0]?oa:ob)[1],why:a+" "+(ON[oa[0]]||oa[0]+"째")+" ("+rk(oa[1])+"), "+b2+" "+(ON[ob[0]]||ob[0]+"째")+" ("+rk(ob[1])+")"}
+else if(oa&&oa[0]===1&&!ob)r={old:"a",ref:oa[1],why:a+jw(a,"이","가")+" 장자 ("+rk(oa[1])+")"}
+else if(ob&&ob[0]===1&&!oa)r={old:"b",ref:ob[1],why:b2+jw(b2,"이","가")+" 장자 ("+rk(ob[1])+")"}})})
+return r}function eldChk(S,a,par,n){var K=famIdx(),key="E"+a+">"+par+n
+if(seen[key])return
+seen[key]=1
+var hit=null,mine=null;(K.nm[par]||[]).forEach(function(pp){famOf(pp,"offspring").forEach(function(k){var x=ORDT[String(k.id)]
+if(!x)return
+if((K.nm[a]||[]).indexOf(k)>=0)mine=x
+else if(x[0]===n&&!hit)hit={k:k,x:x}})})
+if(mine&&mine[0]===50){if(n<=6)bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"은","는")+" 「"+par+"」의 "+(n===1?"장자":ON2[n])+" · 가계도·본문: "+a+jw(a,"은","는")+" 예루살렘에서 남 — 헤브론에서 낳은 여섯 아들 다음 (역대상 3:4-5)"+(hit?", "+(n===1?"장자":ON2[n])+jw(n===1?"장자":"째","은","는")+" "+hit.k.name_ko+" ("+rk(hit.x[1])+")":"")})
+return}if(mine&&mine[0]===99&&n!==1&&n!==99)return
+if(mine&&n===99){if(mine[0]===1)bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"은","는")+" 「"+par+"」의 막내 · 가계도·본문: "+a+jw(a,"은","는")+" 장자 ("+rk(mine[1])+")"})
+else ok++
+return}if(n===99)return
+if(mine){if(mine[0]===n)ok++
+else bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"은","는")+" 「"+par+"」의 "+(n===1?"장자":ON2[n]||n+"째")+" · 가계도·본문: "+a+jw(a,"은","는")+" "+(mine[0]===1?"장자":mine[0]===99?"막내":mine[0]===50?"예루살렘에서 남":ON2[mine[0]]||mine[0]+"째")+" ("+rk(mine[1])+")"+(hit?", "+(n===1?"장자":ON2[n]||n+"째")+jw(n===1?"장자":"째","은","는")+" "+hit.k.name_ko+" ("+rk(hit.x[1])+")":"")})
+return}if(hit)bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"은","는")+" 「"+par+"」의 "+(n===1?"장자":ON2[n]||n+"째")+" · 가계도·본문: "+par+"의 "+(n===1?"장자":ON2[n]||n+"째")+jw(n===1?"장자":"째","은","는")+" "+hit.k.name_ko+" ("+rk(hit.x[1])+")"})}var ON2=["","장자","둘째","셋째","넷째","다섯째","여섯째","일곱째","여덟째","아홉째","열째","열한째","열두째"]
+var ORDN={"막내":99,"막내아들":99,"말째":99,"아홉째":9,"열째":10,"열한째":11,"열두째":12,"장자":1,"맏아들":1,"맏":1,"첫째":1,"첫아들":1,"큰아들":1,"둘째":2,"셋째":3,"세째":3,"넷째":4,"네째":4,"다섯째":5,"여섯째":6,"일곱째":7,"여덟째":8}
+var ORDW={"형":"old","형님":"old","오빠":"old","누나":"old","언니":"old","동생":"young","아우":"young","여동생":"young","남동생":"young"}
+function sibChk(S,a,b2,ord){if(!a||!b2||a===b2||samePer(a,b2))return
+var key="B"+a+">"+b2+ord
+if(seen[key])return
+seen[key]=1
+if((ST.xRel||[]).some(function(r){return r.a===a&&r.b===b2||r.a===b2&&r.b===a}))return
+var t1=SIBT[b2+"|"+a],t2=SIBT[a+"|"+b2]
+if(t1||t2){var tOrd=t1?{"아우":"young","형":"old"}[t1.rel]:{"아우":"old","형":"young"}[t2.rel]
+if(ord&&tOrd&&ord!==tOrd)bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"은","는")+" 「"+b2+"」의 "+(ord==="old"?"형":"동생")+" · 이 장 본문: "+(t1?b2+"의 "+t1.rel+" "+a+" ("+o.c+":"+t1.v+")":a+"의 "+t2.rel+" "+b2+" ("+o.c+":"+t2.v+")")})
+else ok++
+return}var T=treeOrd(a,b2)
+if(T){if(ord&&(T.old==="a"?"old":"young")!==ord)bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"은","는")+" 「"+b2+"」의 "+(ord==="old"?"형":"동생")+" · 가계도·본문: "+T.why+(T.why.indexOf("(")<0?" ("+rk(T.ref)+")":"")})
+else ok++
+return}var fa=fathers(a),fb=fathers(b2)
+if(fa.length!==1||fb.length!==1)return
+if(samePer(fa[0].p,fb[0].p)){ok++
+return}if(samePer(fa[0].p,b2)||samePer(fb[0].p,a))return
+bad.push({s:S,msg:"답: 「"+a+"」"+jw(a,"과","와")+" 「"+b2+"」"+jw(b2,"은","는")+" 형제 · 이 장 본문: "+a+jw(a,"은","는")+" "+fa[0].p+"의 자녀 ("+o.c+":"+fa[0].v+"), "+b2+jw(b2,"은","는")+" "+fb[0].p+"의 자녀 ("+o.c+":"+fb[0].v+")"})}var NUNIT={"세":"세","살":"세","년":"년","해":"년","일":"일","날":"일","달":"달","명":"명","규빗":"규빗","세겔":"세겔","달란트":"달란트","대":"대"}
+var MEAS=/^(나이|길이|높이|넓이|너비|폭|깊이|둘레|두께|무게|수|장|광|고)$/,MSYN={"장":"길이","광":"너비","고":"높이","넓이":"너비","폭":"너비"}
+var NGEN=/^(그|이|저|그들|이들|사람|사람들|자|자들|무리|백성|모두|합|합계|전부|총|모든|각|또|곧|및|약|모두|겨우|무려|그것|이것|있|없|하|된|것)$/
+function nkey(t,a,unit){var m=/(?:([가-힣]+)\s+)?([가-힣]+)\s+$/.exec(t.slice(Math.max(0,a-26),a))
+if(!m)return null
+var w=m[2],mm=/^([가-힣]+?)(이|가|은|는|도)$/.exec(w),base=mm&&MEAS.test(mm[1])?mm[1]:MEAS.test(w)?w:null
+if(base){if(/^(장|광|고)$/.test(base)&&unit!=="규빗")return null
+var pre=m[1]&&/의$/.test(m[1])?m[1].slice(0,-1):""
+if(NGEN.test(pre))pre=""
+if(base==="수"&&!pre)return null
+return{m:MSYN[base]||base,p:pre}}if(!mm||mm[1].length<2||NGEN.test(mm[1]))return null
+return{m:mm[1],p:""}}var CN=null
+function cnums(){if(CN)return CN
+CN=[]
+VTo().forEach(function(y){numsIn(y.t).forEach(function(u){var un=u.unit
+if(!un){var um=/^\s?(대|세|년|명|날|해|달|일|규빗|세겔|달란트)(?![가-힣]{2})/.exec(y.t.slice(u.a+u.raw.length))
+if(um)un=um[1]}un=NUNIT[String(un||"").split(" ")[0]]
+if(!un)return
+CN.push({v:u.v,raw:u.raw,unit:un,k:nkey(y.t,u.a,un),vs:y.v,t:y.t,a:u.a})})})
+return CN}function numChk(S){if(bad.some(function(q){return q.s===S}))return
+numsIn(S).forEach(function(u){var un=NUNIT[String(u.unit||"").split(" ")[0]]
+if(!un||u.v<=1)return
+if(/^\s*\d+[.)]\s/.test(S.slice(Math.max(0,u.a-1),u.a+4))&&u.a<4)return
+var k=nkey(S,u.a,un),sj=/^(?:[^\s]+\s){0,2}?([가-힣]{1,6}?)(?:이|가|은|는)\s/.exec(S),sw=sj&&!NGEN.test(sj[1])&&sj[1].length>=1&&!/^(이|그|저)$/.test(sj[1])?sj[1]:null
+if(!k&&!sw)return
+var key="Q"+(k?k.p+k.m:sw)+un+u.v
+if(seen[key])return
+seen[key]=1
+if((ST.xNums||[]).some(function(q){return q.s&&(q.s.indexOf(S.trim())>=0||S.indexOf(q.s)>=0)}))return
+var C=cnums()
+if(C.some(function(w){return w.unit===un&&w.v===u.v}))return
+var E=k?C.filter(function(w){return w.unit===un&&w.k&&w.k.m===k.m&&(!w.k.p||!k.p||w.k.p===k.p||samePer(w.k.p,k.p))}):[],lab=k?(k.p?k.p+"의 ":"")+k.m:sw
+if(!E.length&&sw){var swr=new RegExp("(^|\\s)"+sw+"(이|가|은|는|의|을|를|도)?(\\s|$)")
+E=C.filter(function(w){if(w.unit!==un)return false
+var pre=w.t.slice(Math.max(0,w.a-22),w.a)
+return swr.test(" "+(w.a>22?pre.replace(/^\S*\s/," "):pre))})
+lab=sw
+if(E.length>2)E=[]}if(!E.length)return
+bad.push({s:S,msg:"답: "+lab+" "+u.raw.trim()+(u.raw.indexOf(un)<0?" "+un:"")+" · 이 장 본문: "+E.slice(0,4).map(function(w){return(w.k&&k&&w.k.m===k.m?(w.k.p?w.k.p+"의 ":"")+k.m+" ":"")+w.raw.trim()+" "+un+" ("+o.c+":"+w.vs+")"}).join(", ")})})}sentencesOf(txt).forEach(function(x){var S0=txt.slice(x.a,x.b).trim(),hm=/^(?:#+\s*)?(?:\d+\s*[).]\s*|■\s*|[-•*]\s*)?([가-힣]{1,8})(?:\s*[\(（][^)）]*[\)）])?\s*:?$/.exec(S0)
 if(hm&&fsp(hm[1])[0]===hm[1]){cur=hm[1]
 return}var lb=/^(?:[-•*]\s*)?(관계|가족 관계|누구인가|이 장에서 한 일|한 일|역할|가족)\s*[:：]\s*/.exec(S0),nb=/^(?:[-•*]\s*)?([가-힣]{1,8})\s*[:：]\s*/.exec(S0)
 if(lb&&cur)S0=cur+"는 "+S0.slice(lb[0].length)
@@ -14768,20 +14857,29 @@ if(b2[0]&&/^(을|를)$/.test(b2[1])&&/^낳/.test(W[j+1]||""))chk(S,a[0],b2[0],ag
 var c2=Sp[i+1]||[null,null]
 var PRED=function(w,nx){return/^(아들|딸|아버지|부친|어머니|모친)(이|입니다|이며|이고|이요|였|이었|인|이다|이자|로서|으로|$)/.test(w||"")&&(!/^(아들|딸|아버지|부친|어머니|모친)$/.test(w||"")||!nx||/^(입니다|이다|이며|이고|이요|였|이었|이자|마태|창세|\d)/.test(nx))}
 if(c2[0]&&c2[1]==="의"&&/^(아들|딸)/.test(W[i+2]||"")&&!/^(아들|딸)들/.test(W[i+2]||"")&&PRED(W[i+2],W[i+3]))chk(S,c2[0],a[0],null)
-if(c2[0]&&c2[1]==="의"&&/^(아버지|부친|어머니|모친)/.test(W[i+2]||"")&&PRED(W[i+2],W[i+3]))chk(S,a[0],c2[0],null)}if(a[0]&&a[1]==="의"&&/^(아들|딸)$/.test(W[i+1]||"")&&Sp[i+2]&&Sp[i+2][0]&&!/^(왕|사람|자손|족속)/.test(W[i+3]||""))chk(S,a[0],Sp[i+2][0],null)}var subj=function(){for(var q=0;q<Math.min(W.length,3);q++){var z=Sp[q]
+if(c2[0]&&c2[1]==="의"&&/^(아버지|부친|어머니|모친)/.test(W[i+2]||"")&&PRED(W[i+2],W[i+3]))chk(S,a[0],c2[0],null)
+var sw=/^(쌍둥이\s?)?(형제|형님|형|동생|아우|오빠|누이|누나|언니|여동생|남동생)(이|입니다|이며|이고|이요|였|이었|인|이다|이자|로서|으로|$)/.exec(W[i+2]||"")
+if(c2[0]&&c2[1]==="의"&&sw&&!/^(형제|아우|동생)들/.test(W[i+2])&&(sw[3]||!W[i+3]||/^(입니다|이다|이며|이고|이요|였|이었|이자|\d)/.test(W[i+3])))sibChk(S,a[0],c2[0],ORDW[sw[2]]||"")
+var ow=/^(장자|맏아들|첫째|첫아들|큰아들|막내아들|막내|둘째|셋째|세째|넷째|네째|다섯째|여섯째|일곱째|여덟째|아홉째|열째|열한째|열두째)(이|입니다|이며|이고|이요|였|이었|인|이다|이자|로|$)/.exec(W[i+2]||""),ow2=/^(아들|아들이|아들입니다|아들이며|아들이고|아들이었|아들로|아들인|아들이자)$/.test(W[i+3]||"")
+if(c2[0]&&c2[1]==="의"&&ow&&(ow[2]||ow2||/^(장자|맏아들|첫아들|큰아들|막내)/.test(ow[1])))eldChk(S,a[0],c2[0],ORDN[ow[1]])}if(a[0]&&/^(과|와)$/.test(a[1])&&Sp[i+1]&&Sp[i+1][0]&&/^(은|는|이|가)$/.test(Sp[i+1][1])&&(/^(쌍둥이\s?)?형제(이|입니다|였|이었|이며|이고|이다|로|$)/.test(W[i+2]||"")||W[i+2]==="쌍둥이"&&/^형제/.test(W[i+3]||"")))sibChk(S,a[0],Sp[i+1][0],"")
+if(a[0]&&a[1]==="의"&&ORDN[W[i+1]]&&(/^(장자|맏아들|첫아들|큰아들)$/.test(W[i+1])||W[i+2]==="아들")){var en=Sp[W[i+2]==="아들"?i+3:i+2]
+if(en&&en[0]&&en[1]!=="의")eldChk(S,en[0],a[0],ORDN[W[i+1]])}if(a[0]&&a[1]==="의"&&/^(형제|형|동생|아우|형님|오빠|누나)$/.test(W[i+1]||"")&&Sp[i+2]&&Sp[i+2][0]&&!/^(왕|사람|자손|족속)/.test(W[i+3]||"")&&!(Sp[i+2][1]==="의"))sibChk(S,Sp[i+2][0],a[0],ORDW[W[i+1]]||"")
+if(a[0]&&a[1]==="의"&&/^(아들|딸)$/.test(W[i+1]||"")&&Sp[i+2]&&Sp[i+2][0]&&!/^(왕|사람|자손|족속)/.test(W[i+3]||""))chk(S,a[0],Sp[i+2][0],null)}var subj=function(){for(var q=0;q<Math.min(W.length,3);q++){var z=Sp[q]
 if(z[0]&&/^(은|는|이|가)$/.test(z[1]))return z[0]}return null}()
-if(subj){var CR=/([가-힣]+)의\s?(아들|딸|아버지|어머니|아내|남편)(?=이며|이고|이자|입니다|이다|이요|이었|으로|로서|이니|이라|였|인|\s*[,(（])/g,cm
+if(subj){var CR=/([가-힣]+)의\s?(아들|딸|아버지|어머니|아내|남편|형제|형님|형|동생|아우)(?=이며|이고|이자|입니다|이다|이요|이었|으로|로서|이니|이라|였|인|\s*[,(（])/g,cm
 while(cm=CR.exec(S)){var nm2=fsp(cm[1]+"의")[0],subj2=subj
 var pre2=S.slice(0,cm.index),sm2,SR=/(^|[\s,])([가-힣]{1,8})(은|는|이|가)\s/g
 while(sm2=SR.exec(pre2)){if(fsp(sm2[2]+sm2[3])[0]===sm2[2])subj2=sm2[2]}if(!nm2||nm2===subj2)continue
 if(/^(아들|딸)$/.test(cm[2]))chk(S,nm2,subj2,null)
 else if(/^(아버지|어머니)$/.test(cm[2]))chk(S,subj2,nm2,null)
-else spChk(S,subj2,nm2)}lifeChk(S,subj)}F.N.forEach(function(n){if(!n.who||n.unit!=="명"||S.indexOf(n.who)<0)return
+else if(/^(아내|남편)$/.test(cm[2]))spChk(S,subj2,nm2)
+else sibChk(S,subj2,nm2,ORDW[cm[2]]||"")}lifeChk(S,subj)}F.N.forEach(function(n){if(!n.who||n.unit!=="명"||S.indexOf(n.who)<0)return
 numsIn(S).forEach(function(u){if(u.unit==="명"&&u.v!==n.val&&Math.abs(S.indexOf(n.who)-u.a)<25&&!seen["N"+n.who+u.v]){seen["N"+n.who+u.v]=1
-bad.push({s:S,msg:n.who+" 지파 수: 답 "+u.v.toLocaleString()+"명 · 본문 "+n.s+" ("+o.c+":"+n.v+")"})}})})})
+bad.push({s:S,msg:n.who+" 지파 수: 답 "+u.v.toLocaleString()+"명 · 본문 "+n.s+" ("+o.c+":"+n.v+")"})}})})
+numChk(S)})
 ST.xFact=bad
 try{window.__kjmXFact=bad}catch(e){}if(!bad.length)return""
-return'<div class="ai-warn" style="background:#fffbeb;border-color:#fde68a;color:#92400e"><b>📋 이 장 본문의 사실과 다른 곳 '+bad.length+'</b> <span style="font-weight:400">— 본문 글에서 앱이 뽑은 「낳음·나이·지파 수」와 맞춰 봄'+(ok?" · 맞음 "+ok:"")+"</span>"+bad.slice(0,30).map(function(b){return'<div style="margin-top:6px;font-size:13px">'+esc(b.msg)+'<br><span style="color:#57534e">'+esc(b.s.trim().slice(0,160))+"</span></div>"}).join("")+"</div>"}function famHtml(txt){if(!dbArr("P").length)return""
+return'<div class="ai-warn" style="background:#fffbeb;border-color:#fde68a;color:#92400e"><b>📋 이 장 본문의 사실과 다른 곳 '+bad.length+'</b> <span style="font-weight:400">— 본문 글에서 앱이 뽑은 「낳음·관계·형제·나이·수」와 맞춰 봄'+(ok?" · 맞음 "+ok:"")+"</span>"+bad.slice(0,30).map(function(b){return'<div style="margin-top:6px;font-size:13px">'+esc(b.msg)+'<br><span style="color:#57534e">'+esc(b.s.trim().slice(0,160))+"</span></div>"}).join("")+"</div>"}function famHtml(txt){if(!dbArr("P").length)return""
 if(!FRRE)FRRE=new RegExp("의\\s?(?:(?:맏|첫째|둘째|셋째|넷째|막내|친|이복|배다른)\\s?)?("+Object.keys(FREL).sort(function(x,y){return y.length-x.length}).join("|")+")(?![가-힣]*(?:지파|족속))","g")
 var K=famIdx(),bad=[],ok=0
 sentencesOf(txt).forEach(function(x){var S=txt.slice(x.a,x.b),m
