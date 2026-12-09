@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-206`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-207`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-206"
+var BUILD="b20261114-207"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-206"
+<script>(function(){var VER="b20261114-207"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -15125,7 +15125,7 @@ if(!n)return
 if(placeHas(p,b,c,VA?VA[0]:v==null?null:v,VA?VA[1]:v)){if(L.indexOf(n)<0)L.push(n)}else{var x=placeInterp(p,b,c,VA?VA[0]:v==null?null:v,VA?VA[1]:v)
 if(x&&!LI.some(function(y){return y.n===n}))LI.push({n:n,x:x})}})
 LI=LI.filter(function(y){return L.indexOf(y.n)<0})
-return{P:Object.keys(P).slice(0,40),L:L.slice(0,30),LI:LI.slice(0,15)}}function appBlock(o){var L=[],V=ver()
+return{P:Object.keys(P).slice(0,80),L:L.slice(0,30),LI:LI.slice(0,15)}}function appBlock(o){var L=[],V=ver()
 if(o.kind==="verse"||o.kind==="chapter"){var B=bk(o.b),isV=o.kind==="verse"
 if(isV){try{var arr=krvnMorph&&krvnMorph.v?krvnMorph.v[o.b+"-"+o.c+"-"+o.v]:null,t=vt(o.b,o.c,o.v),words=t[0]?String(t[0].t).trim().split(/\s+/):[]
 if(arr){var rows=[]
@@ -15588,7 +15588,7 @@ var PSTN={3:["다윗","압살롬"],4:["다윗"],5:["다윗"],6:["다윗"],7:["�
 function closedBlock(o){var D=[],V=ver(),CAP=16e3
 CML=0
 function add(h,t){t=String(t||"").trim()
-if(t)D.push("〔"+h+"〕\n"+t)}function persons(names,b,c){var PA=dbArr("P"),L0=PA.filter(function(p){return names.indexOf(p.name_ko)>=0&&(b==null||personHas(p,b,c))}),MX=60,per
+if(t)D.push("〔"+h+"〕\n"+t)}function persons(names,b,c){var PA=dbArr("P"),L0=PA.filter(function(p){return names.indexOf(p.name_ko)>=0&&(b==null||personHas(p,b,c))}),MX=80,per
 if(b!=null)names.forEach(function(nm){if(L0.some(function(p){return p.name_ko===nm}))return
 var same=PA.filter(function(p){return p.name_ko===nm&&!p.pending_review})
 if(same.length===1)L0.push(same[0])})
