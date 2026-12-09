@@ -8853,7 +8853,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-204`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-206`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13394,7 +13394,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-204"
+var BUILD="b20261114-206"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13616,7 +13616,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-204"
+<script>(function(){var VER="b20261114-206"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
 document.head.appendChild(css)
@@ -14159,7 +14159,8 @@ t.style.display="none"
 var vr1=document.getElementById("kjm-ai-vr")
 if(vr1)try{vr1.focus()}catch(x){}return}if(a==="vcmp"||a==="pastev"){var vgo=function(tx){tx=String(tx||"")
 if(!tx.trim()){try{showToast(a==="pastev"?"복사된 글이 없습니다 — 다른 AI의 검사 결과를 먼저 복사하세요":"다른 AI 검사 결과를 먼저 붙여 넣으세요","warn")}catch(x){}return}if(tx.indexOf("[검사할 AI 답]")>=0||isOurQ(tx)){try{showToast("붙여 넣은 글은 검사 결과가 아니라 앱이 보낸 검사 질문이에요 — 다른 AI 화면에서 검사 결과를 복사해 오세요","warn",6e3)}catch(x){}return}if(!String(ST.ans||"").trim()){try{showToast("AI 답을 먼저 붙여 넣으세요","warn")}catch(x){}return}if(tx.trim()===String(ST.ans).trim()){try{showToast("붙여 넣은 글이 AI 답과 같아요 — 검사 결과를 복사해 오세요","warn",5e3)}catch(x){}return}if(a==="pastev"&&ST.vN>1&&String(ST.vr||"").trim()&&ST.vr.indexOf(tx.trim())<0){tx=ST.vr.trim()+"\n\n──────── (이어진 검사)\n\n"+tx
-try{showToast("앞 검사 결과 뒤에 이어 붙였습니다","success")}catch(x){}}ST.vr=tx
+try{showToast("앞 검사 결과 뒤에 이어 붙였습니다","success")}catch(x){}}tx=vTidy(tx)
+ST.vr=tx
 var vr2=document.getElementById("kjm-ai-vr")
 if(vr2)vr2.value=tx
 vDraw()
@@ -14755,7 +14756,7 @@ if(k>1&&k<=N)return"아래는 앞에서 보낸 성경 답 검사의 이어짐("+
 var att=N?"\n\n"+head+"\n"+A.P[0]:""
 if(N>1)att+="\n\n(다른 장·절 본문이 길어 검사 글을 "+N+"개로 나눴어. 이 글에 본문이 없는 다른 장·절은 이어지는 검사 글에서 볼 테니, 그 장·절을 댄 문장은 이번에 판정하지 말고 건너뛰어 줘)"
 if(A.skip.length)att+="\n\n(범위가 넓어 본문을 붙이지 않은 장·절: "+A.skip.slice(0,12).join(", ")+")"
-return verifyQ0().replace("번역본마다 낱말이 다릅니다.",(N?"맨 끝 「답에 나온 다른 장·절의 본문」은 사용자 기기의 성경에서 꺼낸 글이야. 그 장·절은 이 글이 기준이고, 인터넷에서 찾은 다른 번역본 글보다 이 글을 먼저 따를 것. ":"")+"번역본마다 낱말이 다릅니다.")+att}function verifyQ0(){return"아래는 다른 AI가 성경 질문에 한 답입니다. "+(aiV()===DEVV?"사용자 기기의 성경(번역본 이름은 짐작하지 말 것. [원래 질문]에 〔성경 본문〕이 있으면 그 글이 기준) 기준으로":"성경("+ver()+") 기준으로")+" 검사해 줘.\n"+"번역본마다 낱말이 다릅니다. 인터넷에서 찾은 다른 번역본과 낱말만 다르고 뜻이 같으면 틀림으로 보지 말 것. 띄어쓰기·문장부호만 다른 것도 문제로 삼지 말 것.\n"+"1. 성경 본문과 어긋나는 곳\n2. 장·절이 틀리거나 본문을 잘못 옮긴 곳\n3. 성경 근거 없이 단정한 곳(전승·학설인데 성경처럼 말한 곳)\n4. 교회마다 견해가 다른데 한쪽만 말한 곳\n"+"[원래 질문]에 붙은 자료(인물 사전 등)는 도움 자료일 뿐 검사 범위를 좁히지 않아. 자료 두 가지를 이으면 나오는 사실(예: A의 아들이 B, B의 아들이 C → A는 C의 할아버지)이나 다른 성경 구절로 확인되는 사실은 「근거 부족」이 아니라 「맞음」으로 보고 그 구절을 적어 줘. 「확인할 수 없음」은 성경 전체에서도 찾을 수 없을 때만 써.\n"+"뜻을 바꾸지 않는 작은 표현 차이는 문제로 세지 말고 「참고」로만 적어 줘.\n"+"곳마다 원래 문장을 옮기고, 왜 문제인지와 바른 장·절을 적어 줘. 문제가 없으면 「문제 없음」이라고 말해 줘. 쉬운 한국어로.\n"+function(){var L=[],X=ST.xStrict||{};(X.noRef||[]).forEach(function(s){L.push("[장·절 없음] "+s)});(X.lead||[]).forEach(function(s){L.push("[장·절 없는 짧은 문장] "+s)});(ST.xNums||[]).forEach(function(b){L.push("[숫자 「"+b.n+"」] "+b.s)});(ST.xNames||[]).forEach(function(x){if(x&&x.st==="no")L.push("[이름 「"+x.n+"」이 댄 구절에 없음] "+(x.lab||""))});(ST.xLoose||[]).slice(0,10).forEach(function(x){L.push("[근거 구절에 없는 "+x.it.join(" · ")+"] "+x.s)})
+return verifyQ0().replace("번역본마다 낱말이 다릅니다.",(N?"맨 끝 「답에 나온 다른 장·절의 본문」은 사용자 기기의 성경에서 꺼낸 글이야. 그 장·절은 이 글이 기준이고, 인터넷에서 찾은 다른 번역본 글보다 이 글을 먼저 따를 것. ":"")+"번역본마다 낱말이 다릅니다.")+att}function verifyQ0(){return"아래는 다른 AI가 성경 질문에 한 답입니다. "+(aiV()===DEVV?"사용자 기기의 성경(번역본 이름은 짐작하지 말 것. [원래 질문]에 〔성경 본문〕이 있으면 그 글이 기준) 기준으로":"성경("+ver()+") 기준으로")+" 검사해 줘.\n"+"번역본마다 낱말이 다릅니다. 인터넷에서 찾은 다른 번역본과 낱말만 다르고 뜻이 같으면 틀림으로 보지 말 것. 띄어쓰기·문장부호만 다른 것도 문제로 삼지 말 것.\n"+"1. 성경 본문과 어긋나는 곳\n2. 장·절이 틀리거나 본문을 잘못 옮긴 곳\n3. 성경 근거 없이 단정한 곳(전승·학설인데 성경처럼 말한 곳)\n4. 교회마다 견해가 다른데 한쪽만 말한 곳\n"+"[원래 질문]에 붙은 자료(인물 사전 등)는 도움 자료일 뿐 검사 범위를 좁히지 않아. 자료 두 가지를 이으면 나오는 사실(예: A의 아들이 B, B의 아들이 C → A는 C의 할아버지)이나 다른 성경 구절로 확인되는 사실은 「근거 부족」이 아니라 「맞음」으로 보고 그 구절을 적어 줘. 「확인할 수 없음」은 성경 전체에서도 찾을 수 없을 때만 써.\n"+"뜻을 바꾸지 않는 작은 표현 차이는 문제로 세지 말고 「참고」로만 적어 줘.\n"+"처음 AI는 [원래 질문]의 본문과 자료 안에서만 답하라는 규칙을 받았어. 그래서 ① 댄 절의 본문에 적힌 대로 옮긴 말(예: 본문이 「ㄱ은 ㄴ을 낳고」인데 「ㄴ은 ㄱ의 아들」이라 쓴 것)은 다른 성경과 견주면 사이에 세대가 더 있더라도 「틀림」이 아니라 「맞음」으로 보고, 보탤 것은 「참고」로 적어 줘. ② 「앱 자료에 없습니다」라고 한 곳도 규칙을 지킨 것이니 「틀림」으로 세지 말고, 성경 다른 곳에 있는 내용은 「참고(보충)」로 적어 줘. 「틀림」은 본문·성경과 어긋나게 말한 곳에만 써.\n"+"곳마다 원래 문장을 옮기고, 왜 문제인지와 바른 장·절을 적어 줘. 문제가 없으면 「문제 없음」이라고 말해 줘. 쉬운 한국어로.\n"+'쓰는 모양: 지적마다 「원래 문장: "(답의 문장을 바꾸지 말고 그대로)"」, 다음 줄에 「판정: 틀림·참고·맞음 가운데 하나 — 이유」, 틀림이면 다음 줄에 「바른 표현: …」.\n'+function(){var L=[],X=ST.xStrict||{};(X.noRef||[]).forEach(function(s){L.push("[장·절 없음] "+s)});(X.lead||[]).forEach(function(s){L.push("[장·절 없는 짧은 문장] "+s)});(ST.xNums||[]).forEach(function(b){L.push("[숫자 「"+b.n+"」] "+b.s)});(ST.xNames||[]).forEach(function(x){if(x&&x.st==="no")L.push("[이름 「"+x.n+"」이 댄 구절에 없음] "+(x.lab||""))});(ST.xLoose||[]).slice(0,10).forEach(function(x){L.push("[근거 구절에 없는 "+x.it.join(" · ")+"] "+x.s)})
 L=L.filter(function(s,i,A){return A.indexOf(s)===i}).slice(0,20).map(function(s){return"- "+String(s).replace(/\s+/g," ").slice(0,220)})
 return"5. 아래 [앱이 의심한 곳]은 하나하나 따로 판정해 줘(맞음·틀림·알 수 없음). 인터넷 검색을 할 수 있으면 검색해서 확인하고, 근거로 삼은 글의 제목과 주소를 적어 줘. 검색 결과와 성경 본문이 다르면 성경 본문을 따르고, 검색으로 확인하지 못했으면 그렇다고 적어 줘.\n\n"+"아래 [원래 질문] 안의 규칙(「인터넷 검색 쓰지 말 것」 등)은 처음 답한 AI에게 준 것이야. 검사하는 너는 검색해도 돼.\n\n"+"[앱이 의심한 곳]\n"+(L.length?L.join("\n"):"(없음 — 앱이 맞춰 본 이름·숫자·장·절에서는 어긋난 곳을 찾지 못함. 풀이 말이 성경과 맞는지를 살펴 줘)")+"\n\n"}()+"[원래 질문]\n"+(EQ()||"(원래 질문을 알 수 없음 — 질문이 무엇이었는지 짐작하지 말고, 답 안의 성경 내용만 검사해 줘)")+"\n\n[검사할 AI 답]\n"+String(ST.ans||"").trim()}function byName(n,nm){var A=n==="P"?dbArr("P").filter(function(p){return p.name_ko===nm||(p.aliases_ko||[]).indexOf(nm)>=0}):dbArr("L").filter(function(p){return String(p.name||"").split(/[\(\[\{]/)[0].trim()===nm})
 var vc=function(p){return+p.verse_count||(n==="P"?(p.verses||[]).length:String(p.verse||"").split(/;\s*/).filter(Boolean).length)}
@@ -15587,7 +15588,13 @@ var PSTN={3:["다윗","압살롬"],4:["다윗"],5:["다윗"],6:["다윗"],7:["�
 function closedBlock(o){var D=[],V=ver(),CAP=16e3
 CML=0
 function add(h,t){t=String(t||"").trim()
-if(t)D.push("〔"+h+"〕\n"+t)}function persons(names,b,c){return dbArr("P").filter(function(p){return names.indexOf(p.name_ko)>=0&&(b==null||personHas(p,b,c))}).slice(0,25).map(function(p){return"· "+p.name_ko+" — "+cut(p.short_ko||p.briefest_ko||p.description_ko||p.brief,170)}).join("\n")}function places(names){var seen={}
+if(t)D.push("〔"+h+"〕\n"+t)}function persons(names,b,c){var PA=dbArr("P"),L0=PA.filter(function(p){return names.indexOf(p.name_ko)>=0&&(b==null||personHas(p,b,c))}),MX=60,per
+if(b!=null)names.forEach(function(nm){if(L0.some(function(p){return p.name_ko===nm}))return
+var same=PA.filter(function(p){return p.name_ko===nm&&!p.pending_review})
+if(same.length===1)L0.push(same[0])})
+per=L0.length>40?100:L0.length>25?130:170
+var _u=0
+return L0.slice(0,MX).map(function(p){return"· "+p.name_ko+" — "+cut(p.short_ko||p.briefest_ko||p.description_ko||p.brief,per)}).join("\n")+(L0.length>MX?"\n(인물이 많아 "+L0.length+"명 가운데 "+MX+"명만 넣었습니다 — 여기 없는 인물은 「앱 자료에 없습니다」가 아니라 「질문에 넣지 못한 자료」라고 말할 것)":"")}function places(names){var seen={}
 return dbArr("L").filter(function(p){var n=String(p.name||"").split(/[\(\[\{]/)[0].trim()
 if(names.indexOf(n)<0||seen[n])return false
 seen[n]=1
@@ -15747,7 +15754,8 @@ if(wideQ)return q
 var blk=appBlock(o)
 if(!blk)return q
 var i=q.indexOf("\n\n[답할 때 지킬 것]")
-return i>=0?q.slice(0,i)+"\n\n"+blk+q.slice(i):q+"\n\n"+blk}function vNorm(s){return String(s||"").replace(/\([^)]*\d+:\d+[^)]*\)/g,"").replace(/[^가-힣a-zA-Z0-9]/g,"")}function vBig(s){var o={},n=0
+return i>=0?q.slice(0,i)+"\n\n"+blk+q.slice(i):q+"\n\n"+blk}function vTidy(t){return String(t||"").replace(/\r/g,"").replace(/&#x20;/g,"").split("\n").filter(function(l){var x=l.trim()
+return!(/^\[image\]\(https?:[^)]*\)$/.test(x)||/^[A-Za-z][A-Za-z0-9 .&'’-]{1,30}\+\d{1,2}$/.test(x)||x==="\\")}).map(function(l){return l.replace(/\\$/,"")}).join("\n").replace(/\n{3,}/g,"\n\n")}function vNorm(s){return String(s||"").replace(/\([^)]*\d+:\d+[^)]*\)/g,"").replace(/[^가-힣a-zA-Z0-9]/g,"")}function vBig(s){var o={},n=0
 for(var i=0;i<s.length-1;i++){var k=s.substr(i,2)
 if(!o[k]){o[k]=1
 n++}}o.$n=n
@@ -15759,9 +15767,9 @@ for(var i=0;i<L.length;i++){var x=L[i].replace(/[*#>_•\-]/g,"").trim()
 if(x&&x.length<=24&&/문제|맞|틀|수정|고치|고쳐|오류|부족|불가|어긋|주의|권장|정확|잘못|단정|과장/.test(x)){s=x
 break}}}if(!s)s=t.replace(/「[^」]*」|"[^"]*"|“[^”]*”/g,"")
 s=s.replace(/(어긋나는 내용은|어긋나는 것은|어긋난 것은|틀렸다고|틀린 것은|틀린 건|틀리지는|틀리지|잘못은|잘못이|잘못된 것은|오류는|오류가)\s*[^,.]{0,14}?(없|아니|아닙|않)[가-힣]*/g," ")
-var soft=/보완|필요합니다|권장|좋겠|좋습니다|참고|주의|조금|표현|강한|과장|구분|정확하게|더 정확/,hard=/부정확|틀림|틀렸|틀린|틀립|오류|어긋|잘못|근거\s*(?:가\s*)?(?:부족|없)|확인\s*(?:할 수 없|불가|되지 않|안 됨)|없는 내용|수정\s*필요|고쳐야|정확하지 않|단정/,ok=/문제\s*없|맞습니다|맞음|맞아요|정확합니다|올바릅|옳습니다|일치합니다|바르게/
+var soft=/보충|보완|필요합니다|권장|좋겠|좋습니다|참고|주의|조금|표현|강한|과장|구분|정확하게|더 정확/,hard=/부정확|틀림|틀렸|틀린|틀립|오류|어긋|잘못|근거\s*(?:가\s*)?(?:부족|없)|확인\s*(?:할 수 없|불가|되지 않|안 됨)|없는 내용|수정\s*필요|고쳐야|정확하지 않|단정/,ok=/문제\s*없|맞습니다|맞음|맞아요|정확합니다|올바릅|옳습니다|일치합니다|바르게/
 if(hard.test(s)&&!/권장/.test(s))return"bad"
-if(soft.test(s)&&!(ok.test(s)&&!/고치|수정|주의|권장|다듬|보완|좋습니다|좋겠|다만/.test(s)))return"soft"
+if(soft.test(s)&&!(ok.test(s)&&!/고치|수정|주의|권장|다듬|보완|보충|부족|좋습니다|좋겠|다만/.test(s)))return"soft"
 if(ok.test(s))return"ok"
 return""}function vItems(vr){var L=String(vr||"").replace(/\r/g,"").split("\n"),its=[],cur=null
 var HEAD=function(l){var t=l.trim()
@@ -15785,33 +15793,50 @@ tb.push({head:rest.slice(0,60),q:[c[bi].replace(/^[「"“]|[」"”]$/g,"")],v:
 L.forEach(function(l){if(!cur||HEAD(l)){cur={head:l,lines:[]}
 its.push(cur)}else cur.lines.push(l)})
 return its.map(function(it){var q=[],fix=false,all=[it.head].concat(it.lines),bq=null
-all.forEach(function(l,i){var t=l.trim(),lab=(/^>/.test(t)?t:t.replace(/^[-*•·\s]+|^\d{1,2}[.)]\s+/g,"")).replace(/[*_>]/g,"").trim()
+all.forEach(function(l,i){var t=l.trim(),lab=(/^[>┃]/.test(t)?t:t.replace(/^[-*•·\s]+|^\d{1,2}[.)]\s+/g,"")).replace(/[*_>┃]/g,"").trim()
 if(/^(바른|고친|수정|정확한|바꾸|권하는|추천|이렇게|다음처럼|대안)/.test(lab)||/(바른|고친|수정한|정확한)\s*(표현|문장)|다음처럼|이렇게 (?:쓰|고치|바꾸)/.test(lab))fix=true
 if(/^(원래|원문|답의|해당)\s*(문장|표현|글)?/.test(lab)&&!/^원래 질문/.test(lab)){fix=false
-var inl=lab.replace(/^(원래|원문|답의|해당)\s*(문장|표현|글)?\s*\d*\s*[:：]?\s*/,""),qm=/^[「"“]([^」"”]{4,400})[」"”]/.exec(inl)
-if(qm)inl=qm[1]
+var inl=lab.replace(/^(원래|원문|답의|해당)\s*(문장|표현|글)?\s*\d*\s*[:：]?\s*/,""),qm=/^[「"“]([^」"”]{4,400})[」"”]/.exec(inl),qw=/^[「"“]([\s\S]{4,600})[」"”]\s*\.?$/.exec(inl.split(/\s+[—–-]\s+(?=판정)|\s*판정\s*[:：]/)[0].trim())
+if(qw)inl=qw[1].replace(/^[-*•·]\s+/,"")
+else if(qm)inl=qm[1]
 else inl=inl.split(/\s+[—–-]\s+(?=판정)|\s*판정\s*[:：]/)[0]
-if(vNorm(inl).length>=6)q.push(inl.replace(/^[「"“]|[」"”]$/g,""))}if(/^>/.test(t)){if(!fix){if(bq&&i===bq.i+1)bq.s+=" "+t.replace(/^>\s?/,"")
-else{bq={i:i,s:t.replace(/^>\s?/,"")}
+if(vNorm(inl).length>=6)q.push(inl.replace(/^[「"“]|[」"”]$/g,""))}if(/^[>┃]/.test(t)){if(!fix){if(bq&&i===bq.i+1)bq.s+=" "+t.replace(/^[>┃]\s?/,"")
+else{bq={i:i,s:t.replace(/^[>┃]\s?/,"")}
 q.push(bq)}}else bq=null
-bq&&(bq.i=/^>/.test(t)?i:bq.i)}})
+bq&&(bq.i=i)}})
 q=q.map(function(x){return typeof x==="string"?x:x.s})
 if(!q.length){var m,re=/「([^」]{4,200})」/g
-while(m=re.exec(it.head))q.push(m[1])}var body=it.lines.filter(function(l){return!/^\s*>/.test(l)}).join("\n")
-var why=body.split("\n").map(function(l){return l.replace(/^[\s*#>_•\-]+|\*\*/g,"").trim()}).filter(function(l){return l&&!/^(이유|판정|원래|바른|고친|수정 필요|문제 없음|근거 부족)\s*[:：]?\s*\.?$/.test(l)&&!/^판정\s*[:：]/.test(l)&&!/^(원래|바른|고친)\s*(문장|표현)/.test(l)&&l.length>8})
-return{head:it.head.replace(/^[#*_\s]+|[*_\s]+$/g,""),q:q.filter(function(x){return vNorm(x).length>=4}),v:vVerdict(it.head+"\n"+body),why:why.slice(0,2).join(" ").slice(0,200)}}).filter(function(x){return x.q.length}).concat(tb)}function vSents(ans){var out=[]
+while(m=re.exec(it.head))q.push(m[1])}var body=it.lines.filter(function(l){return!/^\s*[>┃]/.test(l)}).join("\n")
+var why=body.split("\n").map(function(l){l=l.replace(/^[\s*#>_•\-]+|\*\*/g,"").trim()
+var pj=/^판정\s*[:：]\s*[^—–\-.]{1,30}?\s*(?:[—–]|\s-\s|\.\s)\s*(.{9,})$/.exec(l)
+return pj?pj[1]:l}).filter(function(l){return l&&!/^(이유|판정|원래|바른|고친|수정 필요|문제 없음|근거 부족)\s*[:：]?\s*\.?$/.test(l)&&!/^판정\s*[:：]/.test(l)&&!/^(원래|바른|고친)\s*(문장|표현)/.test(l)&&l.length>8})
+return{head:it.head.replace(/^[#*_\s]+|[*_\s]+$/g,""),q:q.filter(function(x){return vNorm(x).length>=4}),v:vVerdict(it.head+"\n"+body),why:why.slice(0,2).join(" ").slice(0,200),all:(it.head+"\n"+body).slice(0,1500)}}).filter(function(x){return x.q.length}).concat(tb)}function vSents(ans){var out=[],lastH=""
 String(ans||"").replace(/\r/g,"").split("\n").forEach(function(l,li){var re=/[^.!?。]+(?:[.!?。]+(?=\s|$)|$)/g,m,s=l,k=0,pos=0
 var parts=[]
 var buf=""
 for(var i=0;i<s.length;i++){buf+=s[i]
 if(/[.!?。]/.test(s[i])&&(i+1>=s.length||/\s/.test(s[i+1]))&&!/\d$/.test(buf.slice(0,-1))){parts.push(buf)
 buf=""}}if(buf)parts.push(buf)
-var hd=/^\s*#{1,6}\s/.test(l)||/^\s*\*\*[^*]+\*\*\s*$/.test(l)||/^\s*[▶■]/.test(l)&&vNorm(l).length<30||/^\s*\d{1,2}[.)]\s/.test(l)&&!/[.!?。)]\s*$/.test(l.trim())&&vNorm(l).length<30
-parts.forEach(function(p){if(p.trim())out.push({li:li,s:p,n:vNorm(p),h:hd})})})
+var hd=/^\s*#{1,6}\s/.test(l)||/^\s*\*\*[^*]+\*\*\s*$/.test(l)||/^\s*[▶■]/.test(l)&&vNorm(l).length<30||/^\s*\d{1,2}[.)]\s/.test(l)&&!/[.!?。]\s*$/.test(l.trim())&&!/[다요]\)?\s*$/.test(l.trim())&&vNorm(l).length<30
+if(hd&&l.trim())lastH=l.trim()
+parts.forEach(function(p){if(p.trim())out.push({li:li,s:p,n:vNorm(p),h:hd,ctx:hd?"":lastH})})})
 return out}function vMatch(ans,vr){var S=vSents(ans),I=vItems(vr),hit={},miss=[]
 S.forEach(function(x){x.b=vBig(x.n)})
-I.forEach(function(it){var got=[]
-var RF=((it.head||"")+" "+(it.why||"")).match(/\d+:\d+/g)||[]
+var DUP={},usedD={}
+S.forEach(function(x,i){if(!x.h&&x.b.$n>=3)(DUP[x.n]=DUP[x.n]||[]).push(i)})
+function pickDup(i,it){var L=DUP[S[i].n]
+if(!L||L.length<2)return i
+var hb=vBig(vNorm((it.head||"")+(it.why||"")).replace(/\d/g,"")),bi=-1,bsc=0,tie=false
+L.forEach(function(j){var cb=vBig(vNorm(S[j].ctx||"").replace(/\d/g,""))
+if(!cb.$n)return
+var sc=vCov(cb,hb)/cb.$n
+if(sc>bsc+1e-9){bsc=sc
+bi=j
+tie=false}else if(sc>0&&Math.abs(sc-bsc)<1e-9)tie=true})
+if(bi>=0&&!tie&&bsc>=.25)return bi
+for(var k=0;k<L.length;k++)if(!usedD[L[k]])return L[k]
+return i}I.forEach(function(it){var got=[]
+var RF=(it.all||(it.head||"")+" "+(it.why||"")).match(/\d+:\d+/g)||[]
 it.q.forEach(function(q){var qn=vNorm(q),qb=vBig(qn)
 if(qb.$n<3)return
 var best=-1,bs=0,ties=[]
@@ -15823,6 +15848,9 @@ best=i
 ties=[i]}else if(sc>=bs-.02&&sc>=.72)ties.push(i)})
 if(ties.length>1&&RF.length){var tb2=ties.filter(function(i){return RF.some(function(r){return S[i].s.indexOf(r)>=0})})
 if(tb2.length)best=tb2[0]}if(best>=0&&bs>=.72)got.push(best)})
+got=got.map(function(g){var g2=pickDup(g,it)
+if(DUP[S[g2].n]&&DUP[S[g2].n].length>1)usedD[g2]=1
+return g2})
 got=got.filter(function(x,i,A){return A.indexOf(x)===i})
 if(!got.length){if((it.v==="bad"||it.v==="soft")&&!it.tbl)miss.push(it)
 return}got.forEach(function(i){var h=hit[i]||(hit[i]={v:"",why:[],head:[]})
@@ -15840,7 +15868,7 @@ if(k>0)near(String(t).slice(k+3),"앱 자료에 없는 "+String(t).slice(0,k))})
 var cv=(/(\d+:\d+)/.exec(x.lab)||[])[1]
 if(!cv)return
 S.forEach(function(y,i){if(y.s.indexOf(cv)>=0)put(i,"없는 장·절 "+x.lab)})})
-return F}var VLAB={bad:"틀림",soft:"고칠 만함",ok:"문제 없음","":"판정 없음"}
+return F}var VLAB={bad:"틀림",soft:"참고(고칠 만함)",ok:"문제 없음","":"판정 없음"}
 var VCAT={both:["🔴","꼭 고칠 곳","앱과 다른 AI가 둘 다 문제라고 봄"],ai:["🟠","앱이 놓친 곳","다른 AI만 문제라고 봄 — 본문 확인"],app:["🔵","앱 헛알림일 수 있음","앱은 ⚠, 다른 AI는 문제 없음"],noai:["⚪","다른 AI가 안 본 곳","앱만 ⚠ — 다른 AI 판정 없음"]}
 function vCalc(){var ans=String(ST.ans||"").trim(),vr=String(ST.vr||"").trim()
 ST.xV=null
@@ -15848,7 +15876,7 @@ if(!ans||!vr)return null
 var R=vMatch(ans,vr),F=vApp(R.S),rows=[],ks={}
 Object.keys(R.hit).concat(Object.keys(F)).forEach(function(k){ks[k]=1})
 Object.keys(ks).map(Number).sort(function(a,b){return a-b}).forEach(function(i){var h=R.hit[i],v=h?h.v:"",ap=F[i]||null,bad=v==="bad"||v==="soft",c=ap&&bad?"both":!ap&&bad?"ai":ap&&v==="ok"?"app":ap?"noai":""
-if(c)rows.push({i:i,c:c,v:v,s:R.S[i].s.trim(),app:ap,why:h?h.why.join(" / "):""})})
+if(c)rows.push({i:i,c:c,v:v,ctx:R.S[i].ctx||"",s:R.S[i].s.trim(),app:ap,why:h?h.why.join(" / "):""})})
 var okN=Object.keys(R.hit).filter(function(k){return R.hit[k].v==="ok"&&!F[k]}).length
 return ST.xV={R:R,rows:rows,miss:R.miss,ai:vAiName(),okN:okN,hitN:Object.keys(R.hit).length}}function vClean(s){return String(s).replace(/\*\*|__/g,"").replace(/^\s*#{1,6}\s*/,"").replace(/^\s*[*\-]\s+/,"• ").trim()}function vLink(h){return h.replace(/(https?:\/\/[^\s<)」』\]]+)/g,function(u){return'<a href="'+u.replace(/&amp;/g,"&").replace(/"/g,"%22")+'" target="_blank" rel="noopener">'+u+"</a>"})}function vDraw(){var box=document.getElementById("kjm-ai-vres")
 if(!box)return
@@ -15858,7 +15886,7 @@ return}var cnt={}
 V.rows.forEach(function(r){cnt[r.c]=(cnt[r.c]||0)+1})
 var h='<div class="ai-l">🧪 '+esc(V.ai)+" 검사와 견주어 보기</div>"+'<div class="ai-note">'+esc(V.ai)+"가 문장을 옮겨 판정한 곳 "+V.hitN+"곳을 답에서 찾았습니다"+(V.miss.length?" · 답에서 못 찾은 지적 "+V.miss.length+"곳":"")+". "+["both","ai","app","noai"].map(function(c){return VCAT[c][0]+" "+VCAT[c][1]+" "+(cnt[c]||0)}).join(" · ")+(V.okN?" · ✅ 둘 다 문제 없음 "+V.okN:"")+"<br>다른 AI의 의견입니다. 기준은 성경 본문이니 장·절을 눌러 직접 읽어 보세요.</div>"
 if(V.rows.length)h+='<div class="ai-vt">'+V.rows.map(function(r){var C=VCAT[r.c]
-return'<div class="ai-vr ai-v-'+r.c+'"><div class="ai-vh">'+C[0]+" <b>"+C[1]+"</b> <small>"+C[2]+'</small></div><div class="ai-vs">'+esc(vClean(r.s)).slice(0,400)+"</div>"+'<div class="ai-vm">⚠ 앱: '+(r.app?esc(r.app.join(" · ")):"알림 없음")+'</div><div class="ai-vm">🧪 '+esc(V.ai)+": "+VLAB[r.v]+(r.why?" — "+esc(r.why).slice(0,240):"")+"</div></div>"}).join("")+"</div>"
+return'<div class="ai-vr ai-v-'+r.c+'"><div class="ai-vh">'+C[0]+" <b>"+C[1]+"</b> <small>"+C[2]+'</small></div><div class="ai-vs">'+(r.ctx?'<small style="color:#64748b">〔'+esc(vClean(r.ctx)).slice(0,40)+"〕</small> ":"")+esc(vClean(r.s)).slice(0,400)+"</div>"+'<div class="ai-vm">⚠ 앱: '+(r.app?esc(r.app.join(" · ")):"알림 없음")+'</div><div class="ai-vm">🧪 '+esc(V.ai)+": "+VLAB[r.v]+(r.why?" — "+esc(r.why).slice(0,240):"")+"</div></div>"}).join("")+"</div>"
 else h+='<div class="ai-note">앱 알림과 '+esc(V.ai)+" 지적이 겹치거나 어긋난 곳이 없습니다.</div>"
 if(V.miss.length)h+='<details class="ai-vmiss"><summary>답에서 찾지 못한 지적 '+V.miss.length+"곳 — "+esc(V.ai)+"가 문장을 바꿔 옮긴 듯합니다</summary>"+V.miss.map(function(it){return'<div class="ai-vr ai-v-ai"><div class="ai-vs">'+esc(vClean(it.q[0])).slice(0,300)+'</div><div class="ai-vm">🧪 '+VLAB[it.v]+(it.why?" — "+esc(it.why).slice(0,240):"")+"</div></div>"}).join("")+"</details>"
 var mk={}
@@ -15879,9 +15907,9 @@ box.innerHTML=h}function vDoc(H){var vr=String(ST.vr||"").trim()
 if(!vr)return""
 var V=ST.xV||vCalc(),ai=V?V.ai:vAiName(),o=""
 if(H){o+="<h2>다른 AI 검사 결과 ("+esc(ai)+')</h2><div class="m">다른 AI의 의견입니다. 기준은 성경 본문입니다.</div><div>'+vLink(esc(mdTxt(vr))).replace(/\n/g,"<br>")+"</div>"
-if(V&&(V.rows.length||V.miss.length))o+="<h2>앱 알림과 "+esc(ai)+' 검사 견주어 보기</h2><table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;border:1px solid #cbd5e1;font-size:10pt;width:100%"><tr style="background:#f1f5f9"><th>구분</th><th>답의 문장</th><th>앱</th><th>'+esc(ai)+"</th></tr>"+V.rows.map(function(r){return"<tr><td>"+VCAT[r.c][0]+" "+VCAT[r.c][1]+"</td><td>"+esc(vClean(r.s)).slice(0,300)+"</td><td>"+(r.app?"⚠ "+esc(r.app.join(" · ")):"알림 없음")+"</td><td>"+VLAB[r.v]+(r.why?" — "+esc(r.why).slice(0,200):"")+"</td></tr>"}).join("")+V.miss.map(function(it){return"<tr><td>❔ 답에서 못 찾음</td><td>"+esc(vClean(it.q[0])).slice(0,300)+"</td><td>—</td><td>"+VLAB[it.v]+(it.why?" — "+esc(it.why).slice(0,200):"")+"</td></tr>"}).join("")+"</table>"
+if(V&&(V.rows.length||V.miss.length))o+="<h2>앱 알림과 "+esc(ai)+' 검사 견주어 보기</h2><table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;border:1px solid #cbd5e1;font-size:10pt;width:100%"><tr style="background:#f1f5f9"><th>구분</th><th>답의 문장</th><th>앱</th><th>'+esc(ai)+"</th></tr>"+V.rows.map(function(r){return"<tr><td>"+VCAT[r.c][0]+" "+VCAT[r.c][1]+"</td><td>"+(r.ctx?"〔"+esc(vClean(r.ctx)).slice(0,40)+"〕 ":"")+esc(vClean(r.s)).slice(0,300)+"</td><td>"+(r.app?"⚠ "+esc(r.app.join(" · ")):"알림 없음")+"</td><td>"+VLAB[r.v]+(r.why?" — "+esc(r.why).slice(0,200):"")+"</td></tr>"}).join("")+V.miss.map(function(it){return"<tr><td>❔ 답에서 못 찾음</td><td>"+esc(vClean(it.q[0])).slice(0,300)+"</td><td>—</td><td>"+VLAB[it.v]+(it.why?" — "+esc(it.why).slice(0,200):"")+"</td></tr>"}).join("")+"</table>"
 return o}o+="■ 다른 AI 검사 결과 — "+ai+" (다른 AI의 의견 · 기준은 성경 본문)\n"+mdTxt(vr)+"\n\n"
-if(V&&(V.rows.length||V.miss.length))o+="■ 앱 알림과 "+ai+" 검사 견주어 보기\n"+V.rows.map(function(r){return VCAT[r.c][0]+" "+VCAT[r.c][1]+" — "+vClean(r.s).slice(0,200)+"\n   앱: "+(r.app?"⚠ "+r.app.join(" · "):"알림 없음")+" / "+ai+": "+VLAB[r.v]+(r.why?" — "+r.why.slice(0,200):"")}).join("\n")+V.miss.map(function(it){return"\n❔ 답에서 못 찾은 지적 — "+vClean(it.q[0]).slice(0,200)+"\n   "+ai+": "+VLAB[it.v]+(it.why?" — "+it.why.slice(0,200):"")}).join("")+"\n\n"
+if(V&&(V.rows.length||V.miss.length))o+="■ 앱 알림과 "+ai+" 검사 견주어 보기\n"+V.rows.map(function(r){return VCAT[r.c][0]+" "+VCAT[r.c][1]+" — "+(r.ctx?"〔"+vClean(r.ctx).slice(0,40)+"〕 ":"")+vClean(r.s).slice(0,200)+"\n   앱: "+(r.app?"⚠ "+r.app.join(" · "):"알림 없음")+" / "+ai+": "+VLAB[r.v]+(r.why?" — "+r.why.slice(0,200):"")}).join("\n")+V.miss.map(function(it){return"\n❔ 답에서 못 찾은 지적 — "+vClean(it.q[0]).slice(0,200)+"\n   "+ai+": "+VLAB[it.v]+(it.why?" — "+it.why.slice(0,200):"")}).join("")+"\n\n"
 return o}function mdTxt(x){var out=[]
 String(x).replace(/\r/g,"").split("\n").forEach(function(l){var m=/^\s*(#{1,6})\s+(.*)$/.exec(l),t
 var plain=function(s){return String(s).replace(/\*\*(.+?)\*\*/g,"$1").replace(/__(.+?)__/g,"$1").replace(/\\([~*_#>|\-])/g,"$1").trim()}
