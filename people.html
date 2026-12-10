@@ -421,7 +421,10 @@ function buildPeopleData(PD, PLD) {
   });
   const totalEdges = people.reduce((n, p) => n + p.children.length + p.parents.length, 0);
   const totalSpouses = people.reduce((n, p) => n + p.spouses.length, 0);
-  return { people, totalEdges, totalSpouses, version: PD.version || "" };
+  // 지명사전의 곳마다 나오는 절 (인물 칸 「같은 절에 나오는 곳」에 씀 · 2026-12-11 kjm 「인물·장소 한 화면」)
+  const places = PL.map(q => ({ n: String(q.name || "").trim(), m: String(q.modern || "").trim(), s: +q.ob_score || 0,
+    r: String(q.verse_osis || "").split(",").map(x => ref3(x.trim())).filter(Boolean).map(x => kref(...x)) })).filter(q => q.n && q.r.length);
+  return { people, places, totalEdges, totalSpouses, version: PD.version || "" };
 }
 
 
@@ -676,6 +679,18 @@ function buildPeopleData(PD, PLD) {
       return [...cnt.entries()].sort((a, b) => b[1] - a[1] || (fullMap.get(b[0]).verseCount - fullMap.get(a[0]).verseCount)).slice(0, limit);
     }
     const fullMap = new Map(FULL_PEOPLE.map(p => [p.id, p]));
+    // 같은 절에 나오는 곳 (지명사전) — 처음 쓸 때 한 번 만듦
+    let REF_PLACES = null;
+    function coPlaces(person, limit = 20) {
+      if (!REF_PLACES) {
+        REF_PLACES = new Map();
+        (FULL_BIBLE_DATA.places || []).forEach((q, k) => q.r.forEach(r => { if (!REF_PLACES.has(r)) REF_PLACES.set(r, []); REF_PLACES.get(r).push(k); }));
+      }
+      const hit = new Map();
+      person.refs.forEach(r => (REF_PLACES.get(r) || []).forEach(k => { if (!hit.has(k)) hit.set(k, []); hit.get(k).push(r); }));
+      return [...hit.entries()].sort((a, b) => b[1].length - a[1].length || a[0] - b[0]).slice(0, limit)
+        .map(([k, refs]) => ({ place: FULL_BIBLE_DATA.places[k], refs }));
+    }
 
     const ERA_META = {
       creation: { label: "창조·홍수", color: "#0284c7", bg: "#e0f2fe", text: "#0369a1" },
@@ -1513,6 +1528,10 @@ function buildPeopleData(PD, PLD) {
             <div>
               ${(!person.parents.length && !person.children.length && !person.spouses.length) ? `<div class="text-[11px] text-slate-500 bg-stone-50 border border-stone-200 rounded-lg px-2.5 py-1.5 mb-2">인물사전에 가족 관계가 기록되지 않은 사람입니다. 아래는 같은 절에 함께 나오는 사람입니다.</div>` : ""}
               ${(() => { const co = coPeople(person); return `<div class="text-xs font-semibold text-slate-500 mb-1.5">같은 절에 함께 나오는 사람 (${co.length})</div><div class="flex flex-wrap gap-1.5">${co.length ? co.map(([id, n]) => chip(id).replace("</button>", `<span class="text-[10px] text-slate-400">${n}절</span></button>`)).join("") : `<span class="text-xs text-slate-400">없음</span>`}</div>`; })()}
+              ${(() => { const cp = coPlaces(person); if (!cp.length) return "";
+                return `<div class="text-xs font-semibold text-slate-500 mb-1.5 mt-3">같은 절에 나오는 곳 (지명사전 ${cp.length}곳)</div><div class="flex flex-wrap gap-1.5">${cp.map((x, k) =>
+                  `<button type="button" class="co-place inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs border border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100" data-k="${k}" title="${pvEsc(x.place.m ? "오늘날: " + x.place.m : "")}">📍${pvEsc(x.place.n)}<span class="text-[10px] text-slate-400">${x.refs.length}절</span></button>`).join("")}</div>
+                <div id="coPlaceRefs" class="hidden text-[11px] text-slate-600 bg-stone-50 border border-stone-200 rounded-lg px-2.5 py-1.5 mt-1.5"></div>`; })()}
               <div class="hidden">
               </div>
             </div>
@@ -1521,6 +1540,15 @@ function buildPeopleData(PD, PLD) {
       `;
       lucide.createIcons();
       bindVerseViewer(container, person.refs, person.name);
+      (() => { const cp = coPlaces(person); const box = container.querySelector("#coPlaceRefs");
+        container.querySelectorAll(".co-place").forEach(btn => btn.addEventListener("click", () => {
+          const x = cp[+btn.getAttribute("data-k")];
+          if (!box.classList.contains("hidden") && box.dataset.k === btn.getAttribute("data-k")) { box.classList.add("hidden"); return; }
+          box.dataset.k = btn.getAttribute("data-k");
+          const sc = x.place.s, cert = !sc && sc !== 0 ? "" : sc >= 500 ? "확실" : sc >= 300 ? "유력" : "불확실";
+          box.innerHTML = `<b>${pvEsc(x.place.n)}</b>${x.place.m ? ` · 오늘날 ${pvEsc(x.place.m)}` : ""}${cert ? ` · 위치 <b>${cert}</b> <span class="text-slate-400">(위치 점수 ${sc})</span>` : ""}<br>함께 나오는 절: ${x.refs.map(pvEsc).join(", ")}`;
+          box.classList.remove("hidden");
+        })); })();
       container.querySelectorAll(".jump-full-btn").forEach(btn => {
         btn.addEventListener("click", () => selectFullPerson(btn.getAttribute("data-jump-full"), true));
       });
