@@ -423,7 +423,8 @@ function buildPeopleData(PD, PLD) {
   const totalSpouses = people.reduce((n, p) => n + p.spouses.length, 0);
   // 지명사전의 곳마다 나오는 절 (인물 칸 「같은 절에 나오는 곳」에 씀 · 2026-12-11 kjm 「인물·장소 한 화면」)
   const places = PL.map(q => ({ n: String(q.name || "").trim(), m: String(q.modern || "").trim(), s: +q.ob_score || 0,
-    r: String(q.verse_osis || "").split(",").map(x => ref3(x.trim())).filter(Boolean).map(x => kref(...x)) })).filter(q => q.n && q.r.length);
+    r: String(q.verse_osis || "").split(",").map(x => ref3(x.trim())).filter(Boolean).map(x => kref(...x)),
+    g: String(q.verse_osis || "").split(",").map(x => ref3(x.trim())).filter(Boolean).map(x => x.join(".")) })).filter(q => q.n && q.r.length);
   return { people, places, totalEdges, totalSpouses, version: PD.version || "" };
 }
 
@@ -680,6 +681,15 @@ function buildPeopleData(PD, PLD) {
     }
     const fullMap = new Map(FULL_PEOPLE.map(p => [p.id, p]));
     // 같은 절에 나오는 곳 (지명사전) — 처음 쓸 때 한 번 만듦
+    // (2026-12-11 kjm 「사람에서 지도로 바로 가기」) 이 창을 지도 앱이 열었으면 그 창에서, 아니면 새 창으로 map.html?place=…&goto=…
+    function openPlaceInMap(name, goto) {
+      try {
+        if (window.opener && !window.opener.closed && typeof window.opener.kjmOpenPlace === "function") {
+          window.opener.kjmOpenPlace(name, goto); window.opener.focus(); return;
+        }
+      } catch (e) {}
+      window.open("./map.html?place=" + encodeURIComponent(name) + (goto ? "&goto=" + goto : ""), "_blank");
+    }
     let REF_PLACES = null;
     function coPlaces(person, limit = 20) {
       if (!REF_PLACES) {
@@ -1546,8 +1556,10 @@ function buildPeopleData(PD, PLD) {
           if (!box.classList.contains("hidden") && box.dataset.k === btn.getAttribute("data-k")) { box.classList.add("hidden"); return; }
           box.dataset.k = btn.getAttribute("data-k");
           const sc = x.place.s, cert = !sc && sc !== 0 ? "" : sc >= 500 ? "확실" : sc >= 300 ? "유력" : "불확실";
-          box.innerHTML = `<b>${pvEsc(x.place.n)}</b>${x.place.m ? ` · 오늘날 ${pvEsc(x.place.m)}` : ""}${cert ? ` · 위치 <b>${cert}</b> <span class="text-slate-400">(위치 점수 ${sc})</span>` : ""}<br>함께 나오는 절: ${x.refs.map(pvEsc).join(", ")}`;
+          const g = x.place.g ? x.place.g[x.place.r.indexOf(x.refs[0])] : "";
+          box.innerHTML = `<b>${pvEsc(x.place.n)}</b>${x.place.m ? ` · 오늘날 ${pvEsc(x.place.m)}` : ""}${cert ? ` · 위치 <b>${cert}</b> <span class="text-slate-400">(위치 점수 ${sc})</span>` : ""}<br>함께 나오는 절: ${x.refs.map(pvEsc).join(", ")}<div class="mt-1.5"><button type="button" class="co-place-map px-2.5 py-1 rounded-md bg-emerald-600 text-white text-[11px] font-semibold hover:bg-emerald-700">🗺 지도에서 보기 <span class="font-normal opacity-80">(${pvEsc(x.refs[0])} 함께 열기)</span></button></div>`;
           box.classList.remove("hidden");
+          box.querySelector(".co-place-map").onclick = () => openPlaceInMap(x.place.n, g);
         })); })();
       container.querySelectorAll(".jump-full-btn").forEach(btn => {
         btn.addEventListener("click", () => selectFullPerson(btn.getAttribute("data-jump-full"), true));
