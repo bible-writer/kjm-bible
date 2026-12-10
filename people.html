@@ -46,6 +46,35 @@
     #detailContent .text-xs { font-size: calc(12px * var(--ds)) !important; line-height: 1.55 !important; }
     #detailContent .text-sm { font-size: calc(14px * var(--ds)) !important; line-height: 1.55 !important; }
     #detailContent .text-xl { font-size: calc(20px * var(--ds)) !important; line-height: 1.3 !important; }
+    /* 인쇄 (2026-12-11 kjm 「인쇄를 가능하게 해」) — 인쇄할 때는 #printView만 보임 */
+    #printView { display: none; }
+    @media print {
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+      body > *:not(#printView) { display: none !important; }
+      #printView { display: block !important; color: #111827; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+    }
+    #printView .pv-head { border-bottom: 2px solid #b45309; padding-bottom: 6px; margin-bottom: 10px; }
+    #printView .pv-title { font-size: 18pt; font-weight: 700; }
+    #printView .pv-sub { font-size: 9pt; color: #475569; margin-top: 2px; }
+    #printView .pv-gen { break-inside: auto; margin: 10px 0 4px; }
+    #printView .pv-gen h3 { font-size: 11pt; font-weight: 700; background: #fef3c7; border-left: 4px solid #d97706; padding: 3px 8px; margin: 0 0 6px; break-after: avoid; }
+    #printView .pv-gen h3 small { font-weight: 400; color: #78350f; font-size: 9pt; }
+    #printView .pv-grid { display: grid; grid-template-columns: repeat(var(--pvc, 2), minmax(0, 1fr)); gap: 6px; }
+    #printView .pv-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 8px; break-inside: avoid; page-break-inside: avoid; font-size: 9pt; line-height: 1.45; }
+    #printView .pv-card.me { border: 2px solid #d97706; background: #fffbeb; }
+    #printView .pv-name { font-size: 11pt; font-weight: 700; }
+    #printView .pv-meta { color: #475569; font-size: 8.5pt; }
+    #printView .pv-rel { margin-top: 2px; }
+    #printView .pv-rel b { color: #334155; font-weight: 600; }
+    #printView .pv-u { color: #9a3412; font-size: 8pt; }
+    #printView .pv-foot { margin-top: 10px; border-top: 1px solid #cbd5e1; padding-top: 4px; font-size: 8pt; color: #64748b; }
+    #printView .pv-svg img { display: block; margin: 0 auto; max-width: 100%; max-height: var(--pvh, 15cm); width: auto; height: auto; }
+    #printView .pv-path li { font-size: 10pt; margin: 2px 0; }
+    #printDlg { position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.35); display: flex; align-items: center; justify-content: center; }
+    #printDlg.hidden { display: none; }
+    #printDlg .box { background: #fff; border-radius: 14px; padding: 16px 18px; width: min(92vw, 360px); box-shadow: 0 10px 30px rgba(0,0,0,.2); font-size: 13px; }
+    #printDlg label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+    #printDlg select { border: 1px solid #d6d3d1; border-radius: 6px; padding: 2px 6px; }
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-y-auto lg:overflow-hidden">
@@ -118,6 +147,10 @@
         <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-slate-700 hover:bg-stone-50 transition">
           <i data-lucide="download" class="w-3.5 h-3.5 text-slate-500"></i>
           <span class="hidden sm:inline">CSV 저장</span>
+        </button>
+        <button id="printBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-slate-700 hover:bg-stone-50 transition" title="지금 고른 사람의 계보를 인쇄">
+          <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span>인쇄</span>
         </button>
       </div>
     </div>
@@ -258,6 +291,7 @@
         <button id="expandAllBtn" type="button" class="px-2 py-1.5 rounded-lg hover:bg-stone-100 text-xs font-medium text-slate-700 transition">모두 펼치기</button>
         <div class="w-px h-5 bg-stone-200 mx-0.5"></div>
         <button id="savePngBtn" type="button" class="px-2 py-1.5 rounded-lg hover:bg-stone-100 text-xs font-medium text-slate-700 transition" title="지금 보이는 계보 그림을 PNG로 저장">그림 저장</button>
+        <button id="printBtn2" type="button" class="px-2 py-1.5 rounded-lg hover:bg-stone-100 text-xs font-medium text-slate-700 transition" title="지금 고른 사람의 계보를 인쇄">인쇄</button>
       </div>
 
       <div id="toastMsg" class="hidden absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-3.5 py-2 rounded-full shadow-lg z-30"></div>
@@ -2192,6 +2226,187 @@ function buildPeopleData(PD, PLD) {
       } catch (err) { showToast("그림을 만들지 못했습니다."); }
     });
 
+    // ── 인쇄 (2026-12-11 kjm 「인쇄를 가능하게 해」) ──
+    // 세대별 카드: 지금 고른 사람을 가운데 두고 조상·자손을 대(代)별로 묶어, 카드마다 부모·배우자·자녀를 글로 적음
+    // 그림: 지금 화면의 계보 그림 (길면 여러 장으로 나눔)
+    function printCenterId() {
+      if (state.mode === "core") return CORE_TO_FULL[state.selectedCoreId] || null;
+      return fullMap.has(state.selectedFullId) ? state.selectedFullId : null;
+    }
+    function treeSvgClone() {
+      const src = document.getElementById("treeSvg");
+      const g = src.querySelector("g");
+      const bb = g.getBBox();
+      const pad = 16;
+      const clone = src.cloneNode(true);
+      clone.removeAttribute("id"); clone.removeAttribute("class"); clone.removeAttribute("style");
+      clone.querySelector("g").removeAttribute("transform");
+      const W = Math.ceil(bb.width + pad * 2), H = Math.ceil(bb.height + pad * 2);
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("viewBox", `${bb.x - pad} ${bb.y - pad} ${W} ${H}`);
+      clone.setAttribute("preserveAspectRatio", "xMidYMin meet");
+      const op = src.querySelectorAll("path.tree-link"), cp = clone.querySelectorAll("path.tree-link");
+      op.forEach((q, k) => { const cs = getComputedStyle(q); const c = cp[k];
+        c.setAttribute("fill", "none"); c.setAttribute("stroke", cs.stroke); c.setAttribute("stroke-width", cs.strokeWidth); c.setAttribute("opacity", cs.opacity); });
+      clone.querySelectorAll("g.node-group").forEach(n => { if (n.classList.contains("dimmed")) n.setAttribute("opacity", "0.28"); });
+      // 사람 칸마다 그림 안의 자리 (길게 나눌 때 줄마다 위아래를 알맞게 자르려고)
+      const gr = g.getBoundingClientRect(), k = gr.width / Math.max(1, bb.width);
+      const boxes = [...src.querySelectorAll("g.node-group")].map(n => { const r = n.getBoundingClientRect();
+        return [bb.x + (r.left - gr.left) / k, bb.y + (r.top - gr.top) / k, bb.x + (r.right - gr.left) / k, bb.y + (r.bottom - gr.top) / k]; });
+      return { svg: clone, W, H, boxes };
+    }
+    const pvEsc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    function pvNames(person, ids, xs, places, max) {
+      const L = ids.map(id => { const q = fullMap.get(id); const nm = q ? q.name : id;
+        return pvEsc(nm) + ((person.unc || []).includes(id) ? '<span class="pv-u">(추측)</span>' : ""); });
+      (places || []).forEach(x => L.push(pvEsc(x) + '<span class="pv-u">(땅)</span>'));
+      (xs || []).forEach(x => L.push(pvEsc(x)));
+      if (max && L.length > max) return L.slice(0, max).join(" · ") + ` 외 ${L.length - max}명`;
+      return L.join(" · ");
+    }
+    function pvCard(person, isMe) {
+      const rel = [];
+      const pa = pvNames(person, person.parents, person.xparents, person.parentPlaces);
+      const sp = pvNames(person, person.spouses, person.xspouses);
+      const ch = pvNames(person, person.children, person.xchildren, person.childPlaces, 20);
+      if (pa) rel.push(`<div class="pv-rel"><b>↑ 부모</b> ${pa}</div>`);
+      if (sp) rel.push(`<div class="pv-rel"><b>↔ 배우자</b> ${sp}</div>`);
+      if (ch) rel.push(`<div class="pv-rel"><b>↓ 자녀</b> ${ch}</div>`);
+      const meta = [person.brief, person.tribe, person.refs[0] ? `처음 ${person.refs[0]}` : person.firstBook, `${person.verseCount}절`].filter(Boolean).map(pvEsc).join(" · ");
+      return `<div class="pv-card${isMe ? " me" : ""}"><div class="pv-name">${pvEsc(person.name)}</div><div class="pv-meta">${meta}</div>${rel.join("")}</div>`;
+    }
+    function pvGenerations(cid, up, down, withSib) {
+      const placed = new Set([cid]);
+      const me = fullMap.get(cid);
+      const gens = [];
+      // 조상: 1대 = 부모, 2대 = 조부모 …  (모든 부모를 따라감)
+      let layer = [cid];
+      const ups = [];
+      for (let k = 1; k <= up; k++) {
+        const next = [];
+        layer.forEach(id => (fullMap.get(id).parents || []).forEach(pid => { if (fullMap.has(pid) && !placed.has(pid)) { placed.add(pid); next.push(pid); } }));
+        if (!next.length) break;
+        ups.push({ label: k === 1 ? "부모 (1대 위)" : `조상 ${k}대 위`, ids: next });
+        layer = next;
+      }
+      ups.reverse().forEach(g => gens.push(g));
+      // 본인 · 배우자 (· 형제자매)
+      const mid = [cid];
+      me.spouses.forEach(id => { if (fullMap.has(id) && !placed.has(id)) { placed.add(id); mid.push(id); } });
+      gens.push({ label: "본인 · 배우자", ids: mid, me: cid });
+      if (withSib) {
+        const sib = [];
+        me.parents.forEach(pid => { const pa = fullMap.get(pid); if (pa) pa.children.forEach(c => { if (fullMap.has(c) && !placed.has(c)) { placed.add(c); sib.push(c); } }); });
+        if (sib.length) gens.push({ label: "형제·자매 (같은 부모의 자녀)", ids: sib });
+      }
+      // 자손: 1대 = 자녀, 2대 = 손자 …
+      layer = [cid];
+      for (let k = 1; k <= down; k++) {
+        const next = [];
+        layer.forEach(id => (fullMap.get(id).children || []).forEach(c => { if (fullMap.has(c) && !placed.has(c)) { placed.add(c); next.push(c); } }));
+        if (!next.length) break;
+        gens.push({ label: k === 1 ? "자녀 (1대 아래)" : k === 2 ? "손자녀 (2대 아래)" : `자손 ${k}대 아래`, ids: next });
+        layer = next;
+      }
+      return gens;
+    }
+    function buildPrintView(kind, opt) {
+      const pv = document.getElementById("printView");
+      const cid = printCenterId();
+      const today = new Date();
+      const ds = `${today.getFullYear()}. ${today.getMonth() + 1}. ${today.getDate()}.`;
+      const ver = FULL_BIBLE_DATA.version ? `인물사전 ${FULL_BIBLE_DATA.version}` : "인물사전";
+      const usePath = state.mode !== "core" && state.pathIds && state.pathIds.length;
+      let title, body = "";
+      if (opt.paper === "auto") opt.paper = "portrait";
+      let cols = opt.paper === "landscape" ? 3 : 2;
+      if (kind === "pic") {
+        const who = state.mode === "core" ? "핵심 계보" : usePath ? `두 사람 잇기 ${fullMap.get(state.pathIds[0]).name} → ${fullMap.get(state.pathIds[state.pathIds.length - 1]).name}` : (fullMap.get(state.selectedFullId) || {}).name;
+        title = `계보 그림 — ${who || ""}`;
+        const c = treeSvgClone();
+        c.svg.querySelectorAll("text").forEach(t => t.setAttribute("font-family", "Noto Sans KR, Malgun Gothic, sans-serif"));
+        const vb = c.svg.getAttribute("viewBox").split(" ").map(Number);   // x y W H
+        const wide = c.W >= c.H;
+        if (opt.paperAuto) opt.paper = c.W > c.H * 1.15 ? "landscape" : "portrait";
+        // 인쇄 칸(머리말을 뺀 곳)의 가로:세로 — 그림이 이보다 훨씬 길면 여러 장으로 나눔
+        const box = opt.paper === "landscape" ? [273, 158] : [186, 240];
+        // 한 장에 넣으면 너무 작아질 때만 나눔: 가로로 긴 그림은 약 1,100px씩 잘라 위아래로 쌓고(한 장에 여러 줄), 세로로 긴 그림은 쪽마다 나눔
+        const fit1 = wide ? (c.W / c.H) <= (box[0] / box[1]) * 1.35 : (c.H / c.W) <= (box[1] / box[0]) * 1.35;
+        const n = fit1 ? 1 : Math.min(24, wide ? Math.ceil(c.W / 1100) : Math.ceil((c.H / c.W) / (box[1] / box[0]) - 0.15));
+        const parts = [];
+        for (let k = 0; k < n; k++) {
+          const cl = c.svg.cloneNode(true);
+          const ov = n > 1 ? 0.03 : 0;
+          let x = vb[0], y = vb[1], w = vb[2], h = vb[3];
+          if (wide) { const sw = w / n; x = vb[0] + Math.max(0, k * sw - sw * ov); w = Math.min(vb[0] + vb[2], vb[0] + (k + 1) * sw + sw * ov) - x;
+            if (n > 1) { const inS = c.boxes.filter(q => q[2] > x && q[0] < x + w);
+              if (inS.length) { y = Math.max(vb[1], Math.min(...inS.map(q => q[1])) - 20); h = Math.min(vb[1] + vb[3], Math.max(...inS.map(q => q[3])) + 20) - y; } } }
+          else { const sh = h / n; y = vb[1] + Math.max(0, k * sh - sh * ov); h = Math.min(vb[1] + vb[3], vb[1] + (k + 1) * sh + sh * ov) - y; }
+          cl.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+          cl.setAttribute("width", Math.ceil(w)); cl.setAttribute("height", Math.ceil(h));
+          const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl));
+          parts.push(`<div class="pv-svg" style="break-inside: avoid; page-break-inside: avoid;${k && !wide ? " break-before: page; page-break-before: always;" : wide && k ? " margin-top: 8px; border-top: 1px dashed #cbd5e1; padding-top: 4px;" : ""}">${n > 1 ? `<div class="pv-meta" style="margin-bottom:4px">${k + 1} / ${n} ${wide ? "줄 (왼쪽 → 오른쪽으로 이어짐)" : "쪽 (위 → 아래로 이어짐)"}</div>` : ""}<img alt="계보 그림" src="${src}"></div>`);
+        }
+        body = parts.join("");
+      } else if (usePath) {
+        const ids = state.pathIds;
+        title = `두 사람 잇기 — ${fullMap.get(ids[0]).name} → ${fullMap.get(ids[ids.length - 1]).name}`;
+        body = `<ol class="pv-path">` + ids.map((id, k) => { const q = fullMap.get(id); const r = k ? relLabel(ids[k - 1], id) : "";
+          return `<li><b>${pvEsc(q.name)}</b>${r ? ` — 앞 사람의 ${r}` : " — 시작"} <span class="pv-meta">${pvEsc([q.brief, q.refs[0]].filter(Boolean).join(" · "))}</span></li>`; }).join("") + `</ol>`;
+        body += `<div class="pv-gen"><h3>사람별 자세히</h3><div class="pv-grid" style="--pvc:${cols}">${ids.map(id => pvCard(fullMap.get(id), false)).join("")}</div></div>`;
+      } else {
+        if (!cid) return false;
+        const me = fullMap.get(cid);
+        title = `세대별 가계도 — ${me.name}`;
+        const gens = pvGenerations(cid, opt.up, opt.down, opt.sib);
+        let n = 0;
+        gens.forEach(g => {
+          const ids = g.ids.slice(0, Math.max(0, 600 - n)); n += ids.length;
+          if (!ids.length) return;
+          const more = g.ids.length - ids.length;
+          body += `<div class="pv-gen"><h3>${pvEsc(g.label)} <small>(${g.ids.length}명)</small></h3><div class="pv-grid" style="--pvc:${cols}">${ids.map(id => pvCard(fullMap.get(id), id === g.me)).join("")}</div>${more > 0 ? `<div class="pv-meta">… ${more}명은 너무 많아 뺐습니다.</div>` : ""}</div>`;
+        });
+      }
+      pv.innerHTML = `<div class="pv-head"><div class="pv-title">${pvEsc(title)}</div><div class="pv-sub">성경 인물·족보 탐색기 · ${pvEsc(ver)} · ${ds}</div></div>${body}` + (kind === "pic" ? "" :
+        `<div class="pv-foot">↑ 부모 · ↔ 배우자 · ↓ 자녀 · 「(추측)」 = 성경 본문이 직접 말하지 않고 추측으로 이은 관계 · 「(땅)」 = 「○○의 아비」처럼 성읍이 그 자리에 적힌 곳 · 같은 사람은 한 번만 적음</div>`);
+      let ps = document.getElementById("printPageStyle");
+      if (!ps) { ps = document.createElement("style"); ps.id = "printPageStyle"; document.head.appendChild(ps); }
+      ps.textContent = `@page { size: A4 ${opt.paper}; margin: 12mm; }`;
+      pv.style.setProperty("--pvh", opt.paper === "landscape" ? "15.5cm" : "24cm");
+      return true;
+    }
+    function openPrintDlg() {
+      const dlg = document.getElementById("printDlg");
+      const cid = printCenterId();
+      const usePath = state.mode !== "core" && state.pathIds && state.pathIds.length;
+      const treeShown = state.mode === "core" || state.mode === "full";
+      const picR = dlg.querySelector('input[value="pic"]'), cardR = dlg.querySelector('input[value="cards"]');
+      picR.disabled = !treeShown;
+      cardR.disabled = !cid && !usePath;
+      if (cardR.disabled && picR.disabled) { showToast("인쇄할 사람을 먼저 고르세요."); return; }
+      if (cardR.disabled) picR.checked = true; else if (!treeShown) cardR.checked = true;
+      document.getElementById("printWho").textContent = usePath ? "지금 보이는 「두 사람 잇기」 결과를 인쇄합니다."
+        : cid ? `가운데 사람: ${fullMap.get(cid).name}` : "이 사람은 1189장 전체 자료와 이어지지 않아 그림만 인쇄할 수 있습니다.";
+      const syncRange = () => { document.getElementById("pvRange").style.opacity = (dlg.querySelector('input[name="pvKind"]:checked').value === "cards" && !usePath) ? "1" : ".35"; };
+      dlg.querySelectorAll('input[name="pvKind"]').forEach(r => r.onchange = syncRange); syncRange();
+      dlg.classList.remove("hidden");
+    }
+    document.getElementById("printBtn").addEventListener("click", openPrintDlg);
+    document.getElementById("printBtn2").addEventListener("click", openPrintDlg);
+    document.getElementById("pvCancel").addEventListener("click", () => document.getElementById("printDlg").classList.add("hidden"));
+    document.getElementById("printDlg").addEventListener("click", (e) => { if (e.target.id === "printDlg") e.target.classList.add("hidden"); });
+    document.getElementById("pvGo").addEventListener("click", () => {
+      const dlg = document.getElementById("printDlg");
+      const kind = dlg.querySelector('input[name="pvKind"]:checked').value;
+      const opt = { up: +document.getElementById("pvUp").value, down: +document.getElementById("pvDown").value, sib: document.getElementById("pvSib").checked, paper: document.getElementById("pvPaper").value };
+      opt.paperAuto = opt.paper === "auto";
+      let ok = false;
+      try { ok = buildPrintView(kind, opt); } catch (err) { ok = false; }
+      if (!ok) { showToast("인쇄할 내용을 만들지 못했습니다."); return; }
+      dlg.classList.add("hidden");
+      setTimeout(() => window.print(), 60);
+    });
+
     // 주소 뒤 #이름 으로 바로 열기
     function openFromHash() {
       let h = "";
@@ -2215,5 +2430,25 @@ function buildPeopleData(PD, PLD) {
       if (openFromHash()) fitTreeToScreen();
     })();
   </script>
+  <div id="printDlg" class="hidden" role="dialog" aria-label="계보 인쇄">
+    <div class="box">
+      <div class="font-bold text-base mb-1">🖨 계보 인쇄</div>
+      <div id="printWho" class="text-xs text-slate-500 mb-2"></div>
+      <div class="font-semibold mt-1">형태</div>
+      <label><input type="radio" name="pvKind" value="cards" checked> 세대별 카드 (누가 누구의 부모·자녀인지 글로 적음)</label>
+      <label><input type="radio" name="pvKind" value="pic"> 지금 화면의 계보 그림 (길면 여러 장으로 나눔)</label>
+      <div id="pvRange">
+        <label>조상 <select id="pvUp"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select> 대까지</label>
+        <label>자손 <select id="pvDown"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select> 대까지</label>
+        <label><input type="checkbox" id="pvSib"> 형제·자매도 넣기</label>
+      </div>
+      <label>용지 <select id="pvPaper"><option value="auto">자동 (내용에 맞춤)</option><option value="portrait">A4 세로</option><option value="landscape">A4 가로</option></select></label>
+      <div class="flex justify-end gap-2 mt-3">
+        <button type="button" id="pvCancel" class="px-3 py-1.5 rounded-lg border border-stone-200 text-xs">닫기</button>
+        <button type="button" id="pvGo" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold">인쇄</button>
+      </div>
+    </div>
+  </div>
+  <div id="printView"></div>
 </body>
 </html>
