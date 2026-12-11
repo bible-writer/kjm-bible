@@ -75,6 +75,14 @@
     #printDlg .box { background: #fff; border-radius: 14px; padding: 16px 18px; width: min(92vw, 360px); box-shadow: 0 10px 30px rgba(0,0,0,.2); font-size: 13px; }
     #printDlg label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
     #printDlg select { border: 1px solid #d6d3d1; border-radius: 6px; padding: 2px 6px; }
+    /* (2026-12-11 kjm 「폰용은 버튼을 햄버거로」) 폰 화면(640px 미만)에서는 보기 바꾸기·단추·권 필터를 ☰ 메뉴 안으로 접음 */
+    @media (max-width: 639px) {
+      header:not(.mnav-open) #modeSwitch, header:not(.mnav-open) #actionsBar, header:not(.mnav-open) #subBar { display: none !important; }
+      header.mnav-open #modeSwitch { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 2px; }
+      header.mnav-open #actionsBar { width: 100%; }
+      header.mnav-open #mnavBtn { background: #fef3c7; border-color: #f59e0b; }
+    }
+    @media (min-width: 640px) { #mnavBtn, #modeTag { display: none !important; } #appLogo { display: flex !important; } }
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-y-auto lg:overflow-hidden">
@@ -87,17 +95,18 @@
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 px-3 sm:px-5 py-2.5 shrink-0 z-20 shadow-sm">
     <div class="flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+        <button id="mnavBtn" type="button" class="sm:hidden w-9 h-9 rounded-xl border border-stone-200 bg-white text-slate-700 flex items-center justify-center shrink-0 text-lg leading-none" aria-label="메뉴" aria-expanded="false" title="메뉴 (보기 바꾸기·세로 보기·인쇄·권 필터)">☰</button>
+        <div id="appLogo" class="hidden w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-sm">
           <i data-lucide="git-fork" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">성경 1189장 인물·족보 탐색기 <a href="./map.html" onclick="try{if(window.opener&&!window.opener.closed){window.close();return false}}catch(e){}" class="ml-1 text-[11px] font-medium text-amber-700 hover:underline">지도로 ↩</a></h1>
-          <p id="hdrInfo" class="text-xs text-slate-500 truncate">불러오는 중…</p>
+          <p class="text-xs text-slate-500 truncate"><span id="modeTag" class="sm:hidden font-semibold text-amber-700 mr-1"></span><span id="hdrInfo">불러오는 중…</span></p>
         </div>
       </div>
 
       <!-- Mode Switcher -->
-      <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200">
+      <div id="modeSwitch" class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200">
         <button id="modeCoreBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
           핵심 계보 (81명)
         </button>
@@ -135,7 +144,7 @@
       </div>
 
       <!-- Actions -->
-      <div class="flex items-center gap-1.5 flex-wrap">
+      <div id="actionsBar" class="flex items-center gap-1.5 flex-wrap">
         <button id="directOnlyBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-white text-slate-700 hover:bg-stone-50 transition">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i>
           <span>직계만 보기</span>
@@ -156,7 +165,7 @@
     </div>
 
     <!-- Sub-bar: Era Filters (Core) or Book Filter (Full) -->
-    <div class="mt-2 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+    <div id="subBar" class="mt-2 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
       <div id="eraFilterGroup" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5">
         <button data-era="all" class="era-btn px-2.5 py-1 rounded-full text-xs font-medium bg-slate-900 text-white whitespace-nowrap transition">전체 보기</button>
         <button data-era="creation" class="era-btn px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 text-slate-700 hover:bg-stone-200 whitespace-nowrap transition">창조·홍수 (아담~노아)</button>
@@ -2451,6 +2460,19 @@ function buildPeopleData(PD, PLD) {
       dlg.classList.add("hidden");
       setTimeout(() => window.print(), 60);
     });
+
+    // (2026-12-11) 폰 ☰ 메뉴: 열고 닫기 · 지금 보기 이름 · 고르면 닫힘
+    (function () {
+      const hdr = document.querySelector("header"), btn = document.getElementById("mnavBtn"), tag = document.getElementById("modeTag");
+      const NAMES = { core: "핵심 계보", full: "1189장 전체", timeline: "타임라인", table: "인물 표" };
+      const setTag = () => { if (tag) tag.textContent = (NAMES[state.mode] || "") + " ·"; };
+      const close = () => { hdr.classList.remove("mnav-open"); btn.setAttribute("aria-expanded", "false"); btn.textContent = "☰"; };
+      btn.addEventListener("click", () => { const o = hdr.classList.toggle("mnav-open"); btn.setAttribute("aria-expanded", o ? "true" : "false"); btn.textContent = o ? "✕" : "☰"; });
+      ["modeCoreBtn", "modeFullBtn", "modeTimelineBtn", "modeTableBtn"].forEach(id => document.getElementById(id).addEventListener("click", () => { setTag(); close(); }));
+      ["directOnlyBtn", "orientationBtn", "exportCsvBtn", "printBtn", "pathFindBtn"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", close); });
+      document.querySelectorAll(".era-btn, .tl-jump-btn").forEach(b => b.addEventListener("click", close));
+      setTag(); setTimeout(setTag, 50);
+    })();
 
     // 주소 뒤 #이름 으로 바로 열기
     function openFromHash() {
