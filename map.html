@@ -8879,7 +8879,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-224`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-225`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13420,7 +13420,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-224"
+var BUILD="b20261114-225"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13642,7 +13642,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-224"
+<script>(function(){var VER="b20261114-225"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -14354,7 +14354,7 @@ ST.chkList=[]
 ST.marks=marks(txt)
 var mk=marksHtml(ST.marks)
 var xc='<div id="kjm-ai-nm-res"></div><div id="kjm-ai-sn-res"></div><div id="kjm-ai-cmp-res"></div>'
-var SB=[["cont","⏩ 답이 덜 옴",contHtml(txt)],["img","🖼 인터넷 그림",imgHtml()],["hanja","🔤 한자",hanjaHtml(txt)],["miss","📚 자료에 있는데 「없다」",missHtml(txt)],["closed","🗂 앱 자료에 없는 말",closedHtml(txt,P)],["strict","📖 성경 안에서만 어김",strictHtml(txt,P)],["srcs","⚠ 확인 못 한 출처",srcsHtml(txt)],["out","📌 표시 없는 성경 밖 이야기",outHtml(txt)],["nums","🔢 숫자 다름",numsHtml(txt,P)],["fam","👪 가족 관계",famHtml(txt)],["fact","📋 본문 사실과 다름",factHtml(txt)],["bfact","📏 성경 사실과 다른 수",bfactHtml(txt)],["refname","👤 댄 절·이 장에 없는 이름",refNameHtml(txt,P)],["claim","📜 절에 없는 말",claimHtml(txt,P)],["who","👥 사람이 바뀜",whoHtml(txt)]]
+var SB=[["cont","⏩ 답이 덜 옴",contHtml(txt)],["img","🖼 인터넷 그림",imgHtml()],["hanja","🔤 한자",hanjaHtml(txt)],["miss","📚 자료에 있는데 「없다」",missHtml(txt)],["closed","🗂 앱 자료에 없는 말",closedHtml(txt,P)],["strict","📖 성경 안에서만 어김",strictHtml(txt,P)],["srcs","⚠ 확인 못 한 출처",srcsHtml(txt)],["out","📌 표시 없는 성경 밖 이야기",outHtml(txt)],["nums","🔢 숫자 다름",numsHtml(txt,P)],["neg","🚫 부정 바뀜",negHtml(txt,P)],["fam","👪 가족 관계",famHtml(txt)],["fact","📋 본문 사실과 다름",factHtml(txt)],["bfact","📏 성경 사실과 다른 수",bfactHtml(txt)],["refname","👤 댄 절·이 장에 없는 이름",refNameHtml(txt,P)],["claim","📜 절에 없는 말",claimHtml(txt,P)],["who","👥 사람이 바뀜",whoHtml(txt)]]
 ST.sumB=SB.filter(function(x){return x[2]&&!/— 지켰습니다<\/b>/.test(x[2])&&x[0]!=="claim"}).map(function(x){var m=/(\d+)\s*(곳|개|군데)/.exec(String(x[2]).replace(/<[^>]+>/g," "))
 return{lab:x[1],n:m?+m[1]:0,sel:"#kjm-s-"+x[0]}})
 ST.sumR={bad:0,q:0}
@@ -15020,7 +15020,28 @@ if(om&&mm&&om[1]!==mm[1]&&r[1].indexOf("이름 뜻")===0)return
 if(r[0].test(x.s)&&it.every(function(y){return y[0]!==x.s}))it.push([x.s,r[1]])})})
 ST.xMiss=it.map(function(y){return y[0]})
 if(!it.length)return""
-return'<div class="ai-warn" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a"><b>📚 앱 자료에 있는데 「없다」고 한 곳 '+it.length+"</b>"+it.map(function(y){return'<div style="margin-top:6px;font-weight:400">· '+esc(y[0].replace(/^[-*•·]\s*/,""))+'<br><span style="color:#2563eb">앱 자료: '+esc(y[1])+"</span></div>"}).join("")+"</div>"}function hanjaHtml(txt){var H=(String(txt||"").match(/[\u3400-\u9fff\uf900-\ufaff]+/g)||[]).filter(function(w,i,A){return A.indexOf(w)===i})
+return'<div class="ai-warn" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a"><b>📚 앱 자료에 있는데 「없다」고 한 곳 '+it.length+"</b>"+it.map(function(y){return'<div style="margin-top:6px;font-weight:400">· '+esc(y[0].replace(/^[-*•·]\s*/,""))+'<br><span style="color:#2563eb">앱 자료: '+esc(y[1])+"</span></div>"}).join("")+"</div>"}function negHtml(txt,P){var bad=[]
+if(!P||!P.occ)return""
+var NEG=/([가-힣]{2,})지\s?(않았|않으셨|않습니다|못했|못하였|못합니다|아니했|아니하였|아니합니다)/g,NFIN=/[가-힣]지\s?(않았|않으셨|못했|못하였)(습니다|다|어요)\s*(\([^)]*\))?\s*[.。]?$/,VNEG=/아니|않|못|없|말라|말고|말며|말지|마소서|마옵|마라|마시|금하|거절|부인|불순종/
+sentencesOf(txt).forEach(function(x){var S=txt.slice(x.a,x.b),core=S.replace(/[「“"'‘][^」”"'’]*[」”"'’]/g," "),m,st=[]
+NEG.lastIndex=0
+while(m=NEG.exec(core))st.push(m[1])
+if(!st.length)return
+var rs=P.occ.filter(function(o){return o.a>=x.a&&o.b<=x.b})
+if(!rs.length)return
+var T="",n=0
+rs.forEach(function(o){var r=P.seen[o.k]
+if(!r||r.chap)return
+var v=vt(r.B.id,r.c,r.v1,r.v2)
+if(v.length){n++
+T+=" "+v.map(function(y){return y.t}).join(" ")}})
+if(!n||T.length>600||VNEG.test(T))return
+var hit=st.filter(function(w){return T.indexOf(w)>=0})
+if(!hit.length&&NFIN.test(core.replace(/\s+$/,"")))hit=[st[st.length-1]]
+if(hit.length)bad.push({s:S.trim(),w:hit[0]})})
+ST.xNeg=bad
+if(!bad.length)return""
+return'<div class="ai-warn" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412"><b>🚫 본문과 거꾸로 쓴 「…지 않았다」 '+bad.length+'곳</b> <span style="font-weight:400">— 답은 「…지 않았다·못했다」고 하는데 댄 구절에는 그 말이 부정 없이 나옵니다. 본문을 읽어 보세요</span>'+bad.slice(0,10).map(function(b){return'<div style="margin-top:6px;font-size:13px;color:#57534e">「'+esc(b.w)+"…」 — "+esc(b.s.slice(0,160))+"</div>"}).join("")+"</div>"}function hanjaHtml(txt){var H=(String(txt||"").match(/[\u3400-\u9fff\uf900-\ufaff]+/g)||[]).filter(function(w,i,A){return A.indexOf(w)===i})
 ST.xHanja=H
 if(!H.length)return""
 return'<div class="ai-warn" style="background:#f8fafc;border-color:#cbd5e1;color:#334155"><b>🔤 한자가 들어 있습니다 '+H.length+'곳</b> <span style="font-weight:400">— 한글로만 쓰라고 했습니다: '+esc(H.slice(0,12).join(" · "))+"</span></div>"}function contHtml(txt){var t=String(txt||"").replace(/\s+$/,""),k=/\(\s*계속\s*\)$|\[\s*계속\s*\]$/.test(t)?"mark":/([,，、·]|\s(및|와|과|그리고|또는))$/.test(t)?"cut":""
@@ -15173,6 +15194,7 @@ rs.forEach(function(o){var r=P.seen[o.k]
 if(r&&R0.indexOf(r)<0&&textOf(r))R0.push(r)})
 if(!R0.length)return
 var taken=[]
+var o0=out.length
 IX.forEach(function(E){var t0=taken.length
 var i=S.s.indexOf(E.n)
 while(i>=0){var gi=S.a+i,clash=taken.some(function(t){return gi<t[1]&&gi+E.n.length>t[0]})
@@ -15231,16 +15253,18 @@ ipX=x}return!!ipR})
 return!!ipR})
 if(ipR&&ipX.k==="이름 없이 가리킴"){out.push({n:E.n,k:k,lab:ipR.lab,st:"ctx",note:"본문에는 이 이름이 없고 「그 성」「거기」「너」처럼 가리킵니다 (지명 자료가 앞뒤 맥락으로 이은 절). 앞뒤 절에서 이 곳을 말하는지 읽어 보세요",b:ipR.B.id,c:ipR.c,v:ipR.v1,pv:pv([ipR])})
 return}if(ipR){out.push({n:E.n,k:k,lab:ipR.lab,st:"interp",note:"본문에는 이 이름이 없습니다. 지명 사전이 이 구절을 「"+E.n+"」에 이어 둔 것은 "+(ipX.k==="풀이"?"풀이입니다":ipX.k==="영어 번역"?"영어 번역에만 이름이 있기 때문입니다":"다른 책의 같은 목록에 맞춘 것입니다")+" — "+ipX.n,b:ipR.B.id,c:ipR.c,v:ipR.v1,pv:pv([ipR])})
-return}var where=[]
+return}var where=[],dist=999
 R.forEach(function(r){var vs=[]
 E.P.forEach(function(p){vs=vs.concat(personVsIn(p,r.B.id,r.c))})
 vs=vs.filter(function(v,j,a){return a.indexOf(v)===j}).sort(function(a,b){return a-b})
 if(!vs.length)vs=vt(r.B.id,r.c,1,200).filter(function(x){var j=x.t.indexOf(E.n)
 return j>=0&&nameAt(x.t,j,E.n)}).map(function(x){return x.v})
+vs.forEach(function(v){var d=v<r.v1?r.v1-v:v>r.v2?v-r.v2:0
+if(d<dist)dist=d})
 if(vs.length)where.push(r.B.name+" "+r.c+chU(r.B.id)+" "+vs.slice(0,6).join("·")+"절")
 else if(E.L.some(function(p){return placeHas(p,r.B.id,r.c)}))where.push(r.B.name+" "+r.c+chU(r.B.id)+" 다른 절")})
 where=where.filter(function(w,j,a){return a.indexOf(w)===j})
-if(where.length){out.push({n:E.n,k:k,lab:labs,st:"pron",b:R[0].B.id,c:R[0].c,v:R[0].v1,vv:R.length===1?[R[0].v1+(R[0].v2!==R[0].v1?"-"+R[0].v2:"")]:null,where:where.join(", ")})
+if(where.length){out.push({n:E.n,k:k,lab:labs,st:"pron",dist:dist,b:R[0].B.id,c:R[0].c,v:R[0].v1,vv:R.length===1?[R[0].v1+(R[0].v2!==R[0].v1?"-"+R[0].v2:"")]:null,where:where.join(", ")})
 return}var QO=ST.o||{}
 if(QO.b&&QO.c&&vt(QO.b,QO.c,1,200).some(function(x){var j=x.t.indexOf(E.n)
 return j>=0&&nameAt(x.t,j,E.n)})){out.push({n:E.n,k:k,lab:labs,st:"qtext",note:"댄 구절에는 없지만, 질문한 본문에 나오는 이름입니다"})
@@ -15254,7 +15278,20 @@ return}if(E.n==="모세"&&R.some(function(r){return r.B.id===5})){out.push({n:E.
 return}var oth=[]
 if(k==="인물"){var T0=R.map(textOf).join(" ")
 IX.forEach(function(F){if(oth.length<3&&F.P.length&&!F.L.length&&F.n!==E.n&&F.n.length>=2&&!NAME_COMMON[F.n]&&!NAME_STOP[F.n]&&!/^(하나님|여호와|예수|그리스도|주)$/.test(F.n)){var j=T0.indexOf(F.n)
-if(j>=0&&nameAt(T0,j,F.n)&&!oth.some(function(o){return o.indexOf(F.n)>=0||F.n.indexOf(o)>=0}))oth.push(F.n)}})}out.push({pv:pv(R),b:R[0].B.id,c:R[0].c,v:R[0].v1,n:E.n,k:k,lab:labs,st:"no",note:"댄 구절에는 이 이름이 없습니다"+(where.length?" — "+where.join(", ")+"에 나옵니다":"")+(oth.length?". 이 구절에는 「"+oth.join("」 「")+"」"+iga(oth[oth.length-1])+" 나옵니다 — 사람을 바꿔 쓴 것은 아닌지 보세요":"")+". 본문에는 이름 대신 「왕」「그」「내가」 같은 말로 나올 수 있으니 본문을 읽어 보세요. 그런 말도 없으면 AI가 덧붙인 말입니다"})})})
+if(j>=0&&nameAt(T0,j,F.n)&&!oth.some(function(o){return o.indexOf(F.n)>=0||F.n.indexOf(o)>=0}))oth.push(F.n)}})}out.push({pv:pv(R),b:R[0].B.id,c:R[0].c,v:R[0].v1,n:E.n,k:k,lab:labs,st:"no",note:"댄 구절에는 이 이름이 없습니다"+(where.length?" — "+where.join(", ")+"에 나옵니다":"")+(oth.length?". 이 구절에는 「"+oth.join("」 「")+"」"+iga(oth[oth.length-1])+" 나옵니다 — 사람을 바꿔 쓴 것은 아닌지 보세요":"")+". 본문에는 이름 대신 「왕」「그」「내가」 같은 말로 나올 수 있으니 본문을 읽어 보세요. 그런 말도 없으면 AI가 덧붙인 말입니다"})});(function(){var mine=out.slice(o0).filter(function(x){return x.k==="인물"&&!NAME_COMMON[x.n]})
+var DD=typeof window!=="undefined"&&window.__kjmDist||8
+var miss=mine.filter(function(x){return x.st==="pron"&&x.dist>=DD&&x.dist<999&&!/^(이스라엘|야곱|유다|에브라임|히브리|에돔|모압|암몬|애굽|이스마엘|레위|베냐민|요셉|단|갓|아셀|납달리|스불론|잇사갈|시므온|르우벤|므낫세)$/.test(x.n)})
+if(!miss.length||mine.some(function(x){return x.st==="ok"||x.st==="alias"||x.st==="spell"||x.st==="pron"&&x.dist<DD}))return
+var T0=R0.map(textOf).join(" "),other=[]
+if(miss.length<2){IX.forEach(function(F){if(other.length>=3||!F.P.length||F.L.length||F.n.length<2||NAME_COMMON[F.n]||NAME_STOP[F.n]||/^(하나님|여호와|주)$/.test(F.n)||S.s.indexOf(F.n)>=0)return
+var j=T0.indexOf(F.n)
+if(j>=0&&nameAt(T0,j,F.n)&&!other.some(function(o){return o.indexOf(F.n)>=0||F.n.indexOf(o)>=0}))other.push(F.n)})
+if(!other.length)return}miss.forEach(function(x){var w=x.where
+x.st="no"
+x.pv=x.pv||pv(R0)
+if(!x.b){x.b=R0[0].B.id
+x.c=R0[0].c
+x.v=R0[0].v1}x.note=(miss.length>=2?"이 문장의 사람 이름 "+miss.map(function(y){return"「"+y.n+"」"}).join(" ")+"이 댄 구절에 하나도 없습니다 — 장·절을 잘못 댔을 수 있습니다":"댄 구절에는 이 이름이 없고 「"+other.join("」 「")+"」"+iga(other[other.length-1])+" 나옵니다 — 사람을 바꿔 쓴 것인지 보세요")+(w?" (이 이름은 "+w+"에 나옴)":"")})})()})
 sents.forEach(function(S){var rs=P.occ.filter(function(o){return o.a>=S.a&&o.b<=S.b})
 if(!rs.length)return;(S.s.match(/[가-힣]{3,}/g)||[]).forEach(function(w0){var w=w0,pm=/(께서|에게서|에게|에서|으로|이라|이며|은|는|이|가|을|를|의|에|와|과|도|로)$/.exec(w)
 if(pm&&w.length-pm[1].length>=2&&known[w.slice(0,-pm[1].length)])return
