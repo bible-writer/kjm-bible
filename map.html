@@ -111,6 +111,7 @@ try{n=localStorage.getItem("kjm_krv_name")||""}catch(e2){}return n?"성경 인�
 
             <div class="menu-sect">백업</div>
             <button id="btn-import-backup-trigger">💾 백업에서 복원</button>
+            <button onclick="window.kjmAiX&&kjmAiX.open()" title="AI 답 확인에 남긴 지난 답을 「성경 연결 연구실」과 주고받습니다">🔁 AI 답 기록 주고받기 (연구실)</button>
             <button id="btn-drive-connect">🔗 Google Drive 연동</button>
             <button id="btn-drive-redirect" title="폰에서 구글 창이 「popup_closed」로 닫힐 때 — 창 대신 이 페이지가 구글로 갔다가 돌아옵니다">📱 구글 로그인 (페이지 이동 · 폰용)</button>
             <button id="btn-appdata-sync" class="admin-only" onclick="appdataSync(true)">📥 앱자료 받기 (드라이브 성경지도_앱자료) <span id="menu-state-appdata" style="color:#94a3b8;font-size:0.85em"></span></button>
@@ -8878,7 +8879,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-223`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-224`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13419,7 +13420,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-223"
+var BUILD="b20261114-224"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13641,7 +13642,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-223"
+<script>(function(){var VER="b20261114-224"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16724,6 +16725,78 @@ var si=document.getElementById("bible-search-input")
 if(si&&setB)si.addEventListener("keydown",function(e){if(e.key==="Enter")setTimeout(function(){setB(false)},0)})
 window.kjmMnav={bible:setB,map:setM}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init)
 else init()})()
+</script>
+
+<script>(function(){var HK="kjm_ai_hist",MAX=60,ST={pending:"검토 대기",confirmed:"사용자 확인",correction:"수정 필요",hold:"판단 보류"}
+function all(){try{return JSON.parse(localStorage.getItem(HK)||"{}")||{}}catch(e){return{}}}function P(){try{return Array.isArray(personDatabase)?personDatabase:[]}catch(e){return[]}}function L(){try{return Array.isArray(placeDatabase)?placeDatabase:[]}catch(e){return[]}}function base(s){return String(s||"").split(/\s*[(\[{（]/)[0].trim()}function pKey(p){return p?"person:"+p.name_en+"@"+p.first_ref:""}function personByKey(k){var m=/^person:(.+)@([0-9A-Za-z]+\.\d+\.\d+[a-z]?)$/.exec(k||"")
+if(!m)return null
+return P().find(function(p){return p.name_en===m[1]&&String(p.first_ref).toLowerCase()===m[2].toLowerCase()})||null}function placeByKey(k){var m=/^place:(\d+)$/.exec(k||"")
+if(!m)return null
+return L().find(function(p){return String(p.id)===m[1]})||null}function skey(o){return[o.kind,o.b,o.c,o.v,o.name,o.pid].join("|")}function exportData(){var H=all(),recs=[]
+Object.keys(H).forEach(function(k){var e=H[k]
+if(!e||!String(e.a||"").trim())return
+var main=k.split("#")[0],f=main.split("|"),tg={kind:f[0]}
+if(f[1])tg.b=+f[1]
+if(f[2])tg.c=+f[2]
+if(f[3])tg.v=+f[3]
+if(f[4])tg.name=f[4]
+if(tg.kind==="person"){var p=f[5]?P().find(function(x){return String(x.id)===f[5]}):null
+if(!p){var A=P().filter(function(x){return x.name_ko===f[4]})
+if(A.length===1)p=A[0]}if(p)tg.key=pKey(p)}if(tg.kind==="place"){var A2=L().filter(function(x){return base(x.name)===f[4]})
+if(A2.length===1)tg.key="place:"+A2[0].id}if(["chapter","verse","person","place"].indexOf(tg.kind)<0)return
+recs.push({uid:e.uid||"map:"+k+"@"+e.t,t:e.t,target:tg,question:e.q||"",answer:e.a||"",answer2:e.a2||"",check:e.vr||"",checkAi:e.vai||"",ai:e.ai||"",label:e.kn||"",status:e.st||"pending",note:"",claims:[],links:[]})})
+return{format:"kjm-ai-records-v1",from:"map",ver:typeof VER!=="undefined"?VER:"b20261114-224",exported:(new Date).toISOString(),records:recs}}function download(){var d=exportData()
+if(!d.records.length){alert("보낼 지난 답이 없습니다.\n(AI 답 확인에서 확인한 답이 이 기기에 남습니다)")
+return}var a=document.createElement("a")
+a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}))
+a.download="AI답기록_지도앱_"+(new Date).toISOString().slice(0,10)+".json"
+document.body.appendChild(a)
+a.click()
+setTimeout(function(){URL.revokeObjectURL(a.href)
+a.remove()},500)
+try{showToast("지난 답 "+d.records.length+"개를 파일로 만들었습니다","success")}catch(e){}}function toO(tg){if(!tg)return null
+if(tg.kind==="verse"&&tg.b&&tg.c&&tg.v)return{kind:"verse",b:+tg.b,c:+tg.c,v:+tg.v}
+if(tg.kind==="chapter"&&tg.b&&tg.c)return{kind:"chapter",b:+tg.b,c:+tg.c}
+if(tg.kind==="person"){var p=personByKey(tg.key)
+var nm=p?p.name_ko:tg.name
+if(!nm)return null
+var same=P().filter(function(x){return x.name_ko===nm}).length
+return same>1&&p?{kind:"person",name:nm,pid:p.id}:{kind:"person",name:nm}}if(tg.kind==="place"){var q=placeByKey(tg.key)
+var n2=q?base(q.name):tg.name
+return n2?{kind:"place",name:n2}:null}return null}function hash(s){var h=0
+s=String(s)
+for(var i=0;i<s.length;i++){h=h*31+s.charCodeAt(i)|0}return(h>>>0).toString(36)}function importFile(file){var rd=new FileReader
+rd.onload=function(){try{var d=JSON.parse(rd.result)
+if(d.format!=="kjm-ai-records-v1"||!Array.isArray(d.records))throw Error("공통 형식(kjm-ai-records-v1) 파일이 아닙니다")
+var H=all(),have={}
+Object.keys(H).forEach(function(k){have[H[k].uid||"map:"+k+"@"+H[k].t]=1})
+var add=[],skip=0,nok=0
+d.records.forEach(function(x){if(!x||!String(x.answer||"").trim())return
+if(have[x.uid]){skip++
+return}var o=toO(x.target)
+if(!o){nok++
+return}add.push({k:skey(o)+"#lab-"+hash(x.uid),e:{q:String(x.question||"").slice(0,2e4),a:String(x.answer||"").slice(0,3e4),a2:String(x.answer2||"").slice(0,2e4),vr:String(x.check||"").slice(0,3e4),vai:String(x.checkAi||"").slice(0,30),t:+x.t||Date.now(),ai:String(x.ai||"").slice(0,30),kn:("연구실"+(ST[x.status]?" · "+ST[x.status]:"")).slice(0,30),st:x.status||"pending",uid:String(x.uid||"")}})})
+if(!add.length){alert("새로 가져올 기록이 없습니다."+(skip?" (이미 있는 "+skip+"개)":"")+(nok?" · 장·절이나 인물·지명을 못 찾은 "+nok+"개":""))
+return}var total=Object.keys(H).length+add.length,drop=Math.max(0,total-MAX)
+if(!confirm("연구실 기록 "+add.length+"개를 가져올까요?"+(skip?"\n이미 있는 "+skip+"개는 건너뜁니다.":"")+(nok?"\n장·절이나 인물·지명을 못 찾은 "+nok+"개는 뺍니다.":"")+(drop?"\n\n⚠ 이 기기에는 지난 답을 "+MAX+"개까지 둡니다. 가장 오래된 "+drop+"개가 지워집니다.":"")))return
+add.forEach(function(x){H[x.k]=x.e})
+var ks=Object.keys(H).sort(function(a,b){return H[b].t-H[a].t})
+ks.slice(MAX).forEach(function(k){delete H[k]})
+localStorage.setItem(HK,JSON.stringify(H))
+alert(add.length+"개를 가져왔습니다. 그 장·절이나 인물·지명에서 「AI에게 묻기 → 🔎 AI 답 확인」을 열면 「📂 지난번에 확인한 답」에 보입니다.")}catch(e){alert("가져오기 실패: "+e.message)}}
+rd.readAsText(file)}function open(){var m=document.getElementById("kjm-aix")
+if(m)m.remove()
+m=document.createElement("div")
+m.id="kjm-aix"
+m.style.cssText="position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9800;display:flex;align-items:center;justify-content:center;padding:16px"
+var n=Object.keys(all()).length
+m.innerHTML='<div style="background:#fff;border-radius:12px;max-width:440px;width:100%;padding:16px 18px;font-size:14px;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.3)">'+'<div style="font-weight:800;font-size:16px;margin-bottom:6px">🔁 AI 답 기록 주고받기</div>'+'<div style="color:#475569;margin-bottom:10px">「AI 답 확인」에 남긴 지난 답(이 기기 '+n+"개)을 <b>성경 연결 연구실</b>과 주고받습니다. 인물·지명은 사전 열쇠로 이어져 같은 사람·같은 곳으로 들어갑니다.</div>"+'<button id="kjm-aix-out" style="width:100%;padding:10px;border-radius:8px;border:1px solid #6366f1;background:#eef2ff;font-weight:700;margin-bottom:8px;cursor:pointer">📤 연구실로 보낼 파일 만들기</button>'+'<label style="display:block;width:100%;padding:10px;border-radius:8px;border:1px solid #10b981;background:#ecfdf5;font-weight:700;text-align:center;cursor:pointer;margin-bottom:8px">📥 연구실 기록 가져오기<input type="file" id="kjm-aix-in" accept=".json,application/json" style="display:none"></label>'+'<div style="font-size:12px;color:#64748b">파일은 이 기기에서만 만들고 읽습니다. 어디에도 보내지 않습니다.</div>'+'<div style="text-align:right;margin-top:10px"><button id="kjm-aix-x" style="padding:6px 14px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">닫기</button></div></div>'
+document.body.appendChild(m)
+m.addEventListener("click",function(e){if(e.target===m)m.remove()})
+document.getElementById("kjm-aix-x").onclick=function(){m.remove()}
+document.getElementById("kjm-aix-out").onclick=download
+document.getElementById("kjm-aix-in").onchange=function(){if(this.files&&this.files[0]){importFile(this.files[0])
+m.remove()}}}window.kjmAiX={open:open,exportData:exportData,importFile:importFile,toO:toO,skey:skey}})()
 </script>
 </body>
 </html>
