@@ -8876,7 +8876,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-221`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-222`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13417,7 +13417,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-221"
+var BUILD="b20261114-222"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13639,7 +13639,8 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-221"
+<script>(function(){var VER="b20261114-222"
+var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
 css.textContent=""+"#op-modal{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center}"+"#op-modal .op-box{background:#fff;width:min(1180px,96vw);height:94vh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}"+"#op-modal .op-h{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex-wrap:wrap}"+"#op-modal .op-h b{font-size:15px;color:#1F3A5F;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"+"#op-modal .op-h button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;white-space:nowrap}"+"#op-modal .op-h button:hover{background:#eef2f7}"+"#op-modal iframe{flex:1;border:0;width:100%;background:#E5E7EB}"+"#op-modal .op-msg{flex:1;display:flex;align-items:center;justify-content:center;color:#475569;font-size:14px;padding:20px;text-align:center;line-height:1.6}"+"@media (max-width:640px){#op-modal .op-box{width:100vw;height:100%;border-radius:0}#op-modal .op-h button{padding:5px 7px}#op-modal .op-h .op-l{display:none}}"
@@ -14350,7 +14351,7 @@ ST.chkList=[]
 ST.marks=marks(txt)
 var mk=marksHtml(ST.marks)
 var xc='<div id="kjm-ai-nm-res"></div><div id="kjm-ai-sn-res"></div><div id="kjm-ai-cmp-res"></div>'
-var SB=[["cont","⏩ 답이 덜 옴",contHtml(txt)],["img","🖼 인터넷 그림",imgHtml()],["hanja","🔤 한자",hanjaHtml(txt)],["miss","📚 자료에 있는데 「없다」",missHtml(txt)],["closed","🗂 앱 자료에 없는 말",closedHtml(txt,P)],["strict","📖 성경 안에서만 어김",strictHtml(txt,P)],["srcs","⚠ 확인 못 한 출처",srcsHtml(txt)],["out","📌 표시 없는 성경 밖 이야기",outHtml(txt)],["nums","🔢 숫자 다름",numsHtml(txt,P)],["fam","👪 가족 관계",famHtml(txt)],["fact","📋 본문 사실과 다름",factHtml(txt)],["bfact","📏 성경 사실과 다른 수",bfactHtml(txt)],["claim","📜 절에 없는 말",claimHtml(txt,P)],["who","👥 사람이 바뀜",whoHtml(txt)]]
+var SB=[["cont","⏩ 답이 덜 옴",contHtml(txt)],["img","🖼 인터넷 그림",imgHtml()],["hanja","🔤 한자",hanjaHtml(txt)],["miss","📚 자료에 있는데 「없다」",missHtml(txt)],["closed","🗂 앱 자료에 없는 말",closedHtml(txt,P)],["strict","📖 성경 안에서만 어김",strictHtml(txt,P)],["srcs","⚠ 확인 못 한 출처",srcsHtml(txt)],["out","📌 표시 없는 성경 밖 이야기",outHtml(txt)],["nums","🔢 숫자 다름",numsHtml(txt,P)],["fam","👪 가족 관계",famHtml(txt)],["fact","📋 본문 사실과 다름",factHtml(txt)],["bfact","📏 성경 사실과 다른 수",bfactHtml(txt)],["refname","👤 댄 절·이 장에 없는 이름",refNameHtml(txt,P)],["claim","📜 절에 없는 말",claimHtml(txt,P)],["who","👥 사람이 바뀜",whoHtml(txt)]]
 ST.sumB=SB.filter(function(x){return x[2]&&!/— 지켰습니다<\/b>/.test(x[2])&&x[0]!=="claim"}).map(function(x){var m=/(\d+)\s*(곳|개|군데)/.exec(String(x[2]).replace(/<[^>]+>/g," "))
 return{lab:x[1],n:m?+m[1]:0,sel:"#kjm-s-"+x[0]}})
 ST.sumR={bad:0,q:0}
@@ -15527,7 +15528,9 @@ var B=bk(b),t=""
 for(var c=1;c<=(B&&B.chapters||1);c++)t+=vt(b,c,1,200).map(function(y){return y.t}).join("")
 BKT.b=b
 BKT.t=norm(t)
-return BKT.t}function looseHtml(txt,P){ST.xLoose=[]
+return BKT.t}function looseHtml(txt,P){if(ST.xLooseFor===txt&&ST.xLooseHtml!=null)return ST.xLooseHtml
+ST.xLoose=[]
+ST.xRefName=[]
 var o=ST.o||{}
 if(!(o.kind==="chapter"||o.kind==="verse")||!o.b||!o.c)return""
 var CT=vt(o.b,o.c,1,200).map(function(y){return y.t}).join(" ")
@@ -15572,12 +15575,22 @@ while((i=S.indexOf(E.n,i+1))>=0){if(inRef(i)||used.some(function(u){return i>=u[
 used.push([i,i+E.n.length])
 if(it.indexOf("이름 「"+E.n+"」")<0)it.push("이름 「"+E.n+"」")
 break}})
-if(it.length)out.push({it:it.slice(0,4),s:S,ref:!!rs.length})})
+if(rs.length&&!hasSrc){var nm=it.filter(function(w){return w.indexOf("이름 「")===0})
+if(nm.length){ST.xRefName.push({it:nm.slice(0,4),s:S,refs:rs.map(function(q){var r=P.seen[q.k]
+return r&&r.lab}).filter(Boolean)})
+it=it.filter(function(w){return w.indexOf("이름 「")!==0})}}if(it.length)out.push({it:it.slice(0,4),s:S,ref:!!rs.length})})
 ST.xLoose=out
+ST.xLooseFor=txt
+ST.xLooseHtml=""
 if(!out.length)return""
-return'<details id="kjm-s-loose" style="margin:4px 0"><summary style="cursor:pointer;color:#475569;font-weight:600;font-size:13.5px">💬 참고 — 근거 구절에 없는 수·이름 '+out.length+'곳 (🔎로 검색해 볼 수 있음, 누르면 펼침)</summary><div class="ai-note" style="font-size:12.5px">여기 나온 수·이름은 그 문장이 댄 절에도, 물어본 장의 본문에도 없습니다(장·절을 대지 않은 문장도 있습니다). 틀렸다는 뜻은 아닙니다 — 앱이 맞춰 볼 근거가 없으니 🔎로 찾아보거나 「🧪 다른 AI로 검사」에 맡겨 보세요(검사 글에 이 문장들이 함께 들어갑니다).'+out.slice(0,30).map(function(x){return'<div style="margin:4px 0 0 6px">· <b>'+esc(x.it.join(" · "))+'</b> <small style="color:#64748b">'+(x.ref?"댄 절에 없음":"장·절 없는 문장")+'</small><br><span style="color:#57534e">'+esc(x.s.slice(0,200))+"</span>"+webQ(x.s)+"</div>"}).join("")+(out.length>30?'<div style="margin:4px 0 0 6px">… 그 밖에 '+(out.length-30)+"곳</div>":"")+"</div></details>"}var BFR=[{k:/광야/g,un:/^(년|해)$/,ok:[38,40,45],min:3,dist:14,lab:"광야에서 지낸 햇수",want:"40년 (38년은 가데스 바네아에서 세렛 시내까지, 45년은 갈렙이 정탐한 때부터 수 14:10)",ref:"민 14:33-34; 신 2:7, 2:14"},{k:/주야/g,ok:[40],min:2,dist:2,before:1,ctx:/(금식|비가|비를|비는|홍수|시내\s?산|호렙|산에|산 위|광야)/,lab:"「주야」로 센 날",want:"사십 주야 (홍수의 비·모세·엘리야·예수님의 금식)",ref:"창 7:12; 출 24:18; 왕상 19:8; 마 4:2"},{k:/(제자|사도)/g,ok:[11,12,70,72],min:10,max:80,dist:2,before:1,only:[10,13,14,15,16,17,18,19,20,60,65,71,73,75,80],lab:"예수님이 세우신 제자·사도의 수",want:"열둘 (가룟 유다 뒤로 열하나, 따로 보내신 칠십 인)",ref:"마 10:1-2; 행 1:26; 눅 10:1"}]
+return ST.xLooseHtml='<details id="kjm-s-loose" style="margin:4px 0"><summary style="cursor:pointer;color:#475569;font-weight:600;font-size:13.5px">💬 참고 — 근거 구절에 없는 수·이름 '+out.length+'곳 (🔎로 검색해 볼 수 있음, 누르면 펼침)</summary><div class="ai-note" style="font-size:12.5px">여기 나온 수·이름은 그 문장이 댄 절에도, 물어본 장의 본문에도 없습니다(장·절을 대지 않은 문장도 있습니다). 틀렸다는 뜻은 아닙니다 — 앱이 맞춰 볼 근거가 없으니 🔎로 찾아보거나 「🧪 다른 AI로 검사」에 맡겨 보세요(검사 글에 이 문장들이 함께 들어갑니다).'+out.slice(0,30).map(function(x){return'<div style="margin:4px 0 0 6px">· <b>'+esc(x.it.join(" · "))+'</b> <small style="color:#64748b">'+(x.ref?"댄 절에 없음":"장·절 없는 문장")+'</small><br><span style="color:#57534e">'+esc(x.s.slice(0,200))+"</span>"+webQ(x.s)+"</div>"}).join("")+(out.length>30?'<div style="margin:4px 0 0 6px">… 그 밖에 '+(out.length-30)+"곳</div>":"")+"</div></details>"}var BFR=[{k:/광야/g,un:/^(년|해)$/,ok:[38,40,45],min:3,dist:14,lab:"광야에서 지낸 햇수",want:"40년 (38년은 가데스 바네아에서 세렛 시내까지, 45년은 갈렙이 정탐한 때부터 수 14:10)",ref:"민 14:33-34; 신 2:7, 2:14"},{k:/주야/g,ok:[40],min:2,dist:2,before:1,ctx:/(금식|비가|비를|비는|홍수|시내\s?산|호렙|산에|산 위|광야)/,lab:"「주야」로 센 날",want:"사십 주야 (홍수의 비·모세·엘리야·예수님의 금식)",ref:"창 7:12; 출 24:18; 왕상 19:8; 마 4:2"},{k:/(제자|사도)/g,ok:[11,12,70,72],min:10,max:80,dist:2,before:1,only:[10,13,14,15,16,17,18,19,20,60,65,71,73,75,80],lab:"예수님이 세우신 제자·사도의 수",want:"열둘 (가룟 유다 뒤로 열하나, 따로 보내신 칠십 인)",ref:"마 10:1-2; 행 1:26; 눅 10:1"}]
 var BAGE={"아담":[930,"창 5:5"],"에노스":[905,"창 5:11"],"므두셀라":[969,"창 5:27"],"노아":[950,"창 9:29"],"데라":[205,"창 11:32"],"아브라함":[175,"창 25:7"],"사라":[127,"창 23:1"],"이스마엘":[137,"창 25:17"],"이삭":[180,"창 35:28"],"야곱":[147,"창 47:28"],"요셉":[110,"창 50:26"],"모세":[120,"신 34:7"],"아론":[123,"민 33:39"],"여호수아":[110,"수 24:29"],"엘리":[98,"삼상 4:15"]}
-function bfactHtml(txt){var bad=[],done={};(ST&&ST.xFact||[]).forEach(function(b){done[b.s]=1})
+function refNameHtml(txt,P){ST.xLooseFor=null
+ST.xLooseHtml=null
+looseHtml(txt,P)
+var L=ST.xRefName||[]
+if(!L.length)return""
+return'<div class="ai-warn" style="background:#fffbeb;border-color:#fde68a;color:#92400e"><b>👤 댄 절·이 장에 없는 이름 '+L.length+'곳</b> <span style="font-weight:400">— 문장에 성경 장·절만 댔는데, 그 절에도 물어본 장에도 나오지 않는 이름입니다. 다른 곳의 사람을 끼워 넣었을 수 있습니다.</span>'+L.slice(0,20).map(function(b){return'<div style="margin-top:6px;font-size:13px">⚠ '+esc(b.it.join(" · "))+(b.refs.length?' <small style="color:#64748b">(댄 곳: '+esc(b.refs.slice(0,3).join(", "))+")</small>":"")+'<br><span style="color:#57534e">'+esc(b.s.trim().slice(0,160))+"</span></div>"}).join("")+"</div>"}function bfactHtml(txt){var bad=[],done={};(ST&&ST.xFact||[]).forEach(function(b){done[b.s]=1})
 sentencesOf(txt).forEach(function(x){var S=x.s
 if(S.length<6||done[S])return
 var N=numsIn(S)
@@ -15748,7 +15761,12 @@ return i>=0&&near.indexOf(E.n)<0})
 var AU3={"바울":[45,57],"베드로":[60,61],"야고보":[59,59],"요한":[62,64]},ob=ST.o&&ST.o.b
 if(stray&&/(말씀하셨|말씀을 하셨|말씀하십니다|말했|물었|대답했|명령하셨|약속하셨)[가-힣]*[.:]?\s*$/.test(s0))stray=false
 if(stray&&Object.keys(AU3).some(function(n){return s0.indexOf(n)>=0&&ob>=AU3[n][0]&&ob<=AU3[n][1]}))stray=false
-if(!stray){lead.push(x)
+if(!stray){var GEN=/^(이것|이것은|이것이|그것|그때|그때에|사람|사람들|가장|우리|모든|이런|그런|이렇게|그렇게|때문|하나|있었|있습|되었|했습|합니|입니|것입|것이|일이|일은|정말|아주|매우|모두|함께|다시|또한|그리고|하지만|그러나|이제|오늘|여기|거기|무엇|어떤|이를|이는|그는|그들|자기|자신)/
+var stems=(s0.match(/[가-힣]{2,}/g)||[]).map(function(w){return w.replace(/(에게서|에게는|에게|으로서|으로|에서|부터|까지|이었습니다|였습니다|입니다|습니다|이었다|였다|이다|이며|이고|이요|하고|하며|하여|해서|하신|하는|하였|했던|한|은|는|이|가|을|를|의|에|도|와|과|로|만)$/,"")}).filter(function(w){return w.length>=2&&!GEN.test(w)})
+var NEAR=norm(near)
+var ENUM=/^\s*([①-⑳]|[(（]?\d{1,2}[.)）]|(첫|둘|셋|넷|다섯|여섯|일곱|여덟|아홉|열)째|마지막으로|먼저|다음으로|끝으로|[가-하][.)])/
+var DEMO=/^\s*(이것은|이것이|이는|이 일은|이 일이|그것은|그것이|이렇게)\s/
+if(DEMO.test(s0)&&!ENUM.test(s0)&&stems.length>=1&&!stems.some(function(w){return NEAR.indexOf(w.slice(0,Math.min(w.length,3)))>=0||NEAR.indexOf(w.slice(0,2))>=0&&w.length<=3}))stray=true}if(!stray){lead.push(x)
 return false}}var pv1=nbLine(lS,-1)
 if(pv1&&/^\s*(#{1,6}\s*)?\d{1,2}[.)]\s.{2,60}[?？]\s*$/.test(pv1.t.replace(/\*\*/g,""))&&s0.length<90){var sc1=secOf(x.a)
 if(hasRef(sc1[0],sc1[1]))return false}return true})
