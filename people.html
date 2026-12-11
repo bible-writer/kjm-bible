@@ -422,9 +422,14 @@ function buildPeopleData(PD, PLD) {
   const totalEdges = people.reduce((n, p) => n + p.children.length + p.parents.length, 0);
   const totalSpouses = people.reduce((n, p) => n + p.spouses.length, 0);
   // 지명사전의 곳마다 나오는 절 (인물 칸 「같은 절에 나오는 곳」에 씀 · 2026-12-11 kjm 「인물·장소 한 화면」)
-  const places = PL.map(q => ({ n: String(q.name || "").trim(), m: String(q.modern || "").trim(), s: +q.ob_score || 0,
-    r: String(q.verse_osis || "").split(",").map(x => ref3(x.trim())).filter(Boolean).map(x => kref(...x)),
-    g: String(q.verse_osis || "").split(",").map(x => ref3(x.trim())).filter(Boolean).map(x => x.join(".")) })).filter(q => q.n && q.r.length);
+  //   지도 앱과 같은 「verse」 칸(창13:18; …)을 쓰고, 그 절에 이름이 나오지 않는 「풀이로 이어진 곳」(verse_interp)은 뺌
+  const KOI = Object.fromEntries(KO.map((k, i) => [k, i + 1]));
+  const kr3 = r => { const m = /^\s*(\d?[가-힣]+)\s*(\d+):(\d+)/.exec(r || ""); return m && KOI[m[1]] ? [KOI[m[1]], +m[2], +m[3]] : null; };
+  const places = PL.map(q => {
+    const skip = new Set([...String(q.verse_interp || "").matchAll(/'r':\s*'([^']+)'/g)].map(m => (kr3(m[1]) || []).join(".")));
+    const L = String(q.verse || "").split(";").map(kr3).filter(x => x && !skip.has(x.join(".")));
+    return { n: String(q.name || "").trim(), m: String(q.modern || "").trim(), s: +q.ob_score || 0, r: L.map(x => kref(...x)), g: L.map(x => x.join(".")) };
+  }).filter(q => q.n && q.r.length);
   return { people, places, totalEdges, totalSpouses, version: PD.version || "" };
 }
 
