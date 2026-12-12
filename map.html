@@ -8879,7 +8879,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-227`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-230`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13420,7 +13420,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-227"
+var BUILD="b20261114-230"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13642,7 +13642,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-227"
+<script>(function(){var VER="b20261114-230"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -14354,7 +14354,7 @@ ST.chkList=[]
 ST.marks=marks(txt)
 var mk=marksHtml(ST.marks)
 var xc='<div id="kjm-ai-nm-res"></div><div id="kjm-ai-sn-res"></div><div id="kjm-ai-cmp-res"></div>'
-var SB=[["cont","⏩ 답이 덜 옴",contHtml(txt)],["img","🖼 인터넷 그림",imgHtml()],["hanja","🔤 한자",hanjaHtml(txt)],["miss","📚 자료에 있는데 「없다」",missHtml(txt)],["closed","🗂 앱 자료에 없는 말",closedHtml(txt,P)],["strict","📖 성경 안에서만 어김",strictHtml(txt,P)],["srcs","⚠ 확인 못 한 출처",srcsHtml(txt)],["out","📌 표시 없는 성경 밖 이야기",outHtml(txt)],["nums","🔢 숫자 다름",numsHtml(txt,P)],["neg","🚫 부정 바뀜",negHtml(txt,P)],["relodd","👪 말이 안 되는 관계",relOddHtml(txt)],["misref","📌 다른 절과 맞음",misRefHtml(txt,P)],["fam","👪 가족 관계",famHtml(txt)],["fact","📋 본문 사실과 다름",factHtml(txt)],["bfact","📏 성경 사실과 다른 수",bfactHtml(txt)],["refname","👤 댄 절·이 장에 없는 이름",refNameHtml(txt,P)],["claim","📜 절에 없는 말",claimHtml(txt,P)],["who","👥 사람이 바뀜",whoHtml(txt)]]
+var SB=[["cont","⏩ 답이 덜 옴",contHtml(txt)],["img","🖼 인터넷 그림",imgHtml()],["hanja","🔤 한자",hanjaHtml(txt)],["miss","📚 자료에 있는데 「없다」",missHtml(txt)],["closed","🗂 앱 자료에 없는 말",closedHtml(txt,P)],["strict","📖 성경 안에서만 어김",strictHtml(txt,P)],["srcs","⚠ 확인 못 한 출처",srcsHtml(txt)],["out","📌 표시 없는 성경 밖 이야기",outHtml(txt)],["nums","🔢 숫자 다름",numsHtml(txt,P)],["neg","🚫 부정 바뀜",negHtml(txt,P)],["relodd","👪 말이 안 되는 관계",relOddHtml(txt)],["misref","📌 다른 절과 맞음",misRefHtml(txt,P)],["title","👑 직함과 사람",titleHtml(txt)],["fam","👪 가족 관계",famHtml(txt)],["fact","📋 본문 사실과 다름",factHtml(txt)],["bfact","📏 성경 사실과 다른 수",bfactHtml(txt)],["refname","👤 댄 절·이 장에 없는 이름",refNameHtml(txt,P)],["claim","📜 절에 없는 말",claimHtml(txt,P)],["who","👥 사람이 바뀜",whoHtml(txt)]]
 ST.sumB=SB.filter(function(x){return x[2]&&!/— 지켰습니다<\/b>/.test(x[2])&&x[0]!=="claim"}).map(function(x){var m=/(\d+)\s*(곳|개|군데)/.exec(String(x[2]).replace(/<[^>]+>/g," "))
 return{lab:x[1],n:m?+m[1]:0,sel:"#kjm-s-"+x[0]}})
 ST.sumR={bad:0,q:0}
@@ -15048,7 +15048,7 @@ if(!rs.length)return
 var S=txt.slice(x.a,x.b),body=S,T="",R=[]
 rs.slice().sort(function(p,q){return q.a-p.a}).forEach(function(o){body=body.slice(0,o.a-x.a)+" "+body.slice(o.b-x.a)})
 body=body.replace(/[「“"'‘][^」”"'’]*[」”"'’]/g," ").replace(/[(（][^)）]*(자료|사전|정리|주석|비유법)[^)）]*[)）]/g," ")
-if(/표현|낱말|단어|문구|구절이 되풀이/.test(body))return
+if(/표현|낱말|단어|문구|구절이 되풀이|뜻이 아니|라는 뜻|는 뜻|의미|비유/.test(body))return
 var st=stemsOf(body)
 if(st.length<4)return
 rs.forEach(function(o){var r=P.seen[o.k]
@@ -15069,9 +15069,30 @@ if(best.s>=.5&&best.s-oc>=.4){var Rb=R.filter(function(r){return r.B.id===best.b
 bad.push({s:S.trim(),at:(bn==="질문한 장"?"질문한 장 "+best.v+"절":(bn?bn+" ":"")+best.c+":"+best.v)+(chOf(best.b,best.c).some(function(y){return y.v===best.v+1})?"-"+(best.v+1):""),b:best.b,c:best.c,v:best.v})}})
 ST.xMisRef=bad
 if(!bad.length)return""
-return'<div class="ai-warn" style="background:#f0f9ff;border-color:#bae6fd;color:#075985"><b>📌 댄 절보다 다른 절과 맞는 문장 '+bad.length+'곳</b> <span style="font-weight:400">— 문장의 낱말이 댄 절에는 거의 없고 아래 절에 많습니다. 절·책을 잘못 댔을 수 있습니다(쉬운 말로 풀어 쓴 문장은 맞을 수도 있음)</span>'+bad.slice(0,10).map(function(b){return'<div style="margin-top:6px;font-size:13px">→ '+esc(b.at)+' — <span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span></div>"}).join("")+"</div>"}function negHtml(txt,P){var bad=[]
+return'<div class="ai-warn" style="background:#f0f9ff;border-color:#bae6fd;color:#075985"><b>📌 댄 절보다 다른 절과 맞는 문장 '+bad.length+'곳</b> <span style="font-weight:400">— 문장의 낱말이 댄 절에는 거의 없고 아래 절에 많습니다. 절·책을 잘못 댔을 수 있습니다(쉬운 말로 풀어 쓴 문장은 맞을 수도 있음)</span>'+bad.slice(0,10).map(function(b){return'<div style="margin-top:6px;font-size:13px">→ '+esc(b.at)+' — <span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span></div>"}).join("")+"</div>"}function titleHtml(txt){var IX
+try{IX=nameIndex()}catch(e){return""}var M={}
+IX.forEach(function(E){M[E.n]=E})
+var TT=[["왕",/왕|임금|군주|통치자|바로|가이사|황제|분봉/]]
+var bad=[],seen={}
+var txtOf=function(p){return[p.briefest_ko,p.description_ko,p.brief,p.briefest,p.description].filter(Boolean).join(" ").replace(/(통일|분열)?왕국\s?시대|왕국|왕의 [가-힣]+|[가-힣]+ 왕 때|[가-힣]+왕 때/g," ")}
+sentencesOf(txt).forEach(function(x){var S=txt.slice(x.a,x.b),core=S.replace(/[「“"'‘][^」”"'’]*[」”"'’]/g," ")
+TT.forEach(function(T){var t=T[0],R1=new RegExp("([가-힣]{2,8})\\s"+t+"(?![가-힣]{0,1}(국|궁|가|위|실|좌|권|자리|정|족|들|비|후|조|도|의 [가-힣]*[자손백성]))","g"),R2=new RegExp("(?:^|[^가-힣])(?:대)?"+t+"\\s([가-힣]{2,8})","g"),m
+var test=function(raw){var n=raw,E=M[n]
+if(!E)return
+if(/^(우리|그|저|너희|나의|내|주|만왕|하늘|온|세상|이방|북|남|여러|모든|그들|만군|영원|평강|유대인|이스라엘의)$/.test(n))return
+if(E.L.length||!E.P.length||/^(이스라엘|유다|애굽|앗수르|바벨론|모압|에돔|암몬|블레셋|아람|바사|메대|두로|시돈|헬라|로마|가나안|아모리|미디안|구스|에티오피아|갈대아|그리스|사마리아|예루살렘|여부스|헷|소알|그랄|베냐민|에브라임|므낫세|레위인)$/.test(n))return
+if(E.P.some(function(p){return T[1].test(txtOf(p))}))return
+var k=n+"|"+t
+if(seen[k])return
+seen[k]=1
+bad.push({s:S.trim(),w:t==="왕"?n+" 왕":t+" "+n,why:"인물 사전의 「"+n+"」"+(E.P.length>1?"("+E.P.length+"명)":"")+"은 "+t+"이 아닙니다"+(E.P[0]&&E.P[0].briefest_ko?" ("+E.P[0].briefest_ko+")":"")})}
+while(m=R1.exec(core))test(m[1])
+if(t!=="왕")while(m=R2.exec(core))test(m[1])})})
+ST.xTitle=bad
+if(!bad.length)return""
+return'<div class="ai-warn" style="background:#fefce8;border-color:#fde68a;color:#854d0e"><b>👑 직함과 사람이 맞지 않는 곳 '+bad.length+'</b> <span style="font-weight:400">— 사람 이름을 바꿔 썼을 수 있습니다</span>'+bad.slice(0,10).map(function(b){return'<div style="margin-top:6px;font-size:13px">「'+esc(b.w)+"」 — "+esc(b.why)+'<br><span style="color:#57534e">'+esc(b.s.slice(0,160))+"</span></div>"}).join("")+"</div>"}function negHtml(txt,P){var bad=[]
 if(!P||!P.occ)return""
-var NEG=/([가-힣]{2,})지\s?(않았|않으셨|않습니다|못했|못하였|못합니다|아니했|아니하였|아니합니다)/g,NFIN=/[가-힣]지\s?(않았|않으셨|못했|못하였)(습니다|다|어요)\s*(\([^)]*\))?\s*[.。]?$/,VNEG=/아니|않|못|없|말라|말고|말며|말지|마소서|마옵|마라|마시|금하|거절|부인|불순종/
+var NEG=/([가-힣]{2,})지\s?(않았|않으셨|않습니다|못했|못하였|못합니다|아니했|아니하였|아니합니다)/g,NFIN=/[가-힣]지\s?(않았|않으셨|못했|못하였)(습니다|다|어요)\s*(\([^)]*\))?\s*[.。]?$/,VNEG=/아니|않|못|없|말라|말고|말며|말지|마소서|마옵|마라|마시|금하|거절|부인|불순종|그치|그만|멈추/
 sentencesOf(txt).forEach(function(x){var S=txt.slice(x.a,x.b),core=S.replace(/[「“"'‘][^」”"'’]*[」”"'’]/g," "),m,st=[]
 NEG.lastIndex=0
 while(m=NEG.exec(core))st.push(m[1])
@@ -15332,6 +15353,13 @@ var DD=typeof window!=="undefined"&&window.__kjmDist||8
 var miss=mine.filter(function(x){return x.st==="pron"&&x.dist>=DD&&x.dist<999&&!/^(이스라엘|야곱|유다|에브라임|히브리|에돔|모압|암몬|애굽|이스마엘|레위|베냐민|요셉|단|갓|아셀|납달리|스불론|잇사갈|시므온|르우벤|므낫세)$/.test(x.n)})
 if(!miss.length||mine.some(function(x){return x.st==="ok"||x.st==="alias"||x.st==="spell"||x.st==="pron"&&x.dist<DD}))return
 var T0=R0.map(textOf).join(" "),other=[]
+miss=miss.filter(function(x){var E=IX.filter(function(F){return F.n===x.n})[0],ws=[]
+if(E)E.P.forEach(function(p){String((p.briefest_ko||"")+" "+(p.description_ko||"")).replace(/(통일|분열)?왕국\s?시대|[가-힣]*시대/g," ").split(/[\s,·]+/).forEach(function(w){w=w.replace(/(의|이|가|은|는)$/,"")
+if((w.length>=2||w==="왕")&&!/^(남성|여성|사람|인물|아들|딸|아버지|어머니|아내|남편|형제|자매|자손|후손|조상|이름|미상)$/.test(w)&&ws.indexOf(w)<0)ws.push(w)})})
+if(ws.some(function(w){return T0.indexOf(w)>=0}))return false
+if(R0.some(function(r){return r.B.id===19})&&R0.some(function(r){return r.B.id===19&&vt(19,r.c,1,1).some(function(y){return y.t.indexOf(x.n)>=0})}))return false
+return true})
+if(!miss.length)return
 if(miss.length<2){IX.forEach(function(F){if(other.length>=3||!F.P.length||F.L.length||F.n.length<2||NAME_COMMON[F.n]||NAME_STOP[F.n]||/^(하나님|여호와|주)$/.test(F.n)||S.s.indexOf(F.n)>=0)return
 var j=T0.indexOf(F.n)
 if(j>=0&&nameAt(T0,j,F.n)&&!other.some(function(o){return o.indexOf(F.n)>=0||F.n.indexOf(o)>=0}))other.push(F.n)})
@@ -15810,7 +15838,8 @@ var prevL=txt.slice(0,txt.lastIndexOf("\n",x.a-1)).split("\n").reverse().filter(
 if(/^(이 구절|이 말씀|이 절|이 장면|이 대목)/.test(s0)&&pOff>=0&&P.occ.some(function(o){return o.a>=pOff&&o.a<pOff+pl.length}))return false
 var label=/^[가-힣A-Za-z0-9 ()·,]{1,24}\s*[:：]\s*\S/.test(lt)&&s0.length<90
 var plT=(pl||"").replace(/\*\*/g,"").trim(),intro=plT&&plT.length<40&&!/[.!?)）」』"”:：]\s*$/.test(plT)&&!/^[>\-*•·"“「]/.test(plT)&&!P.occ.some(function(o){return o.a>=pOff&&o.a<pOff+pl.length})&&s0.length<90
-if((label||intro)&&hasRef(sc[0],sc[1]))return false
+var DEMO0=/^\s*(이것은|이것이|이는|이 일은|이 일이|그것은|그것이)\s/.test(s0)&&!label
+if((label||intro&&!DEMO0)&&hasRef(sc[0],sc[1]))return false
 if(/(이렇게|다음과 같이|아래와 같이)\s*[가-힣]{0,6}(말했|말씀하셨|대답했|기록했|고백했|기도했|외쳤|노래했|선포했)[가-힣]*[.:]?\s*$/.test(s0)){var nl=txt.slice(le+1).split("\n").filter(function(l){return l.trim()}).slice(0,3).join("\n"),no=txt.indexOf(nl.split("\n")[0],le)
 if(no>=0&&P.occ.some(function(o){return o.a>=no&&o.a<no+nl.length}))return false}return true})
 var nbLine=function(p,dir){var L1=dir>0?txt.slice(p).split("\n"):txt.slice(0,p).split("\n").reverse()
