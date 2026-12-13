@@ -8879,7 +8879,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-235`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-236`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13420,7 +13420,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-235"
+var BUILD="b20261114-236"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13642,7 +13642,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-235"
+<script>(function(){var VER="b20261114-236"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -14659,7 +14659,7 @@ return A.some(function(x){return B.indexOf(x)>=0&&(FUNC_[a.id+">"+x.id]||FUNC_[b
 var kidB=famOf(b,"offspring"),parB=famOf(b,"parents"),kidA=famOf(a,"offspring"),parA=famOf(a,"parents")
 if(has(kidB,a)||has(parA,b))r.push("kid")
 if(has(parB,a)||has(kidA,b))r.push("par")
-if(has(famOf(b,"siblings"),a)||has(famOf(a,"siblings"),b)||parA.some(function(x){return has(parB,x)&&!/^Unnamed/.test(x.name_en)&&!/^husband_of/.test(x.name_en)}))r.push("sib")
+if(has(famOf(b,"siblings"),a)||has(famOf(a,"siblings"),b)||parA.some(function(x){return has(parB,x)&&!/^Unnamed/.test(x.name_en)&&!/^husband_of/.test(x.name_en)})&&!has(parA,b)&&!has(parB,a))r.push("sib")
 if(has(famOf(b,"partners"),a)||has(famOf(a,"partners"),b))r.push("sp")
 var sibB=famOf(b,"siblings"),sibA=famOf(a,"siblings")
 if(parA.some(function(x){return has(sibB,x)||has(famOf(x,"siblings"),b)}))r.push("nep")

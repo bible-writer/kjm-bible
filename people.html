@@ -1488,7 +1488,7 @@ function buildPeopleData(PD, PLD) {
       const listOf = (ids, places, texts) => [...(ids || []).map(id => chip(id, isU(id))), ...(places || []).map(placeChip), ...(texts || []).map(textChip)];
       const siblings = (() => {
         const set = new Set();
-        person.parents.forEach(pid => { const pa = fullMap.get(pid); if (pa) pa.children.forEach(c => { if (c !== person.id) set.add(c); }); });
+        person.parents.forEach(pid => { const pa = fullMap.get(pid); if (pa) pa.children.forEach(c => { if (c !== person.id && !person.parents.includes(c)) set.add(c); }); });
         return [...set];
       })();
       const container = document.getElementById("detailContent");
