@@ -8879,7 +8879,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-231`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-232`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13420,7 +13420,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-231"
+var BUILD="b20261114-232"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13642,7 +13642,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-231"
+<script>(function(){var VER="b20261114-232"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16047,9 +16047,21 @@ var out=[],CL={mt:40,mk:41,lk:42,jn:43};(EX.sa.harmony||[]).forEach(function(h){
 if(out.length<10&&all.some(function(r){return rHit(r,b,c,v)}))out.push("· 사복음서 대조: "+h.t+" — "+all.map(rlab).join(" · "))})
 var pm=EX.sa.pm||{};[["parables","비유"],["miracles","기적"],["ot_miracles","기적"],["apostle_miracles","사도의 기적"]].forEach(function(g){(pm[g[0]]||[]).forEach(function(x){var R=rgs(x.refs)
 if(out.length<16&&R.some(function(r){return rHit(r,b,c,v)}))out.push("· "+g[1]+": "+x.t+" — "+cut(x.p,120)+" ("+R.map(rlab).join(" · ")+")")})})
-return out.join("\n")}function exMeas(b,c,v,text){if(!EX.sa)return""
-var out=[];(EX.sa.measures||[]).forEach(function(g){(g.items||[]).forEach(function(x){var w=String(x.t||"").split(/[\s(·]/)[0]
-if(out.length<10&&(w.length>=2&&text.indexOf(w)>=0||rgs(x.refs).some(function(r){return rHit(r,b,c,v)})))out.push("· "+x.t+" — "+[x.eq,x.now].filter(Boolean).join(" · ")+(x.note?" ("+cut(x.note,120)+")":""))})})
+return out.join("\n")}function exMeas(b,c,v,text,skipN){if(!EX.sa)return""
+var out=[]
+var SKP={};(skipN||[]).forEach(function(n){SKP[n]=1})
+try{dbArr("P").forEach(function(p){if(SKP[p.name_ko])(p.aliases_ko||[]).forEach(function(a){SKP[a]=1})})}catch(e){}var hits=[],byT={};(EX.sa.measures||[]).forEach(function(g){(g.items||[]).forEach(function(x){var t=String(x.t||"").replace(/\s*[(（].*$/,"").trim(),w=t.split(/[·]/)[0].trim(),rh=rgs(x.refs).some(function(r){return rHit(r,b,c,v)}),th=false
+if(w.length>=2&&!SKP[w]){var j=-1,wre=/\s/.test(w)?new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s*"),"g"):null
+if(wre){var mm
+while(mm=wre.exec(text)){var e2=mm.index+mm[0].length
+if(!/[가-힣]/.test(text.charAt(mm.index-1))&&(!/^[가-힣]/.test(text.substr(e2,1))||PART.test(text.substr(e2,4))||/^(쯤|씩|이요|이니|이매|이면|이라|인즉|인|니라|니|요|라|중|일|되|반|짜리|가량)/.test(text.substr(e2,3)))){th=true
+break}}}else while((j=text.indexOf(w,j+1))>=0){if(nameAt(text,j,w)||!/[가-힣]/.test(text.charAt(j-1))&&/^(쯤|씩|이요|이니|이매|이면|이라|인즉|인|니라|니|요|라|중|일|되|반|짜리|가량)/.test(text.substr(j+w.length,3))){th=true
+break}}}if(!rh&&!th)return
+var row={t:t,rh:rh,s:"· "+x.t+" — "+[x.eq,x.now].filter(Boolean).join(" · ")+(x.note?" ("+cut(x.note,120)+")":"")}
+if(byT[t]){if(rh&&!byT[t].rh){hits[hits.indexOf(byT[t])]=row
+byT[t]=row}return}byT[t]=row
+hits.push(row)})})
+hits.slice(0,10).forEach(function(r){out.push(r.s)})
 return out.join("\n")}function exDevo(b,c,v,n){if(!EX.dv)return""
 var hit=[]
 EX.dv.forEach(function(bk2){var d=bk2[1]
@@ -16188,7 +16200,7 @@ if(W.H)add("성경사건연대기 — 이 "+ul+"의 사건 (바이블 맵 스터
 if(W.M)add("주제별 성경 — 이 "+ul+"이 들어 있는 주제 (참고 목록: 「함께」 구절에는 낱말만 같고 뜻이 다른 구절도 있음) (네이브 『주제별 성경』 공개 저작물 · 우리말 © kjm)",exTopic(o.b,o.c,vr,!!W.X))
 if(W.F)add("비유법 — 이 "+ul+"의 표현 (불링거 『성경의 비유법』 공개 저작물 바탕 우리말 풀이)",exFig(o.b,o.c,vr))
 if(W.Y)add("사복음서 대조 · 비유 · 기적 (우리말 © kjm)",exHarm(o.b,o.c,vr))
-if(W.U)add("도량형 ("+src2("srcM","도량형 · 우리말 © kjm")+")",exMeas(o.b,o.c,vr,chT))
+if(W.U)add("도량형 ("+src2("srcM","도량형 · 우리말 © kjm")+")",exMeas(o.b,o.c,vr,chT,N&&N.P))
 if(W.D&&EX.dv)add("묵상 글 — 이 "+ul+"을 본문으로 한 글 (스펄전·머레이·마이어, 공개 저작물 · 한글 번역 © kjm)",exDevo(o.b,o.c,vr,3)||"이 "+ul+"을 본문으로 한 묵상 글은 앱에 없습니다")
 if(W.O)add("원어 번호 ("+SRC.krvn+" · "+SRC.sn+")",origRows(o.b,o.c,o.kind==="verse"?o.v:null)||"이 기기에는 어절 원어 분석이 없어 원어 번호를 넣지 못했습니다. 원어 번호·원어 표기·음역은 「앱 자료에 없습니다」로 답할 것")}else if(o.kind==="person"){var pAll=personsOf(o)
 if(pAll.length>3)add("같은 이름의 인물","「"+o.name+"」"+iga(o.name)+" 성경에 "+pAll.length+"명 있습니다. 성경에 많이 나오는 차례로 3명만 아래에 넣었습니다: "+pAll.map(function(p){var f=(p.verses||[])[0]
