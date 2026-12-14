@@ -8879,7 +8879,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-241`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-242`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13531,7 +13531,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-241"
+var BUILD="b20261114-242"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13753,7 +13753,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-241"
+<script>(function(){var VER="b20261114-242"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16233,7 +16233,22 @@ if(usedPtr[pk])return null
 usedPtr[pk]=1
 var pt=vt[pk]?cmPlain(vt[pk]):""
 if(!pt)return row
-return{vn:row.vn,h:"["+row.vn+"절 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pk+"에 함께 풀었음, 그 풀이] ",t:pt}}).filter(Boolean)
+var cut0=""
+if(pt.length>1500&&want){try{var vtxt=vlines(b,c,want[0],want[1])||"",KW={}
+vtxt.replace(/[가-힣]{2,}/g,function(w){w=w.replace(/(으로|에서|에게|이라|이요|하고|하여|하니|하매|더라|었으니|였으니|이니|으니|니라|라|을|를|이|가|은|는|에|의|와|과|도|로)$/,"")
+if(w.length>=2&&!/^(그들|그가|이것|저것|또한|하나|모든|있는|없는|하는|하나님|여호와)$/.test(w))KW[w]=1
+return w})
+var kws=Object.keys(KW),refs=[]
+for(var q0=want[0];q0<=want[1];q0++)refs.push(c+":"+q0)
+var CH=400,best=-1,bi=0
+for(var i0=0;i0<pt.length;i0+=CH/2){var seg=pt.slice(i0,i0+CH),sc=0
+kws.forEach(function(w){if(seg.indexOf(w)>=0)sc+=1})
+refs.forEach(function(rf){if(seg.indexOf(rf)>=0)sc+=3})
+if(sc>best){best=sc
+bi=i0}}if(best>=2&&bi>0){var st=Math.max(0,bi-200),dot=pt.lastIndexOf(". ",st)
+if(dot>st-300&&dot>0)st=dot+2
+pt="…(앞부분 줄임) "+pt.slice(st)
+cut0=", 물은 절과 맞는 대목부터"}}catch(e){}}return{vn:row.vn,h:"["+row.vn+"절 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pk+"에 함께 풀었음, 그 풀이"+cut0+"] ",t:pt}}).filter(Boolean)
 if(want)rows=rows.filter(function(row){if(row.vn>=want[0]||/ — 이 주석은 /.test(row.h))return true
 var nums=[],t=row.t,mm,re1=/(\d+)\s*[-–~]\s*(\d+)\s*절/g,re2=/(\d+)\s*절/g,re3=new RegExp("(?:^|[^\\d:])"+c+":(\\d+)(?:\\s*[-–~]\\s*(\\d+)(?!:))?","g")
 while(mm=re1.exec(t))nums.push([+mm[1],+mm[2]])
