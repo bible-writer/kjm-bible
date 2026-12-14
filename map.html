@@ -13753,7 +13753,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-248"
+<script>(function(){var VER="b20261114-250"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16196,7 +16196,24 @@ return hit.slice(0,n||3).map(function(h){var it=h.it,when=it.m?it.m+"월 "+it.d+
 return"· "+h.bk+(when?" "+when:"")+(it.t?" 「"+it.t+"」":"")+" — "+it.ref+" 「"+cut(it.verse,80)+"」\n  "+cut((it.text||[]).filter(function(t){return t.indexOf("[번역자 주")!==0}).join(" "),450)+(it.text||[]).filter(function(t){return t.indexOf("[번역자 주")===0}).map(function(t){return"\n  "+cut(t,700)}).join("")}).join("\n")}function iga(w){var c=String(w||"").trim().slice(-1).charCodeAt(0)
 return c>=44032&&c<=55203&&(c-44032)%28?"이":"가"}var CMX={key:"",list:[],p:null},CMOFF="kjm_ai_comm_off",CMK={v1:1,v11:1},CMTOT=9e3,CML=0
 function cmOff(){try{var a=JSON.parse(localStorage.getItem(CMOFF)||"[]")
-return Array.isArray(a)?a:[]}catch(e){return[]}}function cmPlain(t){return String(t||"").replace(/<br\s*\/?>/gi," ").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/\s+/g," ").trim()}function loadComms(b){var items=[]
+return Array.isArray(a)?a:[]}catch(e){return[]}}function cmPlain(t){return String(t||"").replace(/<br\s*\/?>/gi," ").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/\s+/g," ").trim()}var CMKO=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말","마","막","눅","요","행","롬","고전","고후","갈","엡","빌","골","살전","살후","딤전","딤후","딛","몬","히","약","벧전","벧후","요일","요이","요삼","유","계"],CMBN=function(){var o={Jos:6}
+CMKO.forEach(function(k,i){if(k)o[k]=i})
+return o}()
+var CMBK=Object.keys(CMBN).sort(function(a,b){return b.length-a.length}).join("|")
+function cmPtrRe(){return new RegExp("(?:\\[\\s*(?:("+CMBK+")\\s*)?(\\d+):(\\d+)(?:\\s*[-–~]\\s*(\\d+)(?::(\\d+))?)?\\s*\\]|(?:(\\d+):)?(\\d+)(?:\\s*[-–~]\\s*(?:(\\d+):)?(\\d+))?\\s*절)\\s*은\\s*(?:("+CMBK+")\\s*)?(\\d+):(\\d+)(?:\\s*[-–~]\\s*\\d+(?::\\d+)?)?\\s*에\\s*함께\\s*풀었다\\.?","g")}function cmPtrParse(m,c,b){var o={}
+if(m[3]!=null){o.sc=+m[2]
+o.sv=+m[3]
+if(m[4]!=null){if(m[5]!=null){o.ec=+m[4]
+o.ev=+m[5]}else{o.ec=o.sc
+o.ev=+m[4]}}else{o.ec=o.sc
+o.ev=o.sv}}else{o.sc=m[6]!=null?+m[6]:c
+o.sv=+m[7]
+if(m[9]!=null){o.ec=m[8]!=null?+m[8]:o.sc
+o.ev=+m[9]}else{o.ec=o.sc
+o.ev=o.sv}}o.tb=m[10]?CMBN[m[10]]:b
+o.tc=+m[11]
+o.tv=+m[12]
+return o}function loadComms(b){var items=[]
 try{items=typeof commentaryIndexByBook!=="undefined"&&commentaryIndexByBook[b]||[]}catch(e){}var key=b+":"+items.map(function(x){return x.id}).join(",")
 if(CMX.key===key&&CMX.p)return CMX.p
 CMX.key=key
@@ -16208,12 +16225,25 @@ try{f=await getCommentaryItem(it.id)}catch(e){}if(!f||f.type!=="json"||!f.verses
 var nm=String((typeof commentaryGroupName==="function"?commentaryGroupName(it):it.name)||f.name||"주석").split(/[\(\[\{]/)[0].trim()
 if(!nm||seen[nm])continue
 seen[nm]=1
-out.push({n:nm,vt:f.versesText})}if(CMX===my&&CMX.key===key)CMX.list=out
+out.push({n:nm,vt:f.versesText})
+try{var vt0=f.versesText,need={},re0=cmPtrRe(),mm0
+Object.keys(vt0).forEach(function(k){var t0=cmPlain(vt0[k])
+if(t0.length>400)return
+re0.lastIndex=0
+while(mm0=re0.exec(t0)){var tb0=mm0[10]?CMBN[mm0[10]]:b
+if(tb0&&tb0!==b)need[tb0]=1}})
+var xb={}
+for(var tb1 in need){var its=commentaryIndexByBook[tb1]||[]
+for(var j=0;j<its.length;j++){var nm1=String((typeof commentaryGroupName==="function"?commentaryGroupName(its[j]):its[j].name)||"").split(/[\(\[\{]/)[0].trim()
+if(nm1!==nm)continue
+var f1=null
+try{f1=await getCommentaryItem(its[j].id)}catch(e){}if(f1&&f1.versesText){xb[tb1]=f1.versesText
+break}}}if(Object.keys(xb).length)Object.defineProperty(vt0,"__xb",{value:xb,enumerable:false,configurable:true})}catch(e){}}if(CMX===my&&CMX.key===key)CMX.list=out
 return out}()
 return CMX.p}function xrIn(){if(XRA&&!XRA.IN){var IN=new Uint16Array(XRA.B.length)
 Object.keys(XRA.X).forEach(function(k){XRA.X[k].split(",").forEach(function(t){var q=t.split("+"),i=parseInt(q[0],36),rr=q[1]?parseInt(q[1],36):0
 for(var x=i;x<=i+rr&&x<IN.length;x++)IN[x]++})})
-XRA.IN=IN}return XRA?XRA.IN:[]}function cmText(vt,c,v,lim,r,b){var ks=[]
+XRA.IN=IN}return XRA?XRA.IN:[]}function cmNoFn(h){return String(h||"").replace(/<small>\s*── 각주 ──[\s\S]*?<\/small>/g,"")}function cmText(vt,c,v,lim,r,b){var ks=[]
 if(v!=null){if(vt[c+":"+v])ks=[c+":"+v]
 else{var best=null
 Object.keys(vt).forEach(function(k){var q=k.split(":")
@@ -16225,19 +16255,20 @@ if(q<r[0]&&q>0)pre=k
 return q>=r[0]&&q<=r[1]})
 if(pre&&!ks.some(function(k){return+k.split(":")[1]===r[0]}))ks.unshift(pre)
 v=null}var rows=ks.map(function(k){var vn=+k.split(":")[1]
-return{vn:vn,h:"["+(vn===0?"장 개요":vn+"절"+(v!=null&&vn!==v||r&&vn<r[0]?"부터":""))+"] ",t:cmPlain(vt[k])}}).filter(function(r){return r.t})
+return{vn:vn,h:"["+(vn===0?"장 개요":vn+"절"+(v!=null&&vn!==v||r&&vn<r[0]?"부터":""))+"] ",t:cmPlain(cmNoFn(vt[k]))}}).filter(function(r){return r.t})
 var want=r?[r[0],r[1]]:v!=null?[v,v]:null,usedPtr={}
-rows=rows.map(function(row){var PR=/(\d+):(\d+)(?:\s*[-–~]\s*(\d+):(\d+))?\s*절\s*은\s*(\d+):(\d+)\s*에\s*함께\s*풀었다\.?/g,pm,cand=[],tt=row.t.trim()
-while(pm=PR.exec(tt))cand.push(pm)
-if(!cand.length||tt.replace(PR,"").replace(/[\s.,]/g,""))return row
+rows=rows.map(function(row){var PR=cmPtrRe(),pm,cand=[],tt=row.t.trim()
+while(pm=PR.exec(tt))cand.push(cmPtrParse(pm,c,b))
+if(!cand.length||tt.replace(cmPtrRe(),"").replace(/[\s.,]/g,""))return row
 var key2=function(a,b2){return a*1e3+b2},here2=want?key2(c,want[0]):key2(c,row.vn)
-var inr=cand.filter(function(q){return!q[3]||key2(+q[1],+q[2])<=here2&&here2<=key2(+q[3],+q[4])})
-var m=(inr.length?inr:cand).slice().sort(function(a,b2){var w=function(q){return q[3]?key2(+q[3],+q[4])-key2(+q[1],+q[2]):0}
+var inr=cand.filter(function(q){return key2(q.sc,q.sv)<=here2&&here2<=key2(q.ec,q.ev)})
+var m0=(inr.length?inr:cand).slice().sort(function(a,b2){var w=function(q){return key2(q.ec,q.ev)-key2(q.sc,q.sv)}
 return w(a)-w(b2)})[0]
-var pk=m[5]+":"+m[6]
-if(usedPtr[pk])return null
-usedPtr[pk]=1
-var pt=vt[pk]?cmPlain(vt[pk]):""
+var m=[null,m0.sc,m0.sv,m0.ec!==m0.sc||m0.ev!==m0.sv?m0.ec:null,m0.ec!==m0.sc||m0.ev!==m0.sv?m0.ev:null]
+var pk=m0.tc+":"+m0.tv,xbk=m0.tb!==b,tvt=xbk?vt.__xb&&vt.__xb[m0.tb]:vt,pkn=(xbk?CMKO[m0.tb]+" ":"")+pk
+if(usedPtr[m0.tb+"/"+pk])return null
+usedPtr[m0.tb+"/"+pk]=1
+var pt=tvt&&tvt[pk]?cmPlain(cmNoFn(tvt[pk])):""
 if(!pt)return row
 var cut0=""
 if(pt.length>1500&&want){try{var vtxt=vlines(b,c,want[0],want[1])||"",KW={}
@@ -16256,12 +16287,18 @@ for(var i0=lo;i0<hi;i0+=CH/2){var seg=pt.slice(i0,i0+CH),sc=0
 kws.forEach(function(w){if(seg.indexOf(w)>=0)sc+=1})
 refs.forEach(function(rf){if(seg.indexOf(rf)>=0)sc+=3})
 if(sc>best){best=sc
-bi=i0}}if(best<2&&est>=0){best=2
+bi=i0}}if(est>=0&&best<4){var gb=-1,gi=0
+for(var i1=0;i1<pt.length;i1+=CH/2){var sg=pt.slice(i1,i1+CH),s1=0
+kws.forEach(function(w){if(sg.indexOf(w)>=0)s1+=1})
+refs.forEach(function(rf){if(sg.indexOf(rf)>=0)s1+=3})
+if(s1>gb){gb=s1
+gi=i1}}if(gb>=3&&gb>=best+2){best=gb
+bi=gi}}if(best<2&&est>=0){best=2
 bi=Math.max(1,est-1500)}if(best>=2&&bi>0){var st=Math.max(0,bi-200),dot=pt.lastIndexOf(". ",st)
 if(dot>st-300&&dot>0)st=dot+2
 pt="…(앞부분 줄임) "+pt.slice(st)
 cut0=", 물은 절과 맞는 대목부터"}}catch(e){}}var wl=want?want[0]===want[1]?want[0]+"절":want[0]+"–"+want[1]+"절":row.vn+"절"
-return{vn:row.vn,ptr:1,h:"["+wl+" · 구간 공통 해설 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pk+" 한 곳에 함께 풀었음. "+wl+"만 푼 글이 아니니 이 절의 풀이로 쓰지 말고 배경으로만"+cut0+"] ",t:pt}}).filter(Boolean)
+return{vn:row.vn,ptr:1,h:"["+wl+" · 구간 공통 해설 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pkn+" 한 곳에 함께 풀었음"+(xbk?"(다른 책의 풀이)":"")+". "+wl+"만 푼 글이 아니니 이 절의 풀이로 쓰지 말고 배경으로만"+cut0+"] ",t:pt}}).filter(Boolean)
 if(want)rows=rows.filter(function(row){if(row.vn>=want[0]||/ — 이 주석은 /.test(row.h))return true
 var nums=[],t=row.t,mm,re1=/(\d+)\s*[-–~]\s*(\d+)\s*절/g,re2=/(\d+)\s*절/g,re3=new RegExp("(?:^|[^\\d:])"+c+":(\\d+)(?:\\s*[-–~]\\s*(\\d+)(?!:))?","g")
 while(mm=re1.exec(t))nums.push([+mm[1],+mm[2]])
@@ -16272,7 +16309,7 @@ return nums.some(function(q){return q[0]<=want[1]&&q[1]>=want[0]})})
 if(want)rows=rows.map(function(row){if(row.ptr||row.vn>=want[0]||row.t.length<1500)return row
 var raw=vt[c+":"+row.vn]
 if(!raw)return row
-var P2=String(raw).split(/(?:<br\s*\/?>\s*){2,}/i).map(cmPlain).filter(Boolean)
+var P2=cmNoFn(raw).split(/(?:<br\s*\/?>\s*){2,}/i).map(cmPlain).filter(Boolean)
 if(P2.length<3)return row
 var hit=function(t){var mm,re=/(\d+)\s*[-–~]\s*(\d+)\s*절|(\d+)\s*절|(?:^|[^\d:])(\d+):(\d+)(?:\s*[-–~]\s*(\d+)(?!:))?/g,ok=false
 while(mm=re.exec(t)){var a,z
