@@ -8879,7 +8879,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-244`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-245`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13531,7 +13531,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-244"
+var BUILD="b20261114-245"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13753,7 +13753,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-244"
+<script>(function(){var VER="b20261114-245"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16255,7 +16255,8 @@ bi=i0}}if(best<2&&est>=0){best=2
 bi=Math.max(1,est-1500)}if(best>=2&&bi>0){var st=Math.max(0,bi-200),dot=pt.lastIndexOf(". ",st)
 if(dot>st-300&&dot>0)st=dot+2
 pt="…(앞부분 줄임) "+pt.slice(st)
-cut0=", 물은 절과 맞는 대목부터"}}catch(e){}}return{vn:row.vn,h:"["+row.vn+"절 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pk+"에 함께 풀었음, 그 풀이"+cut0+"] ",t:pt}}).filter(Boolean)
+cut0=", 물은 절과 맞는 대목부터"}}catch(e){}}var wl=want?want[0]===want[1]?want[0]+"절":want[0]+"–"+want[1]+"절":row.vn+"절"
+return{vn:row.vn,ptr:1,h:"["+wl+" · 구간 공통 해설 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pk+" 한 곳에 함께 풀었음. "+wl+"만 푼 글이 아니니 이 절의 풀이로 쓰지 말고 배경으로만"+cut0+"] ",t:pt}}).filter(Boolean)
 if(want)rows=rows.filter(function(row){if(row.vn>=want[0]||/ — 이 주석은 /.test(row.h))return true
 var nums=[],t=row.t,mm,re1=/(\d+)\s*[-–~]\s*(\d+)\s*절/g,re2=/(\d+)\s*절/g,re3=new RegExp("(?:^|[^\\d:])"+c+":(\\d+)(?:\\s*[-–~]\\s*(\\d+)(?!:))?","g")
 while(mm=re1.exec(t))nums.push([+mm[1],+mm[2]])
@@ -16263,6 +16264,24 @@ while(mm=re2.exec(t))nums.push([+mm[1],+mm[1]])
 while(mm=re3.exec(t))nums.push([+mm[1],mm[2]?+mm[2]:+mm[1]])
 if(!nums.length)return true
 return nums.some(function(q){return q[0]<=want[1]&&q[1]>=want[0]})})
+if(want)rows=rows.map(function(row){if(row.ptr||row.vn>=want[0]||row.t.length<1500)return row
+var raw=vt[c+":"+row.vn]
+if(!raw)return row
+var P2=String(raw).split(/(?:<br\s*\/?>\s*){2,}/i).map(cmPlain).filter(Boolean)
+if(P2.length<3)return row
+var hit=function(t){var mm,re=/(\d+)\s*[-–~]\s*(\d+)\s*절|(\d+)\s*절|(?:^|[^\d:])(\d+):(\d+)(?:\s*[-–~]\s*(\d+)(?!:))?/g,ok=false
+while(mm=re.exec(t)){var a,z
+if(mm[1]){a=+mm[1]
+z=+mm[2]}else if(mm[3]){a=z=+mm[3]}else{if(+mm[4]!==c&&+mm[4]!==c-1)continue
+a=+mm[5]
+z=mm[6]?+mm[6]:a}if(a<=want[1]&&z>=want[0]&&z-a<40){ok=true
+break}}return ok}
+var keep={}
+P2.forEach(function(t,i){if(hit(t)){keep[i]=1
+if(i+1<P2.length&&/^┃|^"|^“/.test(P2[i+1]))keep[i+1]=1}})
+var ks2=Object.keys(keep).map(Number).sort(function(a2,b2){return a2-b2})
+if(!ks2.length||ks2.length>=P2.length-1)return row
+return{vn:row.vn,h:row.h.replace(/\]\s*$/," — 물은 절을 말하는 단락만] "),t:ks2.map(function(i){return P2[i]}).join(" … ")}})
 if(!rows.length)return""
 var tail=""
 if(rows.length*100>lim){var fit=Math.max(1,Math.floor(lim/100))
