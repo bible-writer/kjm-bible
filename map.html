@@ -8879,7 +8879,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-238`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-239`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -11993,6 +11993,53 @@ showStop(0)
 setTimeout(tick,1100*SPD[spdI].f)},1150)}return{start:start,clear:clear,goRef:goRef}}()
 </script>
 <style>#conc-bk{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:9998;display:none}#conc-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,96vw);height:min(84vh,900px);background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(15,23,42,.3);z-index:9999;display:none;flex-direction:column;overflow:hidden;color:#1e293b}#conc-modal .cc-h{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1f4e5f;color:#fff}#conc-modal .cc-h b{font-size:16px;flex:1}#conc-modal .cc-h button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:14px}#conc-modal .cc-s{display:flex;gap:6px;padding:10px 14px 6px;flex-wrap:wrap;align-items:center}#conc-modal .cc-q{flex:1;min-width:180px;font-size:16px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px}#conc-modal .cc-mode{font-size:13px;color:#475569;display:flex;gap:4px;align-items:center}#conc-modal .cc-sug{padding:0 14px 6px;display:flex;flex-wrap:wrap;gap:4px}#conc-modal .cc-sug button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:14px;padding:3px 10px;cursor:pointer;font-size:14px;color:#1e293b}#conc-modal .cc-sug button.on{background:#1f4e5f;color:#fff;border-color:#1f4e5f}#conc-modal .cc-sug small{color:#94a3b8;margin-left:3px}#conc-modal .cc-sug button.on small{color:#cbd5e1}#conc-modal .cc-info{padding:4px 14px;font-size:13px;color:#475569;border-top:1px solid #e2e8f0}#conc-modal .cc-rel{padding:4px 14px 6px;font-size:13px;display:none;border-top:1px solid #e2e8f0;background:#fafaf9}#conc-modal .cc-rel .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:3px 0}#conc-modal .cc-rel .lab{color:#64748b;font-weight:700;margin-right:2px;min-width:52px}#conc-modal .cc-rel button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:13px;color:#1e293b}#conc-modal .cc-rel button small{color:#94a3b8;margin-left:3px}#conc-modal .cc-rel button.P{border-color:#c4b5fd;color:#6d28d9}#conc-modal .cc-rel button.L{border-color:#86efac;color:#15803d}#conc-modal .cc-rel button.T{border-color:#fdba74;color:#c2410c}#conc-modal .cc-rel button.S{border-color:#f9a8d4;color:#a8336a}#conc-modal .cc-rel button.N{border-color:#93c5fd;color:#1d4ed8}#conc-modal .cc-sug button.N{border-color:#93c5fd;color:#1d4ed8;background:#eff6ff}#conc-modal .tp-h{margin:12px 0 4px;font-weight:700;color:#1e3a8a;font-size:15px}#conc-modal .tp-h.d1{margin-left:16px;font-size:14px;color:#1d4ed8}#conc-modal .tp-h.d2{margin-left:32px;font-size:13.5px;color:#2563eb}#conc-modal .tp-v{margin-left:8px}#conc-modal .tp-h.see{cursor:pointer;text-decoration:underline dotted}#conc-modal .tp-ch{display:inline-block;margin:2px 4px 2px 8px;padding:1px 8px;border-radius:10px;background:#eff6ff;color:#1d4ed8;cursor:pointer;font-size:13px}#conc-modal .tp-src{font-size:12px;color:#94a3b8;margin:14px 0 4px}#conc-modal .tp-nt{margin:0 0 4px 18px;font-size:12.5px;color:#64748b;display:flex;flex-wrap:wrap;gap:4px;align-items:center}#conc-modal .tp-nt .tp-ntc{display:inline-block;padding:0 8px;border:1px solid #fdba74;background:#fff7ed;color:#9a3412;border-radius:999px;cursor:pointer;font-size:12px;line-height:1.7}#conc-modal .tp-about{font-size:12.5px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:4px 10px;margin:0 0 8px;line-height:1.6}#conc-modal .tp-about summary{cursor:pointer;color:#2563eb;font-weight:600}#conc-modal .tp-about[open]{padding-bottom:8px}#conc-modal .cc-org{padding:2px 14px 6px;display:none;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}#conc-modal .cc-org .lab{color:#a8336a;font-weight:700;margin-right:2px;white-space:nowrap;flex:0 0 auto}#conc-modal .cc-rel .lab{white-space:nowrap}#conc-modal .cc-org button{border:1px solid #f9a8d4;background:#fff;color:#a8336a;border-radius:12px;padding:2px 9px;cursor:pointer;font-size:13px}#conc-modal .cc-org button small{color:#94a3b8;margin-left:3px}#conc-modal .cc-org button.on{background:#a8336a;color:#fff;border-color:#a8336a}#conc-modal .cc-org button.on small{color:#fde2ef}#conc-modal .cc-v .og{font-size:11px;color:#a8336a;margin-left:4px;white-space:nowrap}#conc-modal .xr{border:0;background:#ecfeff;color:#0e7490;border-radius:8px;padding:0 6px;margin-left:6px;font-size:11.5px;cursor:pointer}#conc-modal .xr-me{background:#ecfeff;border-left:3px solid #0e7490;padding:8px 10px;margin:6px 0 10px;line-height:1.7}#conc-modal .xr-me .r{color:#0e7490;font-weight:700;margin-right:6px}#conc-modal .cc-h .cc-xb{font-size:12px}.xref-btn{margin-left:4px;font-size:.68em;color:#0e7490;background:#ecfeff;border:1px solid #a5f3fc;border-radius:8px;padding:0 5px;cursor:pointer;vertical-align:1px}#conc-modal .cc-h{cursor:move;user-select:none}#conc-modal .cc-grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;z-index:5;background:linear-gradient(135deg,transparent 50%,#7aa3b0 50%,#7aa3b0 58%,transparent 58%,transparent 70%,#7aa3b0 70%,#7aa3b0 78%,transparent 78%);border-bottom-right-radius:12px}#conc-modal .cc-edge{position:absolute;z-index:4}#conc-modal .cc-edge.r{top:40px;right:0;bottom:22px;width:6px;cursor:ew-resize}#conc-modal .cc-edge.b{left:0;right:22px;bottom:0;height:6px;cursor:ns-resize}#conc-modal .cc-edge.l{top:40px;left:0;bottom:0;width:6px;cursor:ew-resize}#conc-modal .cc-bks{padding:4px 14px 6px;display:flex;flex-wrap:wrap;gap:3px;max-height:92px;overflow:auto;border-bottom:1px solid #e2e8f0}#conc-modal .cc-bks button{border:0;border-radius:4px;padding:2px 6px;font-size:12px;cursor:pointer;background:#e0f2fe;color:#075985}#conc-modal .cc-bks button.nt{background:#fef3c7;color:#92400e}#conc-modal .cc-bks button.on{outline:2px solid #1f4e5f;font-weight:700}#conc-modal .cc-l{flex:1;overflow:auto;padding:4px 14px 14px}#conc-modal .cc-v{padding:6px 4px;border-bottom:1px dashed #e2e8f0;cursor:pointer;line-height:1.65;font-size:15px}#conc-modal .cc-v:hover{background:#f1f5f9}#conc-modal .cc-v .r{color:#1f4e5f;font-weight:700;margin-right:6px;white-space:nowrap}#conc-modal .cc-v mark{background:#fde68a;color:inherit;padding:0 1px;border-radius:2px}#conc-modal .cc-more{display:block;margin:10px auto;padding:6px 16px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;cursor:pointer}#conc-modal .cc-note{padding:20px;color:#64748b;line-height:1.7}@media (max-width:768px){#conc-modal{width:100vw;height:100vh;height:100dvh;border-radius:0}#conc-modal .cc-edge,#conc-modal .cc-grip{display:none}#conc-modal .cc-h{cursor:default}#conc-modal.sheet{top:auto!important;bottom:0;transform:none!important;left:0!important;height:62vh;height:62dvh;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(15,23,42,.3)}#conc-modal .cc-h{padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}#conc-modal .cc-bks,#conc-modal .cc-info,#conc-modal .cc-org,#conc-modal .cc-rel,#conc-modal .cc-s,#conc-modal .cc-sug{padding-left:10px;padding-right:10px}#conc-modal .cc-q{min-width:0;font-size:16px;padding:7px 9px}#conc-modal .cc-bks,#conc-modal .cc-org,#conc-modal .cc-sug{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-height:none}#conc-modal .cc-bks button,#conc-modal .cc-org button,#conc-modal .cc-sug button{flex:0 0 auto}#conc-modal .cc-rel{max-height:26vh;overflow-y:auto}#conc-modal .cc-rel .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#conc-modal .cc-rel .row button{flex:0 0 auto}#conc-modal .cc-rel .lab{min-width:34px;flex:0 0 auto}#conc-modal .cc-l{padding:2px 10px 24px;padding-bottom:max(24px,env(safe-area-inset-bottom))}#conc-modal .cc-v{font-size:15.5px;padding:8px 2px}#conc-modal .tp-h.d1{margin-left:10px}#conc-modal .tp-h.d2{margin-left:20px}}</style>
+<style id="kjm-lab-btn-css">.lab-btn{margin-left:4px;font-size:.68em;color:#fff;background:#1f5f4a;border:1px solid #1f5f4a;border-radius:8px;padding:0 6px;cursor:pointer;vertical-align:1px}.lab-btn:focus-visible{outline:2px solid #146f95;outline-offset:2px}@media (max-width:768px){.verse-row:not(.lab-pick)>.lab-btn{display:none}.lab-btn{font-size:.8em;padding:2px 8px}}</style>
+<script>(function(){var KEY="kjm_lab_url",OK=/^https:\/\/[^\s"'<>]+$/
+function labUrl(){try{var u=localStorage.getItem(KEY)||""
+return OK.test(u)?u:""}catch(e){return""}}try{var sp=new URLSearchParams(location.search),lv=sp.get("lab")
+if(lv!=null){if(lv==="off"||lv==="")localStorage.removeItem(KEY)
+else if(OK.test(lv))localStorage.setItem(KEY,lv)
+sp.delete("lab")
+var q=sp.toString()
+history.replaceState(null,"",location.pathname+(q?"?"+q:"")+location.hash)}}catch(e){}var AB=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말","마","막","눅","요","행","롬","고전","고후","갈","엡","빌","골","살전","살후","딤전","딤후","딛","몬","히","약","벧전","벧후","요일","요이","요삼","유","계"]
+function labLink(b,c,v){var u=labUrl()
+return u?u+(u.indexOf("?")>=0?"&":"?")+"ref="+b+"."+c+"."+v+"&from=map":""}function openLab(b,c,v){var to=labLink(b,c,v)
+if(to)window.open(to,"_blank","noopener")}window.kjmLabLink=labLink
+window.kjmOpenLab=openLab
+function decorate(){var bc=document.getElementById("bible-content")
+if(!bc)return
+var on=!!labUrl()
+if(!on){bc.querySelectorAll(".lab-btn").forEach(function(e){e.remove()})
+return}bc.querySelectorAll(".verse-row[data-bc]").forEach(function(row){if(row.querySelector(":scope > .lab-btn"))return
+var p=row.dataset.bc.split("-").map(Number),v=parseInt(String(row.id).replace("verse-row-",""),10)
+var vt=row.querySelector(":scope > .verse-text")
+if(!v||!vt||!p[0]||!p[1])return
+var bt=document.createElement("button")
+bt.type="button"
+bt.className="lab-btn"
+bt.textContent="연구"
+bt.title="성경 연결 연구실에서 "+AB[p[0]]+" "+p[1]+":"+v+" 연구 (새 탭)"
+bt.setAttribute("aria-label",AB[p[0]]+" "+p[1]+":"+v+" 연구실에서 연구하기, 새 탭")
+bt.onclick=function(e){e.stopPropagation()
+e.preventDefault()
+openLab(p[0],p[1],v)}
+var last=vt,nx=vt.nextElementSibling
+while(nx&&nx.classList&&nx.classList.contains("xref-btn")){last=nx
+nx=nx.nextElementSibling}last.insertAdjacentElement("afterend",bt)})}window.kjmLabDecorate=decorate
+document.addEventListener("DOMContentLoaded",function(){var bc=document.getElementById("bible-content")
+if(!bc)return
+var tm=null
+new MutationObserver(function(ml){if(!labUrl())return
+if(ml.every(function(r){return Array.from(r.addedNodes).every(function(n){return n.classList&&(n.classList.contains("lab-btn")||n.classList.contains("xref-btn"))})}))return
+clearTimeout(tm)
+tm=setTimeout(decorate,180)}).observe(bc,{childList:true})
+bc.addEventListener("click",function(e){if(e.target.closest(".lab-btn"))return
+var row=e.target.closest(".verse-row[data-bc]")
+if(!row)return
+bc.querySelectorAll(".verse-row.lab-pick").forEach(function(r){if(r!==row)r.classList.remove("lab-pick")})
+row.classList.add("lab-pick")},true)
+setTimeout(decorate,800)})})()
+</script>
 <style id="map-concordance-reading-tune">#conc-modal .cc-l{overscroll-behavior:contain}#conc-modal .cc-v{cursor:default}#conc-modal .cc-go{display:inline-block;background:0 0;border:0;border-radius:4px;padding:1px 3px;color:#155466;cursor:pointer;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}#conc-modal .cc-go:focus-visible,#conc-modal .tp-back:focus-visible,#conc-modal .xr:focus-visible{outline:2px solid #146f95;outline-offset:2px}#conc-modal .tp-back{margin-inline-end:7px;border:1px solid #adbfcb;background:#fff;color:#234f5e;border-radius:6px;padding:3px 8px;font:inherit;white-space:nowrap;cursor:pointer}#conc-modal .cc-range{padding:4px 0 6px;border-bottom:1px solid #e2e8f0}#conc-modal .cc-range summary{cursor:pointer;color:#14576a;padding:4px 8px;font-size:13px}@media(max-width:768px){#conc-modal .cc-info .tp-back,#conc-modal .cc-range summary,#conc-modal .cc-v .cc-go,#conc-modal .cc-v .xr{min-height:30px}#conc-modal .cc-range summary{padding-block:7px}#conc-modal .cc-bks,#conc-modal .cc-org,#conc-modal .cc-rel{max-height:16dvh;overflow:auto;overscroll-behavior:contain}}</style>
 <script>(function(){var AB=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말","마","막","눅","요","행","롬","고전","고후","갈","엡","빌","골","살전","살후","딤전","딤후","딛","몬","히","약","벧전","벧후","요일","요이","요삼","유","계"]
 var LP=null,LEM=null,S2L=null,IDX=null,IDXDB=null
@@ -13484,7 +13531,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-238"
+var BUILD="b20261114-239"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13706,7 +13753,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-238"
+<script>(function(){var VER="b20261114-239"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
