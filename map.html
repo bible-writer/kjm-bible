@@ -8881,7 +8881,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-266`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-267`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -11080,34 +11080,46 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()})}if(
 else init()})()
 </script>
 
-<style>#screen-mode-menu{position:fixed;z-index:100000;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 24px rgba(15,23,42,.18);padding:10px;width:268px;display:none;font-family:-apple-system,'Malgun Gothic',sans-serif;color:#1e293b}#screen-mode-menu .smm-t{font-size:11.5px;color:#64748b;padding:0 4px 8px}#screen-mode-menu .smm-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}#screen-mode-menu .smm-modes button{border:2px solid rgba(0,0,0,.08);border-radius:8px;padding:8px 6px;cursor:pointer;font-size:13px;text-align:left;line-height:1.35}#screen-mode-menu .smm-modes button small{display:block;font-size:11px;opacity:.75}#screen-mode-menu .smm-modes button.on{border-color:#0284c7;font-weight:700}#screen-mode-menu label{display:block;font-size:12px;margin:10px 4px 2px}#screen-mode-menu input[type=range]{width:100%}#screen-mode-menu .smm-reset{margin-top:8px;width:100%;border:1px solid #cbd5e1;background:#f8fafc;border-radius:6px;padding:6px;cursor:pointer;font-size:12px}html.kjm-rb #bible-content,html.kjm-rb #compare-content{background:var(--rb-bg)!important;color:var(--rb-fg)!important}html.kjm-rb #bible-content .chapter-title,html.kjm-rb #bible-content .verse-text,html.kjm-rb #compare-content .verse-text{color:var(--rb-fg)!important}html.kjm-rb #bible-content .verse-num,html.kjm-rb #compare-content .verse-num{color:var(--rb-num)!important}html.kjm-rb #bible-content .bible-person-tag{color:var(--rb-person)!important;text-decoration-color:var(--rb-person-l)!important}html.kjm-rb #bible-content .bible-place-tag{color:var(--rb-place)!important;text-decoration-color:var(--rb-place-l)!important}html.kjm-rb #bible-content .bible-term-tag{color:var(--rb-term)!important;text-decoration-color:var(--rb-term)!important}html.kjm-rb #bible-content .sec-head{color:var(--rb-sec)!important}html.kjm-rb-dark #bible-content .verse-row.selected,html.kjm-rb-dark #bible-content .verse-row:hover{background:rgba(255,255,255,.06)!important}html.kjm-rb-dark #bible-content .cmp-under{background:rgba(167,139,250,.12)!important;color:var(--rb-fg)!important}html.kjm-rb-dark #bible-content .sn-in,html.kjm-rb-dark #bible-content .strong-tag,html.kjm-rb-dark #bible-content [class*=sn-]{color:var(--rb-num)!important}html.kjm-rb-dark #bible-content .chapter-title{border-color:var(--rb-num)!important}</style>
-<script>(function(){var MODES=[{id:"",name:"흰 종이",sub:"기본",bg:"#ffffff",fg:"#1f2937"},{id:"parchment",name:"양피지",sub:"누르스름, 따뜻하게",bg:"#f4ecdc",fg:"#3a2e22",num:"#8a7458",person:"#6d28d9",place:"#1e40af",term:"#9a3412",sec:"#7c2d12"},{id:"olive",name:"올리브",sub:"연한 풀빛",bg:"#edf0e4",fg:"#2c3626",num:"#6b7a5c",person:"#6d28d9",place:"#1e40af",term:"#8a4b0c",sec:"#4d6b2f"},{id:"galilee",name:"갈릴리 물빛",sub:"서늘한 푸른 회색",bg:"#e8eef3",fg:"#1f2d3a",num:"#5d7184",person:"#6d28d9",place:"#1e40af",term:"#9a3412",sec:"#1d5c8c"},{id:"limestone",name:"석회석",sub:"색 없는 회색",bg:"#ecebe6",fg:"#2a2a28",num:"#77756c",person:"#6d28d9",place:"#1e40af",term:"#92400e",sec:"#6b5b45"},{id:"night",name:"밤",sub:"어둡게",bg:"#1b1e23",fg:"#d8d3c8",num:"#8b9099",person:"#c4b5fd",place:"#93c5fd",term:"#fcd34d",sec:"#f0b8a0",dark:1},{id:"lamp",name:"등잔",sub:"어둡고 따뜻하게",bg:"#211b14",fg:"#e8d5b2",num:"#a8977a",person:"#d8b4fe",place:"#a5c8f5",term:"#fcd34d",sec:"#e0a458",dark:1}]
+<style>#screen-mode-menu{position:fixed;z-index:100000;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 24px rgba(15,23,42,.18);padding:10px;width:268px;display:none;font-family:-apple-system,'Malgun Gothic',sans-serif;color:#1e293b}#screen-mode-menu .smm-t{font-size:11.5px;color:#64748b;padding:0 4px 8px}#screen-mode-menu .smm-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}#screen-mode-menu .smm-modes button{border:2px solid rgba(0,0,0,.08);border-radius:8px;padding:8px 6px;cursor:pointer;font-size:13px;text-align:left;line-height:1.35}#screen-mode-menu .smm-modes button small{display:block;font-size:11px;opacity:.75}#screen-mode-menu .smm-modes button.on{border-color:#0284c7;font-weight:700}#screen-mode-menu label{display:block;font-size:12px;margin:10px 4px 2px}#screen-mode-menu input[type=range]{width:100%}#screen-mode-menu .smm-reset{margin-top:8px;width:100%;border:1px solid #cbd5e1;background:#f8fafc;border-radius:6px;padding:6px;cursor:pointer;font-size:12px}html.kjm-rb #bible-content,html.kjm-rb #compare-content{background:var(--rb-bg)!important;color:var(--rb-fg)!important}html.kjm-rb #bible-content .chapter-title,html.kjm-rb #bible-content .verse-text,html.kjm-rb #compare-content .verse-text{color:var(--rb-fg)!important}html.kjm-rb #bible-content .verse-num,html.kjm-rb #compare-content .verse-num{color:var(--rb-num)!important}html.kjm-rb #bible-content .bible-person-tag{color:var(--rb-person)!important;text-decoration-color:var(--rb-person-l)!important}html.kjm-rb #bible-content .bible-place-tag{color:var(--rb-place)!important;text-decoration-color:var(--rb-place-l)!important}html.kjm-rb #bible-content .bible-term-tag{color:var(--rb-term)!important;text-decoration-color:var(--rb-term)!important}html.kjm-rb #bible-content .sec-head{color:var(--rb-sec)!important}html.kjm-rb-dark #bible-content .verse-row.selected,html.kjm-rb-dark #bible-content .verse-row:hover{background:rgba(255,255,255,.06)!important}html.kjm-rb-dark #bible-content .cmp-under{background:rgba(167,139,250,.12)!important;color:var(--rb-fg)!important}html.kjm-rb-dark #bible-content .sn-in,html.kjm-rb-dark #bible-content .strong-tag,html.kjm-rb-dark #bible-content [class*=sn-]{color:var(--rb-num)!important}html.kjm-rb-dark #bible-content .chapter-title{border-color:var(--rb-num)!important}html.kjm-rb #bible-content,html.kjm-rb #compare-content{text-rendering:optimizeLegibility;-webkit-font-smoothing:subpixel-antialiased}html.kjm-rb-dark #bible-content,html.kjm-rb-dark #compare-content{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:.01em}html.kjm-rb #bible-content .bible-person-tag,html.kjm-rb #bible-content .bible-place-tag,html.kjm-rb #bible-content .bible-term-tag{text-decoration-thickness:1px!important;text-underline-offset:3px}html.kjm-rb-mono #bible-content .bible-person-tag,html.kjm-rb-mono #bible-content .bible-place-tag{text-decoration-style:solid!important}html.kjm-rb-mono #bible-content .bible-term-tag{text-decoration-style:dotted!important;text-decoration-color:#9a9a9a!important}html.kjm-rb-mono #bible-content .krv-sn::before,html.kjm-rb-mono #bible-content .krv-w::before{color:#8a8a8a}</style>
+<script>(function(){var MODES=[{id:"",name:"흰 종이",sub:"기본",bg:"#ffffff",fg:"#111827",num:"#6b7280",person:"#6d28d9",place:"#1d4ed8",term:"#a14a06",sec:"#7d3529"},{id:"mono",name:"흑백",sub:"색 없이 검은 글자",bg:"#f7f7f5",fg:"#111111",num:"#6b6b6b",person:"#111111",place:"#111111",term:"#111111",sec:"#333333",line:"#9a9a9a"},{id:"parchment",name:"양피지",sub:"누르스름, 따뜻하게",bg:"#f4ecdc",fg:"#241b12",num:"#7a6347",person:"#5b21b6",place:"#1e3a8a",term:"#8a2f0b",sec:"#7c2d12"},{id:"olive",name:"올리브",sub:"연한 풀빛",bg:"#edf0e4",fg:"#1c2417",num:"#5f6d51",person:"#5b21b6",place:"#1e3a8a",term:"#7a3d07",sec:"#3f5a26"},{id:"galilee",name:"갈릴리 물빛",sub:"서늘한 푸른 회색",bg:"#e8eef3",fg:"#132029",num:"#53677a",person:"#5b21b6",place:"#1e3a8a",term:"#8a2f0b",sec:"#174d78"},{id:"limestone",name:"석회석",sub:"색 없는 회색 바탕",bg:"#ecebe6",fg:"#1a1a18",num:"#6b6a63",person:"#5b21b6",place:"#1e3a8a",term:"#7c3a0a",sec:"#5b4c38"},{id:"night",name:"밤",sub:"어둡게",bg:"#16181c",fg:"#ebe6db",num:"#9aa0a8",person:"#cdbefe",place:"#a3cdfd",term:"#fcd97a",sec:"#f2c2ab",dark:1},{id:"lamp",name:"등잔",sub:"어둡고 따뜻하게",bg:"#1c1711",fg:"#f1e2c4",num:"#b4a283",person:"#dcc2fe",place:"#b3d3f7",term:"#fcd97a",sec:"#eab16a",dark:1}]
 var OLD={sepia:"parchment",night:"night",nightwarm:"lamp",gray:"limestone"}
 var KEY="kjm_screen"
 function get(){var v
 try{v=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){v={}}if(v.rb==null&&v.mode!=null)v.rb=OLD[v.mode]||""
 return{rb:v.rb||"",warm:+v.warm||0,dim:+v.dim||0}}function put(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}function mix(a,b){return a+"66"}function apply(v){var r=document.documentElement,m=MODES.filter(function(x){return x.id===v.rb})[0]||MODES[0]
 r.style.filter="";["kjm-scr-sepia","kjm-scr-night","kjm-scr-nightwarm","kjm-scr-gray"].forEach(function(c){r.classList.remove(c)})
-r.classList.toggle("kjm-rb",!!m.id)
+var hx=function(h){h=h.replace("#","")
+return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
+var to=function(c){return"#"+c.map(function(x){x=Math.max(0,Math.min(255,Math.round(x)))
+return(x<16?"0":"")+x.toString(16)}).join("")}
+var mixc=function(a,b,t){var A=hx(a),B=hx(b)
+return to(A.map(function(x,i){return x+(B[i]-x)*t}))}
+var wt=Math.min(.5,(v.warm||0)/100),dm=Math.min(.6,(v.dim||0)/100)
+var tone=function(c,isBg){if(!c)return c
+if(wt)c=mixc(c,m.dark?isBg?"#2a1d0e":"#ffd9a0":isBg?"#f3dcae":"#4a2a0a",wt*(isBg?1:.5))
+if(dm)c=isBg?mixc(c,"#000000",dm*(m.dark?.5:.55)):m.dark?mixc(c,"#000000",dm*.35):c
+return c}
+r.classList.add("kjm-rb")
 r.classList.toggle("kjm-rb-dark",!!m.dark)
+r.classList.toggle("kjm-rb-mono",m.id==="mono")
 var set=function(k,x){if(x)r.style.setProperty(k,x)
 else r.style.removeProperty(k)}
-set("--rb-bg",m.id?m.bg:"")
-set("--rb-fg",m.id?m.fg:"")
-set("--rb-num",m.num)
-set("--rb-person",m.person)
-set("--rb-place",m.place)
-set("--rb-term",m.term)
-set("--rb-sec",m.sec)
-set("--rb-person-l",m.person?mix(m.person):"")
-set("--rb-place-l",m.place?mix(m.place):"")
+set("--rb-bg",tone(m.bg,1))
+set("--rb-fg",tone(m.fg))
+set("--rb-num",tone(m.num))
+set("--rb-person",tone(m.person))
+set("--rb-place",tone(m.place))
+set("--rb-term",tone(m.term))
+set("--rb-sec",tone(m.sec))
+set("--rb-person-l",m.line||m.person+"73")
+set("--rb-place-l",m.line||m.place+"73")
 var w=document.getElementById("bible-content-wrapper")
-if(w)w.style.filter=[v.warm>0?"sepia("+Math.min(.8,v.warm/50*.8).toFixed(2)+")":"",v.dim>0?"brightness("+(1-Math.min(.6,v.dim/100)).toFixed(2)+")":""].filter(Boolean).join(" ")
+if(w)w.style.filter=""
 var b=document.getElementById("btn-screen-mode")
 if(b)b.title="본문 바탕 — 지금: "+m.name+(v.warm?" · 따뜻한 빛 "+v.warm+"%":"")+(v.dim?" · 어둡게 "+v.dim+"%":"")}var menu=null
 function build(){menu=document.createElement("div")
 menu.id="screen-mode-menu"
-menu.innerHTML='<div class="smm-t">본문 바탕 (본문 칸만 · 지도는 그대로 · 이 기기에만)</div><div class="smm-modes">'+MODES.map(function(m){return'<button data-m="'+m.id+'" style="background:'+m.bg+";color:"+m.fg+'">'+m.name+"<small>"+m.sub+"</small></button>"}).join("")+"</div>"+'<label>🔆 따뜻한 빛 (푸른빛 줄이기) <b class="v-warm"></b></label><input type="range" min="0" max="50" step="5" class="r-warm">'+'<label>🌑 밝기 낮추기 <b class="v-dim"></b></label><input type="range" min="0" max="60" step="5" class="r-dim">'+'<button class="smm-reset">처음대로</button>'
+menu.innerHTML='<div class="smm-t">본문 바탕 (본문 칸만 · 지도는 그대로 · 이 기기에만) — 따뜻한 빛·밝기는 글자를 흐리지 않게 색으로 섞음</div><div class="smm-modes">'+MODES.map(function(m){return'<button data-m="'+m.id+'" style="background:'+m.bg+";color:"+m.fg+'">'+m.name+"<small>"+m.sub+"</small></button>"}).join("")+"</div>"+'<label>🔆 따뜻한 빛 (푸른빛 줄이기) <b class="v-warm"></b></label><input type="range" min="0" max="50" step="5" class="r-warm">'+'<label>🌑 밝기 낮추기 <b class="v-dim"></b></label><input type="range" min="0" max="60" step="5" class="r-dim">'+'<button class="smm-reset">처음대로</button>'
 document.body.appendChild(menu)
 menu.addEventListener("click",function(e){var b=e.target.closest("button[data-m]"),v=get()
 if(b){v.rb=b.getAttribute("data-m")
@@ -13550,7 +13562,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-266"
+var BUILD="b20261114-267"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13772,7 +13784,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-266"
+<script>(function(){var VER="b20261114-267"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
