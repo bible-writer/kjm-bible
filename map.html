@@ -8880,7 +8880,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-255`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-256`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13532,7 +13532,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-255"
+var BUILD="b20261114-256"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13754,7 +13754,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-255"
+<script>(function(){var VER="b20261114-256"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -17265,12 +17265,14 @@ S={b:0,c:0}
 m=document.createElement("div")
 m.id="kjm-aib"
 m.style.cssText="position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9800;display:flex;align-items:center;justify-content:center;padding:12px"
-m.innerHTML="<style>#kjm-aib .kjm-aib-t td,#kjm-aib .kjm-aib-t th{border-bottom:1px solid #e2e8f0;padding:4px 5px;text-align:left;vertical-align:top}</style>"+'<div style="background:#fff;border-radius:12px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.3)">'+'<div style="padding:12px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px"><b style="font-size:16px;flex:1">📊 AI 저장 현황 (이 기기)</b><button id="kjm-aib-x" style="padding:4px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">닫기</button></div>'+'<div id="kjm-aib-body" style="padding:10px 16px;overflow:auto;font-size:13.5px;line-height:1.5"></div>'+'<div style="padding:6px 16px 10px;font-size:11.5px;color:#64748b;border-top:1px solid #f1f5f9">「AI 답 확인」에서 확인한 답을 셉니다(b-255부터 개수 제한 없이 이 기기 보관함에 쌓임). 책을 누르면 장별로, 장을 누르면 그 장의 기록만 봅니다. 초록 칸은 검증까지 한 답이 있는 책입니다. 다른 기기·다른 브라우저의 기록은 여기 없습니다.</div></div>'
+m.innerHTML="<style>#kjm-aib .kjm-aib-t td,#kjm-aib .kjm-aib-t th{border-bottom:1px solid #e2e8f0;padding:4px 5px;text-align:left;vertical-align:top}</style>"+'<div style="background:#fff;border-radius:12px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.3)">'+'<div style="padding:12px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px"><b style="font-size:16px;flex:1">📊 AI 저장 현황 (이 기기)</b><button id="kjm-aib-x" style="padding:4px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">닫기</button></div>'+'<div style="padding:8px 16px;border-bottom:1px solid #f1f5f9;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px">'+'<button id="kjm-aib-bk" style="padding:5px 10px;border-radius:6px;border:1px solid #166534;background:#166534;color:#fff;cursor:pointer">💾 압축 백업 (내려받기)</button>'+'<button id="kjm-aib-ext" style="padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">💽 외부 저장장치에 백업</button>'+'<label style="padding:5px 10px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">📂 백업 파일에서 복원<input type="file" id="kjm-aib-in" accept=".gz,.json,application/json,application/gzip" style="display:none"></label>'+'<span id="kjm-aib-msg" style="color:#166534"></span>'+'<div id="kjm-aib-use" style="width:100%;font-size:11.5px;color:#64748b"></div></div>'+'<div id="kjm-aib-body" style="padding:10px 16px;overflow:auto;font-size:13.5px;line-height:1.5"></div>'+'<div style="padding:6px 16px 10px;font-size:11.5px;color:#64748b;border-top:1px solid #f1f5f9">「AI 답 확인」에서 확인한 답을 셉니다(b-255부터 개수 제한 없이 이 기기 보관함에 쌓임). 책을 누르면 장별로, 장을 누르면 그 장의 기록만 봅니다. 초록 칸은 검증까지 한 답이 있는 책입니다. 다른 기기·다른 브라우저의 기록은 여기 없습니다 — 기기를 바꾸거나 브라우저 자료를 지우기 전에 「압축 백업」을 해 두세요.</div></div>'
 document.body.appendChild(m)
 m.addEventListener("click",function(e){if(e.target===m){m.remove()
 return}var t=e.target.closest("button")
 if(!t)return
 if(t.id==="kjm-aib-x"){m.remove()
+return}if(t.id==="kjm-aib-bk"){backup(false)
+return}if(t.id==="kjm-aib-ext"){backup(true)
 return}if(t.dataset.b){var b=+t.dataset.b
 S={b:S.b===b?0:b,c:0}
 draw()
@@ -17282,7 +17284,47 @@ m.remove()
 try{navigateToBibleVerse(g[0],g[1],g[2])}catch(err){}}})
 document.getElementById("kjm-aib-body").innerHTML='<div style="color:#64748b">불러오는 중…</div>'
 recs().then(function(R){CUR=R
-draw()})}window.kjmAiBoard={open:open,recs:recs}})()
+draw()
+usage()})
+document.getElementById("kjm-aib-in").onchange=function(){if(this.files&&this.files[0])restore(this.files[0])
+this.value=""}}function pack(){return kjmAiArc.sync().then(function(){return kjmAiArc.all()}).then(function(A){var LS=all()
+Object.keys(LS).forEach(function(k){if(!A[k])A[k]=LS[k]})
+return{format:"kjm-ai-archive-v1",from:"map",ver:typeof VER!=="undefined"?VER:"",exported:(new Date).toISOString(),count:Object.keys(A).length,records:Object.keys(A).map(function(k){return{key:k,e:A[k]}})}})}function gz(txt){if(typeof CompressionStream==="undefined")return Promise.resolve(null)
+return new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream("gzip"))).blob()}function fname(z){var d=new Date,p=function(n){return String(n).padStart(2,"0")}
+return"AI답보관함_지도앱_"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"_"+p(d.getHours())+p(d.getMinutes())+(z?".json.gz":".json")}function makeBlob(){return pack().then(function(d){if(!d.count)throw Error("보관함에 답이 없습니다")
+var t=JSON.stringify(d)
+return gz(t).then(function(b){return{blob:b||new Blob([t],{type:"application/json"}),z:!!b,n:d.count,raw:t.length}})})}function msg(t){var el=document.getElementById("kjm-aib-msg")
+if(el)el.textContent=t}function kb(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}function backup(ext){makeBlob().then(function(r){var name=fname(r.z)
+if(ext&&window.showSaveFilePicker){return window.showSaveFilePicker({suggestedName:name,types:[{description:"AI 답 보관함",accept:r.z?{"application/gzip":[".gz"]}:{"application/json":[".json"]}}]}).then(function(h){return h.createWritable().then(function(w){return w.write(r.blob).then(function(){return w.close()})})}).then(function(){msg("답 "+r.n+"개를 고른 곳에 저장했습니다 ("+kb(r.blob.size)+(r.z?", 압축 전 "+kb(r.raw*2):"")+")")})}var a=document.createElement("a")
+a.href=URL.createObjectURL(r.blob)
+a.download=name
+document.body.appendChild(a)
+a.click()
+setTimeout(function(){URL.revokeObjectURL(a.href)
+a.remove()},500)
+msg("답 "+r.n+"개를 파일로 내려받았습니다 ("+kb(r.blob.size)+")"+(ext?" — 이 브라우저는 저장 위치 고르기를 지원하지 않아 내려받기로 했습니다. 파일을 USB·외장 드라이브로 옮겨 두세요.":""))}).catch(function(e){if(e&&e.name==="AbortError")return
+msg("백업 실패: "+(e&&e.message||e))})}function restore(file){var isgz=/\.gz$/i.test(file.name)
+var txt=isgz?typeof DecompressionStream==="undefined"?Promise.reject(Error("이 브라우저는 .gz 풀기를 지원하지 않습니다")):new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).text():file.text()
+txt.then(function(t){var d=JSON.parse(t)
+if(d.format!=="kjm-ai-archive-v1"||!Array.isArray(d.records))throw Error("지도 앱 AI 답 보관함 백업 파일이 아닙니다")
+return kjmAiArc.all().then(function(A){var add=0,upd=0,same=0
+var P=d.records.filter(function(x){return x&&x.key&&x.e&&String(x.e.a||"").trim()}).filter(function(x){var o=A[x.key]
+if(!o){add++
+return true}if((+x.e.t||0)>(+o.t||0)){upd++
+return true}same++
+return false})
+if(!P.length){msg("새로 넣을 답이 없습니다 (이미 있는 "+same+"개)")
+return}if(!confirm("백업 파일의 답을 보관함에 넣을까요?\n새 답 "+add+"개"+(upd?" · 더 새 판으로 바꿀 답 "+upd+"개":"")+(same?"\n이미 있는 "+same+"개는 건너뜁니다.":"")+"\n\n(「AI 답 확인」 창의 지난 답 60개는 그대로 두고 보관함에만 넣습니다)"))return
+return Promise.all(P.map(function(x){return kjmAiArc.put(x.key,x.e)})).then(function(){msg("답 "+P.length+"개를 보관함에 넣었습니다")
+return recs().then(function(R){CUR=R
+draw()})})})}).catch(function(e){msg("복원 실패: "+(e&&e.message||e))})}function usage(){var el=document.getElementById("kjm-aib-use")
+if(!el)return
+var raw=0
+CUR.forEach(function(){})
+kjmAiArc.all().then(function(A){raw=JSON.stringify(A).length*2
+var s="보관함 답 "+Object.keys(A).length+"개 · 약 "+kb(raw)
+if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(q){el.textContent=s+" · 이 사이트가 쓰는 저장 공간 "+kb(q.usage||0)+" / 한도 약 "+kb(q.quota||0)})
+else el.textContent=s})}window.kjmAiBoard={open:open,recs:recs}})()
 </script>
 </body>
 </html>
