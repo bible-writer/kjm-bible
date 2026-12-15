@@ -13784,7 +13784,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-285"
+<script>(function(){var VER="b20261114-286"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16323,7 +16323,18 @@ var head=t0.slice(0,300)
 while(mm=re0.exec(head)){var a1=+mm[1]*1e3+ +mm[2],z1=+mm[3]*1e3+ +mm[4]
 if(a1<=here0&&here0<=z1&&z1-a1<best){best=z1-a1
 synth=mm[1]+":"+mm[2]+"–"+mm[3]+":"+mm[4]+"절은 "+kc+":"+kv+"에 함께 풀었다."}}})
-return synth}function cmText(vt,c,v,lim,r,b){var ks=[]
+return synth}var CMERR0=0
+function cmErrList(){if(window.__CMERR)return window.__CMERR
+if(!CMERR0){CMERR0=1
+try{fetch("./comm_errata.json?v=1.0.4",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items)window.__CMERR=d.items}).catch(function(){})}catch(e){}}return null}function cmErrNote(name,t){var L=cmErrList()
+if(!L||!t)return t
+var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":""
+if(!c)return t
+var flat=t.replace(/\s+/g,""),H=L.filter(function(x){if(x.c!==c||!x.p)return false
+var k=x.p.replace(/\s+/g,"").slice(0,14)
+return k.length>=6&&flat.indexOf(k)>=0})
+if(!H.length)return t
+return t+"\n\n[⚠ 위 주석에서 성경 본문과 어긋난 곳 "+H.length+"곳 — 이 부분은 주석을 따르지 말고 성경 본문을 따를 것 · 교정 목록 기준]\n"+H.map(function(x){return"· 「"+x.p+"」 → "+x.w+(x.r?" (근거 "+x.r+")":"")}).join("\n")}function cmText(vt,c,v,lim,r,b){var ks=[]
 if(v!=null){if(vt[c+":"+v])ks=[c+":"+v]
 else{var best=null
 Object.keys(vt).forEach(function(k){var q=k.split(":")
@@ -16505,11 +16516,12 @@ need.forEach(function(q,j){var share=Math.min(cap1,Math.floor(rem/(need.length-j
 lims[q.i]=share
 rem-=Math.min(share,q.n)})
 sel.forEach(function(x,i){var t=cmText(x.vt,o.c,vq,lims[i],OR,o.b)
-if(t){add("주석 · "+x.n+" (이 기기에 넣은 주석)",t)
+if(t){t=cmErrNote(x.n,t)
+add("주석 · "+x.n+" (이 기기에 넣은 주석)",t)
 CAP+=t.length
 CML+=t.length
 done++}})}if(!many){var cm=comm(o.b,o.c,o.kind==="verse"?o.v:null,OR)
-if(cm)add("주석 · "+cm.n+" (이 기기에 넣은 주석)",cm.t)}}var vv=o.kind==="verse"?o.v:null,vr=vv!=null?vv:OR,ul=vv?"절":OR?"절들":"장",src2=function(k,d){return EX.sa&&EX.sa[k]?String(EX.sa[k]).split(" · ")[0]:d}
+if(cm)add("주석 · "+cm.n+" (이 기기에 넣은 주석)",cmErrNote(cm.n,cm.t))}}var vv=o.kind==="verse"?o.v:null,vr=vv!=null?vv:OR,ul=vv?"절":OR?"절들":"장",src2=function(k,d){return EX.sa&&EX.sa[k]?String(EX.sa[k]).split(" · ")[0]:d}
 if(W.I)add("책 소개 — "+B.name+" (바이블 맵 스터디 도우미 · 우리말 © kjm)",exIntro(o.b))
 if(W.G&&EX.op[o.b])add("한 장 정리 — "+B.name+" 「역사와 문화 배경」 (한 장으로 보는 성경 © kjm)",cut(EX.op[o.b],2500));(function(){var OPK={v1:[["hard","어려운 대목 풀이 (이 장에 해당하는 물음)"]],v2:[["flow","장별 흐름 (이 장 줄)"]],v4:[["people","주요 인물 (이 장에 나오는 인물, 구절은 개역한글)"]],v6:[["nt","신·구약 연결 (이 장 구절)"]],v7:[["teach","이 책이 가르치는 것"]],v8:[["teach","이 책이 가르치는 것"]],v10:[["struct","짜임새와 장별 흐름"]]}[ST&&ST.kind]||[]
 if(ST&&ST.kind==="vf")OPK=[["flow","장별 흐름 (이 장 줄)"],["people","주요 인물 (이 장에 나오는 인물)"],["hard","어려운 대목 풀이 (이 장에 해당하는 물음)"]]
@@ -17602,7 +17614,8 @@ if(p){used[n]=1
 MP.push([+p.lat,+(p.lng||p.lon),n,base(p)])}})
 if(MP.length)h+='<div class="cb-mini" data-pts="'+E(JSON.stringify(MP))+'" title="누르면 큰 지도에서 봄" style="height:170px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer"></div>'
 return h}var ERR=null
-try{fetch("./comm_errata.json?v=1.0.1",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){ERR=d&&d.items||null}).catch(function(){})}catch(e){}function errMark(name,html){if(!ERR||!html)return html
+try{fetch("./comm_errata.json?v=1.0.4",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){ERR=d&&d.items||null
+if(ERR)window.__CMERR=ERR}).catch(function(){})}catch(e){}function errMark(name,html){if(!ERR||!html)return html
 var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":""
 if(!c)return html
 var flat=html.replace(/<[^>]+>/g,"").replace(/&[a-z#0-9]+;/g,"").replace(/\s+/g,""),L=[]
