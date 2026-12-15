@@ -2482,6 +2482,13 @@ function buildPeopleData(PD, PLD) {
     function openFromHash() {
       let h = "";
       try { h = decodeURIComponent((location.hash || "").slice(1)); } catch (_) {}
+      // (2026-12-15 kjm 챗봇 「두 사람 잇기」에서 열 때) #p145~p200 또는 #이름~이름 → 두 사람 잇기를 바로 함
+      const two = /^(.+)~(.+)$/.exec(h || "");
+      if (two) {
+        const pk = v => { const m = /^p(\d+)$/.exec(v); if (m) { const q = FULL_PEOPLE.find(p => p.dbId === +m[1]); return q ? q.id : null; } return pickId(v); };
+        const a = pk(two[1]), b = pk(two[2]);
+        if (a && b) { if (state.mode !== "full") { state.selectedFullId = a; setMode("full"); } document.getElementById("pathFrom").value = a; document.getElementById("pathTo").value = b; setTimeout(() => { try { runPathFind(); fitTreeToScreen(); } catch (_) {} }, 60); return true; }
+      }
       let id = h && pickId(h);
       const pm = /^p(\d+)$/.exec(h || "");   // 성경지도 가계도에서 「#p인물번호」로 열 때 (b-213)
       if (!id && pm) { const q = FULL_PEOPLE.find(p => p.dbId === +pm[1]); id = q ? q.id : null; }
