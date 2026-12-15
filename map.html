@@ -8880,7 +8880,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-254`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-255`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13532,7 +13532,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-254"
+var BUILD="b20261114-255"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13754,7 +13754,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-254"
+<script>(function(){var VER="b20261114-255"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -14570,14 +14570,15 @@ ST.ansKind=kd
 ST.ansKindFor=ST.ans
 var K0=(ST.K||[]).find(function(x){return x.id===kd})
 H[skey(ST.o)+"#"+kd]={q:String(ST.askedQ||"").slice(0,2e4),a:String(ST.ans||"").slice(0,3e4),a2:String(ST.ans2||"").slice(0,2e4),vr:String(ST.vr||"").slice(0,3e4),vai:String(ST.vAi||"").slice(0,30),t:Date.now(),ai:String(ST.sent||ST.ansAi||"").slice(0,30),kn:K0?String(K0.label||"").slice(0,30):""}
-var ks=Object.keys(H).sort(function(x,y){return H[y].t-H[x].t})
+try{var AK=skey(ST.o)+"#"+kd
+if(window.kjmAiArc)kjmAiArc.put(AK,H[AK])}catch(e){}var ks=Object.keys(H).sort(function(x,y){return H[y].t-H[x].t})
 ks.slice(60).forEach(function(x){delete H[x]})
 for(var n=0;n<5;n++){try{localStorage.setItem(HK,JSON.stringify(H))
 return}catch(e){ks=Object.keys(H).sort(function(x,y){return H[y].t-H[x].t})
 if(ks.length<=1)return
 ks.slice(Math.ceil(ks.length/2)).forEach(function(x){delete H[x]})}}}function histDelKey(key){var H=histAll()
 delete H[key]
-try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}}function whenKo(t){var d=new Date(t)
+try{if(window.kjmAiArc)kjmAiArc.del(key)}catch(e){}try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}}function whenKo(t){var d=new Date(t)
 return d.getMonth()+1+"월 "+d.getDate()+"일 "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}var NEXTP={v:["v2","v3","v4","v5","v1","v6","v10","v11","v7","v8"],p:["p3","p5","p2","p4","p1"],l:["l2","l5","l3","l4","l1"]}
 function nextFill(refs){var box=document.getElementById("kjm-ai-next")
 if(!box||!ST||!ST.o)return
@@ -17193,7 +17194,8 @@ return}add.push({k:skey(o)+"#lab-"+hash(x.uid),e:{q:String(x.question||"").slice
 if(!add.length){alert("새로 가져올 기록이 없습니다."+(skip?" (이미 있는 "+skip+"개)":"")+(nok?" · 장·절이나 인물·지명을 못 찾은 "+nok+"개":""))
 return}var total=Object.keys(H).length+add.length,drop=Math.max(0,total-MAX)
 if(!confirm("연구실 기록 "+add.length+"개를 가져올까요?"+(skip?"\n이미 있는 "+skip+"개는 건너뜁니다.":"")+(nok?"\n장·절이나 인물·지명을 못 찾은 "+nok+"개는 뺍니다.":"")+(drop?"\n\n⚠ 이 기기에는 지난 답을 "+MAX+"개까지 둡니다. 가장 오래된 "+drop+"개가 지워집니다.":"")))return
-add.forEach(function(x){H[x.k]=x.e})
+add.forEach(function(x){H[x.k]=x.e
+try{if(window.kjmAiArc)kjmAiArc.put(x.k,x.e)}catch(e){}})
 var ks=Object.keys(H).sort(function(a,b){return H[b].t-H[a].t})
 ks.slice(MAX).forEach(function(k){delete H[k]})
 localStorage.setItem(HK,JSON.stringify(H))
@@ -17212,21 +17214,42 @@ document.getElementById("kjm-aix-out").onclick=download
 document.getElementById("kjm-aix-in").onchange=function(){if(this.files&&this.files[0]){importFile(this.files[0])
 m.remove()}}}window.kjmAiX={open:open,exportData:exportData,importFile:importFile,toO:toO,skey:skey}})()
 </script>
-<script>(function(){var HK="kjm_ai_hist",MAX=60
+<script>(function(){var DBN="kjmAiArchive",OS="hist",dbp=null
+function db(){if(!dbp)dbp=new Promise(function(ok,no){try{var r=indexedDB.open(DBN,1)
+r.onupgradeneeded=function(){r.result.createObjectStore(OS)}
+r.onsuccess=function(){ok(r.result)}
+r.onerror=function(){no(r.error)}}catch(e){no(e)}})
+return dbp}function tx(mode,fn){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction(OS,mode),s=t.objectStore(OS),out=fn(s)
+t.oncomplete=function(){ok(out&&out.result!==undefined?out.result:out)}
+t.onerror=function(){no(t.error)}})})}function put(k,e){if(!k||!e)return Promise.resolve()
+return tx("readwrite",function(s){s.put(e,k)}).catch(function(){})}function del(k){return tx("readwrite",function(s){s.delete(k)}).catch(function(){})}function all(){return db().then(function(d){return new Promise(function(ok){var o={},r=d.transaction(OS).objectStore(OS).openCursor()
+r.onsuccess=function(){var c=r.result
+if(c){o[c.key]=c.value
+c.continue()}else ok(o)}
+r.onerror=function(){ok(o)}})}).catch(function(){return{}})}function sync(){var H
+try{H=JSON.parse(localStorage.getItem("kjm_ai_hist")||"{}")||{}}catch(e){H={}}var ks=Object.keys(H)
+if(!ks.length)return Promise.resolve(0)
+return tx("readwrite",function(s){ks.forEach(function(k){s.put(H[k],k)})}).then(function(){return ks.length}).catch(function(){return 0})}window.kjmAiArc={put:put,del:del,all:all,sync:sync}
+try{setTimeout(sync,1500)}catch(e){}})();(function(){var HK="kjm_ai_hist",MAX=60
 function all(){try{return JSON.parse(localStorage.getItem(HK)||"{}")||{}}catch(e){return{}}}function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function BB(){try{return BIBLE_BOOKS}catch(e){return[]}}function U(b){return+b===19?"편":"장"}function when(t){var d=new Date(+t||0)
-return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}function recs(){var H=all(),R=[]
+return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}function build(H,LS){var R=[]
 Object.keys(H).forEach(function(k){var e=H[k]||{},i=k.indexOf("#"),main=i<0?k:k.slice(0,i),kd=i<0?"":k.slice(i+1),f=main.split("|")
-R.push({key:k,kind:f[0],b:+f[1]||0,c:+f[2]||0,v:+f[3]||0,name:f[4]||"",kd:kd,lab:/^lab-/.test(kd),label:e.kn||(kd?kd:"지난 답"),ai:e.ai||"",chk:String(e.vr||"").trim().length>0,vai:e.vai||"",t:e.t||0})})
-return R.sort(function(a,b){return b.t-a.t})}var S={b:0,c:0}
+R.push({key:k,inLS:!!LS[k],kind:f[0],b:+f[1]||0,c:+f[2]||0,v:+f[3]||0,name:f[4]||"",kd:kd,lab:/^lab-/.test(kd),label:e.kn||(kd?kd:"지난 답"),ai:e.ai||"",chk:String(e.vr||"").trim().length>0,vai:e.vai||"",t:e.t||0})})
+return R.sort(function(a,b){return b.t-a.t})}var CUR=[]
+function recs(){var LS=all()
+if(!window.kjmAiArc)return Promise.resolve(build(LS,LS))
+return kjmAiArc.sync().then(function(){return kjmAiArc.all()}).then(function(A){Object.keys(LS).forEach(function(k){if(!A[k])A[k]=LS[k]})
+return build(A,LS)})}var S={b:0,c:0}
 function row(r){var B=BB().find(function(x){return x.id===r.b}),where=r.kind==="verse"?(B?B.abbr:"")+" "+r.c+":"+r.v:r.kind==="chapter"?(B?B.abbr:"")+" "+r.c+U(r.b)+" 전체":(r.kind==="person"?"👤 ":"📍 ")+r.name
-return'<tr><td style="white-space:nowrap">'+E(where)+"</td><td>"+E(r.label)+(r.lab?' <span style="color:#059669">(연구실)</span>':"")+"</td><td>"+E(r.ai)+"</td><td>"+(r.chk?"✅ 검증"+(r.vai?" ("+E(r.vai)+")":""):'<span style="color:#94a3b8">답만</span>')+'</td><td style="white-space:nowrap">'+when(r.t)+"</td>"+(r.b&&r.c?'<td><button data-go="'+r.b+"."+r.c+"."+(r.v||1)+'" style="padding:2px 8px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;cursor:pointer">열기</button></td>':"<td></td>")+"</tr>"}function table(L){return L.length?'<table style="width:100%;border-collapse:collapse;font-size:12.5px" class="kjm-aib-t"><tr style="background:#f1f5f9"><th>대상</th><th>질문 종류</th><th>AI</th><th>검증</th><th>날짜</th><th></th></tr>'+L.map(row).join("")+"</table>":'<div style="color:#94a3b8;padding:6px 0">저장된 답이 없습니다.</div>'}function draw(){var box=document.getElementById("kjm-aib-body")
+return'<tr><td style="white-space:nowrap">'+E(where)+"</td><td>"+E(r.label)+(r.lab?' <span style="color:#059669">(연구실)</span>':"")+(r.inLS?"":' <span title="보관함에만 있음">📦</span>')+"</td><td>"+E(r.ai)+"</td><td>"+(r.chk?"✅ 검증"+(r.vai?" ("+E(r.vai)+")":""):'<span style="color:#94a3b8">답만</span>')+'</td><td style="white-space:nowrap">'+when(r.t)+"</td>"+(r.b&&r.c?'<td><button data-go="'+r.b+"."+r.c+"."+(r.v||1)+'" style="padding:2px 8px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;cursor:pointer">열기</button></td>':"<td></td>")+"</tr>"}function table(L){return L.length?'<table style="width:100%;border-collapse:collapse;font-size:12.5px" class="kjm-aib-t"><tr style="background:#f1f5f9"><th>대상</th><th>질문 종류</th><th>AI</th><th>검증</th><th>날짜</th><th></th></tr>'+L.map(row).join("")+"</table>":'<div style="color:#94a3b8;padding:6px 0">저장된 답이 없습니다.</div>'}function draw(){var box=document.getElementById("kjm-aib-body")
 if(!box)return
-var R=recs(),V=R.filter(function(r){return r.b&&r.c}),P=R.filter(function(r){return r.kind==="person"||r.kind==="place"})
+var R=CUR,V=R.filter(function(r){return r.b&&r.c}),P=R.filter(function(r){return r.kind==="person"||r.kind==="place"})
 var cnt={},chk={}
 V.forEach(function(r){cnt[r.b]=(cnt[r.b]||0)+1
 if(r.chk)chk[r.b]=(chk[r.b]||0)+1})
 var h='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+[["전체",R.length],["장·절",V.length],["인물·지명",P.length],["검증까지 한 것",R.filter(function(r){return r.chk}).length],["연구실에서 가져옴",R.filter(function(r){return r.lab}).length]].map(function(x){return'<div style="border:1px solid #e2e8f0;border-radius:8px;padding:4px 10px;background:#f8fafc"><span style="color:#64748b;font-size:12px">'+x[0]+"</span> <b>"+x[1]+"</b></div>"}).join("")+"</div>"
-if(R.length>=MAX)h+='<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:12.5px">⚠ 이 기기에는 지난 답을 '+MAX+"개까지만 둡니다. 꽉 차서 새로 저장하면 가장 오래된 답부터 지워집니다.</div>";["OT","NT"].forEach(function(tm){h+='<div style="font-weight:700;margin:8px 0 4px">'+(tm==="OT"?"구약 39권":"신약 27권")+'</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px">'
+var old=R.filter(function(r){return!r.inLS}).length
+if(old)h+='<div style="background:#f1f5f9;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:12.5px;color:#475569">「AI 답 확인」 창의 지난 답에는 최근 '+MAX+"개만 보이고, 나머지 "+old+"개는 보관함에만 있습니다(표에 📦).</div>";["OT","NT"].forEach(function(tm){h+='<div style="font-weight:700;margin:8px 0 4px">'+(tm==="OT"?"구약 39권":"신약 27권")+'</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px">'
 BB().filter(function(b){return b.testament===tm}).forEach(function(b){var n=cnt[b.id]||0,k=chk[b.id]||0,on=S.b===b.id
 h+='<button data-b="'+b.id+'" title="'+E(b.name)+" — 답 "+n+"개, 검증 "+k+'개" style="padding:4px 2px;border-radius:6px;cursor:pointer;font-size:12.5px;border:'+(on?"2px solid #4f46e5":"1px solid "+(n?"#a5b4fc":"#e2e8f0"))+";background:"+(n?k?"#dcfce7":"#eef2ff":"#fff")+";color:"+(n?"#1e293b":"#94a3b8")+'">'+E(b.abbr)+(n?"<br><b>"+n+"</b>":"<br>·")+"</button>"})
 h+="</div>"})
@@ -17242,7 +17265,7 @@ S={b:0,c:0}
 m=document.createElement("div")
 m.id="kjm-aib"
 m.style.cssText="position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9800;display:flex;align-items:center;justify-content:center;padding:12px"
-m.innerHTML="<style>#kjm-aib .kjm-aib-t td,#kjm-aib .kjm-aib-t th{border-bottom:1px solid #e2e8f0;padding:4px 5px;text-align:left;vertical-align:top}</style>"+'<div style="background:#fff;border-radius:12px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.3)">'+'<div style="padding:12px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px"><b style="font-size:16px;flex:1">📊 AI 저장 현황 (이 기기)</b><button id="kjm-aib-x" style="padding:4px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">닫기</button></div>'+'<div id="kjm-aib-body" style="padding:10px 16px;overflow:auto;font-size:13.5px;line-height:1.5"></div>'+'<div style="padding:6px 16px 10px;font-size:11.5px;color:#64748b;border-top:1px solid #f1f5f9">「AI 답 확인」에서 확인한 답(지난 답)만 셉니다. 책을 누르면 장별로, 장을 누르면 그 장의 기록만 봅니다. 초록 칸은 검증까지 한 답이 있는 책입니다. 다른 기기·다른 브라우저의 기록은 여기 없습니다.</div></div>'
+m.innerHTML="<style>#kjm-aib .kjm-aib-t td,#kjm-aib .kjm-aib-t th{border-bottom:1px solid #e2e8f0;padding:4px 5px;text-align:left;vertical-align:top}</style>"+'<div style="background:#fff;border-radius:12px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.3)">'+'<div style="padding:12px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px"><b style="font-size:16px;flex:1">📊 AI 저장 현황 (이 기기)</b><button id="kjm-aib-x" style="padding:4px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">닫기</button></div>'+'<div id="kjm-aib-body" style="padding:10px 16px;overflow:auto;font-size:13.5px;line-height:1.5"></div>'+'<div style="padding:6px 16px 10px;font-size:11.5px;color:#64748b;border-top:1px solid #f1f5f9">「AI 답 확인」에서 확인한 답을 셉니다(b-255부터 개수 제한 없이 이 기기 보관함에 쌓임). 책을 누르면 장별로, 장을 누르면 그 장의 기록만 봅니다. 초록 칸은 검증까지 한 답이 있는 책입니다. 다른 기기·다른 브라우저의 기록은 여기 없습니다.</div></div>'
 document.body.appendChild(m)
 m.addEventListener("click",function(e){if(e.target===m){m.remove()
 return}var t=e.target.closest("button")
@@ -17257,7 +17280,9 @@ draw()
 return}if(t.dataset.go){var g=t.dataset.go.split(".").map(Number)
 m.remove()
 try{navigateToBibleVerse(g[0],g[1],g[2])}catch(err){}}})
-draw()}window.kjmAiBoard={open:open,recs:recs}})()
+document.getElementById("kjm-aib-body").innerHTML='<div style="color:#64748b">불러오는 중…</div>'
+recs().then(function(R){CUR=R
+draw()})}window.kjmAiBoard={open:open,recs:recs}})()
 </script>
 </body>
 </html>
