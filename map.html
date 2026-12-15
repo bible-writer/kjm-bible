@@ -8881,7 +8881,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-274`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-277`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13562,7 +13562,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-274"
+var BUILD="b20261114-277"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13784,7 +13784,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-274"
+<script>(function(){var VER="b20261114-277"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -17393,7 +17393,11 @@ if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().th
 else el.textContent=s})}window.kjmAiBoard={open:open,recs:recs,backup:backup,restore:restore}})()
 </script>
 <script>(function(){var S={b:1,c:1,v1:1,v2:1,talk:[],tab:"ans",comm:true,hist:true,busy:false}
-function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function BB(){try{return BIBLE_BOOKS}catch(e){return[]}}function bk(id){return BB().find(function(x){return x.id===+id})||{name:"",abbr:"",chapters:1}}function U(b){return+b===19?"편":"장"}function refT(){var B=bk(S.b)
+var TK="kjm_chat_talk_v1"
+try{var T0=JSON.parse(localStorage.getItem(TK)||"[]")
+if(Array.isArray(T0))S.talk=T0.filter(function(x){return x&&x.q&&x.h})}catch(e){}function saveTalk(){try{var L=S.talk.filter(function(x){return x&&x.q&&x.h&&x.h.indexOf("자료를 찾는 중")<0}).slice(-30),j=JSON.stringify(L)
+while(j.length>3e6&&L.length>1){L.shift()
+j=JSON.stringify(L)}localStorage.setItem(TK,j)}catch(e){try{localStorage.setItem(TK,JSON.stringify(S.talk.slice(-5)))}catch(e2){}}}function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function BB(){try{return BIBLE_BOOKS}catch(e){return[]}}function bk(id){return BB().find(function(x){return x.id===+id})||{name:"",abbr:"",chapters:1}}function U(b){return+b===19?"편":"장"}function refT(){var B=bk(S.b)
 return B.abbr+" "+S.c+":"+S.v1+(S.v2>S.v1?"-"+S.v2:"")}function vs(){try{return kjmAiData.verses(S.b,S.c)||[]}catch(e){return[]}}function cur(){try{var row=document.querySelector("#bible-content .verse-row[data-bc]")
 if(row){var p=row.dataset.bc.split("-").map(Number)
 return[p[0],p[1]]}}catch(e){}return[S.b,S.c]}function css(){if(document.getElementById("kjm-cb-css"))return
@@ -17536,7 +17540,7 @@ if(!f||+t[0]!==f.book||+t[1]!==f.chapter)Q.push([B2.abbr+" "+t[1]+"장에서 "+n
 return'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center"><span class="cb-note">이어서 묻기</span>'+Q.map(function(x){return'<button class="cb-chip" data-ask="'+E(x[0])+'">'+E(x[1])+"</button>"}).join("")+'<button class="cb-chip" data-aip="'+E(p.id)+'" data-ain="'+E(n)+'" style="background:#eef2ff;border-color:#c7d2fe">🤖 AI 질문 만들기</button></div>'}function pCard(p,many,bid){var fam=[["부모","parents"],["배우자","partners"],["자녀","offspring"],["형제","siblings"]].map(function(x){var L=famNames(p,x[1])
 return L.length?x[0]+" "+L.join(", "):""}).filter(Boolean).join(" · ")
 var R=bid?inBook(p,bid).slice(0,8).map(function(x){return bk(x.book).abbr+" "+x.chapter+":"+x.verse}):pRefs(p,8),n=(p.verses||[]).length,nb=bid?inBook(p,bid).length:0
-return'<div class="cb-card"><b>'+E(p.name_ko)+"</b>"+(many?' <span class="cb-note">'+E(p.briefest_ko||"")+"</span>":"")+"<br>"+E(p.short_ko||p.summary_ko||p.briefest_ko||"")+(fam?'<div class="cb-note" style="margin-top:4px">👪 '+E(fam)+"</div>":"")+nextHtml(p,bid)+'<div style="margin-top:4px"><span class="cb-note">나오는 곳 '+(bid?bk(bid).name+" "+nb+"절 (성경 전체 "+n+"절)":n+"절")+"</span> "+R.map(function(r,i){return'<button class="cb-chip" data-ref="'+E(r)+'">'+(i===0?"처음 ":"")+E(r)+"</button>"}).join("")+"</div></div>"}function lCard(p){var vs=String(p.verse||"").split(/;\s*/).filter(Boolean),nm=String(p.name||"").split(/[\(\[\{]/)[0].trim()
+return'<div class="cb-card"><b>'+E(p.name_ko)+"</b>"+(many?' <span class="cb-note">'+E(p.briefest_ko||"")+"</span>":"")+"<br>"+E(p.short_ko||p.summary_ko||p.briefest_ko||"")+(fam?'<div class="cb-note" style="margin-top:4px">👪 '+E(fam)+"</div>":"")+kingLine(p)+nextHtml(p,bid)+'<div style="margin-top:4px"><span class="cb-note">나오는 곳 '+(bid?bk(bid).name+" "+nb+"절 (성경 전체 "+n+"절)":n+"절")+"</span> "+R.map(function(r,i){return'<button class="cb-chip" data-ref="'+E(r)+'">'+(i===0?"처음 ":"")+E(r)+"</button>"}).join("")+"</div></div>"}function lCard(p){var vs=String(p.verse||"").split(/;\s*/).filter(Boolean),nm=String(p.name||"").split(/[\(\[\{]/)[0].trim()
 var R=vs.slice(0,6).map(function(x){var m=/^([1-3]?[A-Za-z]+|[가-힣]{1,3})\s*(\d+):(\d+)/.exec(String(x).trim())
 if(!m)return x
 var B=BB().find(function(b){return(b.osis||"").toLowerCase()===m[1].toLowerCase()||b.abbr===m[1]||b.name===m[1]})
@@ -17584,7 +17588,34 @@ h='<div class="cb-a" style="background:#fff7ed;border-color:#fed7aa">'+out.map(f
 h+='<div class="cb-sec">👪 '+E(N.P[0])+" ↔ "+E(N.P[1])+"</div>"+(pth?'<div style="line-height:2">'+pth.map(function(x,i){return(i?" → ":"")+"<b>"+E(x[0].name_ko)+"</b>"+(i?'<span class="cb-note">(앞 사람의 '+E(x[1])+")</span>":"")}).join("")+'</div><div class="cb-note">사전 가족 줄(부모·자녀·배우자)로 이은 가장 짧은 길 · '+(pth.length-1)+"단계"+(pth.some(function(x){return/추측/.test(x[1])})?" · 추측 연결 있음":"")+"</div>":'<div class="cb-note">사전 가족 줄로는 두 사람이 이어지지 않습니다.</div>')}if(Pn.length)h+='<div class="cb-sec">🔎 질문 속 사람</div>'+Pn.slice(0,3).map(function(n){var L=(X.pn[n]||[]).filter(function(p){return!QB||inBook(p,QB.only).length}).slice().sort(function(a,b){return QB?inBook(b,QB.only).length-inBook(a,QB.only).length:(b.verses||[]).length-(a.verses||[]).length})
 return(L.length>1?'<div class="cb-note" style="margin:4px 0">「'+E(n)+"」 — 같은 이름 "+L.length+"명 (많이 나오는 차례)</div>":"")+'<div class="cb-cards">'+L.slice(0,4).map(function(p){return pCard(p,L.length>1,QB&&QB.only)}).join("")+"</div>"}).join("")
 if(Ln.length)h+='<div class="cb-sec">🔎 질문 속 땅</div><div class="cb-cards">'+Ln.slice(0,3).map(function(n){return(X.ln[n]||[]).slice(0,2).map(lCard).join("")}).join("")+"</div>"
-return h}function offInfo(q){if(qBook(q)||qRef(q))return[]
+var MP=[],PL=[]
+try{PL=placeDatabase||[]}catch(e){}var used={},ab=bk(S.b).abbr,base=function(p){return String(p.name||"").split(/[\(\[\{]/)[0].trim()},ok=function(p){return+p.lat&&+(p.lng||p.lon)}
+PL.forEach(function(p){var n=base(p)
+if(/\s/.test(n)&&q.indexOf(n)>=0&&ok(p)&&!used[n]){used[n]=1
+n.split(/\s+/).forEach(function(w){used[w]=1})
+MP.push([+p.lat,+(p.lng||p.lon),n,n])}})
+N.L.forEach(function(n){if(used[n]||MP.length>=3)return
+var L0=(X.ln[n]||[]).filter(ok),p=L0.filter(function(x){return new RegExp("(^|;\\s*)"+ab+"\\d").test(String(x.verse||""))})[0]||L0[0]
+if(p){used[n]=1
+MP.push([+p.lat,+(p.lng||p.lon),n,base(p)])}})
+if(MP.length)h+='<div class="cb-mini" data-pts="'+E(JSON.stringify(MP))+'" title="누르면 큰 지도에서 봄" style="height:170px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer"></div>'
+return h}var CH=null
+function chLoad(){return CH?Promise.resolve(CH):(window.loadChronology?window.loadChronology():Promise.resolve(null)).then(function(d){CH=d
+return d}).catch(function(){return null})}function cov(r,b,c,v){return+r[0]===+b&&(c>r[1]||c===+r[1]&&v>=r[2])&&(c<r[3]||c===+r[3]&&v<=r[4])}function rTxt(r){var B=bk(r[0])
+if(+r[2]===0&&+r[4]>=999)return B.abbr+" "+r[1]+(r[3]!==r[1]?"–"+r[3]:"")+U(r[0])
+return B.abbr+" "+r[1]+":"+r[2]+(r[3]!==r[1]?"–"+r[3]+":"+r[4]:r[4]!==r[2]?"–"+r[4]:"")}function whenHtml(){if(!CH||!CH.items)return""
+var L=CH.items.filter(function(x){return(x.R||[]).some(function(r){for(var v=S.v1;v<=S.v2;v++)if(cov(r,S.b,S.c,v))return true
+return false})}).slice(0,3)
+if(!L.length)return""
+return'<div class="cb-sec">🕰 이 구절의 때 · 같은 사건 다른 기록</div>'+L.map(function(x){var other=(x.R||[]).filter(function(r){return!(+r[0]===+S.b&&S.c>=r[1]&&S.c<=r[3])})
+return'<div style="margin:3px 0"><span class="cb-note">'+E(x.g||"")+(x.y?" · "+E(x.y):"")+"</span> <b>"+E(x.t||"")+"</b> — "+E(x.i||"")+(other.length?'<div style="margin-left:10px"><span class="cb-note">같은 사건 다른 기록</span> '+other.map(function(r){var B=bk(r[0])
+return'<button class="cb-chip" data-ref="'+E(B.abbr+" "+r[1]+":"+Math.max(1,+r[2]))+'" title="'+E(rTxt(r))+'">'+E(rTxt(r))+"</button>"}).join("")+"</div>":"")+"</div>"}).join("")+'<div class="cb-note">연대기 자료(🕰 연대기) 기준 · 연도는 통설 추정</div>'}function kingLine(p){if(!CH||!CH.kings)return""
+var n=p.name_ko,ds=String((p.briefest_ko||"")+" "+(p.description_ko||""))
+if(!/왕(?!자|비|후|궁|국)/.test(ds))return""
+var K=CH.kings.filter(function(k){return k.n===n})
+if(K.length>1){var ju=/유다/.test(ds),is=/(북|이스라엘)/.test(ds)&&!ju
+K=K.filter(function(k){return ju&&/유다|남/.test(k.k)||is&&/이스라엘|북/.test(k.k)})}if(!K.length)return""
+return'<div class="cb-note" style="margin-top:4px">👑 '+K.map(function(k){return E((k.k||"")+" 왕 · 재위 "+(k.y||"")+(k.q?" · "+k.q:""))}).join(" / ")+"</div>"}function offInfo(q){if(qBook(q)||qRef(q))return[]
 var X=nix(),N=qNames(q),CT=vs().map(function(x){return x.t}).join(" ")
 if(!N.P.length||N.P.concat(N.L).some(function(n){return CT.indexOf(n)>=0}))return[]
 return N.P.slice(0,2).map(function(n){var L=(X.pn[n]||[]).slice().sort(function(a,b){return(b.verses||[]).length-(a.verses||[]).length}),p=L[0]
@@ -17598,10 +17629,11 @@ return'<div class="cb-sec">📖 '+E(o.n)+JO2(o.n).replace("은","이").replace("
 var OF=offInfo(q),PR=[]
 OF.forEach(function(x){PR.push(kjmAiData.prep(+x.f.book))
 PR.push(kjmAiData.prep(x.tb))})
-return Promise.all([kjmAiData(o,q),S.hist?histFor():Promise.resolve([]),kjmAiData(o,""),S.comm?kjmAiData(o,"주석",{full:1}):Promise.resolve(""),Promise.all(PR).catch(function(){})]).then(function(r){var D=secs(r[0]),ALL=secs(r[2]),H=r[1],V=vs().filter(function(x){return x.v>=S.v1&&x.v<=S.v2})
+return Promise.all([kjmAiData(o,q),S.hist?histFor():Promise.resolve([]),kjmAiData(o,""),S.comm?kjmAiData(o,"주석",{full:1}):Promise.resolve(""),Promise.all(PR).catch(function(){}),chLoad()]).then(function(r){var D=secs(r[0]),ALL=secs(r[2]),H=r[1],V=vs().filter(function(x){return x.v>=S.v1&&x.v<=S.v2})
 var cm=secs(r[3]).filter(function(x){return/^주석 · /.test(x.h)})
 var main=D.filter(function(x){return!/^성경 본문|^주석 · |^관련 구절/.test(x.h)&&!kindOf(x.h)})
 var I=qIntro(q),h='<div class="cb-sec">① '+E(refT())+" · 본문 먼저</div>"+V.map(function(x){return"<div><b>"+x.v+"</b> "+E(x.t)+"</div>"}).join("")
+h+=whenHtml()
 var rr=relRefs(ALL)
 if(rr.length)h+='<div style="margin-top:6px">연결 구절 '+rr.map(function(x){return'<button class="cb-chip" data-ref="'+E(x)+'">'+E(x)+"</button>"}).join("")+"</div>"
 if(main.length)h+='<div class="cb-sec">② 질문에 맞는 앱 자료</div>'+main.map(function(x,i){return"<details"+(i<2?" open":"")+"><summary>"+E(x.h)+'</summary><div class="tx">'+E(x.t)+"</div></details>"}).join("")
@@ -17689,10 +17721,23 @@ if(P.length)h+='<div style="margin-top:6px"><b style="font-size:13px">'+E(refT()
 return h}function drawRight(){var R=document.getElementById("kjm-cb-r")
 if(!R)return
 R.innerHTML='<div class="cb-pad"><div class="cb-note">기준 구절 · <b>'+E(refT())+"</b></div>"+'<div style="display:flex;gap:6px;margin-top:6px"><input id="kjm-cb-q" placeholder="예: 모세는 누구? · 다윗과 룻 관계 · 마 5:3 뜻 · 헤브론은 어디?" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit"><button class="cb-go" data-act="ask">질문</button></div>'+'<div style="margin-top:6px;font-size:13px"><label><input type="checkbox" id="kjm-cb-cm"'+(S.comm?" checked":"")+'> 주석 참고</label> &nbsp;<label><input type="checkbox" id="kjm-cb-hs"'+(S.hist?" checked":"")+"> 저장 기록 참고</label></div>"+qsetHtml()+'<div class="cb-chips" style="margin-top:4px">'+chips()+"</div></div>"+'<div class="cb-tabs"><button data-tab="ans"'+(S.tab==="ans"?' class="on"':"")+'>답변</button><button data-tab="cm"'+(S.tab==="cm"?' class="on"':"")+'>주석</button><button data-tab="hist"'+(S.tab==="hist"?' class="on"':"")+">저장 기록</button></div>"+'<div class="cb-out" id="kjm-cb-out"></div>'
-drawOut()}function drawOut(){var O=document.getElementById("kjm-cb-out")
+drawOut()}function miniMaps(O){if(typeof L==="undefined")return;[].forEach.call(O.querySelectorAll(".cb-mini"),function(el){if(el._m)return
+var P=[]
+try{P=JSON.parse(el.dataset.pts||"[]")}catch(e){}if(!P.length)return
+try{var m=L.map(el,{zoomControl:false,scrollWheelZoom:false,dragging:!mob(),tap:false})
+el._m=m
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(m)
+P.forEach(function(p){L.circleMarker([p[0],p[1]],{radius:7,color:"#7d3529",weight:2,fillColor:"#f59e0b",fillOpacity:.9}).addTo(m).bindTooltip(p[2],{permanent:true,direction:"top",offset:[0,-6]})})
+if(P.length>1){L.polyline(P.map(function(p){return[p[0],p[1]]}),{color:"#7d3529",weight:2,dashArray:"5 5"}).addTo(m)
+m.fitBounds(P.map(function(p){return[p[0],p[1]]}),{padding:[28,28],maxZoom:10})}else m.setView([P[0][0],P[0][1]],9)
+m.on("click",function(){var c=document.getElementById("kjm-cb")
+try{if(c)c.remove()
+window.kjmOpenPlace(P[0][3],true)}catch(e){}})
+setTimeout(function(){try{m.invalidateSize()}catch(e){}},200)}catch(e){}})}function drawOut(){var O=document.getElementById("kjm-cb-out")
 if(!O)return
 if(S.tab==="ans"){O.innerHTML=S.talk.length?S.talk.slice().reverse().map(function(t,ti){return'<div class="cb-q"><span>'+E((t.ref?t.ref+" · ":"")+t.q)+'</span></div><div class="cb-a">'+t.h+"</div>"}).join(""):'<div style="text-align:center;padding:40px 10px;color:#475569"><div style="font-size:28px">💬</div><b>성경을 읽으며 질문해 보세요</b><div class="cb-note" style="margin-top:6px">답은 AI가 아니라 앱 자료(본문·사전·원어·관련 구절·주석·저장한 AI 답)에서 찾아 보여 줍니다.</div></div>'
 O.scrollTop=0
+miniMaps(O)
 return}O.innerHTML='<div class="cb-note">불러오는 중…</div>'
 var o={kind:"chapter",b:S.b,c:S.c,r:[S.v1,S.v2]}
 if(S.tab==="cm")kjmAiData(o,"주석",{full:1}).then(function(t){var cm=secs(t).filter(function(x){return/^주석 · /.test(x.h)})
@@ -17726,6 +17771,8 @@ S.talk.push(t)
 drawRight()
 answer(q).then(function(h){t.h=h
 if(S.off)t.ref=""}).catch(function(e){t.h='<div class="cb-note">자료를 찾지 못했습니다: '+E(e&&e.message||e)+"</div>"}).then(function(){S.busy=false
+t.at=Date.now()
+saveTalk()
 drawOut()
 if(mob()){var R=document.getElementById("kjm-cb-r"),T=R&&R.querySelector(".cb-tabs")
 if(R&&T)R.scrollTop+=T.getBoundingClientRect().top-R.getBoundingClientRect().top}})}function setBC(b,c,v){S.b=+b
@@ -17772,7 +17819,9 @@ if(mob()&&(!rg||two))pane("r")
 return}var d=t.dataset
 if(d.act==="x"){m.remove()
 return}if(d.act==="bk"){if(window.kjmAiBoard)kjmAiBoard.backup(true)
-return}if(d.act==="reset"){S.talk=[]
+return}if(d.act==="reset"){if(S.talk.length&&!confirm("이 기기에 남긴 챗봇 대화 "+S.talk.length+"개를 모두 지울까요?"))return
+S.talk=[]
+saveTalk()
 drawOut()
 return}if(d.act==="ask"){var qi=document.getElementById("kjm-cb-q")
 ask(qi&&qi.value)
