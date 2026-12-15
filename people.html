@@ -32,6 +32,7 @@
       stroke-opacity: 1 !important;
     }
     .tree-link.dimmed { opacity: 0.2; }
+    .tree-link.unc-link { stroke-dasharray: 7 5 !important; stroke: #d97706 !important; }   /* (2026-12-15) 추측 연결은 점선 */
     .node-group { cursor: pointer; }
     .node-card { transition: transform 0.15s ease, filter 0.15s ease; }
     .node-group:hover .node-card { filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14)); }
@@ -883,9 +884,10 @@ function buildPeopleData(PD, PLD) {
     function relLabel(a, b) {
       const A = fullMap.get(a);
       if (!A) return "";
-      if (A.children.includes(b)) return "자녀";
-      if (A.parents.includes(b)) return "부모";
-      if (A.spouses.includes(b)) return "배우자";
+      const B = fullMap.get(b), U = (A.unc || []).includes(b) || (B && (B.unc || []).includes(a)) ? " (추측)" : "";   // (2026-12-15 kjm 「2」) 두 사람 잇기는 추측 연결도 지나가되 「(추측)」을 붙임
+      if (A.children.includes(b)) return "자녀" + U;
+      if (A.parents.includes(b)) return "부모" + U;
+      if (A.spouses.includes(b)) return "배우자" + U;
       return "";
     }
     function buildPathTree(ids) {
@@ -896,7 +898,7 @@ function buildPeopleData(PD, PLD) {
         node = {
           id: p.id, name: p.name, verse: `${k + 1}. ${k > 0 ? (rel ? "앞 사람의 " + rel : "") : "시작"}`, lifespan: p.brief || p.firstBook,
           era: p.firstBookIdx <= 5 ? "patriarch" : p.firstBookIdx <= 14 ? "kingdom" : "exile_nt",
-          directLine: true, _hasChildren: false, _collapsed: false, children: node ? [node] : []
+          directLine: true, unc: / \(추측\)$/.test(rel), _hasChildren: false, _collapsed: false, children: node ? [node] : []
         };
       }
       return d3.hierarchy(node);
@@ -951,6 +953,7 @@ function buildPeopleData(PD, PLD) {
         .attr("class", d => {
           const classes = ["tree-link"];
           if (d.target.data.directLine) classes.push("direct-link");
+          if (d.target.data.unc) classes.push("unc-link");
           if (hasHighlightPath && state.highlightedPathIds.has(d.source.data.id) && state.highlightedPathIds.has(d.target.data.id)) {
             classes.push("path-highlight");
           } else if (hasEraFilter && d.target.data.era !== state.activeEra) {
@@ -1605,7 +1608,7 @@ function buildPeopleData(PD, PLD) {
         const ids = state.pathIds;
         document.getElementById("fullListCount").textContent = `잇는 길 ${ids.length}명`;
         state.listOrder = ids.slice();
-        listEl.innerHTML = `<div class="px-3 py-2 text-[11px] text-amber-900 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-2"><span><b>${ids[0]}</b> → <b>${ids[ids.length - 1]}</b> · ${ids.length - 1}단계</span><button type="button" id="pathClearBtn2" class="shrink-0 px-2 py-0.5 rounded border border-amber-300 bg-white font-semibold hover:bg-amber-100">길 지우기</button></div>` +
+        listEl.innerHTML = `<div class="px-3 py-2 text-[11px] text-amber-900 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-2"><span><b>${ids[0]}</b> → <b>${ids[ids.length - 1]}</b> · ${ids.length - 1}단계${(() => { const n = ids.filter((id, k) => k > 0 && / \(추측\)$/.test(relLabel(ids[k - 1], id))).length; return n ? ` · <b class="text-amber-700">추측 연결 ${n}곳</b>` : ""; })()}</span><button type="button" id="pathClearBtn2" class="shrink-0 px-2 py-0.5 rounded border border-amber-300 bg-white font-semibold hover:bg-amber-100">길 지우기</button></div>` +
           ids.map((id, k) => {
             const p = fullMap.get(id), rel = k > 0 ? relLabel(ids[k - 1], id) : "";
             return `
@@ -1615,7 +1618,8 @@ function buildPeopleData(PD, PLD) {
               <div class="text-xs font-bold text-slate-800 truncate">${p.name}${star(id)}</div>
               <div class="text-[11px] text-slate-500 truncate">${k === 0 ? "시작" : rel ? `${ids[k - 1].replace(/\s*\(.*\)$/, "")}의 ${rel}` : ""}${p.brief ? ` · ${p.brief}` : ""}</div>
             </div>
-            ${rel === "배우자" ? `<span class="text-[10px] font-bold text-rose-600 shrink-0">혼인</span>` : ""}
+            ${/ \(추측\)$/.test(rel) ? `<span class="text-[10px] font-bold text-amber-600 shrink-0" title="본문이 직접 말하지 않는 추측 연결">추측</span>` : ""}
+            ${/^배우자/.test(rel) ? `<span class="text-[10px] font-bold text-rose-600 shrink-0">혼인</span>` : ""}
           </button>`;
           }).join("");
         document.getElementById("pathClearBtn2").addEventListener("click", () => clearPath(true));
