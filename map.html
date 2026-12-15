@@ -111,6 +111,7 @@ try{n=localStorage.getItem("kjm_krv_name")||""}catch(e2){}return n?"성경 인�
 
             <div class="menu-sect">백업</div>
             <button id="btn-import-backup-trigger">💾 백업에서 복원</button>
+            <button onclick="window.kjmAiBoard&&kjmAiBoard.open()" title="이 기기에 남은 AI 지난 답을 66권 → 장별로 봅니다">📊 AI 저장 현황 (권별·장별)</button>
             <button onclick="window.kjmAiX&&kjmAiX.open()" title="AI 답 확인에 남긴 지난 답을 「성경 연결 연구실」과 주고받습니다">🔁 AI 답 기록 주고받기 (연구실)</button>
             <button id="btn-drive-connect">🔗 Google Drive 연동</button>
             <button id="btn-drive-redirect" title="폰에서 구글 창이 「popup_closed」로 닫힐 때 — 창 대신 이 페이지가 구글로 갔다가 돌아옵니다">📱 구글 로그인 (페이지 이동 · 폰용)</button>
@@ -8879,7 +8880,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-253`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-254`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13531,7 +13532,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-253"
+var BUILD="b20261114-254"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13753,7 +13754,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-253"
+<script>(function(){var VER="b20261114-254"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -17210,6 +17211,53 @@ document.getElementById("kjm-aix-x").onclick=function(){m.remove()}
 document.getElementById("kjm-aix-out").onclick=download
 document.getElementById("kjm-aix-in").onchange=function(){if(this.files&&this.files[0]){importFile(this.files[0])
 m.remove()}}}window.kjmAiX={open:open,exportData:exportData,importFile:importFile,toO:toO,skey:skey}})()
+</script>
+<script>(function(){var HK="kjm_ai_hist",MAX=60
+function all(){try{return JSON.parse(localStorage.getItem(HK)||"{}")||{}}catch(e){return{}}}function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function BB(){try{return BIBLE_BOOKS}catch(e){return[]}}function U(b){return+b===19?"편":"장"}function when(t){var d=new Date(+t||0)
+return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}function recs(){var H=all(),R=[]
+Object.keys(H).forEach(function(k){var e=H[k]||{},i=k.indexOf("#"),main=i<0?k:k.slice(0,i),kd=i<0?"":k.slice(i+1),f=main.split("|")
+R.push({key:k,kind:f[0],b:+f[1]||0,c:+f[2]||0,v:+f[3]||0,name:f[4]||"",kd:kd,lab:/^lab-/.test(kd),label:e.kn||(kd?kd:"지난 답"),ai:e.ai||"",chk:String(e.vr||"").trim().length>0,vai:e.vai||"",t:e.t||0})})
+return R.sort(function(a,b){return b.t-a.t})}var S={b:0,c:0}
+function row(r){var B=BB().find(function(x){return x.id===r.b}),where=r.kind==="verse"?(B?B.abbr:"")+" "+r.c+":"+r.v:r.kind==="chapter"?(B?B.abbr:"")+" "+r.c+U(r.b)+" 전체":(r.kind==="person"?"👤 ":"📍 ")+r.name
+return'<tr><td style="white-space:nowrap">'+E(where)+"</td><td>"+E(r.label)+(r.lab?' <span style="color:#059669">(연구실)</span>':"")+"</td><td>"+E(r.ai)+"</td><td>"+(r.chk?"✅ 검증"+(r.vai?" ("+E(r.vai)+")":""):'<span style="color:#94a3b8">답만</span>')+'</td><td style="white-space:nowrap">'+when(r.t)+"</td>"+(r.b&&r.c?'<td><button data-go="'+r.b+"."+r.c+"."+(r.v||1)+'" style="padding:2px 8px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;cursor:pointer">열기</button></td>':"<td></td>")+"</tr>"}function table(L){return L.length?'<table style="width:100%;border-collapse:collapse;font-size:12.5px" class="kjm-aib-t"><tr style="background:#f1f5f9"><th>대상</th><th>질문 종류</th><th>AI</th><th>검증</th><th>날짜</th><th></th></tr>'+L.map(row).join("")+"</table>":'<div style="color:#94a3b8;padding:6px 0">저장된 답이 없습니다.</div>'}function draw(){var box=document.getElementById("kjm-aib-body")
+if(!box)return
+var R=recs(),V=R.filter(function(r){return r.b&&r.c}),P=R.filter(function(r){return r.kind==="person"||r.kind==="place"})
+var cnt={},chk={}
+V.forEach(function(r){cnt[r.b]=(cnt[r.b]||0)+1
+if(r.chk)chk[r.b]=(chk[r.b]||0)+1})
+var h='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+[["전체",R.length],["장·절",V.length],["인물·지명",P.length],["검증까지 한 것",R.filter(function(r){return r.chk}).length],["연구실에서 가져옴",R.filter(function(r){return r.lab}).length]].map(function(x){return'<div style="border:1px solid #e2e8f0;border-radius:8px;padding:4px 10px;background:#f8fafc"><span style="color:#64748b;font-size:12px">'+x[0]+"</span> <b>"+x[1]+"</b></div>"}).join("")+"</div>"
+if(R.length>=MAX)h+='<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:12.5px">⚠ 이 기기에는 지난 답을 '+MAX+"개까지만 둡니다. 꽉 차서 새로 저장하면 가장 오래된 답부터 지워집니다.</div>";["OT","NT"].forEach(function(tm){h+='<div style="font-weight:700;margin:8px 0 4px">'+(tm==="OT"?"구약 39권":"신약 27권")+'</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px">'
+BB().filter(function(b){return b.testament===tm}).forEach(function(b){var n=cnt[b.id]||0,k=chk[b.id]||0,on=S.b===b.id
+h+='<button data-b="'+b.id+'" title="'+E(b.name)+" — 답 "+n+"개, 검증 "+k+'개" style="padding:4px 2px;border-radius:6px;cursor:pointer;font-size:12.5px;border:'+(on?"2px solid #4f46e5":"1px solid "+(n?"#a5b4fc":"#e2e8f0"))+";background:"+(n?k?"#dcfce7":"#eef2ff":"#fff")+";color:"+(n?"#1e293b":"#94a3b8")+'">'+E(b.abbr)+(n?"<br><b>"+n+"</b>":"<br>·")+"</button>"})
+h+="</div>"})
+if(S.b){var B=BB().find(function(x){return x.id===S.b}),cc={}
+V.forEach(function(r){if(r.b===S.b)cc[r.c]=(cc[r.c]||0)+1})
+h+='<div style="font-weight:700;margin:12px 0 4px">'+E(B.name)+" — "+B.chapters+U(B.id)+" 가운데 "+Object.keys(cc).length+U(B.id)+'에 답 있음</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:3px">'
+for(var c=1;c<=B.chapters;c++){var n=cc[c]||0,on=S.c===c
+h+='<button data-c="'+c+'" style="padding:3px 0;border-radius:5px;cursor:pointer;font-size:12px;border:'+(on?"2px solid #4f46e5":"1px solid "+(n?"#a5b4fc":"#e2e8f0"))+";background:"+(n?"#eef2ff":"#fff")+";color:"+(n?"#1e293b":"#94a3b8")+'">'+c+(n?'<sup style="color:#4f46e5">'+n+"</sup>":"")+"</button>"}h+='</div><div style="margin-top:8px">'+table(V.filter(function(r){return r.b===S.b&&(!S.c||r.c===S.c)}))+"</div>"
+if(S.c)h+='<div style="font-size:12px;color:#64748b">'+S.c+U(S.b)+"만 보는 중 — 같은 "+U(S.b)+"을 다시 누르면 책 전체</div>"}h+='<div style="font-weight:700;margin:12px 0 4px">인물·지명</div>'+table(P)
+box.innerHTML=h}function open(){var m=document.getElementById("kjm-aib")
+if(m)m.remove()
+S={b:0,c:0}
+m=document.createElement("div")
+m.id="kjm-aib"
+m.style.cssText="position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9800;display:flex;align-items:center;justify-content:center;padding:12px"
+m.innerHTML="<style>#kjm-aib .kjm-aib-t td,#kjm-aib .kjm-aib-t th{border-bottom:1px solid #e2e8f0;padding:4px 5px;text-align:left;vertical-align:top}</style>"+'<div style="background:#fff;border-radius:12px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.3)">'+'<div style="padding:12px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px"><b style="font-size:16px;flex:1">📊 AI 저장 현황 (이 기기)</b><button id="kjm-aib-x" style="padding:4px 12px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer">닫기</button></div>'+'<div id="kjm-aib-body" style="padding:10px 16px;overflow:auto;font-size:13.5px;line-height:1.5"></div>'+'<div style="padding:6px 16px 10px;font-size:11.5px;color:#64748b;border-top:1px solid #f1f5f9">「AI 답 확인」에서 확인한 답(지난 답)만 셉니다. 책을 누르면 장별로, 장을 누르면 그 장의 기록만 봅니다. 초록 칸은 검증까지 한 답이 있는 책입니다. 다른 기기·다른 브라우저의 기록은 여기 없습니다.</div></div>'
+document.body.appendChild(m)
+m.addEventListener("click",function(e){if(e.target===m){m.remove()
+return}var t=e.target.closest("button")
+if(!t)return
+if(t.id==="kjm-aib-x"){m.remove()
+return}if(t.dataset.b){var b=+t.dataset.b
+S={b:S.b===b?0:b,c:0}
+draw()
+return}if(t.dataset.c){var c=+t.dataset.c
+S.c=S.c===c?0:c
+draw()
+return}if(t.dataset.go){var g=t.dataset.go.split(".").map(Number)
+m.remove()
+try{navigateToBibleVerse(g[0],g[1],g[2])}catch(err){}}})
+draw()}window.kjmAiBoard={open:open,recs:recs}})()
 </script>
 </body>
 </html>
