@@ -13784,7 +13784,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-286"
+<script>(function(){var VER="b20261114-288"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16324,9 +16324,21 @@ while(mm=re0.exec(head)){var a1=+mm[1]*1e3+ +mm[2],z1=+mm[3]*1e3+ +mm[4]
 if(a1<=here0&&here0<=z1&&z1-a1<best){best=z1-a1
 synth=mm[1]+":"+mm[2]+"–"+mm[3]+":"+mm[4]+"절은 "+kc+":"+kv+"에 함께 풀었다."}}})
 return synth}var CMERR0=0
+window.kjmPriv=window.kjmPriv||function(){function db(){return new Promise(function(ok,no){try{var r=indexedDB.open("kjmPrivData",1)
+r.onupgradeneeded=function(e){var d=e.target.result
+if(!d.objectStoreNames.contains("kv"))d.createObjectStore("kv")}
+r.onsuccess=function(e){ok(e.target.result)}
+r.onerror=function(e){no(e)}}catch(e){no(e)}})}return{get:function(k){return db().then(function(d){return new Promise(function(ok){var q=d.transaction("kv","readonly").objectStore("kv").get(k)
+q.onsuccess=function(){ok(q.result||null)}
+q.onerror=function(){ok(null)}})}).catch(function(){return null})},put:function(k,v){return db().then(function(d){return new Promise(function(ok){var t=d.transaction("kv","readwrite")
+t.objectStore("kv").put(v,k)
+t.oncomplete=function(){ok(true)}
+t.onerror=function(){ok(false)}})}).catch(function(){return false})},del:function(k){return db().then(function(d){return new Promise(function(ok){var t=d.transaction("kv","readwrite")
+t.objectStore("kv").delete(k)
+t.oncomplete=function(){ok(true)}})}).catch(function(){return false})}}}()
 function cmErrList(){if(window.__CMERR)return window.__CMERR
 if(!CMERR0){CMERR0=1
-try{fetch("./comm_errata.json?v=1.0.4",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.items)window.__CMERR=d.items}).catch(function(){})}catch(e){}}return null}function cmErrNote(name,t){var L=cmErrList()
+window.kjmPriv.get("errata").then(function(d){if(d&&d.items)window.__CMERR=d.items})}return null}function cmErrNote(name,t){var L=cmErrList()
 if(!L||!t)return t
 var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":""
 if(!c)return t
@@ -17613,9 +17625,52 @@ var L0=(X.ln[n]||[]).filter(ok),p=L0.filter(function(x){return new RegExp("(^|;\
 if(p){used[n]=1
 MP.push([+p.lat,+(p.lng||p.lon),n,base(p)])}})
 if(MP.length)h+='<div class="cb-mini" data-pts="'+E(JSON.stringify(MP))+'" title="누르면 큰 지도에서 봄" style="height:170px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer"></div>'
-return h}var ERR=null
-try{fetch("./comm_errata.json?v=1.0.4",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){ERR=d&&d.items||null
-if(ERR)window.__CMERR=ERR}).catch(function(){})}catch(e){}function errMark(name,html){if(!ERR||!html)return html
+return h}window.kjmPriv=window.kjmPriv||function(){function db(){return new Promise(function(ok,no){try{var r=indexedDB.open("kjmPrivData",1)
+r.onupgradeneeded=function(e){var d=e.target.result
+if(!d.objectStoreNames.contains("kv"))d.createObjectStore("kv")}
+r.onsuccess=function(e){ok(e.target.result)}
+r.onerror=function(e){no(e)}}catch(e){no(e)}})}return{get:function(k){return db().then(function(d){return new Promise(function(ok){var q=d.transaction("kv","readonly").objectStore("kv").get(k)
+q.onsuccess=function(){ok(q.result||null)}
+q.onerror=function(){ok(null)}})}).catch(function(){return null})},put:function(k,v){return db().then(function(d){return new Promise(function(ok){var t=d.transaction("kv","readwrite")
+t.objectStore("kv").put(v,k)
+t.oncomplete=function(){ok(true)}
+t.onerror=function(){ok(false)}})}).catch(function(){return false})},del:function(k){return db().then(function(d){return new Promise(function(ok){var t=d.transaction("kv","readwrite")
+t.objectStore("kv").delete(k)
+t.oncomplete=function(){ok(true)}})}).catch(function(){return false})}}}()
+var ERR=null
+try{window.kjmPriv.get("errata").then(function(d){ERR=d&&d.items||null
+if(ERR){window.__CMERR=ERR
+try{if(S.tab==="cm")drawOut()}catch(e){}}})}catch(e){}var CQA=null,CQA0=0
+function cqaLoad(){if(CQA0)return
+CQA0=1
+window.kjmPriv.get("qa").then(function(d){if(d&&d.items&&d.cells){CQA=d
+try{if(S.tab==="cm")drawOut()}catch(e){}}})}window.kjmPrivPick=function(){var inp=document.createElement("input")
+inp.type="file"
+inp.accept=".json,application/json"
+inp.multiple=true
+inp.onchange=function(){[].forEach.call(inp.files||[],function(f){var rd=new FileReader
+rd.onload=function(){var d=null
+try{d=JSON.parse(rd.result)}catch(e){}var k=d&&d.items&&d.cells?"qa":d&&d.items&&d.items[0]&&"p"in d.items[0]&&"w"in d.items[0]?"errata":""
+if(!k){alert(f.name+": 주석 오류 교정 목록(comm_errata.json)이나 캐롤 질문·해답(carroll_qa.json)이 아닙니다.")
+return}window.kjmPriv.put(k,d).then(function(){if(k==="qa")CQA=d
+else{ERR=d.items
+window.__CMERR=ERR}try{drawOut()}catch(e){}})}
+rd.readAsText(f)})}
+inp.click()}
+window.kjmPrivDrop=function(k,label){if(!confirm("이 기기에 넣은 "+label+"을(를) 뺄까요?"))return
+window.kjmPriv.del(k).then(function(){if(k==="qa")CQA=null
+else{ERR=null
+window.__CMERR=null}try{drawOut()}catch(e){}})}
+function privBtn(){return'<button type="button" onclick="kjmPrivPick()" style="margin-left:4px;padding:2px 8px;border:1px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer">파일 넣기</button>'}function errNote(){return ERR?"":'<div class="cb-note" style="margin-top:.6em">⚠ 주석 오류 교정 목록(comm_errata.json)을 이 기기에 넣으면 주석에서 성경 본문과 어긋난 곳을 표시합니다.'+privBtn()+"</div>"}function cqaHtml(b,c,v){cqaLoad()
+if(!CQA)return'<div class="cb-note" style="margin-top:.6em">📝 캐롤 복습 질문과 해답 자료(carroll_qa.json)를 이 기기에 넣으면 여기에 그 강의의 질문·해답이 보입니다.'+privBtn()+"</div>"
+var hit=[]
+Object.keys(CQA.cells).forEach(function(k){var a=k.split(":").map(Number),e=CQA.cells[k].e
+if(a[0]!==+b)return
+var x=c*1e3+(v||1),lo=a[1]*1e3+a[2],hi=e[0]*1e3+e[1]
+if(x>=lo&&x<=hi)hit.push(k)})
+if(!hit.length)return""
+return hit.map(function(k){var C=CQA.cells[k],L=C.i.map(function(i){return CQA.items[i]})
+return"<details><summary>📝 캐롤 복습 질문과 해답 — "+E(C.c)+" 강의 ("+L.length+'문)</summary><div class="tx" style="white-space:normal">'+'<div class="cb-note" style="margin:0 0 .6em">캐롤 강의 끝의 복습 질문입니다. 원문에는 해답이 없어, 해답은 <b>캐롤 강의 내용만으로 정리한 것</b>입니다(캐롤의 견해이며 다른 해석이 있을 수 있음). 이 기기에만 있는 자료 · <a href="javascript:void 0" onclick="kjmPrivDrop(\'qa\',\'캐롤 질문·해답\')">빼기</a></div>'+L.map(function(x,j){return'<div style="margin:0 0 .8em"><div style="font-weight:700;color:#1f5f4a">'+(j+1)+". "+E(x.q)+'</div><div style="margin:.2em 0 0 .8em">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div></div>"}).join("")+"</div></details>"}).join("")}function errMark(name,html){if(!ERR||!html)return html
 var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":""
 if(!c)return html
 var flat=html.replace(/<[^>]+>/g,"").replace(/&[a-z#0-9]+;/g,"").replace(/\s+/g,""),L=[]
@@ -17772,7 +17827,7 @@ var o={kind:"chapter",b:S.b,c:S.c,r:[S.v1,S.v2]}
 if(S.tab==="cm")kjmAiData(o,"주석",{full:1}).then(function(t){var cm=secs(t).filter(function(x){return/^주석 · /.test(x.h)})
 var LT=S.talk[S.talk.length-1],NQ2=LT&&LT.nq
 O.innerHTML=(NQ2?'<div class="cb-a" style="background:#fff7ed;border-color:#fed7aa">이 탭은 기준 구절 <b>'+E(refT())+"</b>의 주석입니다. 방금 질문 「"+E(LT.q)+"」"+function(w){var c=String(w).charCodeAt(String(w).length-1)-44032
-return c>=0&&c<=11171&&c%28?"과":"와"}(LT.q)+"는 직접 관련이 없어 접어 두었습니다. 그 사람이 나오는 절의 주석은 답의 절 칩을 눌러 그 절로 간 뒤 보세요.</div>":"")+'<div class="cb-note">'+E(refT())+" — 등록 주석 "+cm.length+"개 (본문과 별도 · 주석 원문에 오류가 있을 수 있음)</div>"+(cm.length?cm.map(function(x,i){return"<details"+(i===0&&!NQ2?" open":"")+"><summary>"+E(x.h)+'</summary><div class="tx" style="white-space:normal">'+errMark(cmName(x.h),cmHtml(cmName(x.h),x.t))+"</div></details>"}).join(""):'<div class="cb-note">이 절에 붙는 주석이 없습니다.</div>')})
+return c>=0&&c<=11171&&c%28?"과":"와"}(LT.q)+"는 직접 관련이 없어 접어 두었습니다. 그 사람이 나오는 절의 주석은 답의 절 칩을 눌러 그 절로 간 뒤 보세요.</div>":"")+'<div class="cb-note">'+E(refT())+" — 등록 주석 "+cm.length+"개 (본문과 별도 · 주석 원문에 오류가 있을 수 있음)</div>"+(cm.length?cm.map(function(x,i){return"<details"+(i===0&&!NQ2?" open":"")+"><summary>"+E(x.h)+'</summary><div class="tx" style="white-space:normal">'+errMark(cmName(x.h),cmHtml(cmName(x.h),x.t))+"</div></details>"}).join(""):'<div class="cb-note">이 절에 붙는 주석이 없습니다.</div>');+(cm.length?errNote():"")+(cm.some(function(x){return/캐롤/.test(x.h)})?cqaHtml(S.b,S.c,S.v1):"")})
 if(S.tab==="hist")histFor().then(function(H){O.innerHTML='<div class="cb-note">'+E(refT())+" — 이 절(과 이 장 전체)에 저장한 AI 답 "+H.length+"개. 답이 이상하면 「❓ 이상해요」로 외부 AI에 다시 물을 질문을 만듭니다.</div>"+H.map(function(x,i){var e=x.e
 return"<details><summary>"+(x.kind==="chapter"?bk(x.b).abbr+" "+x.c+U(x.b)+" 전체":bk(x.b).abbr+" "+x.c+":"+x.v)+" · "+E(e.kn||"지난 답")+" · "+E(e.ai||"")+" · "+when(e.t)+(String(e.vr||"").trim()?" · ✅ 검증":"")+"</summary>"+'<div class="tx"><b>AI 답</b>\n'+E(String(e.a||"").slice(0,6e3))+(String(e.vr||"").trim()?"\n\n<b>검증</b>\n"+E(String(e.vr).slice(0,3e3)):"")+"</div>"+'<div style="padding:0 12px 10px"><textarea data-note="'+i+'" rows="2" placeholder="이상한 곳 — 답의 문장을 붙여 넣거나 의문점을 적으세요" style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:6px;padding:6px;font:inherit;font-size:13px"></textarea>'+'<button class="cb-go" data-odd="'+i+'" style="margin-top:4px">❓ 이상해요 → 외부 AI 질문 만들기</button></div></details>'}).join("")
 O._H=H})}function ext(o,q){try{document.getElementById("kjm-cb").style.display="none"}catch(e){}try{window.kjmAiAsk(Object.assign(o,{ask:q}))}catch(e){}var back=function(){if(!document.getElementById("kjm-ai-ov")){var m=document.getElementById("kjm-cb")
