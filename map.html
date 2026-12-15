@@ -8881,7 +8881,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-259`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-260`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -9023,7 +9023,7 @@ return'<span class="strong-tag sn-in" onclick="StrongEngine.handleClick(\''+code
 if(tr.lang==="en"&&termHighlightEnabled&&termDatabase.length>0){safeText=TermEngine.parseAndHighlightEnglish(safeText,bookId,chapter,vNum)}if(tr.lang==="he"&&window.HebNT){html+=`<div class="verse-row heb-row" id="cmp-verse-${vNum}">\n          <span class="verse-num">${vNum}</span>\n          <span class="verse-text heb-v" lang="he" dir="rtl">${HebNT.wrap(String(text))}</span>\n        </div>`
 return}html+=`<div class="verse-row" id="cmp-verse-${vNum}">\n          <span class="verse-num">${vNum}</span>\n          <span class="verse-text">${safeText}</span>\n        </div>`})
 container.innerHTML=html
-container.style.fontSize=currentFontSize+"px"
+try{if(window.kjmCmpStack)window.kjmCmpStack()}catch(e){}container.style.fontSize=currentFontSize+"px"
 container.style.lineHeight=currentFontSize*1.85+"px"
 const mainContent=document.getElementById("bible-content")
 const syncCmp=()=>{if(!compareMode)return
@@ -13533,7 +13533,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-259"
+var BUILD="b20261114-260"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13755,7 +13755,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-259"
+<script>(function(){var VER="b20261114-260"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -17554,6 +17554,89 @@ t.appendChild(s)}(function watch(){var bc=document.getElementById("bible-content
 if(!bc){setTimeout(watch,800)
 return}chBtn()
 new MutationObserver(chBtn).observe(bc,{childList:true})})()})()
+</script>
+<style id="kjm-bm-css">#kjm-bm-btn{flex:0 0 auto;margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:2px 9px;font-size:16px;line-height:1.2;cursor:pointer;color:#334155}#kjm-bm-btn.on{background:#1e293b;color:#fff;border-color:#1e293b}#kjm-bm{display:none;position:absolute;left:0;right:0;z-index:600;background:#fff;border-bottom:2px solid #cbd5e1;box-shadow:0 8px 18px rgba(15,23,42,.15);padding:6px 8px 8px}#kjm-bm.open{display:block}#kjm-bm .rb-right{display:flex!important;flex-wrap:wrap;gap:4px;margin:0 0 6px}#kjm-bm #bible-search-bar,#kjm-bm #translation-bar{margin:0 0 4px;border-radius:6px}#kjm-bm .bm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:#475569;margin:2px 0 6px}#kjm-bm .bm-row button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:2px 9px;cursor:pointer;font-size:12.5px}#kjm-bm .bm-row button.on{background:#7c3aed;color:#fff;border-color:#6d28d9}#kjm-bm-state{font-size:11.5px;color:#7c3aed;margin-left:4px;white-space:nowrap}body.cmp-stack #compare-panel{display:none!important}body.cmp-stack #bible-content.compare-open{margin-right:0!important}.cmp-under{font-size:.93em;line-height:1.7;color:#4c1d95;background:#faf5ff;border-left:3px solid #c4b5fd;padding:2px 8px 3px;margin:0 0 8px 26px;border-radius:4px}.cmp-under .cmp-lab{font-size:10.5px;color:#7c3aed;margin-right:6px;font-weight:700}body.dark-mode .cmp-under{background:#2e1065;color:#e9d5ff;border-left-color:#7c3aed}</style>
+<script>(function(){var K="kjm_cmp_stack",KB="kjm_bm_open"
+function stack(){try{return localStorage.getItem(K)!=="0"}catch(e){return true}}function setStack(on){try{localStorage.setItem(K,on?"1":"0")}catch(e){}document.body.classList.toggle("cmp-stack",on)
+inject()
+paint()
+try{if(typeof compareMode!=="undefined"&&compareMode&&!on&&typeof adjustComparePanelWidth==="function"){document.getElementById("bible-content").classList.add("compare-open")
+adjustComparePanelWidth()}}catch(e){}}var busy=false
+function inject(){var bc=document.getElementById("bible-content"),cc=document.getElementById("compare-content")
+if(!bc||!cc)return
+busy=true
+try{bc.querySelectorAll(".cmp-under").forEach(function(e){e.remove()})
+var on=false
+try{on=compareMode&&stack()}catch(e){}if(!on)return
+var lab=""
+try{var tr=translationRegistry[compareTranslation]
+lab=tr?tr.label:""}catch(e){}bc.querySelectorAll('.verse-row[id^="verse-row-"]').forEach(function(row){var v=parseInt(row.id.replace("verse-row-",""),10),t=cc.querySelector("#cmp-verse-"+v+" .verse-text")
+if(!t)return
+var d=document.createElement("div")
+d.className="cmp-under"
+d.dataset.v=v
+d.innerHTML='<span class="cmp-lab">'+String(lab).replace(/[<>&]/g,"")+"</span>"
+var s=t.cloneNode(true)
+s.removeAttribute("id")
+d.appendChild(s)
+if(t.getAttribute("dir")==="rtl")d.setAttribute("dir","rtl")
+row.insertAdjacentElement("afterend",d)})}finally{setTimeout(function(){busy=false},0)}}window.kjmCmpStack=inject
+function paint(){var b=document.getElementById("kjm-bm")
+if(!b)return
+var s=stack()
+b.querySelectorAll("[data-cs]").forEach(function(x){x.classList.toggle("on",x.dataset.cs==="1"===s)})
+var st=document.getElementById("kjm-bm-state")
+var on=false
+try{on=compareMode}catch(e){}if(st)st.textContent=on?s?"⇕ 비교 중":"⇔ 비교 중":""
+var bb=document.getElementById("kjm-bm-btn")
+if(bb)bb.style.boxShadow=on?"inset 0 -3px 0 #7c3aed":""}function setup(){var rb=document.querySelector(".read-bar")
+if(!rb||document.getElementById("kjm-bm-btn"))return
+var host=rb.parentElement
+if(getComputedStyle(host).position==="static")host.style.position="relative"
+var btn=document.createElement("button")
+btn.id="kjm-bm-btn"
+btn.type="button"
+btn.title="본문 도구 (책·장 고르기 그림, 글자 크기, 번역·비교, 본문 검색)"
+btn.textContent="☰"
+var st=document.createElement("span")
+st.id="kjm-bm-state"
+var menu=document.createElement("div")
+menu.id="kjm-bm"
+menu.innerHTML='<div class="bm-row">비교 번역 보기 <button data-cs="1" title="절마다 본문 바로 아래에 비교 번역 — 본문 칸이 넓게">⇕ 위아래</button><button data-cs="0" title="오른쪽 칸에 나란히">⇔ 나란히</button><span class="cb-note">(⇔ 비교보기는 아래 번역 줄 오른쪽)</span></div>'
+var right=rb.querySelector(".rb-right"),tb=document.getElementById("translation-bar"),sb=document.getElementById("bible-search-bar")
+if(right)menu.appendChild(right)
+if(tb)menu.appendChild(tb)
+if(sb)menu.appendChild(sb)
+menu.firstChild.appendChild(st)
+rb.appendChild(btn)
+rb.insertAdjacentElement("afterend",menu)
+function setOpen(o){if(o){var hr=host.getBoundingClientRect(),rr=rb.getBoundingClientRect()
+menu.style.top=rr.bottom-hr.top+host.scrollTop+2+"px"}menu.classList.toggle("open",o)
+btn.classList.toggle("on",o)
+btn.textContent=o?"✕":"☰"
+try{localStorage.setItem(KB,o?"1":"0")}catch(e){}}btn.onclick=function(e){e.stopPropagation()
+setOpen(!menu.classList.contains("open"))}
+menu.addEventListener("click",function(e){var t=e.target.closest("[data-cs]")
+if(t){setStack(t.dataset.cs==="1")
+return}setTimeout(function(){paint()
+if(menu.classList.contains("open")){var hr=host.getBoundingClientRect(),rr=rb.getBoundingClientRect()
+menu.style.top=rr.bottom-hr.top+host.scrollTop+2+"px"}},80)})
+document.addEventListener("click",function(e){if(menu.classList.contains("open")&&!menu.contains(e.target)&&e.target!==btn&&!(document.activeElement&&menu.contains(document.activeElement)&&document.activeElement.tagName==="INPUT"))setOpen(false)})
+document.body.classList.toggle("cmp-stack",stack())
+paint()
+var bc=document.getElementById("bible-content"),tm=null
+if(bc)new MutationObserver(function(){if(busy)return
+var on=false
+try{on=compareMode&&stack()}catch(e){}if(!on)return
+clearTimeout(tm)
+tm=setTimeout(function(){if(!bc.querySelector(".cmp-under"))inject()},120)}).observe(bc,{childList:true})
+var cmb=document.getElementById("btn-compare-mode")
+if(cmb)cmb.addEventListener("click",function(){setTimeout(function(){inject()
+paint()},60)})
+var cx=document.getElementById("btn-close-compare")
+if(cx)cx.addEventListener("click",function(){setTimeout(function(){inject()
+paint()},60)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup)
+else setup()})()
 </script>
 </body>
 </html>
