@@ -13753,7 +13753,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-251"
+<script>(function(){var VER="b20261114-252"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16269,6 +16269,12 @@ return q>=r[0]&&q<=r[1]})
 if(pre&&!ks.some(function(k){return+k.split(":")[1]===r[0]}))ks.unshift(pre)
 v=null}var rows=ks.map(function(k){var vn=+k.split(":")[1]
 return{vn:vn,h:"["+(vn===0?"장 개요":vn+"절"+(v!=null&&vn!==v||r&&vn<r[0]?"부터":""))+"] ",t:cmPlain(cmNoFn(vt[k]))}}).filter(function(r){return r.t})
+rows.forEach(function(row){if(row.vn<=0)return
+var mm=/\([^()]*?(\d+):(\d+)\s*[-–~]\s*(?:(\d+):)?(\d+)\s*[;)]/.exec(cmComma(row.t.slice(0,160)))
+if(!mm||+mm[1]!==c||+mm[2]!==row.vn)return
+var ec=mm[3]?+mm[3]:c,ev=+mm[4]
+if(ec*1e3+ev<=c*1e3+row.vn)return
+row.h=row.h.replace(/\]\s*$/," · 이 주석의 "+(ec!==c?c+":"+row.vn+"–"+ec+":"+ev:row.vn+"–"+ev+"절")+" 구간 해설, "+row.vn+"절에 저장] ")})
 var want=r?[r[0],r[1]]:v!=null?[v,v]:null,usedPtr={}
 rows.forEach(function(row){var t1=row.t.trim()
 if(!(cmPtrRe().test(t1)&&!t1.replace(cmPtrRe(),"").replace(/[\s.,]/g,"")))usedPtr[b+"/"+c+":"+row.vn]=1})
