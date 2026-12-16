@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-304`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-305`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-304"
+var BUILD="b20261114-305"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-304"
+<script>(function(){var VER="b20261114-305"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -17958,7 +17958,34 @@ w.appendChild(c)
 document.body.appendChild(w)
 var t=c.innerText||c.textContent||""
 w.remove()
-return t.replace(/[֐-׿יִ-ﭏͰ-Ͽἀ-῿]+/g," ").replace(/\b[HG]\d{1,5}[a-z]?\b/g," ").replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu," ").replace(/[─━│┃〔〕\[\]«»*#_=]+/g," ").replace(/(\d+):(\d+)[–-](\d+)/g,"$1장 $2절에서 $3절").replace(/(\d+):(\d+)/g,"$1장 $2절").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim()}function sayStop(){SAY.n++
+return t.replace(/[֐-׿יִ-ﭏͰ-Ͽἀ-῿]+/g," ").replace(/\b[HG]\d{1,5}[a-z]?\b/g," ").replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu," ").replace(/[─━│┃〔〕\[\]«»*#_=]+/g," ").replace(/(\d+):(\d+)[–-](\d+)/g,"$1장 $2절에서 $3절").replace(/(\d+):(\d+)/g,"$1장 $2절").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim()}function refSay(r){var m=/^(\S+)\s+(\d+):(\d+)/.exec(r||"")
+if(!m)return null
+var B=BB().find(function(x){return x.abbr===m[1]})
+if(!B)return null
+var V=[]
+try{V=kjmAiData.verses(B.id,+m[2])||[]}catch(e){}var x=V.filter(function(o){return o.v===+m[3]})[0]
+return B.name+" "+m[2]+(B.id===19?"편 ":"장 ")+m[3]+"절. "+(x?x.t:"")}function sayPick(el,t){var q=String(t.q||""),out=[q.replace(/(\d+):(\d+)/g,"$1장 $2절")]
+var cards=[].slice.call(el.querySelectorAll(".cb-card")),hit=[]
+cards.forEach(function(cd){var nb=cd.querySelector("b")
+var nm=nb?nb.textContent.replace(/📍/g,"").trim():""
+if(nm.length>=1&&q.indexOf(nm)>=0&&hit.length<2&&!hit.some(function(h){return h.nm===nm}))hit.push({cd:cd,nm:nm})})
+if(hit.length){hit.forEach(function(h){var c=h.cd.cloneNode(true);[].forEach.call(c.querySelectorAll(".cb-chip,button"),function(x){x.remove()})
+var info=sayText(c).replace(/나오는 곳[^\n]*/g,"").replace(/←\s*질문한 이름/g,"").replace(/\n+/g,". ").replace(/\.\s*\./g,".").trim()
+info=info.replace(new RegExp("^"+h.nm.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*\\.\\s*"),"")
+out.push(h.nm+". "+info)
+var refs=[].slice.call(h.cd.querySelectorAll("[data-ref]")).map(function(x){return x.dataset.ref})
+if(!refs.length){try{var PL=(nix().pn[h.nm]||[]).slice().sort(function(a,b){return inCh(b)-inCh(a)||(b.verses||[]).length-(a.verses||[]).length})
+if(PL[0])refs=pRefs(PL[0],8)}catch(e){}}refs=refs.filter(function(r,i,A){return/\d+:\d+/.test(r)&&A.indexOf(r)===i}).slice(0,5)
+if(refs.length){out.push(h.nm+" 관련 구절.")
+refs.forEach(function(r){var z=refSay(r)
+if(z)out.push(z)})}})
+return out.join("\n")}var on=false,SEL=/^(①|②|🔎|👪|📖|🕊|✨|✡|👑|⚖|🧠|🗂)/;[].forEach.call(el.children,function(ch){if(ch.classList&&ch.classList.contains("cb-sec")){on=SEL.test(ch.textContent.trim())
+if(on)out.push(ch.textContent.replace(/^[①②③④⑤]\s*/,"").trim()+".")
+return}if(on&&!(ch.classList&&ch.classList.contains("cb-note")))out.push(sayText(ch).replace(/^\d{1,3}\s+/gm,""))})
+if(out.length<2)out.push(sayText(el))
+var all=out.join("\n"),k1=all.indexOf("질문에 맞는 앱 자료")
+if(k1>0&&all.length>k1+700){var cut=all.slice(0,k1+700),m2=Math.max(cut.lastIndexOf("다."),cut.lastIndexOf(".\n"))
+all=(m2>k1?cut.slice(0,m2+2):cut)+"\n나머지는 화면에서 보세요."}return all}function sayStop(){SAY.n++
 SAY.ix=-1
 try{speechSynthesis.cancel()}catch(e){}[].forEach.call(document.querySelectorAll("#kjm-cb .cb-say"),function(b){b.textContent="🔊 듣기"
 b.classList.remove("on")})}function say(ix){if(!TTS)return
@@ -17966,7 +17993,7 @@ if(SAY.ix===ix){sayStop()
 return}sayStop()
 var el=document.querySelector('#kjm-cb .cb-a[data-ai="'+ix+'"]'),t=S.talk[ix]
 if(!el||!t)return
-var txt=(t.q?String(t.q).replace(/(\d+):(\d+)/g,"$1장 $2절")+".\n":"")+sayText(el)
+var txt=sayPick(el,t)
 if(!txt.trim())return
 var parts=[]
 txt.split(/\n|(?<=[.!?。]\s)|(?<=다\.)/).forEach(function(p){p=p.trim()
