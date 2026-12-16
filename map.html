@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-303`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-304`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-303"
+var BUILD="b20261114-304"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-303"
+<script>(function(){var VER="b20261114-304"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -17885,8 +17885,17 @@ var w=window.open("","_blank")
 if(!w){alert("새 창을 열 수 없습니다(팝업 막힘).")
 return}w.document.write('<!doctype html><meta charset="utf-8"><title>'+E(name)+' 목장 나눔</title><body style="font-family:sans-serif;padding:30px;color:#475569">나눔지를 만드는 중…</body>')
 kjmAiData({kind:"chapter",b:S.b,c:S.c},"목장 나눔 묵상 적용").then(function(t){var X=secs(t),dv=X.filter(function(x){return/^묵상 글/.test(x.h)})[0],dvt=dv&&!/앱에 없습니다/.test(dv.t)?dv.t.replace(/\s+/g," ").trim():""
-if(dvt.length>420)dvt=dvt.slice(0,dvt.lastIndexOf(" ",400))+" …"
-var ref=function(x){return B.abbr+" "+S.c+":"+x.r[0]+(x.r[1]>x.r[0]?"–"+x.r[1]:"")}
+var dvs="",dvb=dvt
+if(dvt){var one=dvt.split(/\s·\s(?=[^·]{0,40}『)/)[0].replace(/^·\s*/,""),k=one.indexOf(" — ")
+if(k>0){dvs=one.slice(0,k).trim()
+dvb=one.slice(k+3).trim()
+var q=/^[^「]*「[^」]*」\s*/.exec(dvb)
+if(q){dvs+=" · "+q[0].replace(/「[^」]*」/,"").trim()
+dvb=dvb.slice(q[0].length)}}else dvb=one
+dvb=dvb.replace(/\s*\[번역자 주[\s\S]*$/,"").replace(/\s*…\s*$/,"").trim()
+if(dvb.length>380){var cutAt=-1,re=/[.!?」]\s/g,mm
+while((mm=re.exec(dvb))&&mm.index<380)cutAt=mm.index+1
+dvb=cutAt>120?dvb.slice(0,cutAt):dvb.slice(0,dvb.lastIndexOf(" ",370))+" …"}dvt=dvb}var ref=function(x){return B.abbr+" "+S.c+":"+x.r[0]+(x.r[1]>x.r[0]?"–"+x.r[1]:"")}
 var AP=["이 장에서 하나님은 어떤 분으로 드러나시나요?","이 장의 사람들 가운데 지금의 나와 닮은 사람은 누구이며, 왜 그런가요?","이번 주에 이 말씀으로 실천할 한 가지는 무엇인가요?"]
 var txt=[name+" — 목장 나눔"+(L.theme?" ("+L.theme+")":""),""]
 if(H.length){txt.push("■ 본문 흐름")
@@ -17896,11 +17905,12 @@ Q.forEach(function(x,i){txt.push(i+1+". "+x.q+" ("+ref(x)+")")})
 txt.push("")
 if(dvt){txt.push("■ 묵상 한 마디")
 txt.push(dvt)
+if(dvs)txt.push("— "+dvs)
 txt.push("")}txt.push("■ 삶에 적용")
 AP.forEach(function(a,i){txt.push(i+1+". "+a)})
 txt.push("","■ 기도 제목","","","— 성경 본문 개역한글 · 바이블 맵 스터디")
 var sec=function(t){return"<h2>"+t+"</h2>"},line='<div class="ln"></div>'
-var html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(name)+" 목장 나눔</title><style>"+'body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:#1f2937;max-width:760px;margin:0 auto;padding:24px 22px 40px;line-height:1.65;font-size:15px}'+"h1{font-size:22px;margin:0 0 2px;color:#315e48}.sub{color:#64748b;font-size:13px;margin-bottom:14px}h2{font-size:15.5px;color:#315e48;border-bottom:2px solid #c8dbca;padding-bottom:3px;margin:18px 0 8px}"+"ol{margin:0;padding-left:22px}li{margin:6px 0}.r{color:#64748b;font-size:12.5px}.ln{border-bottom:1px dashed #cbd5e1;height:26px}.dv{background:#f5faf1;border-left:3px solid #315e48;padding:8px 12px;border-radius:4px;font-size:14px}"+".bar{display:flex;gap:8px;margin-bottom:14px}.bar button{padding:7px 14px;border:1px solid #315e48;border-radius:6px;background:#315e48;color:#fff;font-size:14px;cursor:pointer}.bar button.o{background:#fff;color:#315e48}"+".ft{margin-top:22px;color:#94a3b8;font-size:12px}@media print{.bar{display:none}body{padding:0}h2{break-after:avoid}}</style></head><body>"+'<div class="bar"><button onclick="print()">🖨 인쇄</button><button class="o" id="cp">📋 글로 복사</button></div>'+"<h1>"+E(name)+' — 목장 나눔</h1><div class="sub">'+(L.theme?E(L.theme)+" · ":"")+"본문을 함께 읽고 나눕니다</div>"+(H.length?sec("📖 본문 흐름")+"<ol>"+H.map(function(h){return"<li>"+E(h.t)+' <span class="r">('+h.v+(h.e>h.v?"–"+h.e:"")+"절)</span></li>"}).join("")+"</ol>":"")+sec("🤝 마음 열기")+"<ol><li>이번 주에 가장 감사했던 일 한 가지를 나눠 봅시다.</li></ol>"+sec("💬 본문 나눔")+"<ol>"+Q.map(function(x){return"<li>"+E(x.q)+' <span class="r">('+E(ref(x))+")</span>"+line+"</li>"}).join("")+"</ol>"+(dvt?sec("🌅 묵상 한 마디")+'<div class="dv">'+E(dvt)+"</div>":"")+sec("🌱 삶에 적용")+"<ol>"+AP.map(function(a){return"<li>"+E(a)+line+"</li>"}).join("")+"</ol>"+sec("🙏 기도 제목")+line+line+line+'<div class="ft">성경 본문 개역한글 · 질문은 바이블 맵 스터디 질문지에서 · '+(new Date).toLocaleDateString("ko-KR")+"</div>"+'<script>document.getElementById("cp").onclick=function(){var t='+JSON.stringify(txt.join("\n")).replace(/<\//g,"<\\/")+';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert("복사했습니다")},function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("복사했습니다")})};<\/script></body></html>'
+var html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(name)+" 목장 나눔</title><style>"+'body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:#1f2937;max-width:760px;margin:0 auto;padding:24px 22px 40px;line-height:1.65;font-size:15px}'+"h1{font-size:22px;margin:0 0 2px;color:#315e48}.sub{color:#64748b;font-size:13px;margin-bottom:14px}h2{font-size:15.5px;color:#315e48;border-bottom:2px solid #c8dbca;padding-bottom:3px;margin:18px 0 8px}"+"ol{margin:0;padding-left:22px}li{margin:6px 0}.r{color:#64748b;font-size:12.5px}.ln{border-bottom:1px dashed #cbd5e1;height:26px}.dv{background:#f5faf1;border-left:3px solid #315e48;padding:8px 12px;border-radius:4px;font-size:14px}"+".bar{display:flex;gap:8px;margin-bottom:14px}.bar button{padding:7px 14px;border:1px solid #315e48;border-radius:6px;background:#315e48;color:#fff;font-size:14px;cursor:pointer}.bar button.o{background:#fff;color:#315e48}"+".ft{margin-top:22px;color:#94a3b8;font-size:12px}@media print{.bar{display:none}body{padding:0}h2{break-after:avoid}}</style></head><body>"+'<div class="bar"><button onclick="print()">🖨 인쇄</button><button class="o" id="cp">📋 글로 복사</button></div>'+"<h1>"+E(name)+' — 목장 나눔</h1><div class="sub">'+(L.theme?E(L.theme)+" · ":"")+"본문을 함께 읽고 나눕니다</div>"+(H.length?sec("📖 본문 흐름")+"<ol>"+H.map(function(h){return"<li>"+E(h.t)+' <span class="r">('+h.v+(h.e>h.v?"–"+h.e:"")+"절)</span></li>"}).join("")+"</ol>":"")+sec("🤝 마음 열기")+"<ol><li>이번 주에 가장 감사했던 일 한 가지를 나눠 봅시다.</li></ol>"+sec("💬 본문 나눔")+"<ol>"+Q.map(function(x){return"<li>"+E(x.q)+' <span class="r">('+E(ref(x))+")</span>"+line+"</li>"}).join("")+"</ol>"+(dvt?sec("🌅 묵상 한 마디")+'<div class="dv">'+E(dvt)+(dvs?'<div style="margin-top:5px;font-size:12px;color:#64748b">— '+E(dvs)+"</div>":"")+"</div>":"")+sec("🌱 삶에 적용")+"<ol>"+AP.map(function(a){return"<li>"+E(a)+line+"</li>"}).join("")+"</ol>"+sec("🙏 기도 제목")+line+line+line+'<div class="ft">성경 본문 개역한글 · 질문은 바이블 맵 스터디 질문지에서 · '+(new Date).toLocaleDateString("ko-KR")+"</div>"+'<script>document.getElementById("cp").onclick=function(){var t='+JSON.stringify(txt.join("\n")).replace(/<\//g,"<\\/")+';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert("복사했습니다")},function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("복사했습니다")})};<\/script></body></html>'
 w.document.open()
 w.document.write(html)
 w.document.close()}).catch(function(e){try{w.document.body.textContent="나눔지를 만들지 못했습니다: "+(e&&e.message||e)}catch(e2){}})}function qsetHtml(){var L=qset()
