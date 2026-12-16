@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-301`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-302`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-301"
+var BUILD="b20261114-302"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-301"
+<script>(function(){var VER="b20261114-302"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -17885,7 +17885,7 @@ var h='<div style="margin-top:8px;border:1px solid #e5e7eb;border-radius:8px;bac
 if(P.length)h+='<div style="margin-top:6px"><b style="font-size:13px">'+E(refT())+" 추천 질문</b>"+(any?' <span class="cb-chip" style="background:#fef3c7;font-size:11.5px">자주 묻는 유형 우선</span>':"")+'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin-top:4px">'+P.slice(0,2).map(function(p){return qcard(p.x,p.i)}).join("")+"</div>"+(P.length>2?'<details style="border:0;background:none;margin:2px 0"><summary style="padding:2px 0;font-weight:400" class="cb-note">더 보기 '+(P.length-2)+'개</summary><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px">'+P.slice(2).map(function(p){return qcard(p.x,p.i)}).join("")+"</div></details>":"")+"</div>"
 return h}function drawRight(){var R=document.getElementById("kjm-cb-r")
 if(!R)return
-R.innerHTML='<div class="cb-pad"><div class="cb-note">기준 구절 · <b>'+E(refT())+"</b></div>"+'<div style="display:flex;gap:6px;margin-top:6px"><input id="kjm-cb-q" placeholder="예: 모세는 누구? · 다윗과 룻 관계 · 마 5:3 뜻 · 헤브론은 어디?" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit"><button class="cb-go" data-act="ask">질문</button></div>'+'<div style="margin-top:6px;font-size:13px"><label><input type="checkbox" id="kjm-cb-cm"'+(S.comm?" checked":"")+'> 주석 참고</label> &nbsp;<label><input type="checkbox" id="kjm-cb-hs"'+(S.hist?" checked":"")+"> 저장 기록 참고</label></div>"+qsetHtml()+'<div class="cb-chips" style="margin-top:4px">'+chips()+"</div></div>"+'<div class="cb-tabs"><button data-tab="ans"'+(S.tab==="ans"?' class="on"':"")+'>답변</button><button data-tab="cm"'+(S.tab==="cm"?' class="on"':"")+'>주석</button><button data-tab="hist"'+(S.tab==="hist"?' class="on"':"")+">저장 기록</button></div>"+'<div class="cb-out" id="kjm-cb-out"></div>'
+R.innerHTML='<div class="cb-pad"><div class="cb-note">기준 구절 · <b>'+E(refT())+"</b></div>"+'<div style="display:flex;gap:6px;margin-top:6px"><input id="kjm-cb-q" placeholder="예: 모세는 누구? · 다윗과 룻 관계 · 마 5:3 뜻 · 헤브론은 어디?" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit">'+(SR?'<button type="button" class="cb-go" data-act="mic" id="kjm-cb-mic" title="말로 묻기 — 누르고 말하면 질문 칸에 글로 들어가고 바로 물어봄 (다시 누르면 멈춤)" style="background:#fff;color:#065f46;border:1px solid #a7f3d0">🎤</button>':"")+'<button class="cb-go" data-act="ask">질문</button></div>'+'<div style="margin-top:6px;font-size:13px"><label><input type="checkbox" id="kjm-cb-cm"'+(S.comm?" checked":"")+'> 주석 참고</label> &nbsp;<label><input type="checkbox" id="kjm-cb-hs"'+(S.hist?" checked":"")+"> 저장 기록 참고</label></div>"+qsetHtml()+'<div class="cb-chips" style="margin-top:4px">'+chips()+"</div></div>"+'<div class="cb-tabs"><button data-tab="ans"'+(S.tab==="ans"?' class="on"':"")+'>답변</button><button data-tab="cm"'+(S.tab==="cm"?' class="on"':"")+'>주석</button><button data-tab="hist"'+(S.tab==="hist"?' class="on"':"")+">저장 기록</button></div>"+'<div class="cb-out" id="kjm-cb-out"></div>'
 drawOut()}function miniMaps(O){if(typeof L==="undefined")return;[].forEach.call(O.querySelectorAll(".cb-mini"),function(el){if(el._m)return
 var P=[]
 try{P=JSON.parse(el.dataset.pts||"[]")}catch(e){}if(!P.length)return
@@ -17914,7 +17914,39 @@ return"<details><summary>"+(x.kind==="chapter"?bk(x.b).abbr+" "+x.c+U(x.b)+" 전
 O._H=H})}function ext(o,q){try{document.getElementById("kjm-cb").style.display="none"}catch(e){}try{window.kjmAiAsk(Object.assign(o,{ask:q}))}catch(e){}var back=function(){if(!document.getElementById("kjm-ai-ov")){var m=document.getElementById("kjm-cb")
 if(m)m.style.display="flex"
 return}setTimeout(back,600)}
-setTimeout(back,800)}function tgt(){return S.v1===S.v2?{kind:"verse",b:S.b,c:S.c,v:S.v1}:{kind:"chapter",b:S.b,c:S.c,r:[S.v1,S.v2]}}function ask(q){q=String(q||"").trim()
+setTimeout(back,800)}function tgt(){return S.v1===S.v2?{kind:"verse",b:S.b,c:S.c,v:S.v1}:{kind:"chapter",b:S.b,c:S.c,r:[S.v1,S.v2]}}var SR=window.SpeechRecognition||window.webkitSpeechRecognition,REC=null
+function mic(){var bt=document.getElementById("kjm-cb-mic"),qi=document.getElementById("kjm-cb-q")
+if(!SR||!qi)return
+if(REC){try{REC.stop()}catch(e){}return}var r
+try{r=new SR}catch(e){alert("이 브라우저는 말로 묻기를 지원하지 않습니다.")
+return}r.lang="ko-KR"
+r.interimResults=true
+r.continuous=false
+r.maxAlternatives=1
+var fin="",old=qi.value,ph=qi.placeholder
+var set=function(on){if(!bt)return
+bt.textContent=on?"⏺ 듣는 중":"🎤"
+bt.style.background=on?"#fee2e2":"#fff"
+bt.style.color=on?"#b91c1c":"#065f46"
+bt.style.borderColor=on?"#fca5a5":"#a7f3d0"
+qi.placeholder=on?"말씀하세요… (예: 마태복음 5장 3절 뜻)":ph}
+r.onresult=function(e){var t=""
+fin=""
+for(var i=0;i<e.results.length;i++){var x=e.results[i][0].transcript
+if(e.results[i].isFinal)fin+=x
+else t+=x}qi.value=(fin+t).trim()}
+r.onerror=function(e){var m={"not-allowed":"마이크 사용이 막혀 있습니다. 주소창 왼쪽 자물쇠 → 마이크 허용","service-not-allowed":"마이크 사용이 막혀 있습니다. 주소창 왼쪽 자물쇠 → 마이크 허용","no-speech":"말소리가 들리지 않았습니다. 다시 눌러 말씀하세요","audio-capture":"마이크를 찾지 못했습니다",network:"음성 인식은 인터넷이 있어야 합니다"}[e.error]
+if(m)qi.placeholder=m
+if(e.error!=="no-speech"&&e.error!=="aborted"&&m)alert(m)}
+r.onend=function(){REC=null
+set(false)
+var q=fin.trim()||qi.value.trim()
+if(q&&q!==old.trim()){qi.value=q
+ask(q)}}
+try{r.start()
+REC=r
+set(true)}catch(e){REC=null
+set(false)}}function ask(q){q=String(q||"").trim()
 if(!q||S.busy)return
 pane("r")
 if(!qRef(q)){var QB1=qBook(q)
@@ -18007,6 +18039,7 @@ return}if(d.act==="reset"){if(S.talk.length&&!confirm("이 기기에 남긴 챗�
 S.talk=[]
 saveTalk()
 drawOut()
+return}if(d.act==="mic"){mic()
 return}if(d.act==="ask"){var qi=document.getElementById("kjm-cb-q")
 ask(qi&&qi.value)
 return}if(d.ask){ask(d.ask)
