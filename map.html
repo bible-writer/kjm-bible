@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-296`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-301`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -11083,8 +11083,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()})}if(
 else init()})()
 </script>
 
-<style>#screen-mode-menu{position:fixed;z-index:100000;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 24px rgba(15,23,42,.18);padding:10px;width:268px;display:none;font-family:-apple-system,'Malgun Gothic',sans-serif;color:#1e293b}#screen-mode-menu .smm-t{font-size:11.5px;color:#64748b;padding:0 4px 8px}#screen-mode-menu .smm-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}#screen-mode-menu .smm-modes button{border:2px solid rgba(0,0,0,.08);border-radius:8px;padding:8px 6px;cursor:pointer;font-size:13px;text-align:left;line-height:1.35}#screen-mode-menu .smm-modes button small{display:block;font-size:11px;opacity:.75}#screen-mode-menu .smm-modes button.on{border-color:#0284c7;font-weight:700}#screen-mode-menu label{display:block;font-size:12px;margin:10px 4px 2px}#screen-mode-menu input[type=range]{width:100%}#screen-mode-menu .smm-reset{margin-top:8px;width:100%;border:1px solid #cbd5e1;background:#f8fafc;border-radius:6px;padding:6px;cursor:pointer;font-size:12px}html.kjm-rb #bible-content,html.kjm-rb #compare-content{background:var(--rb-bg)!important;color:var(--rb-fg)!important}html.kjm-rb #bible-content .chapter-title,html.kjm-rb #bible-content .verse-text,html.kjm-rb #compare-content .verse-text{color:var(--rb-fg)!important}html.kjm-rb #bible-content .verse-num,html.kjm-rb #compare-content .verse-num{color:var(--rb-num)!important}html.kjm-rb #bible-content .bible-person-tag{color:var(--rb-person)!important;text-decoration-color:var(--rb-person-l)!important}html.kjm-rb #bible-content .bible-place-tag{color:var(--rb-place)!important;text-decoration-color:var(--rb-place-l)!important}html.kjm-rb #bible-content .bible-term-tag{color:var(--rb-term)!important;text-decoration-color:var(--rb-term)!important}html.kjm-rb #bible-content .sec-head{color:var(--rb-sec)!important}html.kjm-rb-dark #bible-content .verse-row.selected,html.kjm-rb-dark #bible-content .verse-row:hover{background:rgba(255,255,255,.06)!important}html.kjm-rb-dark #bible-content .cmp-under{background:rgba(167,139,250,.12)!important;color:var(--rb-fg)!important}html.kjm-rb-dark #bible-content .sn-in,html.kjm-rb-dark #bible-content .strong-tag,html.kjm-rb-dark #bible-content [class*=sn-]{color:var(--rb-num)!important}html.kjm-rb-dark #bible-content .chapter-title{border-color:var(--rb-num)!important}html.kjm-rb-lab #bible-content .verse-row,html.kjm-rb-lab #compare-content .verse-row{border-bottom:1px solid #dde8da}html.kjm-rb-lab #bible-content .verse-row:hover,html.kjm-rb-lab #compare-content .verse-row:hover{background:#edf6e8!important}html.kjm-rb-lab #bible-content .verse-row.highlight-target,html.kjm-rb-lab #bible-content .verse-row.lab-pick,html.kjm-rb-lab #compare-content .verse-row.highlight-target{background:#edf6e8!important;box-shadow:inset 3px 0 0 #315e48}html.kjm-rb-lab #bible-content .chapter-title{border-color:#315e48!important}html.kjm-rb #bible-content,html.kjm-rb #compare-content{text-rendering:optimizeLegibility;-webkit-font-smoothing:subpixel-antialiased}html.kjm-rb-dark #bible-content,html.kjm-rb-dark #compare-content{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:.01em}html.kjm-rb #bible-content .bible-person-tag,html.kjm-rb #bible-content .bible-place-tag,html.kjm-rb #bible-content .bible-term-tag{text-decoration-thickness:1px!important;text-underline-offset:3px}html.kjm-rb-mono #bible-content .bible-person-tag,html.kjm-rb-mono #bible-content .bible-place-tag{text-decoration-style:solid!important}html.kjm-rb-mono #bible-content .bible-term-tag{text-decoration-style:dotted!important;text-decoration-color:#9a9a9a!important}html.kjm-rb-mono #bible-content .krv-sn::before,html.kjm-rb-mono #bible-content .krv-w::before{color:#8a8a8a}</style>
-<script>(function(){var MODES=[{id:"",name:"흰 종이",sub:"기본",bg:"#ffffff",fg:"#111827",num:"#6b7280",person:"#6d28d9",place:"#1d4ed8",term:"#a14a06",sec:"#7d3529"},{id:"mono",name:"흑백",sub:"색 없이 검은 글자",bg:"#f7f7f5",fg:"#111111",num:"#6b6b6b",person:"#111111",place:"#111111",term:"#111111",sec:"#333333",line:"#9a9a9a"},{id:"parchment",name:"양피지",sub:"누르스름, 따뜻하게",bg:"#f4ecdc",fg:"#241b12",num:"#7a6347",person:"#5b21b6",place:"#1e3a8a",term:"#8a2f0b",sec:"#7c2d12"},{id:"lab",name:"연구실",sub:"연구실 챗봇 색 · 세이지 초록",bg:"#f5faf1",fg:"#26352e",num:"#748078",person:"#5b21b6",place:"#1e3a8a",term:"#7a3d07",sec:"#315e48"},{id:"olive",name:"올리브",sub:"연한 풀빛",bg:"#edf0e4",fg:"#1c2417",num:"#5f6d51",person:"#5b21b6",place:"#1e3a8a",term:"#7a3d07",sec:"#3f5a26"},{id:"galilee",name:"갈릴리 물빛",sub:"서늘한 푸른 회색",bg:"#e8eef3",fg:"#132029",num:"#53677a",person:"#5b21b6",place:"#1e3a8a",term:"#8a2f0b",sec:"#174d78"},{id:"limestone",name:"석회석",sub:"색 없는 회색 바탕",bg:"#ecebe6",fg:"#1a1a18",num:"#6b6a63",person:"#5b21b6",place:"#1e3a8a",term:"#7c3a0a",sec:"#5b4c38"},{id:"night",name:"밤",sub:"어둡게",bg:"#16181c",fg:"#ebe6db",num:"#9aa0a8",person:"#cdbefe",place:"#a3cdfd",term:"#fcd97a",sec:"#f2c2ab",dark:1},{id:"lamp",name:"등잔",sub:"어둡고 따뜻하게",bg:"#1c1711",fg:"#f1e2c4",num:"#b4a283",person:"#dcc2fe",place:"#b3d3f7",term:"#fcd97a",sec:"#eab16a",dark:1}]
+<style>#screen-mode-menu{position:fixed;z-index:100000;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 24px rgba(15,23,42,.18);padding:10px;width:268px;display:none;font-family:-apple-system,'Malgun Gothic',sans-serif;color:#1e293b}#screen-mode-menu .smm-t{font-size:11.5px;color:#64748b;padding:0 4px 8px}#screen-mode-menu .smm-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}#screen-mode-menu .smm-modes button{border:2px solid rgba(0,0,0,.08);border-radius:8px;padding:8px 6px;cursor:pointer;font-size:13px;text-align:left;line-height:1.35}#screen-mode-menu .smm-modes button small{display:block;font-size:11px;opacity:.75}#screen-mode-menu .smm-modes button.on{border-color:#0284c7;font-weight:700}#screen-mode-menu label{display:block;font-size:12px;margin:10px 4px 2px}#screen-mode-menu input[type=range]{width:100%}#screen-mode-menu .smm-reset{margin-top:8px;width:100%;border:1px solid #cbd5e1;background:#f8fafc;border-radius:6px;padding:6px;cursor:pointer;font-size:12px}html.kjm-rb #bible-content,html.kjm-rb #compare-content{background:var(--rb-bg)!important;color:var(--rb-fg)!important}html.kjm-rb #bible-content .chapter-title,html.kjm-rb #bible-content .verse-text,html.kjm-rb #compare-content .verse-text{color:var(--rb-fg)!important}html.kjm-rb #bible-content .verse-num,html.kjm-rb #compare-content .verse-num{color:var(--rb-num)!important}html.kjm-rb #bible-content .bible-person-tag{color:var(--rb-person)!important;text-decoration-color:var(--rb-person-l)!important}html.kjm-rb #bible-content .bible-place-tag{color:var(--rb-place)!important;text-decoration-color:var(--rb-place-l)!important}html.kjm-rb #bible-content .bible-term-tag{color:var(--rb-term)!important;text-decoration-color:var(--rb-term)!important}html.kjm-rb #bible-content .sec-head{color:var(--rb-sec)!important}html.kjm-rb-dark #bible-content .verse-row.selected,html.kjm-rb-dark #bible-content .verse-row:hover{background:rgba(255,255,255,.06)!important}html.kjm-rb-dark #bible-content .cmp-under{background:rgba(167,139,250,.12)!important;color:var(--rb-fg)!important}html.kjm-rb-dark #bible-content .sn-in,html.kjm-rb-dark #bible-content .strong-tag,html.kjm-rb-dark #bible-content [class*=sn-]{color:var(--rb-num)!important}html.kjm-rb-dark #bible-content .chapter-title{border-color:var(--rb-num)!important}html.kjm-rb-lab #bible-content .verse-row,html.kjm-rb-lab #compare-content .verse-row{border-bottom:1px solid #dde8da}html.kjm-rb-lab #bible-content .verse-row:hover,html.kjm-rb-lab #compare-content .verse-row:hover{background:#edf6e8!important}html.kjm-rb-lab #bible-content .verse-row.highlight-target,html.kjm-rb-lab #bible-content .verse-row.lab-pick,html.kjm-rb-lab #compare-content .verse-row.highlight-target{background:#edf6e8!important;box-shadow:inset 3px 0 0 #315e48}html.kjm-rb-lab #bible-content .chapter-title{border-color:#315e48!important}html.kjm-rb-lab #left-pane .panel-header{background:#315e48!important}html.kjm-rb-lab #db-status-bar{background:#e9efe6!important;border-color:#c8dbca!important;color:#26352e}html.kjm-rb-lab #left-pane .controls-bar{background:#edf3ea!important;border-color:#c8dbca!important}html.kjm-rb-lab #left-pane .read-bar{background:#f8fbf6!important;border-color:#c8dbca!important}html.kjm-rb-lab #map-header-bar-el{background:rgba(240,246,237,.97)!important;border-bottom:1px solid #c8dbca!important}html.kjm-rb-lab #welcome-screen>button{background:#315e48!important;border-color:#315e48!important}html.kjm-rb #bible-content,html.kjm-rb #compare-content{text-rendering:optimizeLegibility;-webkit-font-smoothing:subpixel-antialiased}html.kjm-rb-dark #bible-content,html.kjm-rb-dark #compare-content{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:.01em}html.kjm-rb #bible-content .bible-person-tag,html.kjm-rb #bible-content .bible-place-tag,html.kjm-rb #bible-content .bible-term-tag{text-decoration-thickness:1px!important;text-underline-offset:3px}html.kjm-rb-mono #bible-content .bible-person-tag,html.kjm-rb-mono #bible-content .bible-place-tag{text-decoration-style:solid!important}html.kjm-rb-mono #bible-content .bible-term-tag{text-decoration-style:dotted!important;text-decoration-color:#9a9a9a!important}html.kjm-rb-mono #bible-content .krv-sn::before,html.kjm-rb-mono #bible-content .krv-w::before{color:#8a8a8a}</style>
+<script>(function(){var MODES=[{id:"",name:"흰 종이",sub:"기본",bg:"#ffffff",fg:"#111827",num:"#6b7280",person:"#6d28d9",place:"#1d4ed8",term:"#a14a06",sec:"#7d3529"},{id:"mono",name:"흑백",sub:"색 없이 검은 글자",bg:"#f7f7f5",fg:"#111111",num:"#6b6b6b",person:"#111111",place:"#111111",term:"#111111",sec:"#333333",line:"#9a9a9a"},{id:"parchment",name:"양피지",sub:"누르스름, 따뜻하게",bg:"#f4ecdc",fg:"#241b12",num:"#7a6347",person:"#5b21b6",place:"#1e3a8a",term:"#8a2f0b",sec:"#7c2d12"},{id:"lab",name:"연구실",sub:"연구실 챗봇 색 · 세이지 초록 · 위쪽 막대도",bg:"#f5faf1",fg:"#26352e",num:"#748078",person:"#5b21b6",place:"#1e3a8a",term:"#7a3d07",sec:"#315e48"},{id:"olive",name:"올리브",sub:"연한 풀빛",bg:"#edf0e4",fg:"#1c2417",num:"#5f6d51",person:"#5b21b6",place:"#1e3a8a",term:"#7a3d07",sec:"#3f5a26"},{id:"galilee",name:"갈릴리 물빛",sub:"서늘한 푸른 회색",bg:"#e8eef3",fg:"#132029",num:"#53677a",person:"#5b21b6",place:"#1e3a8a",term:"#8a2f0b",sec:"#174d78"},{id:"limestone",name:"석회석",sub:"색 없는 회색 바탕",bg:"#ecebe6",fg:"#1a1a18",num:"#6b6a63",person:"#5b21b6",place:"#1e3a8a",term:"#7c3a0a",sec:"#5b4c38"},{id:"night",name:"밤",sub:"어둡게",bg:"#16181c",fg:"#ebe6db",num:"#9aa0a8",person:"#cdbefe",place:"#a3cdfd",term:"#fcd97a",sec:"#f2c2ab",dark:1},{id:"lamp",name:"등잔",sub:"어둡고 따뜻하게",bg:"#1c1711",fg:"#f1e2c4",num:"#b4a283",person:"#dcc2fe",place:"#b3d3f7",term:"#fcd97a",sec:"#eab16a",dark:1}]
 var OLD={sepia:"parchment",night:"night",nightwarm:"lamp",gray:"limestone"}
 var KEY="kjm_screen"
 function get(){var v
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-296"
+var BUILD="b20261114-301"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-296"
+<script>(function(){var VER="b20261114-301"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -16400,22 +16400,42 @@ try{if(m[3]){var c1=+m[1],v1=+m[2],c2=+m[3],v2=+m[4],cl=function(cc){return(vlin
 var idx=function(cc,vv){var n=0
 for(var k=c1;k<cc;k++)n+=cl(k)
 return n-(v1-1)+vv},tot=idx(c2,v2),here=idx(c,want[0])
-if(tot>0&&here>0&&here<=tot)est=Math.floor(pt.length*here/tot)}}catch(e){est=-1}var CH=400,best=-1,bi=0,lo=est>=0?Math.max(0,est-3e3):0,hi=est>=0?Math.min(pt.length,est+1e3):pt.length
+if(tot>0&&here>0&&here<=tot)est=Math.floor(pt.length*here/tot)}}catch(e){est=-1}var sec=null
+try{var hd=pt.slice(0,400),pm2=/\(([^()]*\d+:\d+[^()]*)\)/.exec(hd)
+if(pm2&&pm2[1].indexOf(";")>=0){var LS=[]
+var bkNow="",bkBad=!!xbk
+pm2[1].replace(/(?:([가-힣]{1,3})\s*)?(\d+):(\d+)(?:\s*[–\-~]\s*(?:(\d+):)?(\d+))?/g,function(_,bn,a1,a2,a3,a4){if(bn)bkNow=bn
+if(bkNow&&bkNow!==CMKO[b])bkBad=true
+LS.push([+a1,+a2,a3?+a3:+a1,a4?+a4:+a2])
+return _})
+if(bkBad)LS=[]
+var hq=key2(c,want[0]),hit2=LS.length>=2?LS.filter(function(q){return key2(q[0],q[1])<=hq&&hq<=key2(q[2],q[3])})[0]:null
+if(hit2){var hEnd=pm2.index+pm2[0].length,s0=hit2===LS[0]?hEnd:pt.indexOf(hit2[0]+":"+hit2[1],hEnd)
+if(s0<0)s0=hEnd
+var e0=pt.length
+LS.forEach(function(q){if(q===hit2||key2(q[0],q[1])<=key2(hit2[0],hit2[1]))return
+var p0=pt.indexOf(q[0]+":"+q[1],s0+1)
+if(p0>s0){var p1=Math.max(pt.lastIndexOf(". ",p0),pt.lastIndexOf("\n",p0))
+if(p1>s0&&p0-p1<300)p0=p1+1}if(p0>s0&&p0<e0)e0=p0})
+if(e0-s0>200)sec=[s0,e0]}}}catch(e){sec=null}if(sec)est=sec[0]
+var CH=400,best=-1,bi=0,lo=sec?sec[0]:est>=0?Math.max(0,est-3e3):0,hi=sec?sec[1]:est>=0?Math.min(pt.length,est+1e3):pt.length
 for(var i0=lo;i0<hi;i0+=CH/2){var seg=pt.slice(i0,i0+CH),sc=0
 kws.forEach(function(w){if(seg.indexOf(w)>=0)sc+=1})
 refs.forEach(function(rf){if(seg.indexOf(rf)>=0)sc+=3})
 if(sc>best){best=sc
-bi=i0}}if(est>=0&&best<4){var gb=-1,gi=0
+bi=i0}}if(!sec&&est>=0&&best<4){var gb=-1,gi=0
 for(var i1=0;i1<pt.length;i1+=CH/2){var sg=pt.slice(i1,i1+CH),s1=0
 kws.forEach(function(w){if(sg.indexOf(w)>=0)s1+=1})
 refs.forEach(function(rf){if(sg.indexOf(rf)>=0)s1+=3})
 if(s1>gb){gb=s1
 gi=i1}}if(gb>=3&&gb>=best+2){best=gb
 bi=gi}}if(best<2&&est>=0){best=2
-bi=Math.max(1,est-1500)}if(best>=2&&bi>0){var st=Math.max(0,bi-200),dot=pt.lastIndexOf(". ",st)
+bi=sec?Math.max(1,sec[0]):Math.max(1,est-1500)}if(best>=2&&bi>0){var st=Math.max(0,bi-200),dot=pt.lastIndexOf(". ",st)
 if(dot>st-300&&dot>0)st=dot+2
-pt="…(앞부분 줄임) "+pt.slice(st)
-cut0=", 물은 절과 맞는 대목부터"}}catch(e){}}var wl=want?want[0]===want[1]?want[0]+"절":want[0]+"–"+want[1]+"절":row.vn+"절"
+if(sec&&st<=sec[0]+300)st=0
+var tl=sec&&sec[1]<pt.length?" …(뒷부분 줄임 — 이 강의가 함께 다룬 다른 본문 대목)":""
+pt=(st>0?"…(앞부분 줄임) ":"")+pt.slice(st,sec?sec[1]:pt.length)+tl
+cut0=st>0?", 물은 절과 맞는 대목부터":tl?", 물은 절이 든 본문 대목만":""}}catch(e){}}var wl=want?want[0]===want[1]?want[0]+"절":want[0]+"–"+want[1]+"절":row.vn+"절"
 return{vn:row.vn,ptr:1,h:"["+wl+" · 구간 공통 해설 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pkn+" 한 곳에 함께 풀었음"+(xbk?"(다른 책의 풀이)":"")+". "+wl+"만 푼 글이 아니니 이 절의 풀이로 쓰지 말고 배경으로만"+cut0+"] ",t:pt}}).filter(Boolean)}
 rows=mapPtr(rows)
 if(want)rows=rows.filter(function(row){if(row.vn>=want[0]||/ — 이 주석은 /.test(row.h))return true
@@ -17644,7 +17664,7 @@ t.oncomplete=function(){ok(true)}})}).catch(function(){return false})}}}()
 var ERR=null
 try{window.kjmPriv.get("errata").then(function(d){ERR=d&&d.items||null
 if(ERR){window.__CMERR=ERR
-try{if(S.tab==="cm")drawOut()}catch(e){}}})}catch(e){}var CQA=null,CQA0=0
+try{if(window.kjmErrBadge)kjmErrBadge()}catch(e){}try{if(S.tab==="cm")drawOut()}catch(e){}}})}catch(e){}var CQA=null,CQA0=0
 function cqaLoad(){if(CQA0)return
 CQA0=1
 window.kjmPriv.get("qa").then(function(d){if(d&&d.items&&d.cells){CQA=d
@@ -17658,16 +17678,42 @@ try{d=JSON.parse(rd.result)}catch(e){}var k=d&&d.items&&d.cells?"qa":d&&d.items&
 if(!k){alert(f.name+": 주석 오류 교정 목록(comm_errata.json)이나 캐롤 질문·해답(carroll_qa.json)이 아닙니다.")
 return}window.kjmPriv.put(k,d).then(function(){if(k==="qa")CQA=d
 else{ERR=d.items
-window.__CMERR=ERR}try{drawOut()}catch(e){}})}
+window.__CMERR=ERR
+try{if(window.kjmErrBadge)kjmErrBadge()}catch(e){}}try{drawOut()}catch(e){}})}
 rd.readAsText(f)})}
 inp.click()}
 window.kjmPrivDrop=function(k,label){if(!confirm("이 기기에 넣은 "+label+"을(를) 뺄까요?"))return
 window.kjmPriv.del(k).then(function(){if(k==="qa")CQA=null
 else{ERR=null
-window.__CMERR=null}try{drawOut()}catch(e){}})}
+window.__CMERR=null
+try{if(window.kjmErrBadge)kjmErrBadge()}catch(e){}}try{drawOut()}catch(e){}})}
 function privBtn(){return'<button type="button" onclick="kjmPrivPick()" style="margin-left:4px;padding:2px 8px;border:1px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer">파일 넣기</button>'}function privPanel(){cqaLoad()
 var top=!ERR||!CQA
-return'<div class="cb-note" style="margin:'+(top?".3em 0 .8em":".8em 0 0")+';padding:.5em .6em;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc">🔒 <b>비공개 자료</b> (이 기기에만 보관) — ⚠ 주석 오류 교정 목록: '+(ERR?'<b style="color:#047857">넣음 ('+ERR.length+"개)</b>":'<span style="color:#9a3412">없음</span>')+" · 📝 캐롤 질문·해답: "+(CQA?'<b style="color:#047857">넣음 ('+CQA.items.length+"문)</b>":'<span style="color:#9a3412">없음</span>')+privBtn()+(ERR?' <a href="javascript:void 0" onclick="kjmPrivDrop(\'errata\',\'주석 오류 교정 목록\')" style="font-size:.9em">교정 목록 빼기</a>':"")+'<div style="font-size:.88em;color:#64748b;margin-top:.2em">파일: comm_errata.json · carroll_qa.json (두 개 함께 골라도 됨)</div></div>'}function errNote(){return ERR?"":'<div class="cb-note" style="margin-top:.6em">⚠ 주석 오류 교정 목록(comm_errata.json)을 이 기기에 넣으면 주석에서 성경 본문과 어긋난 곳을 표시합니다.'+privBtn()+"</div>"}function cqaHtml(b,c,v){cqaLoad()
+return'<div class="cb-note" style="margin:'+(top?".3em 0 .8em":".8em 0 0")+';padding:.5em .6em;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc">🔒 <b>비공개 자료</b> (이 기기에만 보관) — ⚠ 주석 오류 교정 목록: '+(ERR?'<b style="color:#047857">넣음 ('+ERR.length+"개)</b>":'<span style="color:#9a3412">없음</span>')+" · 📝 캐롤 질문·해답: "+(CQA?'<b style="color:#047857">넣음 ('+CQA.items.length+"문)</b>":'<span style="color:#9a3412">없음</span>')+privBtn()+(ERR?' <a href="javascript:void 0" onclick="kjmPrivDrop(\'errata\',\'주석 오류 교정 목록\')" style="font-size:.9em">교정 목록 빼기</a>':"")+'<div style="font-size:.88em;color:#64748b;margin-top:.2em">파일: comm_errata.json · carroll_qa.json (두 개 함께 골라도 됨)</div></div>'}function errNote(){return ERR?"":'<div class="cb-note" style="margin-top:.6em">⚠ 주석 오류 교정 목록(comm_errata.json)을 이 기기에 넣으면 주석에서 성경 본문과 어긋난 곳을 표시합니다.'+privBtn()+"</div>"}var CQZ=null,CQZK="kjm_cqa_marks"
+function cqzMarks(){try{return JSON.parse(localStorage.getItem(CQZK)||"{}")||{}}catch(e){return{}}}function cqzMark(i,v){var m=cqzMarks()
+if(v)m[i]=v
+else delete m[i]
+try{localStorage.setItem(CQZK,JSON.stringify(m))}catch(e){}}function cqzList(k,only){var C=CQA&&CQA.cells[k]
+if(!C)return[]
+var mk=cqzMarks()
+return only?C.i.filter(function(i){return mk[i]==="again"}):C.i.slice()}function cqzHtml(k,C){var L=CQZ.list,n=L.length
+if(!n){CQZ=null
+return""}if(CQZ.j>=n){var mk=cqzMarks(),ok=L.filter(function(i){return mk[i]==="ok"}).length,ag=L.filter(function(i){return mk[i]==="again"}).length
+return'<div style="margin:.3em 0 .8em;border:1px solid #315e48;border-radius:8px;background:#f5faf1;padding:.6em .7em"><b style="color:#315e48">🧩 '+E(C.c)+' 강의 — 다 풀었습니다</b><div style="margin:.4em 0">'+n+"문 가운데 알았음 <b>"+ok+'</b> · 다시 볼 것 <b style="color:#9a3412">'+ag+"</b></div>"+(ag?'<button type="button" data-cqz="start" data-k="'+k+'" data-only="1" style="padding:4px 10px;border:1px solid #b45309;border-radius:6px;background:#fff7ed;color:#9a3412;cursor:pointer">↺ 다시 볼 것만 다시</button> ':"")+'<button type="button" data-cqz="start" data-k="'+k+'" style="padding:4px 10px;border:1px solid #315e48;border-radius:6px;background:#fff;color:#315e48;cursor:pointer">처음부터</button> <button type="button" data-cqz="end" style="padding:4px 10px;border:1px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer">목록으로</button></div>'}var i=L[CQZ.j],x=CQA.items[i],mk2=cqzMarks()[i],bs="padding:5px 12px;border-radius:6px;cursor:pointer;"
+return'<div style="margin:.3em 0 .8em;border:1px solid #315e48;border-radius:8px;background:#f5faf1;padding:.6em .7em">'+'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="color:#315e48">🧩 '+E(C.c)+" 강의 "+(CQZ.only?"· 다시 볼 것 ":"")+(CQZ.j+1)+" / "+n+'</b><span><button type="button" data-cqz="prev" style="'+bs+'border:1px solid #c8dbca;background:#fff"'+(CQZ.j?"":" disabled")+'>◀</button> <button type="button" data-cqz="next" style="'+bs+'border:1px solid #c8dbca;background:#fff">▶</button> <button type="button" data-cqz="end" style="'+bs+'border:1px solid #94a3b8;background:#fff">목록</button></span></div>'+'<div style="height:4px;background:#dde8da;border-radius:2px;margin:.4em 0"><div style="height:4px;width:'+Math.round(100*(CQZ.j+1)/n)+'%;background:#315e48;border-radius:2px"></div></div>'+'<div style="font-weight:700;color:#1f5f4a;margin:.5em 0;font-size:1.05em">'+(mk2==="ok"?"✓ ":mk2==="again"?"↺ ":"")+E(x.q)+"</div>"+(CQZ.show?'<div style="margin:.3em 0 .6em .2em;padding:.5em .6em;background:#fff;border-left:3px solid #315e48;border-radius:4px">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div>"+'<div><button type="button" data-cqz="ok" style="'+bs+'border:1px solid #047857;background:#ecfdf5;color:#047857">✓ 알았음</button> <button type="button" data-cqz="again" style="'+bs+'border:1px solid #b45309;background:#fff7ed;color:#9a3412">↺ 다시 볼 것</button></div>':'<div class="cb-note" style="margin:.3em 0 .5em">먼저 답을 생각해 보세요.</div><button type="button" data-cqz="show" style="'+bs+'border:1px solid #315e48;background:#315e48;color:#fff">해답 보기</button>')+'<div class="cb-note" style="margin-top:.5em">해답은 캐롤 강의 내용만으로 정리한 것입니다. 표시(✓·↺)는 이 기기에만 남습니다.</div></div>'}function cqz(d){if(d.cqz==="start"){var L=cqzList(d.k,!!d.only)
+if(!L.length)return
+CQZ={k:d.k,list:L,j:0,show:false,only:!!d.only}}else if(!CQZ)return
+else if(d.cqz==="show")CQZ.show=true
+else if(d.cqz==="ok"||d.cqz==="again"){cqzMark(CQZ.list[CQZ.j],d.cqz)
+CQZ.j++
+CQZ.show=false}else if(d.cqz==="next"){CQZ.j++
+CQZ.show=false}else if(d.cqz==="prev"){CQZ.j=Math.max(0,CQZ.j-1)
+CQZ.show=false}else if(d.cqz==="end")CQZ=null
+var O=document.getElementById("kjm-cb-out"),y=O?O.scrollTop:0
+drawOut()
+if(O)setTimeout(function(){var Q=O.querySelector("[data-cqz]")
+if(Q&&d.cqz!=="end"){var bx=Q.closest('div[style*="#315e48"]')||Q
+bx.scrollIntoView({block:"nearest"})}else O.scrollTop=y},0)}function cqaHtml(b,c,v){cqaLoad()
 if(!CQA)return'<div class="cb-note" style="margin-top:.6em">📝 캐롤 복습 질문과 해답 자료(carroll_qa.json)를 이 기기에 넣으면 여기에 그 강의의 질문·해답이 보입니다.'+privBtn()+"</div>"
 var hit=[]
 Object.keys(CQA.cells).forEach(function(k){var a=k.split(":").map(Number),e=CQA.cells[k].e
@@ -17676,7 +17722,10 @@ var x=c*1e3+(v||1),lo=a[1]*1e3+a[2],hi=e[0]*1e3+e[1]
 if(x>=lo&&x<=hi)hit.push(k)})
 if(!hit.length)return""
 return hit.map(function(k){var C=CQA.cells[k],L=C.i.map(function(i){return CQA.items[i]})
-return'<details style="margin:.3em 0 .8em;border:1px solid #a7f3d0;border-radius:8px;background:#f0fdf4;padding:.2em .5em"><summary style="font-weight:700;color:#065f46">📝 캐롤 복습 질문과 해답 — '+E(C.c)+" 강의 ("+L.length+'문)</summary><div class="tx" style="white-space:normal">'+'<div class="cb-note" style="margin:0 0 .6em">캐롤 강의 끝의 복습 질문입니다. 원문에는 해답이 없어, 해답은 <b>캐롤 강의 내용만으로 정리한 것</b>입니다(캐롤의 견해이며 다른 해석이 있을 수 있음). 이 기기에만 있는 자료 · <a href="javascript:void 0" onclick="kjmPrivDrop(\'qa\',\'캐롤 질문·해답\')">빼기</a></div>'+L.map(function(x,j){return'<div style="margin:0 0 .8em"><div style="font-weight:700;color:#1f5f4a">'+(j+1)+". "+E(x.q)+'</div><div style="margin:.2em 0 0 .8em">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div></div>"}).join("")+"</div></details>"}).join("")}function errMark(name,html){if(!ERR||!html)return html
+if(CQZ&&CQZ.k===k)return cqzHtml(k,C)
+var mk=cqzMarks(),nOk=C.i.filter(function(i){return mk[i]==="ok"}).length,nAg=C.i.filter(function(i){return mk[i]==="again"}).length
+return'<details style="margin:.3em 0 .8em;border:1px solid #a7f3d0;border-radius:8px;background:#f0fdf4;padding:.2em .5em"><summary style="font-weight:700;color:#065f46">📝 캐롤 복습 질문과 해답 — '+E(C.c)+" 강의 ("+L.length+"문)"+(nOk||nAg?' <span class="cb-note" style="font-weight:400">· 알았음 '+nOk+" · 다시 볼 것 "+nAg+"</span>":"")+"</summary>"+'<div style="margin:.4em 0"><button type="button" data-cqz="start" data-k="'+k+'" style="padding:4px 10px;border:1px solid #315e48;border-radius:6px;background:#315e48;color:#fff;cursor:pointer">🧩 한 문씩 풀기</button>'+(nAg?' <button type="button" data-cqz="start" data-k="'+k+'" data-only="1" style="padding:4px 10px;border:1px solid #b45309;border-radius:6px;background:#fff7ed;color:#9a3412;cursor:pointer">↺ 다시 볼 것만 ('+nAg+")</button>":"")+'</div><div class="tx" style="white-space:normal">'+'<div class="cb-note" style="margin:0 0 .6em">캐롤 강의 끝의 복습 질문입니다. 원문에는 해답이 없어, 해답은 <b>캐롤 강의 내용만으로 정리한 것</b>입니다(캐롤의 견해이며 다른 해석이 있을 수 있음). 이 기기에만 있는 자료 · <a href="javascript:void 0" onclick="kjmPrivDrop(\'qa\',\'캐롤 질문·해답\')">빼기</a></div>'+L.map(function(x,j){var mm=cqzMarks()[C.i[j]]
+return'<div style="margin:0 0 .8em"><div style="font-weight:700;color:#1f5f4a">'+(j+1)+". "+(mm==="ok"?"✓ ":mm==="again"?"↺ ":"")+E(x.q)+'</div><div style="margin:.2em 0 0 .8em">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div></div>"}).join("")+"</div></details>"}).join("")}function errMark(name,html){if(!ERR||!html)return html
 var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":""
 if(!c)return html
 var flat=html.replace(/<[^>]+>/g,"").replace(/&[a-z#0-9]+;/g,"").replace(/\s+/g,""),L=[]
@@ -17803,10 +17852,36 @@ L.theme=theme
 QS.L=L
 return L}function picks(){var F=freq(),L=qset().map(function(x,i){return{x:x,i:i,m:x.r[0]<=S.v2&&x.r[1]>=S.v1,w:F[x.t]||0}})
 return L.filter(function(p){return p.m}).sort(function(a,b){return b.w-a.w||a.i-b.i})}function qcard(x,i,small){var B=bk(S.b)
-return'<div data-qi="'+i+'" style="border:1px solid #e5e7eb;border-radius:7px;padding:6px 8px;cursor:pointer;font-size:13px;line-height:1.5;background:#fff"><span class="cb-note">'+E(B.abbr+" "+S.c+":"+x.r[0]+(x.r[1]>x.r[0]?"–"+x.r[1]:""))+" · "+E(x.t)+"</span><br>"+E(x.q)+"</div>"}function qsetHtml(){var L=qset()
+return'<div data-qi="'+i+'" style="border:1px solid #e5e7eb;border-radius:7px;padding:6px 8px;cursor:pointer;font-size:13px;line-height:1.5;background:#fff"><span class="cb-note">'+E(B.abbr+" "+S.c+":"+x.r[0]+(x.r[1]>x.r[0]?"–"+x.r[1]:""))+" · "+E(x.t)+"</span><br>"+E(x.q)+"</div>"}function share(){var B=bk(S.b),L=qset(),H=heads(),name=B.name+" "+S.c+U(S.b)
+var A=L.filter(function(x){return x.a}),R=L.filter(function(x){return!x.a}),Q=A.slice(0,7)
+if(Q.length<7&&R.length){var need=7-Q.length
+for(var i=0;i<need&&i<R.length;i++)Q.push(R[Math.floor(i*R.length/need)])}Q.sort(function(a,b){return a.r[0]-b.r[0]})
+var w=window.open("","_blank")
+if(!w){alert("새 창을 열 수 없습니다(팝업 막힘).")
+return}w.document.write('<!doctype html><meta charset="utf-8"><title>'+E(name)+' 목장 나눔</title><body style="font-family:sans-serif;padding:30px;color:#475569">나눔지를 만드는 중…</body>')
+kjmAiData({kind:"chapter",b:S.b,c:S.c},"목장 나눔 묵상 적용").then(function(t){var X=secs(t),dv=X.filter(function(x){return/^묵상 글/.test(x.h)})[0],dvt=dv&&!/앱에 없습니다/.test(dv.t)?dv.t.replace(/\s+/g," ").trim():""
+if(dvt.length>420)dvt=dvt.slice(0,dvt.lastIndexOf(" ",400))+" …"
+var ref=function(x){return B.abbr+" "+S.c+":"+x.r[0]+(x.r[1]>x.r[0]?"–"+x.r[1]:"")}
+var AP=["이 장에서 하나님은 어떤 분으로 드러나시나요?","이 장의 사람들 가운데 지금의 나와 닮은 사람은 누구이며, 왜 그런가요?","이번 주에 이 말씀으로 실천할 한 가지는 무엇인가요?"]
+var txt=[name+" — 목장 나눔"+(L.theme?" ("+L.theme+")":""),""]
+if(H.length){txt.push("■ 본문 흐름")
+H.forEach(function(h){txt.push("· "+h.t+" ("+h.v+(h.e>h.v?"–"+h.e:"")+"절)")})
+txt.push("")}txt.push("■ 마음 열기","· 이번 주에 가장 감사했던 일 한 가지를 나눠 봅시다.","","■ 본문 나눔")
+Q.forEach(function(x,i){txt.push(i+1+". "+x.q+" ("+ref(x)+")")})
+txt.push("")
+if(dvt){txt.push("■ 묵상 한 마디")
+txt.push(dvt)
+txt.push("")}txt.push("■ 삶에 적용")
+AP.forEach(function(a,i){txt.push(i+1+". "+a)})
+txt.push("","■ 기도 제목","","","— 성경 본문 개역한글 · 바이블 맵 스터디")
+var sec=function(t){return"<h2>"+t+"</h2>"},line='<div class="ln"></div>'
+var html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(name)+" 목장 나눔</title><style>"+'body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:#1f2937;max-width:760px;margin:0 auto;padding:24px 22px 40px;line-height:1.65;font-size:15px}'+"h1{font-size:22px;margin:0 0 2px;color:#315e48}.sub{color:#64748b;font-size:13px;margin-bottom:14px}h2{font-size:15.5px;color:#315e48;border-bottom:2px solid #c8dbca;padding-bottom:3px;margin:18px 0 8px}"+"ol{margin:0;padding-left:22px}li{margin:6px 0}.r{color:#64748b;font-size:12.5px}.ln{border-bottom:1px dashed #cbd5e1;height:26px}.dv{background:#f5faf1;border-left:3px solid #315e48;padding:8px 12px;border-radius:4px;font-size:14px}"+".bar{display:flex;gap:8px;margin-bottom:14px}.bar button{padding:7px 14px;border:1px solid #315e48;border-radius:6px;background:#315e48;color:#fff;font-size:14px;cursor:pointer}.bar button.o{background:#fff;color:#315e48}"+".ft{margin-top:22px;color:#94a3b8;font-size:12px}@media print{.bar{display:none}body{padding:0}h2{break-after:avoid}}</style></head><body>"+'<div class="bar"><button onclick="print()">🖨 인쇄</button><button class="o" id="cp">📋 글로 복사</button></div>'+"<h1>"+E(name)+' — 목장 나눔</h1><div class="sub">'+(L.theme?E(L.theme)+" · ":"")+"본문을 함께 읽고 나눕니다</div>"+(H.length?sec("📖 본문 흐름")+"<ol>"+H.map(function(h){return"<li>"+E(h.t)+' <span class="r">('+h.v+(h.e>h.v?"–"+h.e:"")+"절)</span></li>"}).join("")+"</ol>":"")+sec("🤝 마음 열기")+"<ol><li>이번 주에 가장 감사했던 일 한 가지를 나눠 봅시다.</li></ol>"+sec("💬 본문 나눔")+"<ol>"+Q.map(function(x){return"<li>"+E(x.q)+' <span class="r">('+E(ref(x))+")</span>"+line+"</li>"}).join("")+"</ol>"+(dvt?sec("🌅 묵상 한 마디")+'<div class="dv">'+E(dvt)+"</div>":"")+sec("🌱 삶에 적용")+"<ol>"+AP.map(function(a){return"<li>"+E(a)+line+"</li>"}).join("")+"</ol>"+sec("🙏 기도 제목")+line+line+line+'<div class="ft">성경 본문 개역한글 · 질문은 바이블 맵 스터디 질문지에서 · '+(new Date).toLocaleDateString("ko-KR")+"</div>"+'<script>document.getElementById("cp").onclick=function(){var t='+JSON.stringify(txt.join("\n")).replace(/<\//g,"<\\/")+';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert("복사했습니다")},function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("복사했습니다")})};<\/script></body></html>'
+w.document.open()
+w.document.write(html)
+w.document.close()}).catch(function(e){try{w.document.body.textContent="나눔지를 만들지 못했습니다: "+(e&&e.message||e)}catch(e2){}})}function qsetHtml(){var L=qset()
 if(!L.length)return""
 var B=bk(S.b),P=picks(),F=freq(),any=Object.keys(F).length
-var h='<div style="margin-top:8px;border:1px solid #e5e7eb;border-radius:8px;background:#fbfdfc"><div style="display:flex;align-items:center;padding:5px 10px;cursor:pointer" data-qs="t"><b style="flex:1">'+E(B.name+" "+S.c+U(S.b))+' 질문지 <span class="cb-chip" style="background:#ecfdf5">'+L.length+"문항</span>"+(L.theme?' <span class="cb-note" style="font-weight:400">'+E(L.theme)+"</span>":"")+'</b><span class="cb-note">'+(QS.open?"접기":"펼치기")+"</span></div>"+(QS.open?'<div class="cb-qgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;padding:0 8px 8px;max-height:300px;overflow:auto">'+L.map(function(x,i){return qcard(x,i)}).join("")+"</div>":"")+"</div>"
+var h='<div style="margin-top:8px;border:1px solid #e5e7eb;border-radius:8px;background:#fbfdfc"><div style="display:flex;align-items:center;padding:5px 10px;cursor:pointer" data-qs="t"><b style="flex:1">'+E(B.name+" "+S.c+U(S.b))+' 질문지 <span class="cb-chip" style="background:#ecfdf5">'+L.length+"문항</span>"+(L.theme?' <span class="cb-note" style="font-weight:400">'+E(L.theme)+"</span>":"")+'</b><span class="cb-note">'+(QS.open?"접기":"펼치기")+"</span></div>"+(QS.open?'<div class="cb-qgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;padding:0 8px 8px;max-height:300px;overflow:auto">'+L.map(function(x,i){return qcard(x,i)}).join("")+"</div>":"")+"</div>"+'<div style="margin-top:5px"><button type="button" data-act="share" title="이 장의 질문지·소제목·묵상 글로 목장 나눔지 한 장(새 창 · 인쇄·복사)" style="padding:4px 10px;border:1px solid #315e48;border-radius:6px;background:#fff;color:#315e48;cursor:pointer;font-size:13px">📄 목장 나눔지</button></div>'
 if(P.length)h+='<div style="margin-top:6px"><b style="font-size:13px">'+E(refT())+" 추천 질문</b>"+(any?' <span class="cb-chip" style="background:#fef3c7;font-size:11.5px">자주 묻는 유형 우선</span>':"")+'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin-top:4px">'+P.slice(0,2).map(function(p){return qcard(p.x,p.i)}).join("")+"</div>"+(P.length>2?'<details style="border:0;background:none;margin:2px 0"><summary style="padding:2px 0;font-weight:400" class="cb-note">더 보기 '+(P.length-2)+'개</summary><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px">'+P.slice(2).map(function(p){return qcard(p.x,p.i)}).join("")+"</div></details>":"")+"</div>"
 return h}function drawRight(){var R=document.getElementById("kjm-cb-r")
 if(!R)return
@@ -17921,7 +17996,9 @@ two=true}else{S.v1=S.v2=v}drawLeft()
 drawRight()
 if(mob()&&(!rg||two))pane("r")
 return}var d=t.dataset
-if(d.act==="th"){th(1)
+if(d.cqz){cqz(d)
+return}if(d.act==="share"){share()
+return}if(d.act==="th"){th(1)
 return}if(d.act==="fz-"){fz(-.1)
 return}if(d.act==="fz+"){fz(.1)
 return}if(d.act==="x"){m.remove()
@@ -18078,6 +18155,45 @@ document.body.appendChild(m)
 document.addEventListener("keydown",function k(e){if(e.key==="Escape"){var x=document.getElementById("kjm-notice")
 if(x)x.remove()
 document.removeEventListener("keydown",k)}})}})()
+</script>
+<script>(function(){var AB=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말","마","막","눅","요","행","롬","고전","고후","갈","엡","빌","골","살전","살후","딤전","딤후","딛","몬","히","약","벧전","벧후","요일","요이","요삼","유","계"]
+var NM={car:"캐롤",con:"콘스터블",henry:"매튜 헨리"}
+var st=document.createElement("style")
+st.textContent="#err-badge{margin:4px 0 8px;padding:6px 10px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb;color:#92400e;font-size:13.5px;cursor:pointer;line-height:1.5}#err-badge:hover{background:#fef3c7}#err-badge small{color:#a16207}html.kjm-rb-dark #err-badge{background:#3a2e12;border-color:#a16207;color:#fde68a}html.kjm-rb-dark #err-badge small{color:#fcd34d}"
+document.head.appendChild(st)
+function run(){var bc=document.getElementById("bible-content")
+if(!bc)return
+var t=bc.querySelector(".chapter-title"),old=document.getElementById("err-badge")
+var bs=document.getElementById("book-select"),cs=document.getElementById("chapter-select")
+var b=bs?parseInt(bs.value,10):0,c=cs?parseInt(cs.value,10):0,E=window.__CMERR
+if(!t||!E||!E.length||!b||!c||!AB[b]){if(old)old.remove()
+return}var key=b+":"+c
+if(old&&old.dataset.k===key&&old.isConnected&&old.previousElementSibling===t)return
+if(old)old.remove()
+var pre=AB[b]+" "+c+":",cnt={},n=0,v0=999
+E.forEach(function(x){var hit=(x.cells||[]).filter(function(s2){return s2.indexOf(pre)===0})
+if(!hit.length)return
+n++
+cnt[x.c]=(cnt[x.c]||0)+1
+hit.forEach(function(s2){var vv=parseInt(s2.slice(pre.length),10)
+if(vv>0&&vv<v0)v0=vv})})
+if(!n)return
+var d=document.createElement("div")
+d.id="err-badge"
+d.dataset.k=key
+d.title="이 기기에 넣은 주석 오류 교정 목록 기준 — 누르면 챗봇 주석 탭에서 봄"
+d.innerHTML="⚠ 이 장에 저장된 주석 글에 성경 본문과 어긋난 곳 <b>"+n+"곳</b> <small>("+Object.keys(cnt).map(function(k){return(NM[k]||k)+" "+cnt[k]}).join(" · ")+")</small> — 눌러서 보기"
+d.onclick=function(){try{if(!window.kjmChat)return
+kjmChat.open(b,c,v0<999?v0:1)
+setTimeout(function(){var tb=document.querySelector('#kjm-cb [data-tab="cm"]')
+if(tb)tb.click()},300)}catch(e){}}
+t.insertAdjacentElement("afterend",d)}window.kjmErrBadge=run
+function hook(){var bc=document.getElementById("bible-content")
+if(!bc){setTimeout(hook,1e3)
+return}new MutationObserver(function(){clearTimeout(hook.t)
+hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
+run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
+else hook()})()
 </script>
 </body>
 </html>
