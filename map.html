@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-312`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-313`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-312"
+var BUILD="b20261114-313"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-312"
+<script>(function(){var VER="b20261114-313"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -17744,11 +17744,16 @@ else delete m[i]
 try{localStorage.setItem(CQZK,JSON.stringify(m))}catch(e){}}function cqzList(k,only){var C=CQA&&CQA.cells[k]
 if(!C)return[]
 var mk=cqzMarks()
-return only?C.i.filter(function(i){return mk[i]==="again"}):C.i.slice()}function cqzHtml(k,C){var L=CQZ.list,n=L.length
+return only?C.i.filter(function(i){return mk[i]==="again"}):C.i.slice()}var CQ_REF=/^\s*(그(의|것|들|는|가|를|에게|에|와|러면|렇다면|런|리고|\s)|이(것|들|러한|런|와|에|는|가|를|\s)|저(것|들|\s)|또(한)?\s|그다음|다음으로|여기서|거기서|위의|앞의)/
+function cqzCtx(C,i){var pos=C.i.indexOf(i),out=[],cur=CQA.items[i]
+if(pos<1||!cur||!CQ_REF.test(cur.q))return""
+for(var p=pos-1;p>=0&&out.length<2;p--){var y=CQA.items[C.i[p]]
+out.unshift(y)
+if(!CQ_REF.test(y.q))break}return'<div style="margin:.4em 0 0;padding:.35em .55em;background:#fff;border:1px dashed #c8dbca;border-radius:6px;font-size:.88em;color:#4e645b">'+out.map(function(y){return"<div>앞 질문 "+(y.n?y.n+"번":"")+" ▸ "+E(y.q)+"</div>"}).join("")+"</div>"}function cqzHtml(k,C){var L=CQZ.list,n=L.length
 if(!n){CQZ=null
 return""}if(CQZ.j>=n){var mk=cqzMarks(),ok=L.filter(function(i){return mk[i]==="ok"}).length,ag=L.filter(function(i){return mk[i]==="again"}).length
 return'<div style="margin:.3em 0 .8em;border:1px solid #315e48;border-radius:8px;background:#f5faf1;padding:.6em .7em"><b style="color:#315e48">🧩 '+E(C.c)+' 강의 — 다 풀었습니다</b><div style="margin:.4em 0">'+n+"문 가운데 알았음 <b>"+ok+'</b> · 다시 볼 것 <b style="color:#9a3412">'+ag+"</b></div>"+(ag?'<button type="button" data-cqz="start" data-k="'+k+'" data-only="1" style="padding:4px 10px;border:1px solid #b45309;border-radius:6px;background:#fff7ed;color:#9a3412;cursor:pointer">↺ 다시 볼 것만 다시</button> ':"")+'<button type="button" data-cqz="start" data-k="'+k+'" style="padding:4px 10px;border:1px solid #315e48;border-radius:6px;background:#fff;color:#315e48;cursor:pointer">처음부터</button> <button type="button" data-cqz="end" style="padding:4px 10px;border:1px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer">목록으로</button></div>'}var i=L[CQZ.j],x=CQA.items[i],mk2=cqzMarks()[i],bs="padding:5px 12px;border-radius:6px;cursor:pointer;"
-return'<div style="margin:.3em 0 .8em;border:1px solid #315e48;border-radius:8px;background:#f5faf1;padding:.6em .7em">'+'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="color:#315e48">🧩 '+E(C.c)+" 강의 "+(CQZ.only?"· 다시 볼 것 ":"")+(CQZ.j+1)+" / "+n+'</b><span><button type="button" data-cqz="prev" style="'+bs+'border:1px solid #c8dbca;background:#fff"'+(CQZ.j?"":" disabled")+'>◀</button> <button type="button" data-cqz="next" style="'+bs+'border:1px solid #c8dbca;background:#fff">▶</button> <button type="button" data-cqz="end" style="'+bs+'border:1px solid #94a3b8;background:#fff">목록</button></span></div>'+'<div style="height:4px;background:#dde8da;border-radius:2px;margin:.4em 0"><div style="height:4px;width:'+Math.round(100*(CQZ.j+1)/n)+'%;background:#315e48;border-radius:2px"></div></div>'+'<div style="font-weight:700;color:#1f5f4a;margin:.5em 0;font-size:1.05em">'+(mk2==="ok"?"✓ ":mk2==="again"?"↺ ":"")+E(x.q)+"</div>"+(CQZ.show?'<div style="margin:.3em 0 .6em .2em;padding:.5em .6em;background:#fff;border-left:3px solid #315e48;border-radius:4px">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div>"+'<div><button type="button" data-cqz="ok" style="'+bs+'border:1px solid #047857;background:#ecfdf5;color:#047857">✓ 알았음</button> <button type="button" data-cqz="again" style="'+bs+'border:1px solid #b45309;background:#fff7ed;color:#9a3412">↺ 다시 볼 것</button></div>':'<div class="cb-note" style="margin:.3em 0 .5em">먼저 답을 생각해 보세요.</div><button type="button" data-cqz="show" style="'+bs+'border:1px solid #315e48;background:#315e48;color:#fff">해답 보기</button>')+'<div class="cb-note" style="margin-top:.5em">해답은 캐롤 강의 내용만으로 정리한 것입니다. 표시(✓·↺)는 이 기기에만 남습니다.</div></div>'}function cqz(d){if(d.cqz==="start"){var L=cqzList(d.k,!!d.only)
+return'<div style="margin:.3em 0 .8em;border:1px solid #315e48;border-radius:8px;background:#f5faf1;padding:.6em .7em">'+'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="color:#315e48">🧩 '+E(C.c)+" 강의 "+(CQZ.only?"· 다시 볼 것 ":"")+(CQZ.j+1)+" / "+n+'</b><span><button type="button" data-cqz="prev" style="'+bs+'border:1px solid #c8dbca;background:#fff"'+(CQZ.j?"":" disabled")+'>◀</button> <button type="button" data-cqz="next" style="'+bs+'border:1px solid #c8dbca;background:#fff">▶</button> <button type="button" data-cqz="end" style="'+bs+'border:1px solid #94a3b8;background:#fff">목록</button></span></div>'+'<div style="height:4px;background:#dde8da;border-radius:2px;margin:.4em 0"><div style="height:4px;width:'+Math.round(100*(CQZ.j+1)/n)+'%;background:#315e48;border-radius:2px"></div></div>'+'<div class="cb-note" style="margin:.2em 0 0">'+E(C.c)+" 강의 · "+(x.n||"")+"번</div>"+cqzCtx(C,i)+'<div style="font-weight:700;color:#1f5f4a;margin:.5em 0;font-size:1.05em">'+(mk2==="ok"?"✓ ":mk2==="again"?"↺ ":"")+E(x.q)+"</div>"+(CQZ.show?'<div style="margin:.3em 0 .6em .2em;padding:.5em .6em;background:#fff;border-left:3px solid #315e48;border-radius:4px">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div>"+'<div><button type="button" data-cqz="ok" style="'+bs+'border:1px solid #047857;background:#ecfdf5;color:#047857">✓ 알았음</button> <button type="button" data-cqz="again" style="'+bs+'border:1px solid #b45309;background:#fff7ed;color:#9a3412">↺ 다시 볼 것</button></div>':'<div class="cb-note" style="margin:.3em 0 .5em">먼저 답을 생각해 보세요.</div><button type="button" data-cqz="show" style="'+bs+'border:1px solid #315e48;background:#315e48;color:#fff">해답 보기</button>')+'<div class="cb-note" style="margin-top:.5em">해답은 캐롤 강의 내용만으로 정리한 것입니다. 표시(✓·↺)는 이 기기에만 남습니다.</div></div>'}function cqz(d){if(d.cqz==="start"){var L=cqzList(d.k,!!d.only)
 if(!L.length)return
 CQZ={k:d.k,list:L,j:0,show:false,only:!!d.only}}else if(!CQZ)return
 else if(d.cqz==="show")CQZ.show=true
