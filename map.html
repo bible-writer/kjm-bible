@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-333`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-334`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-333"
+var BUILD="b20261114-334"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-333"
+<script>(function(){var VER="b20261114-334"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -13878,11 +13878,14 @@ window.open("https://bible-writer.github.io/kjm-writing/"+(phone?"mobile/":"")+"
 var AIS=[{id:"gemini",name:"Gemini",sub:"구글",url:function(){return"https://gemini.google.com/app"}},{id:"chatgpt",name:"ChatGPT",sub:"OpenAI",url:function(q){return"https://chatgpt.com/?temporary-chat=true"+(q.length<1800?"&q="+encodeURIComponent(q):"")}},{id:"claude",name:"Claude",sub:"Anthropic",url:function(q){return"https://claude.ai/new"+(q.length<1800?"?q="+encodeURIComponent(q):"")}}]
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}var AK="kjm_ak",AKM="kjm_ak_model",AKU="kjm_ak_use",GK="kjm_gk",GKM="kjm_gk_model",GKL="kjm_gk_models",AKP="kjm_ak_prov"
 var AKMODELS=[{id:"claude-haiku-5-5",name:"Haiku 5.5",sub:"빠르고 쌈",pin:.1,pout:.5},{id:"claude-sonnet-5-5",name:"Sonnet 5.5",sub:"보통 (권장)",pin:2,pout:10},{id:"claude-opus-5-5",name:"Opus 5.5",sub:"가장 깊이",pin:4,pout:20}]
-var AKBUSY=0,AKERR="",AKLAST=""
+var AKBUSY=0,AKERR="",AKLAST="",AKT0=0
 function lsg(k){try{return localStorage.getItem(k)||""}catch(e){return""}}function lss(k,v){try{if(v==null)localStorage.removeItem(k)
 else localStorage.setItem(k,v)}catch(e){}}function akAdmin(){try{return document.body.classList.contains("admin-mode")}catch(e){return false}}function akGet(){return lsg(AK)}function gkGet(){return lsg(GK)}function akProv(){return lsg(AKP)==="gemini"?"gemini":"claude"}function akModel(){var m=lsg(AKM)
-return AKMODELS.find(function(x){return x.id===m})||AKMODELS[1]}function gkModels(){try{return JSON.parse(lsg(GKL)||"[]")}catch(e){return[]}}function gkModel(){var m=lsg(GKM),L=gkModels()
-return L.indexOf(m)>=0?m:L.find(function(x){return/flash/.test(x)&&!/lite|image|tts|live|audio/.test(x)})||L[0]||""}function akMonth(){var d=new Date
+return AKMODELS.find(function(x){return x.id===m})||AKMODELS[1]}function gkModels(){try{return JSON.parse(lsg(GKL)||"[]")}catch(e){return[]}}function gVer(x){var m=/gemini-(\d+(?:\.\d+)?)/.exec(x)
+return m?+m[1]:0}function gkModel(){var m=lsg(GKM),L=gkModels()
+if(L.indexOf(m)>=0)return m
+var F=L.filter(function(x){return/flash/.test(x)&&!/lite|image|tts|live|audio|preview|exp|latest|robotics|computer/.test(x)}).sort(function(a,b){return gVer(b)-gVer(a)||a.length-b.length})
+return F[0]||L.find(function(x){return/flash/.test(x)})||L[0]||""}function akMonth(){var d=new Date
 return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}function akUse(){try{var u=JSON.parse(lsg(AKU)||"{}")
 return u&&u.m===akMonth()?u:{m:akMonth(),usd:0,n:0,g:0}}catch(e){return{m:akMonth(),usd:0,n:0,g:0}}}var GPRIV=/이 기기에 넣은 주석|교정 목록|이 장 주석입니다/
 function gStrip(q){var n=0,t=String(q||"").replace(/〔주석 · [^〕]*〕\n[\s\S]*?(?=\n\n〔|\n\n\[|$)/g,function(){n++
@@ -13897,8 +13900,14 @@ if(!key)return h+keyBox(P)+"</div>"
 if(P==="claude"){var M=akModel()
 h+='<div class="ai-chips">'+AKMODELS.map(function(x){return'<button class="ai-chip'+(x.id===M.id?" on":"")+'" data-ai="akmodel" data-m="'+x.id+'" style="min-height:30px;padding:4px 10px;font-size:12.5px">'+x.name+' <small style="opacity:.7">'+x.sub+"</small></button>"}).join("")+"</div>"+'<button class="ai-go" data-ai="akgo"'+(AKBUSY?' disabled style="opacity:.6"':"")+">"+(AKBUSY?"⏳ 답을 쓰는 중…":"⚡ "+M.name+"에게 바로 묻기 (질문 약 "+Math.ceil(String(ST.q||"").length/1.5).toLocaleString()+"토큰)")+"</button>"}else{var GL=gkModels(),GM=gkModel(),G=gStrip(ST.q)
 h+=(GL.length?'<label style="font-size:12.5px;color:#374151">모델 <select data-ai="gmodel" id="kjm-gk-m" style="padding:4px 6px;border-radius:6px;border:1px solid #cbd5e1">'+GL.map(function(x){return"<option"+(x===GM?" selected":"")+">"+esc(x)+"</option>"}).join("")+"</select></label> ":"")+'<button class="ai-go2" data-ai="glist" style="padding:4px 10px;font-size:12.5px">'+(GL.length?"↻ 모델 목록 다시 받기":"모델 목록 받기 (먼저 한 번)")+"</button>"+'<div class="ai-note" style="color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:5px 8px">무료 Gemini는 보낸 글을 구글이 제품 개선에 쓸 수 있어, 이 기기에 넣은 주석·교정 목록은 빼고 보냅니다'+(G.n?" (이번 질문에서 주석 "+G.n+"묶음 뺌)":"")+".</div>"+(G.bad?'<div class="ai-warn" style="background:#fff5f5;border-color:#fecaca;color:#991b1b">이 질문은 글 자체가 주석이라 무료 Gemini로 보내지 않습니다. Claude로 물으세요.</div>':'<button class="ai-go" data-ai="akgo"'+(AKBUSY||!GM?' disabled style="opacity:.6"':"")+">"+(AKBUSY?"⏳ 답을 쓰는 중…":!GM?"먼저 「모델 목록 받기」를 누르세요":"⚡ "+esc(GM)+"에게 바로 묻기 (질문 약 "+Math.ceil(G.q.length/1.5).toLocaleString()+"토큰)")+"</button>")}if(ck&&gk&&P==="claude"||ck&&gk&&!gStrip(ST.q).bad)h+='<button class="ai-go2" data-ai="akboth"'+(AKBUSY?' disabled style="opacity:.6"':"")+'>⚖ Claude와 Gemini에 같이 묻고 나란히 보기 <small style="font-weight:400">(Gemini에는 주석 빼고)</small></button>'
-return h+(AKERR?'<div class="ai-warn" style="background:#fff5f5;border-color:#fecaca;color:#991b1b">'+esc(AKERR)+"</div>":"")+(AKLAST?'<div class="ai-note" style="color:#047857">'+esc(AKLAST)+"</div>":"")+'<div class="ai-note">답은 「🔎 AI 답 확인」 칸에 들어가 장·절을 본문과 맞춰 봅니다. <button class="ai-go2" data-ai="akdel" style="padding:2px 8px;font-size:12px;border-color:#94a3b8;color:#475569">'+(P==="gemini"?"Gemini":"Claude")+" 키 지우기</button></div></div>"}function cCall(q){var M=akModel()
-return fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":akGet(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:M.id,max_tokens:16e3,messages:[{role:"user",content:q}]})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}})}).then(function(R){if(!R.ok){var em=R.j&&R.j.error&&R.j.error.message||""
+if(AKBUSY)h+='<button class="ai-go2" data-ai="akstop" style="padding:6px 12px;border-color:#dc2626;color:#dc2626">✋ 그만 기다리기 <small style="font-weight:400">('+Math.round((Date.now()-(AKT0||Date.now()))/1e3)+"초째)</small></button>"
+return h+(AKERR?'<div class="ai-warn" style="background:#fff5f5;border-color:#fecaca;color:#991b1b">'+esc(AKERR)+"</div>":"")+(AKLAST?'<div class="ai-note" style="color:#047857">'+esc(AKLAST)+"</div>":"")+'<div class="ai-note">답은 「🔎 AI 답 확인」 칸에 들어가 장·절을 본문과 맞춰 봅니다. <button class="ai-go2" data-ai="akdel" style="padding:2px 8px;font-size:12px;border-color:#94a3b8;color:#475569">'+(P==="gemini"?"Gemini":"Claude")+" 키 지우기</button></div></div>"}var AKCTL=null
+function tf(url,opt,ms){var c=new AbortController;(AKCTL=AKCTL||[]).push(c)
+var tm=setTimeout(function(){c.abort("timeout")},ms||12e4)
+return fetch(url,Object.assign({},opt,{signal:c.signal})).then(function(r){clearTimeout(tm)
+return r},function(e){clearTimeout(tm)
+throw new Error(c.signal.aborted?c.signal.reason==="stop"?"그만 기다리기를 눌렀습니다":"2분 동안 답이 없어 멈췄습니다 — 다른 모델로 다시 물어보세요":String(e&&e.message||e))})}function cCall(q){var M=akModel()
+return tf("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":akGet(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:M.id,max_tokens:16e3,messages:[{role:"user",content:q}]})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}})}).then(function(R){if(!R.ok){var em=R.j&&R.j.error&&R.j.error.message||""
 throw new Error("Claude: "+(R.st===401?"키가 맞지 않습니다 (401)":R.st===429?"잠시 너무 많이 물었습니다 (429)":/credit|balance|billing/i.test(em)?"크레딧이 부족합니다 — Console의 Billing 확인":"답을 받지 못했습니다 ("+R.st+") "+em.slice(0,100)))}var t=(R.j.content||[]).filter(function(c){return c.type==="text"}).map(function(c){return c.text}).join("\n").trim(),u=R.j.usage||{}
 if(!t){var U0=akUse()
 U0.usd=(U0.usd||0)+((u.input_tokens||0)*M.pin+(u.output_tokens||0)*M.pout)/1e6
@@ -13910,7 +13919,7 @@ U.n=(U.n||0)+1
 lss(AKU,JSON.stringify(U))
 return{t:"[AI 답 · Claude "+M.name+" · 근거 구절 확인 필요]\n"+t,who:"Claude "+M.name+"(내 키)",info:"Claude "+M.name+" · 보낸 "+(u.input_tokens||0).toLocaleString()+" · 받은 "+(u.output_tokens||0).toLocaleString()+"토큰 · 약 $"+usd.toFixed(3)+(R.j.stop_reason==="max_tokens"?" · 끝에서 잘림":"")}})}function gCall(q){var GM=gkModel(),G=gStrip(q)
 if(G.bad)return Promise.reject(new Error("Gemini: 주석 글이라 보내지 않음"))
-return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(GM)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":gkGet()},body:JSON.stringify({contents:[{role:"user",parts:[{text:G.q}]}],generationConfig:{maxOutputTokens:12e3}})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}})}).then(function(R){if(!R.ok){var em=R.j&&R.j.error&&R.j.error.message||""
+return tf("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(GM)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":gkGet()},body:JSON.stringify({contents:[{role:"user",parts:[{text:G.q}]}],generationConfig:{maxOutputTokens:12e3}})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}})}).then(function(R){if(!R.ok){var em=R.j&&R.j.error&&R.j.error.message||""
 throw new Error("Gemini: "+(R.st===400&&/API key/i.test(em)||R.st===403?"키가 맞지 않거나 이 모델을 쓸 수 없습니다 ("+R.st+")":R.st===429?"무료 한도를 넘었습니다 (429) — 잠시 뒤 또는 내일":"답을 받지 못했습니다 ("+R.st+") "+em.slice(0,100)))}var c=(R.j.candidates||[])[0]||{},t=((c.content||{}).parts||[]).map(function(x){return x.text||""}).join("").trim(),u=R.j.usageMetadata||{}
 if(!t)throw new Error("Gemini: 빈 답 ("+(c.finishReason||"까닭 모름")+")")
 var U=akUse()
@@ -13918,17 +13927,23 @@ U.g=(U.g||0)+1
 lss(AKU,JSON.stringify(U))
 return{t:"[AI 답 · Gemini "+GM+" (무료 · 주석 빼고 물음) · 근거 구절 확인 필요]\n"+t,who:"Gemini "+GM+"(내 키)",info:"Gemini "+GM+" · 보낸 "+(u.promptTokenCount||0).toLocaleString()+" · 받은 "+(u.candidatesTokenCount||0).toLocaleString()+"토큰 · 무료"+(G.n?" · 주석 "+G.n+"묶음 뺌":"")+(c.finishReason==="MAX_TOKENS"?" · 끝에서 잘림":"")}})}function gList(){AKERR=""
 AKBUSY=1
+AKT0=Date.now()
+AKCTL=[]
 draw()
-fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":gkGet()}}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}})}).then(function(R){AKBUSY=0
+tf("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":gkGet()}},3e4).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}})}).then(function(R){AKBUSY=0
 if(!R.ok){AKERR="Gemini 모델 목록을 받지 못했습니다 ("+R.st+") "+(((R.j||{}).error||{}).message||"").slice(0,100)
-return draw()}var L=(R.j.models||[]).filter(function(m){return(m.supportedGenerationMethods||[]).indexOf("generateContent")>=0&&/gemini/i.test(m.name)&&!/embed|image|tts|audio|live|vision/i.test(m.name)}).map(function(m){return String(m.name).replace(/^models\//,"")})
+return draw()}var L=(R.j.models||[]).filter(function(m){return(m.supportedGenerationMethods||[]).indexOf("generateContent")>=0&&/gemini/i.test(m.name)&&!/embed|image|tts|audio|live|vision|robotics|computer-use|gemini-[01]\.|gemini-2\.0/i.test(m.name)}).map(function(m){return String(m.name).replace(/^models\//,"")})
 lss(GKL,JSON.stringify(L))
 AKLAST="Gemini 모델 "+L.length+"개를 받았습니다"
 draw()}).catch(function(e){AKBUSY=0
 AKERR="연결하지 못했습니다 ("+String(e&&e.message||e).slice(0,80)+")"
-draw()})}function akAsk(both){var q=String(ST.q||"")
+draw()})}setInterval(function(){if(AKBUSY&&document.getElementById("kjm-ai")&&ST&&ST.tab==="ask"){try{var qa=document.getElementById("kjm-ai-q")
+if(qa)ST.q=qa.value}catch(x){}draw()}},5e3)
+function akAsk(both){var q=String(ST.q||"")
 if(!q.trim()||AKBUSY)return
 AKBUSY=1
+AKT0=Date.now()
+AKCTL=[]
 AKERR=""
 AKLAST=""
 draw()
@@ -14408,7 +14423,9 @@ AKERR=""
 return draw()}if(a==="akmodel"){lss(AKM,t.dataset.m)
 return draw()}if(a==="glist")return gList()
 if(a==="gmodel")return
-if(a==="akgo")return akAsk(false)
+if(a==="akstop"){(AKCTL||[]).forEach(function(c){try{c.abort("stop")}catch(x){}})
+AKBUSY=0
+return draw()}if(a==="akgo")return akAsk(false)
 if(a==="akboth")return akAsk(true)
 if(a==="go"){var A=AIS.find(function(x){return x.id===getPick()})||AIS[0],q=ST.q
 ST.sent=A.name
