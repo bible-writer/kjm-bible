@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-320`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-321`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-320"
+var BUILD="b20261114-321"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-320"
+<script>(function(){var VER="b20261114-321"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -18556,7 +18556,7 @@ for(var i=0;i<SYN_END.length;i++)if(SYN_END[i][0].test(x))return x.replace(SYN_E
 return""}function synLab(t){var x=synDecl(t)
 return x?"“"+x+"”라는 내용":"「"+t+"」 항목"}function synCode(q){var m=/(?:^|[^A-Za-z0-9])([HG])\s*0*(\d{1,5})([a-z]?)(?![0-9])/i.exec(q||"")
 return m?m[1].toUpperCase()+m[2]+(m[3]||""):""}function synMode(q){q=String(q||"")
-if(synCode(q)&&/사전|원어|단어|뜻|의미|설명|확인|무엇|무슨|어떤|찾아/.test(q)&&!/몇\s*(번|회)/.test(q))return"orig"
+if(synCode(q)&&!/몇\s*(번|회)/.test(q))return"orig"
 if(/주석|헨리|콘스터블|캐롤|마이어/.test(q)&&/비교|대조|차이|해설|풀이|요약|정리|설명/.test(q)&&!/몇|맞[나아지]/.test(q))return"comm"
 if(/돌봄|돌보|보살피|위로|공급|보호/.test(q)&&/어떤|어떻게|설명|의미|나타내|요약|보여/.test(q))return"care"
 if(/이름|명칭|유래/.test(q)&&/사건|유래|왜|이유|어떻게|관련|붙/.test(q)&&!/몇/.test(q))return"name"
@@ -18630,15 +18630,50 @@ var out=synP("이름","「"+E(ch.n)+'」 이름을 직접 기록한 절은 <butt
 if(pv<1)return
 var tt=avText(ch.x[0],ch.x[1],pv)
 if(tt&&tt.length<=230)out+=synP("바로 앞 문맥",'<button class="cb-chip" data-ref="'+E(synRef(ch.x[0],ch.x[1],pv))+'">'+E(synRef(ch.x[0],ch.x[1],pv))+"</button> "+synQ(tt))})
-return out}function synOrig(q,D){var code=synCode(q)
+return out}function cnorm(c){var m=/^([HG])0*(\d+)([a-z]?)$/i.exec(String(c||"").trim())
+return m?m[1].toUpperCase()+m[2]+(m[3]||"").toLowerCase():String(c||"")}function cHas(list,code){var z=cnorm(code),zb=z.replace(/[a-z]$/,"")
+return String(list||"").split(",").some(function(x){var y=cnorm(x)
+return y===z||y.replace(/[a-z]$/,"")===zb})}function krvnHas(){try{return typeof krvnMorph!=="undefined"&&krvnMorph&&krvnMorph.v}catch(e){return false}}function krvnWords(b,c,v,code){var A=krvnMorph.v[b+"-"+c+"-"+v]
+if(!A)return null
+var T=String(avText(b,c,v)||"").trim().split(/\s+/),W=[]
+A.forEach(function(e,i){if(cHas(e&&e[0],code)&&T[i]&&W.indexOf(T[i])<0)W.push(T[i])})
+return W}var KRVIX={}
+function krvnWhere(code){if(KRVIX[code])return KRVIX[code]
+var L=[],V=krvnMorph.v
+Object.keys(V).forEach(function(k){var A=V[k]
+for(var i=0;i<A.length;i++){if(cHas(A[i]&&A[i][0],code)){var p=k.split("-").map(Number)
+L.push(p)
+break}}})
+L.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]})
+KRVIX[code]=L
+return L}function synCodeOnly(q,code,R){var e=R.e,h="",rk=R.k||code
+if(krvnHas()){var L=krvnWhere(rk)
+if(!L.length&&rk!==code)L=krvnWhere(code)
+if(!L.length)return synP("쓰인 곳","어절 원어 분석(KRV_N)에서 "+E(rk)+"가 쓰인 절을 찾지 못했습니다.","어절 원어 분석 KRV_N")
+var F={}
+L.forEach(function(p){(krvnWords(p[0],p[1],p[2],rk)||[]).forEach(function(w){var x=w.replace(/[.,;:!?「」『』"'()]/g,"")
+F[x]=(F[x]||0)+1})})
+var top=Object.keys(F).sort(function(a,b){return F[b]-F[a]}).slice(0,8)
+h+=synP("쓰인 곳","개역개정 "+L.length+"절에 나옵니다"+(top.length?" · 옮긴 낱말: "+top.map(function(w){return"「"+E(w)+"」 "+F[w]}).join(", "):"")+".","어절 원어 분석 KRV_N")
+h+=L.slice(0,10).map(function(p){var rf=synRef(p[0],p[1],p[2]),W=krvnWords(p[0],p[1],p[2],rk)||[],t=avText(p[0],p[1],p[2])
+W.forEach(function(w){t=t.split(w).join(""+w+"")})
+return'<div style="margin:3px 0;line-height:1.65"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+"</button> "+E(t).replace(/\u0001/g,"<mark>").replace(/\u0002/g,"</mark>")+"</div>"}).join("")+(L.length>10?'<details><summary class="cb-note">나머지 '+(L.length-10)+"절</summary>"+L.slice(10,200).map(function(p){var rf=synRef(p[0],p[1],p[2])
+return'<button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+"</button>"}).join("")+(L.length>200?' <span class="cb-note">외 '+(L.length-200)+"절</span>":"")+"</details>":"")}else{var sd=(e.s||[]).map(function(x){return x.dk||""}).join(" "),R2=[],m,re=/「([^」]{2,60})」/g
+while((m=re.exec(sd))&&R2.length<12){var z=m[1].trim()
+if(/^[1-3]?[가-힣]{1,3}\s*\d+:\d/.test(z)&&R2.indexOf(z)<0)R2.push(z)}h+=synP("쓰인 곳",R2.length?"이 기기에는 어절 원어 분석(KRV_N)이 없어 전권에서 찾지 못합니다. 원어 사전 풀이가 예로 드는 곳: "+R2.map(E).join(" · "):"이 기기에는 어절 원어 분석(KRV_N)이 없어 쓰인 절을 찾지 못합니다.","원어 사전 예문")}return h}function synOrig(q,D){var code=synCode(q)
 if(!code)return""
 var R=null
 try{R=strongKoRaw(code)}catch(e){}if(!R||!R.e)return synP("원어","등록 원어 사전에서 "+E(code)+"를 찾지 못했습니다. 번호를 다시 확인해 주십시오.","원어 사전")
+var CODEONLY=!qRef(q)
+if(CODEONLY)return synP("원어",E(R.k)+" — <b>"+E(R.e.w||"")+"</b>"+(R.e.x?" ("+E(R.e.x)+(R.e.k?", "+E(R.e.k):"")+")":"")+(R.e.gk?" · "+E(R.e.gk):"")+" · 뜻: <b>"+E(R.e.m||"")+"</b>","등록 원어 사전 strongKo")+synCodeOnly(q,code,R)
 var e=R.e,rf=bk(S.b).abbr+" "+S.c+":"+S.v1,sd=(e.s||[]).map(function(x){return x.dk||""}).join(" "),cites=sd.indexOf(bk(S.b).abbr+" "+S.c+":"+S.v1)>=0||new RegExp(bk(S.b).abbr+" "+S.c+":(?:[0-9]+[,;]\\s*)*"+S.v1+"(?![0-9])").test(sd)
-var orig=(D||[]).filter(function(x){return/^원어 번호/.test(x.h)})[0],ot=ORIGV&&/원어 번호/.test(ORIGV)?ORIGV.slice(ORIGV.indexOf("원어 번호")).split(/\n\n〔/)[0]:orig?String(orig.t||""):"",noKr=!ot||/어절 원어 분석이 없어/.test(ot),inV=!noKr&&new RegExp("\\b"+code.replace(/^([HG])/,"$1")+"\\b").test(ot)
-var WDS=[]
-if(inV)ot.split("\n").forEach(function(l){var m=/「([^」]+)」\s*(?:\(([^)]*)\)\s*)?([HG]\d+[a-z]?)/.exec(l)
-if(!m||m[3]!==code)return
+var orig=(D||[]).filter(function(x){return/^원어 번호/.test(x.h)})[0],ot=ORIGV&&/원어 번호/.test(ORIGV)?ORIGV.slice(ORIGV.indexOf("원어 번호")).split(/\n\n〔/)[0]:orig?String(orig.t||""):"",noKr=!ot||/어절 원어 분석이 없어/.test(ot),inV=!noKr&&ot.split("\n").some(function(l){var m=/([HG]\d+[a-z]?(?:,[HG]\d+[a-z]?)*)/.exec(l)
+return m&&cHas(m[1],code)})
+if(krvnHas()&&S.v1===S.v2){var KW=krvnWords(S.b,S.c,S.v1,R.k)||krvnWords(S.b,S.c,S.v1,code)
+if(KW){noKr=false
+inV=KW.length>0}}var WDS=krvnHas()&&S.v1===S.v2&&(krvnWords(S.b,S.c,S.v1,R.k)||[]).length?krvnWords(S.b,S.c,S.v1,R.k):[]
+if(inV&&!WDS.length)ot.split("\n").forEach(function(l){var m=/「([^」]+)」\s*(?:\(([^)]*)\)\s*)?([HG]\d+[a-z]?)/.exec(l)
+if(!m||!cHas(m[3],code))return
 if(m[2]&&!new RegExp("(^|[^0-9])("+function(){var a=[]
 for(var v=S.v1;v<=S.v2;v++)a.push(v)
 return a.join("|")}()+")절").test(m[2]))return
@@ -18760,8 +18795,8 @@ if(F&&F.one&&F.ctx&&F.ctx.kind==="L"){var nb=[vOne(S.b,S.c,S.v1-1)].filter(funct
 h+='<div style="margin:6px 0;padding:6px 8px;background:#ecfdf5;border:1px solid #b7dcc6;border-radius:8px">📍 답: <b>'+E(F.ctx.lab)+"</b>"+(F.ctx.all>1?' <span class="cb-note">— 「'+E(F.ctx.nm)+"」 후보 "+F.ctx.all+"곳 가운데 이 구절이 나오는 곳</span>":"")+(nb.length?'<div style="margin-top:4px"><span class="cb-note">함께 볼 절</span> <b>'+nb[0].v+"</b> "+E(nb[0].t)+"</div>":"")+' <button class="cb-btn" data-place="'+E(F.ctx.nm)+'" style="margin-left:4px">🗺 지도에서 보기</button><div class="cb-note" style="margin-top:3px">오늘날 위치·좌표가 맞는지는 본문 연결과 따로 확인할 것</div></div>'}if(F&&F.cand&&F.wide)h=h.replace("질문에 맞는 절 후보 — 하나로 정하지 않음","이 장·같은 사건엔 없어 성경 전체에서 찾은 후보 — 하나로 정하지 않음")
 if(F&&F.one)h+=parHtml(F.one.hit)
 h+=whenHtml()
-var SYN=synHtml(q,V,cm,D),SYNX=synMode(q)==="name"?SYN:""
-h+=SYN
+var SYN=synHtml(q,V,cm,D),CODEQ=synMode(q)==="orig"&&!qRef(q),SYNX=synMode(q)==="name"||CODEQ?SYN:""
+if(!CODEQ)h+=SYN
 var XTH=(wantTP(q)?tpHtml(q):"")+(wantXR(q)?xrHtml(q):"")
 if(XTH)h+='<div style="margin:8px 0;padding:6px 8px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px">'+XTH+"</div>"
 var rr=relRefs(ALL)
@@ -18790,7 +18825,7 @@ var NOD=qNames(q),OD=odHtml(q,NOD.P.concat(NOD.L).filter(function(n,i,A){return 
 var CARD=/cb-card|cb-mini|👪/.test(I),PLH=""
 if(!qRef(q)&&(S.off||CARD||F&&F.none)){var NM5=qNames(q),nmL=NM5.P.concat(NM5.L),W5=qWords(q),PL=partFind(W5,5).filter(function(x){return x.hit.some(function(w){return nmL.indexOf(w)<0})})
 if(PL.length)PLH='<div class="cb-sec">📖 성경 전체에서 질문 낱말이 가장 많이 함께 나오는 절 <span class="cb-note" style="font-weight:400">(일부만 맞을 수 있음 · 답으로 정하지 않음 — 맞는 절을 눌러 기준으로 삼으세요)</span></div>'+PL.map(function(x){var rf=bk(x.b).abbr+" "+x.c+":"+x.v
-return'<div style="margin:3px 0"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+'</button> <span data-hlw="'+E(x.hit.join("|"))+'">'+E(x.t)+'</span> <span class="cb-note">「'+E(x.hit.join("」「"))+"」</span></div>"}).join("")}h=S.off?I+SYNX+PLH+OD+offHtml(OF)+FOLD:CARD?I+SYNX+PLH+OD+FOLD:I+h+PLH+OD
+return'<div style="margin:3px 0"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+'</button> <span data-hlw="'+E(x.hit.join("|"))+'">'+E(x.t)+'</span> <span class="cb-note">「'+E(x.hit.join("」「"))+"」</span></div>"}).join("")}h=S.off?I+SYNX+PLH+OD+offHtml(OF)+FOLD:CARD?I+SYNX+PLH+OD+FOLD:CODEQ?SYN+'<details style="margin-top:6px"><summary class="cb-note">📖 '+E(refT())+" 기준 구절 자료 (번호 질문과 직접 관련 없음)</summary>"+I+h+PLH+OD+"</details>":I+h+PLH+OD
 try{var DR=daRun(),DL=DR&&DR[DR.length-1]
 if(DL&&!DL.weak&&DL.flow&&DL.flow.length&&!/찾지 못했다/.test(DL.main||"")){var FL=DL.flow.slice(0,6)
 h='<div style="margin:0 0 8px;padding:6px 9px;background:#f8faf5;border:1px solid #d5e2d1;border-radius:8px"><div class="cb-sec" style="margin-top:0">🕰 질문 사건 흐름'+(DL.evTitle?" — 「"+E(DL.evTitle)+"」":"")+' <span class="cb-note" style="font-weight:400">(MAP 연대기 요약 · 본문 검증 결과 아님 · 근거 절로 확인)</span></div>'+FL.map(function(e){var rf=String(e.r||"")
