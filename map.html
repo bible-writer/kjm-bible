@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-318`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-319`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-318"
+var BUILD="b20261114-319"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-318"
+<script>(function(){var VER="b20261114-319"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -18549,7 +18549,8 @@ if(n>bn){bn=n
 bi=i}})
 if(bi<0)return null
 var head=/^\s*\[/.test(P[0])?P[0]+"\n\n":""
-return{best:head+P[bi],n:bn,all:P.length}}var SYN_END=[[/먹이심$/,"먹이셨다"],[/베푸심$/,"베푸셨다"],[/건넘$/,"건넜다"],[/돌아옴$/,"돌아왔다"],[/가져옴$/,"가져왔다"],[/세움$/,"세웠다"],[/받으심$/,"받으셨다"],[/떠남$/,"떠났다"],[/나아감$/,"나아갔다"],[/기념함$/,"기념했다"],[/앞섬$/,"앞섰다"],[/행함$/,"행했다"],[/보냄$/,"보냈다"],[/주심$/,"주셨다"],[/하심$/,"하셨다"],[/건지심$/,"건지셨다"],[/넘어가심$/,"넘어가셨다"],[/부르심$/,"부르셨다"],[/베풂$/,"베풀었다"],[/줌$/,"주었다"],[/지킴$/,"지켰다"],[/받음$/,"받았다"],[/나타남$/,"나타났다"],[/머묾$/,"머물렀다"]]
+return{best:head+P[bi],n:bn,all:P.length}}var ORIGV=""
+var SYN_END=[[/먹이심$/,"먹이셨다"],[/베푸심$/,"베푸셨다"],[/건넘$/,"건넜다"],[/돌아옴$/,"돌아왔다"],[/가져옴$/,"가져왔다"],[/세움$/,"세웠다"],[/받으심$/,"받으셨다"],[/떠남$/,"떠났다"],[/나아감$/,"나아갔다"],[/기념함$/,"기념했다"],[/앞섬$/,"앞섰다"],[/행함$/,"행했다"],[/보냄$/,"보냈다"],[/주심$/,"주셨다"],[/하심$/,"하셨다"],[/건지심$/,"건지셨다"],[/넘어가심$/,"넘어가셨다"],[/부르심$/,"부르셨다"],[/베풂$/,"베풀었다"],[/줌$/,"주었다"],[/지킴$/,"지켰다"],[/받음$/,"받았다"],[/나타남$/,"나타났다"],[/머묾$/,"머물렀다"]]
 function synDecl(t){var x=String(t||"").trim()
 for(var i=0;i<SYN_END.length;i++)if(SYN_END[i][0].test(x))return x.replace(SYN_END[i][0],SYN_END[i][1])
 return""}function synLab(t){var x=synDecl(t)
@@ -18634,10 +18635,14 @@ if(!code)return""
 var R=null
 try{R=strongKoRaw(code)}catch(e){}if(!R||!R.e)return synP("원어","등록 원어 사전에서 "+E(code)+"를 찾지 못했습니다. 번호를 다시 확인해 주십시오.","원어 사전")
 var e=R.e,rf=bk(S.b).abbr+" "+S.c+":"+S.v1,sd=(e.s||[]).map(function(x){return x.dk||""}).join(" "),cites=sd.indexOf(bk(S.b).abbr+" "+S.c+":"+S.v1)>=0||new RegExp(bk(S.b).abbr+" "+S.c+":(?:[0-9]+[,;]\\s*)*"+S.v1+"(?![0-9])").test(sd)
-var orig=(D||[]).filter(function(x){return/^원어 번호/.test(x.h)})[0],ot=orig?String(orig.t||""):"",noKr=!ot||/어절 원어 분석이 없어/.test(ot),inV=!noKr&&new RegExp("\\b"+code.replace(/^([HG])/,"$1")+"\\b").test(ot)
+var orig=(D||[]).filter(function(x){return/^원어 번호/.test(x.h)})[0],ot=ORIGV&&/원어 번호/.test(ORIGV)?ORIGV.slice(ORIGV.indexOf("원어 번호")).split(/\n\n〔/)[0]:orig?String(orig.t||""):"",noKr=!ot||/어절 원어 분석이 없어/.test(ot),inV=!noKr&&new RegExp("\\b"+code.replace(/^([HG])/,"$1")+"\\b").test(ot)
 var WDS=[]
-if(inV)ot.split("\n").forEach(function(l){var m=/「([^」]+)」\s*([HG]\d+[a-z]?)/.exec(l)
-if(m&&m[2]===code&&WDS.indexOf(m[1])<0)WDS.push(m[1])})
+if(inV)ot.split("\n").forEach(function(l){var m=/「([^」]+)」\s*(?:\(([^)]*)\)\s*)?([HG]\d+[a-z]?)/.exec(l)
+if(!m||m[3]!==code)return
+if(m[2]&&!new RegExp("(^|[^0-9])("+function(){var a=[]
+for(var v=S.v1;v<=S.v2;v++)a.push(v)
+return a.join("|")}()+")절").test(m[2]))return
+m[1].split("·").forEach(function(w){if(WDS.indexOf(w)<0)WDS.push(w)})})
 return synP("원어",E(R.k)+" — <b>"+E(e.w||"")+"</b>"+(e.x?" ("+E(e.x)+(e.k?", "+E(e.k):"")+")":"")+(e.gk?" · "+E(e.gk):"")+" · 뜻: <b>"+E(e.m||"")+"</b>","등록 원어 사전 strongKo")+synP("이 절과",noKr?cites?"원어 사전 풀이가 "+E(rf)+"을(를) 이 낱말의 예로 직접 듭니다. 어절 원어 분석(KRV_N)이 이 기기에 없어 어느 낱말인지는 정하지 않습니다.":"이 기기에 어절 원어 분석(KRV_N)이 없어 "+E(rf)+"에 이 번호가 있는지 확인하지 못했습니다. 미확인으로 둡니다.":inV?E(rf)+"의 어절 원어 분석에서 "+E(code)+"는 "+(WDS.length?"「"+E(WDS.join("」「"))+"」 어절입니다.":"이 절에 있습니다. 어느 어절인지는 ③ 원어 칸에서 보십시오."):E(rf)+"의 어절 원어 분석에는 "+E(code)+"가 없습니다. 다른 절의 번호일 수 있습니다.",noKr?"원어 사전 예문":"어절 원어 분석 KRV_N")}function synComm(q,cm){if(!cm||!cm.length)return synP("주석","이 절에 등록된 주석이 없습니다.","등록 주석")
 var out="",seen={}
 var want=/헨리|콘스터블|캐롤|마이어/.test(q)?cm.filter(function(x){var n=cmName(x.h)
@@ -18734,7 +18739,7 @@ var OF=offInfo(q),PR=[]
 OF.forEach(function(x){PR.push(kjmAiData.prep(+x.f.book))
 PR.push(kjmAiData.prep(x.tb))})
 var FC=S.find&&(S.find.none||S.find.wide)&&S.find.W&&S.find.W.length&&kjmAiData.cmSearch?kjmAiData.cmSearch(S.b,S.find.W,S.c).catch(function(){return[]}):Promise.resolve([])
-return Promise.all([kjmAiData(o,q),S.hist?histFor():Promise.resolve([]),kjmAiData(o,""),S.comm?kjmAiData(o,"주석",{full:1}):Promise.resolve(""),Promise.all(PR).catch(function(){}),chLoad(),FC,wantXR(q)||synMode(q)==="explain"?xrLoad():Promise.resolve(null),wantTP(q)||synMode(q)==="explain"?tpLoad():Promise.resolve(null),synMode(q)==="orig"&&typeof ensureStrongKo==="function"?ensureStrongKo().catch(function(){}):Promise.resolve(null)]).then(function(r){var D=secs(r[0]),ALL=secs(r[2]),H=r[1],V=vs().filter(function(x){return x.v>=S.v1&&x.v<=S.v2})
+return Promise.all([kjmAiData(o,q),S.hist?histFor():Promise.resolve([]),kjmAiData(o,""),S.comm?kjmAiData(o,"주석",{full:1}):Promise.resolve(""),Promise.all(PR).catch(function(){}),chLoad(),FC,wantXR(q)||synMode(q)==="explain"?xrLoad():Promise.resolve(null),wantTP(q)||synMode(q)==="explain"?tpLoad():Promise.resolve(null),synMode(q)==="orig"?Promise.all([typeof ensureStrongKo==="function"?ensureStrongKo().catch(function(){}):null,S.v1===S.v2?kjmAiData({kind:"verse",b:S.b,c:S.c,v:S.v1},"원어").catch(function(){return""}):""].map(function(p){return Promise.resolve(p)})).then(function(x){ORIGV=x[1]||""}):Promise.resolve(null)]).then(function(r){var D=secs(r[0]),ALL=secs(r[2]),H=r[1],V=vs().filter(function(x){return x.v>=S.v1&&x.v<=S.v2})
 var cm=secs(r[3]).filter(function(x){return/^주석 · /.test(x.h)})
 var main=D.filter(function(x){return!/^성경 본문|^주석 · |^관련 구절/.test(x.h)&&!kindOf(x.h)})
 var F=S.find,EV=evRanges(S.b,S.c,S.v1)[0],top='<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;padding:6px 8px;background:#f5faf1;border:1px solid #d5e2d1;border-radius:8px"><span class="cb-note">지금 기준</span> <b>'+E(refT())+"</b>"+(EV?' <span class="cb-note">· '+E(EV.t||"")+"</span>":"")+'<span style="flex:1"></span>'+(F&&F.W&&F.W.length?'<button class="cb-chip" data-allfind="'+E(F.W.join(" "))+'" title="이 장·같은 사건 말고 성경 전체에서 이 낱말들이 함께 나오는 절">🔎 성경 전체에서 새로 찾기</button>':"")+"</div>"
