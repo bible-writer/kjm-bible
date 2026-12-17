@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-324`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-326`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-324"
+var BUILD="b20261114-326"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-324"
+<script>(function(){var VER="b20261114-326"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -18734,7 +18734,11 @@ var t=L.filter(function(x){return x===name})[0]||L.filter(function(x){return x.i
 if(!t)return null
 return fetch("https://ko.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t)).then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.extract&&(d.title===name||String(d.title).indexOf(name)===0||d.extract.indexOf(name)>=0)?{q:name,t:d.title||t,x:d.extract,u:d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page||"https://ko.wikipedia.org/wiki/"+encodeURIComponent(t),dis:d.type==="disambiguation"}:null})}).catch(function(){WIKI_C[name]=null
 return"ERR"})
-return WIKI_C[name]}function wikiNames(q){var N=[]
+return WIKI_C[name]}function wikiTrim(x){var o=String(x||""),t=o,k=0
+while(k++<5){var n=t.replace(/\s*[\(（][^()（）]*[\u0370-\u03FF\u1F00-\u1FFF\u0590-\u05FF\u0600-\u06FF\u0700-\u074F\uD800-\uDFFF][^()（）]*[\)）]/g,"")
+if(n===t)break
+t=n}t=t.replace(/\s{2,}/g," ").replace(/\s+([,.])/g,"$1").trim()
+return{t:t,cut:t!==o.trim()}}function wikiNames(q){var N=[]
 try{var Q=qNames(q)
 N=(Q.P||[]).concat(Q.L||[])}catch(e){}if(!N.length){try{N=synWords(q).filter(function(w){return w.length>=2}).slice(0,1)}catch(e){}}return N.filter(function(x,i,A){return A.indexOf(x)===i}).slice(0,3)}function wikiBox(q){var N=wikiNames(q)
 if(!N.length)return""
@@ -18748,7 +18752,46 @@ if(!box)return
 box.innerHTML='<div class="cb-note">위키백과에서 불러오는 중…</div>'
 Promise.all(String(b.getAttribute("data-wiki")).split("|").map(wikiOne)).then(function(R){if(R.some(function(x){return x==="ERR"})&&!R.some(function(x){return x&&x!=="ERR"})){box.innerHTML='<div class="cb-note">위키백과에 연결하지 못했습니다(인터넷 연결 또는 차단 확인).</div>'
 return}box.innerHTML=R.map(function(d,i){if(!d||d==="ERR")return'<div class="cb-note" style="margin:4px 0">「'+E(String(b.getAttribute("data-wiki")).split("|")[i])+"」 — 위키백과에서 맞는 문서를 찾지 못했습니다.</div>"
-return'<div style="margin:6px 0;line-height:1.7"><b>'+E(d.t)+"</b>"+(d.dis?' <span class="cb-note">(동음이의 문서 — 맞는 항목을 위키백과에서 고르세요)</span>':"")+"<div>"+E(d.x)+'</div><div class="cb-note">출처: <a href="'+E(d.u)+'" target="_blank" rel="noopener">한국어 위키백과 「'+E(d.t)+'」</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> · 고치지 않고 보임 · 앱 사전과 별도</div></div>'}).join("")})},true)}function synOrig(q,D){var code=synCode(q)
+return'<div style="margin:6px 0;line-height:1.7"><b>'+E(d.t)+"</b>"+(d.dis?' <span class="cb-note">(동음이의 문서 — 맞는 항목을 위키백과에서 고르세요)</span>':"")+function(){var W=wikiTrim(d.x)
+return"<div>"+E(W.t)+'</div><div class="cb-note">출처: <a href="'+E(d.u)+'" target="_blank" rel="noopener">한국어 위키백과 「'+E(d.t)+'」</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> · '+(W.cut?"일부 줄임(괄호 안 외국 문자 표기 뺌 · 그 밖은 원문 그대로)":"고치지 않고 보임")+" · 앱 사전과 별도</div>"}()+"</div>"}).join("")})},true)}var WX_REL={"아버지":["P22"],"어머니":["P25"],"부모":["P22","P25"],"아내":["P26"],"남편":["P26"],"아들":["P40"],"딸":["P40"],"자녀":["P40"],"형":["P3373"],"오빠":["P3373"],"동생":["P3373"],"형제":["P3373"],"누이":["P3373"],"누나":["P3373"],"언니":["P3373"],"자매":["P3373"],"장인":["P26","P22"],"장모":["P26","P25"],"시아버지":["P26","P22"],"시어머니":["P26","P25"]}
+var WX_C={}
+function wxJ(u){if(!WX_C[u])WX_C[u]=fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){delete WX_C[u]
+return null})
+return WX_C[u]}function wxQid(title){return wxJ("https://ko.wikipedia.org/w/api.php?action=query&prop=pageprops&ppprop=wikibase_item&format=json&origin=*&titles="+encodeURIComponent(title)).then(function(j){var P=j&&j.query&&j.query.pages,k=P&&Object.keys(P)[0]
+return k&&P[k].pageprops&&P[k].pageprops.wikibase_item||null})}function wxEnt(ids){return wxJ("https://www.wikidata.org/w/api.php?action=wbgetentities&props=claims|labels&languages=ko|en&format=json&origin=*&ids="+ids.join("|")).then(function(j){return j&&j.entities||{}})}function wxIds(ent,p){return(ent&&ent.claims&&ent.claims[p]||[]).map(function(c){var v=c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value
+return v&&v.id}).filter(Boolean)}function wxLab(e){var L=e&&e.labels||{}
+if(L.ko&&L.ko.value)return L.ko.value
+var en=L.en&&L.en.value||""
+var k=null
+try{k=saPKo(en)}catch(x){}return k&&k.name_ko?k.name_ko:en}function wxRel(qid,path){var cur=[qid]
+return path.reduce(function(pr,p){return pr.then(function(ids){if(!ids.length)return[]
+return wxEnt(ids.slice(0,10)).then(function(E){var out=[]
+ids.forEach(function(i){wxIds(E[i],p).forEach(function(x){if(out.indexOf(x)<0)out.push(x)})})
+return out})})},Promise.resolve(cur)).then(function(ids){if(!ids.length)return[]
+return wxEnt(ids.slice(0,12)).then(function(E){return ids.map(function(i){return wxLab(E[i])}).filter(Boolean)})})}function wxCoord(qid){return wxEnt([qid]).then(function(E){var c=(E[qid]&&E[qid].claims&&E[qid].claims.P625||[])[0],v=c&&c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value
+return v?[+v.latitude.toFixed(3),+v.longitude.toFixed(3)]:null})}function wxWant(q,DL){var weak=!DL||DL.weak||/찾지 못했/.test(DL.main||"")||!DL.main
+var fam=/[가-힣]+의\s*(장인|장모|시아버지|시어머니|아버지|어머니|부모|아내|남편|아들|딸|자녀|형제|형|오빠|동생|누이|누나|언니|자매)/.test(q)
+return(weak||fam)&&wikiNames(q).length}function wxBox(q,DL){if(!wxWant(q,DL))return""
+var id="wx"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)
+var F=null
+try{F=saFamily(q)}catch(e){}var fm=/([가-힣]+)의\s*(장인|장모|시아버지|시어머니|아버지|어머니|부모|아내|남편|아들|딸|자녀|형제|형|오빠|동생|누이|누나|언니|자매)/.exec(q)
+var names=fm?[fm[1]]:wikiNames(q)
+Promise.all(names.map(function(n){return Promise.resolve(wikiOne(n)).then(function(d){if(!d||d==="ERR")return{n:n,d:d}
+return wxQid(d.t).then(function(qid){var job=[]
+if(fm&&qid)job.push(wxRel(qid,WX_REL[fm[2]]).then(function(L){return{rel:L}}))
+if(!fm&&qid)job.push(wxCoord(qid).then(function(c){return{co:c}}))
+return Promise.all(job).then(function(R){var o={n:n,d:d,qid:qid}
+R.forEach(function(x){for(var k in x)o[k]=x[k]})
+return o})})})})).then(function(R){var html=""
+if(R.every(function(r){return!r.d||r.d==="ERR"})){html=R.some(function(r){return r.d==="ERR"})?'<div class="cb-note">외부 자료(위키백과·위키데이터)에 연결하지 못했습니다.</div>':'<div class="cb-note">외부 자료에서 맞는 문서를 찾지 못했습니다.</div>'}else R.forEach(function(r){if(!r.d||r.d==="ERR")return
+if(fm&&r.rel){var app=F&&F.names||[],wl=r.rel,same=app.length&&wl.length&&wl.some(function(x){return app.indexOf(x)>=0})
+html+='<div style="margin:3px 0">🌐 <b>'+E(fm[1])+"의 "+E(fm[2])+"</b>: "+(wl.length?wl.map(function(x){return"<b>"+E(x)+"</b>"}).join(", "):'<span class="cb-note">위키데이터에 칸 없음</span>')+' <span class="cb-note">(위키데이터 '+E(r.qid||"")+" · CC0"+(fm[2].length>=3&&/장|시/.test(fm[2])?" · 배우자→부모로 찾음":"")+(wl.length&&app.length?same?" · 앱 사전과 같음":' · <b style="color:#b45309">앱 사전과 다름 — 본문 확인</b> (앱: '+E(app.join(", "))+")":"")+" · 위키데이터는 이름을 공동번역·영어로 적기도 함)</span></div>"}if(r.co)html+='<div style="margin:3px 0">🌐 <b>'+E(r.n)+"</b> 위치(위키데이터): "+r.co[0]+", "+r.co[1]+' <span class="cb-note">(오늘날 지점 · 성경 시대 위치와 다를 수 있음 · CC0)</span></div>'
+var W=wikiTrim(r.d.x)
+html+='<div style="margin:5px 0;line-height:1.7"><b>'+E(r.d.t)+'</b> <span class="cb-note">위키백과 요약</span><div>'+E(W.t)+'</div><div class="cb-note">출처: <a href="'+E(r.d.u)+'" target="_blank" rel="noopener">한국어 위키백과 「'+E(r.d.t)+'」</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> · '+(W.cut?"일부 줄임(괄호 안 외국 문자 표기 뺌)":"고치지 않고 보임")+"</div></div>"})
+var tries=0;(function put(){var el=document.getElementById(id)
+if(el){el.innerHTML=html
+return}if(tries++<40)setTimeout(put,250)})()})
+return'<div style="margin-top:10px;padding:7px 10px;border:1px solid #bfdbfe;background:#f5f9ff;border-radius:8px"><div class="cb-sec" style="margin-top:0">🌐 외부 자료 답 <span class="cb-note" style="font-weight:400">— 위키데이터·위키백과 · 본문 검증 안 됨 · 앱 '+(F&&F.names&&F.names.length?"사전 답과 견줌":"자료로 답을 못 찾아 불러옴")+'</span></div><div id="'+id+'"><div class="cb-note">불러오는 중…</div></div></div>'}function synOrig(q,D){var code=synCode(q)
 if(!code)return""
 var R=null
 try{R=strongKoRaw(code)}catch(e){}if(!R||!R.e)return synP("원어","등록 원어 사전에서 "+E(code)+"를 찾지 못했습니다. 번호를 다시 확인해 주십시오.","원어 사전")
@@ -18920,7 +18963,8 @@ h='<div style="margin:0 0 8px;padding:6px 9px;background:#f8faf5;border:1px soli
 return'<div style="margin:3px 0;line-height:1.65"><b>'+E(e.i||e.t||"")+"</b>"+(rf?' <span class="cb-note">('+E(rf)+")</span>":"")+(e.d?'<div class="cb-note" style="margin-left:8px">'+E(String(e.d).slice(0,160))+"</div>":"")+"</div>"}).join("")+"</div>"+h}if(synMode(q)!=="orig"){var SAH=""
 try{SAH=saHtml(q,DL)}catch(e){console.warn("[찾은 답]",e)}h=SAH+h}if(DL&&DL.main&&!DL.weak&&!/찾지 못했다/.test(DL.main)){daCss()
 var QT=/^\s*「/.test(DL.main),RM=/\(([1-3]?[가-힣]+)\s*(\d+):\d+/.exec(DL.main.replace(/<[^>]+>/g,"")),SAME=RM&&RM[1]===bk(S.b).abbr&&+RM[2]===S.c,OPEN=!QT&&!/이렇게 말한다/.test(DL.main)
-h="<details"+(OPEN?" open":"")+' class="cb-da" style="margin:0 0 8px"><summary class="cb-note" style="cursor:pointer">'+(OPEN?"🎯 바로 답(시험) — 질문에 한두 줄로 · 맞는지 본문으로 확인 · 자세히는 「🎯 바로 답」 탭":SAME?"🎯 바로 답(시험) — 근거 절 하나 (아래 ① 본문과 같은 장) · 눌러 보기":"🎯 바로 답(시험)은 다른 절을 가리킴 — 눌러서 견주어 보기 (답으로 정하지 않음)")+'</summary><div style="margin-top:4px"><div class="chat-direct-answer"><p class="direct-main" style="margin:0">'+DL.main+"</p>"+(DL.notes&&DL.notes.length?'<ul class="direct-notes">'+DL.notes.map(function(n){return"<li>"+n+"</li>"}).join("")+"</ul>":"")+"</div></div></details>"+h}}catch(e){}try{h+=wikiBox(q)}catch(e){}h+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="cb-go" data-ext="'+E(q)+'">🤖 외부 AI에게 이 질문 보내기</button><span class="cb-note">앱 자료로 답할 수 없는 것(뜻 풀이·해석)은 외부 AI 질문지로 — 위 자료가 질문지에 함께 들어갑니다</span></div>'
+h="<details"+(OPEN?" open":"")+' class="cb-da" style="margin:0 0 8px"><summary class="cb-note" style="cursor:pointer">'+(OPEN?"🎯 바로 답(시험) — 질문에 한두 줄로 · 맞는지 본문으로 확인 · 자세히는 「🎯 바로 답」 탭":SAME?"🎯 바로 답(시험) — 근거 절 하나 (아래 ① 본문과 같은 장) · 눌러 보기":"🎯 바로 답(시험)은 다른 절을 가리킴 — 눌러서 견주어 보기 (답으로 정하지 않음)")+'</summary><div style="margin-top:4px"><div class="chat-direct-answer"><p class="direct-main" style="margin:0">'+DL.main+"</p>"+(DL.notes&&DL.notes.length?'<ul class="direct-notes">'+DL.notes.map(function(n){return"<li>"+n+"</li>"}).join("")+"</ul>":"")+"</div></div></details>"+h}}catch(e){}var WXH=""
+try{WXH=wxBox(q,typeof DA_CACHE!=="undefined"&&DA_CACHE&&DA_CACHE[DA_CACHE.length-1]||null)}catch(e){console.warn("[외부 자료]",e)}try{h+=WXH||wikiBox(q)}catch(e){}h+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="cb-go" data-ext="'+E(q)+'">🤖 외부 AI에게 이 질문 보내기</button><span class="cb-note">앱 자료로 답할 수 없는 것(뜻 풀이·해석)은 외부 AI 질문지로 — 위 자료가 질문지에 함께 들어갑니다</span></div>'
 return h})}function drawLeft(){var B=bk(S.b),L=document.getElementById("kjm-cb-l")
 if(!L)return
 var bo=BB().map(function(b){return'<option value="'+b.id+'"'+(b.id===S.b?" selected":"")+">"+E(b.name)+"</option>"}).join(""),co=""
