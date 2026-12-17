@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-328`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-329`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13566,7 +13566,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-328"
+var BUILD="b20261114-329"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13788,7 +13788,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-328"
+<script>(function(){var VER="b20261114-329"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
 var css=document.createElement("style")
@@ -18567,7 +18567,7 @@ return""}function synLab(t){var x=synDecl(t)
 return x?"“"+x+"”라는 내용":"「"+t+"」 항목"}function synCode(q){var m=/(?:^|[^A-Za-z0-9])([HG])\s*0*(\d{1,5})([a-z]?)(?![0-9])/i.exec(q||"")
 return m?m[1].toUpperCase()+m[2]+(m[3]||""):""}function synMode(q){q=String(q||"")
 if(synCode(q)&&!/몇\s*(번|회)/.test(q))return"orig"
-if(/주석|헨리|콘스터블|캐롤|마이어/.test(q)&&/비교|대조|차이|해설|풀이|요약|정리|설명/.test(q)&&!/몇|맞[나아지]/.test(q))return"comm"
+if(/주석|헨리|콘스터블|캐롤|마이어/.test(q)&&/비교|대조|차이|해설|풀이|요약|정리|설명|견주|나란히/.test(q)&&!/몇|맞[나아지]/.test(q))return"comm"
 if(/돌봄|돌보|보살피|위로|공급|보호/.test(q)&&/어떤|어떻게|설명|의미|나타내|요약|보여/.test(q))return"care"
 if(/이름|명칭|유래/.test(q)&&/사건|유래|왜|이유|어떻게|관련|붙/.test(q)&&!/몇/.test(q))return"name"
 if(/네이브|나베|토리|관주|주제\s*(별|자료|성구)/.test(q))return"explain"
@@ -18679,7 +18679,9 @@ var SA_INLAW={"장인":["Female","Male"],"장모":["Female","Female"],"시아버
 function saPerson(n){var L=(nix().pn[n]||[]).slice()
 if(!L.length){try{L=(personDatabase||[]).filter(function(x){return x.name_ko===n})}catch(e){}}L.sort(function(a,b){return(+b.verse_count||0)-(+a.verse_count||0)})
 return L[0]||null}function saPKo(en){try{var P=personDatabase||[]
-for(var i=0;i<P.length;i++)if(P[i].name_en===en&&P[i].name_ko)return P[i]}catch(e){}return null}function saFamily(q){var m=/([가-힣]+)의\s*(장인|장모|시아버지|시어머니|아버지|어머니|부모|아내|남편|아들|딸|자녀|형제|형|오빠|동생|누이|누나|언니|자매)(?:들)?(?:은|는|이|가)?\s*(?:누구|이름|\?|였|이었|인가|$|[가-힣]{2,}(?:이었|였|이)지)/.exec(String(q||"").trim())
+for(var i=0;i<P.length;i++)if(P[i].name_en===en&&P[i].name_ko)return P[i]}catch(e){}return null}function saFamily(q){var mc=/^([가-힣]{1,8}?)(?:이|가)\s.*?낳은\s*(?:두|세|네|다섯|여섯|일곱|열|열두)?\s*(아들|딸|자녀|자식)(?:들)?(?:은|는|이|가)?\s*(?:누구|이름|\?|$)/.exec(String(q||"").trim())
+if(mc&&saPerson(mc[1]))q=mc[1]+"의 "+(mc[2]==="자식"?"자녀":mc[2])+"은?"
+var m=/([가-힣]+)의\s*(장인|장모|시아버지|시어머니|아버지|어머니|부모|아내|남편|아들|딸|자녀|형제|형|오빠|동생|누이|누나|언니|자매)(?:들)?(?:은|는|이|가)?\s*(?:누구|이름|\?|였|이었|인가|$|[가-힣]{2,}(?:이었|였|이)지)/.exec(String(q||"").trim())
 if(!m)return null
 var p=saPerson(m[1])
 if(!p)return null
@@ -18701,6 +18703,8 @@ if(i<0)return
 if(used.some(function(u){return i>=u[0]&&i<u[1]}))return
 var nx=t[i+n.length]||" "
 if(/[가-힣]/.test(t[i-1]||" ")&&!/^(과|와)$/.test(t[i-1]||""))return
+var aft=t.slice(i+n.length,i+n.length+3)
+if(/^[가-힣]/.test(aft)&&!/^(?:이|가|은|는|을|를|의|와|과|에|께|도|만|라|로|으로|야|여|아|더|이니|이라|이요|이며|이더|이었|였|이시|시)/.test(aft))return
 used.push([i,i+n.length])
 if(!out.some(function(o){return o.n===n}))out.push({n:n,vi:vi,i:i,p:v.p})})})
 var other=kind==="where"?X.pn:X.ln
@@ -19001,7 +19005,8 @@ return'<div style="margin:3px 0"><button class="cb-chip" data-ref="'+E(rf)+'">'+
 try{var DR=daRun(),DL=DR&&DR[DR.length-1]
 if(DL&&!DL.weak&&DL.flow&&DL.flow.length&&!/찾지 못했다/.test(DL.main||"")){var FL=DL.flow.slice(0,6)
 h='<div style="margin:0 0 8px;padding:6px 9px;background:#f8faf5;border:1px solid #d5e2d1;border-radius:8px"><div class="cb-sec" style="margin-top:0">🕰 질문 사건 흐름'+(DL.evTitle?" — 「"+E(DL.evTitle)+"」":"")+' <span class="cb-note" style="font-weight:400">(MAP 연대기 요약 · 본문 검증 결과 아님 · 근거 절로 확인)</span></div>'+FL.map(function(e){var rf=String(e.r||"")
-return'<div style="margin:3px 0;line-height:1.65"><b>'+E(e.i||e.t||"")+"</b>"+(rf?' <span class="cb-note">('+E(rf)+")</span>":"")+(e.d?'<div class="cb-note" style="margin-left:8px">'+E(String(e.d).slice(0,160))+"</div>":"")+"</div>"}).join("")+"</div>"+h}if(synMode(q)!=="orig"){var SAH=""
+return'<div style="margin:3px 0;line-height:1.65"><b>'+E(e.i||e.t||"")+"</b>"+(rf?' <span class="cb-note">('+E(rf)+")</span>":"")+(e.d?'<div class="cb-note" style="margin-left:8px">'+E(String(e.d).slice(0,160))+"</div>":"")+"</div>"}).join("")+"</div>"+h}try{var pk0=DL&&!DL.weak&&DL.verses&&DL.verses[0]?String(DL.verses[0]):""
+S.pend=pk0&&!qRef(q)&&(+pk0.slice(0,2)!==S.b||+pk0.slice(2,5)!==S.c)?pk0:null}catch(e){S.pend=null}if(synMode(q)!=="orig"){var SAH=""
 try{SAH=saHtml(q,DL)}catch(e){console.warn("[찾은 답]",e)}h=SAH+h}if(DL&&DL.main&&!DL.weak&&!/찾지 못했다/.test(DL.main)){daCss()
 var QT=/^\s*「/.test(DL.main),RM=/\(([1-3]?[가-힣]+)\s*(\d+):\d+/.exec(DL.main.replace(/<[^>]+>/g,"")),SAME=RM&&RM[1]===bk(S.b).abbr&&+RM[2]===S.c,OPEN=!QT&&!/이렇게 말한다/.test(DL.main),FAMX=/인물 사전의 가족 칸/.test(SAH||"")&&!function(){var m=/의 [^:<]+:\s*([^(<]+)/.exec(String(SAH).replace(/<[^>]+>/g,""))
 return m&&m[1].split(/,\s*/).some(function(n){n=n.trim()
@@ -19264,7 +19269,13 @@ if(best1&&!(best1.v.chapter===S.c&&best1.v.book===S.b&&best1.v.verse>=S.v1&&best
 S.c=+best1.v.chapter
 S.v1=S.v2=+best1.v.verse
 kjmAiData.prep(S.b).then(function(){drawLeft()})
-drawLeft()}}}S.prevN=S.lastN||{P:[],L:[]}
+drawLeft()}}}if(S.pend&&!qRef(q)&&/^(?:그|그들|그녀|거기|그곳|그때|그 뒤|그 후|그 다음)(?:\s|은|는|이|가|을|를|의|에|에서|와|과)/.test(q)){var pk=String(S.pend)
+S.b=+pk.slice(0,2)
+S.c=+pk.slice(2,5)
+S.v1=S.v2=+pk.slice(5,8)
+kjmAiData.prep(S.b).then(function(){drawLeft()})
+drawLeft()}S.pend=null
+S.prevN=S.lastN||{P:[],L:[]}
 var NQ0=qNames(q)
 if(NQ0.P.length||NQ0.L.length)S.lastN=NQ0
 var R0=qRef(q)
