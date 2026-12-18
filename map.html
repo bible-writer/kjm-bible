@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-356`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-357`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13684,7 +13684,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-356"
+var BUILD="b20261114-357"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13906,7 +13906,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-356"
+<script>(function(){var VER="b20261114-357"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -17806,11 +17806,11 @@ var pq=apPrompt(q)
 Promise.resolve().then(function(){return window.kjmAiRaw(pq)}).then(function(r){var L=apCheck(r.text),B=[]
 L.forEach(function(x){if(!B.indexOf)return
 try{kjmAiData.prep(x.b)}catch(e){}})
-return Promise.all(L.map(function(x){return Promise.resolve(kjmAiData.prep(x.b)).catch(function(){})})).then(function(){return{r:r,L:apCheck(r.text)}})}).then(function(o){var L=o.L,ok=L.filter(function(x){return x.ok}),nr=L.filter(function(x){return x.near}),bad=L.filter(function(x){return!x.ok&&!x.near})
-var row=function(x){var rf=bk(x.b).abbr+" "+x.c+":"+x.v,far=x.b!==+S.b||x.c!==+S.c?' <span class="cb-note" style="color:#9a3412;background:#fff7ed;border-radius:6px;padding:0 5px">다른 장 — 확인 필요</span>':""
+return Promise.all(L.map(function(x){return Promise.resolve(kjmAiData.prep(x.b)).catch(function(){})})).then(function(){return{r:r,L:apCheck(r.text)}})}).then(function(o){var L=o.L,ok=L.filter(function(x){return x.ok}),nr=L.filter(function(x){return x.near}),bad=L.filter(function(x){return!x.ok&&!x.near}),badT=bad.filter(function(x){return x.t}),badN=bad.filter(function(x){return!x.t}),local=/이 범위|이 대목|이 장|이 구절|이 본문|이 절|여기|본문에서/.test(q)
+var row=function(x){var rf=bk(x.b).abbr+" "+x.c+":"+x.v,far=local&&(x.b!==+S.b||x.c!==+S.c)?' <span class="cb-note" style="color:#9a3412;background:#fff7ed;border-radius:6px;padding:0 5px">다른 장 — 확인 필요</span>':""
 return'<div style="margin:4px 0"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+"</button>"+far+" <b>"+E(x.w)+"</b>"+(x.why?" — "+E(x.why):"")+(x.t?'<div class="cb-note" style="margin:2px 0 0 4px">'+E(x.t)+"</div>":"")+"</div>"}
 var okHtml=ok.concat(nr).map(row).join("")+(nr.length&&!ok.length?'<div class="cb-note" style="color:#92400e">비슷함 — 본문으로 확인</div>':"")
-apFill(id,box('<div class="cb-note" style="font-weight:700;color:#3730a3">🤖 AI가 짚은 곳 <span style="font-weight:400">('+E(o.r.who||"AI")+" · 질문만 보냄 · "+E(o.r.info||"")+")</span></div>"+(ok.length?'<div class="cb-note" style="color:#047857">본문 대조 통과 — 짚은 낱말이 이 기기 본문 그 절(또는 앞뒤 절)에 있음 · 낱말이 있다는 뜻이지 풀이가 맞다는 뜻은 아님</div>'+ok.map(row).join(""):'<div class="cb-note" style="color:#9a3412">짚은 곳이 본문 대조를 통과하지 못했습니다 — 아래 프로그램 답을 보세요</div>')+(nr.length?'<div class="cb-note" style="color:#92400e;background:#fffbeb;border-radius:6px;padding:2px 6px;margin-top:4px">비슷함 — AI가 쓴 낱말이 본문과 조금 다름 · 본문으로 확인</div>'+nr.map(row).join(""):"")+(bad.length?'<details><summary class="cb-note" style="cursor:pointer">본문에서 확인 안 된 것 '+bad.length+"</summary>"+bad.map(row).join("")+"</details>":"")+'<div class="cb-note">AI 짚기 <button class="cb-chip" data-apmode="need">필요할 때만</button> <button class="cb-chip" data-apmode="all">항상</button> <button class="cb-chip" data-apmode="off">끄기</button> <span style="color:#64748b">· 지금: '+{need:"필요할 때만",all:"항상",off:"끄기"}[APM()]+" · 위 「AI 짚기」 칸에서도 바꿈</span></div>"),ok.length+nr.length>0,'<div class="cb-note">'+E(o.r.who||"AI")+" · 질문만 보냄</div>"+okHtml)}).catch(function(e){apFill(id,box('<div class="cb-note" style="color:#9a3412">🤖 AI 짚기를 못 했습니다 — '+E(String(e&&e.message||e).slice(0,120))+" · 아래 프로그램 답을 보세요</div>"))})
+apFill(id,box('<div class="cb-note" style="font-weight:700;color:#3730a3">🤖 AI가 짚은 곳 <span style="font-weight:400">('+E(o.r.who||"AI")+" · 질문만 보냄 · "+E(o.r.info||"")+")</span></div>"+(ok.length?'<div class="cb-note" style="color:#047857">본문 대조 통과 — 짚은 낱말이 이 기기 본문 그 절(또는 앞뒤 절)에 있음 · 낱말이 있다는 뜻이지 풀이가 맞다는 뜻은 아님</div>'+ok.map(row).join(""):badT.length?"":'<div class="cb-note" style="color:#9a3412">짚은 곳이 본문 대조를 통과하지 못했습니다 — 아래 프로그램 답을 보세요</div>')+(nr.length?'<div class="cb-note" style="color:#92400e;background:#fffbeb;border-radius:6px;padding:2px 6px;margin-top:4px">비슷함 — AI가 쓴 낱말이 본문과 조금 다름 · 본문으로 확인</div>'+nr.map(row).join(""):"")+(badT.length?'<div class="cb-note" style="color:#9a3412;margin-top:4px">AI가 짚은 절 — 낱말 확인 안 됨 (AI가 쓴 말이 본문에 그대로는 없음 · 절 본문을 보고 판단)</div>'+badT.map(row).join(""):"")+(badN.length?'<details><summary class="cb-note" style="cursor:pointer">본문에 없는 절 '+badN.length+"</summary>"+badN.map(row).join("")+"</details>":"")+'<div class="cb-note">AI 짚기 <button class="cb-chip" data-apmode="need">필요할 때만</button> <button class="cb-chip" data-apmode="all">항상</button> <button class="cb-chip" data-apmode="off">끄기</button> <span style="color:#64748b">· 지금: '+{need:"필요할 때만",all:"항상",off:"끄기"}[APM()]+" · 위 「AI 짚기」 칸에서도 바꿈</span></div>"),ok.length+nr.length>0,'<div class="cb-note">'+E(o.r.who||"AI")+" · 질문만 보냄</div>"+okHtml)}).catch(function(e){apFill(id,box('<div class="cb-note" style="color:#9a3412">🤖 AI 짚기를 못 했습니다 — '+E(String(e&&e.message||e).slice(0,120))+" · 아래 프로그램 답을 보세요</div>"))})
 return box('<div class="cb-note">🤖 AI가 어디를 볼지 짚는 중… (질문만 보냄)</div>')}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-apmode]")
 if(!b)return
 var m=b.dataset.apmode
@@ -20182,7 +20182,7 @@ hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
 run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
-<script id="kjm-test-run">/* (b20261114-356 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
+<script id="kjm-test-run">/* (b20261114-357 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
 (function(){
   var RUN=null;
   function addBtn(){ var r=document.querySelector('#kjm-cb [data-act=reset]'); if(!r||document.getElementById('kjm-tr-btn')) return; var b=document.createElement('button'); b.id='kjm-tr-btn'; b.className=r.className; b.textContent='🧪 시험'; b.title='숨긴 문항 질문 파일(blind_NN.json)을 넣어 차례로 묻고 결과 파일을 내려받기'; b.onclick=pick; r.parentNode.insertBefore(b,r.nextSibling); }
@@ -20214,8 +20214,8 @@ else hook()})()
       } catch(e){ txt='ERR '+(e&&e.message||e); }
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:Date.now()-st, aiPoint:ai, txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-356', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
-    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b356_'+set+'_AI'+m+'_'+stamp+'.json';
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-357', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b357_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     say('🧪 시험 끝 — '+out.length+' / '+Q.length+'문항 · '+Math.round((Date.now()-t0)/1000)+'초 · AI 짚기: '+m+'<br>결과 파일 「'+name+'」을 내려받았습니다. 정답 채점은 이 앱에서 하지 않습니다. <button id="kjm-tr-x">닫기</button>'); bindX(); RUN=null;
   }
