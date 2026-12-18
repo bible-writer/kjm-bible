@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-349`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-350`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13684,7 +13684,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-349"
+var BUILD="b20261114-350"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13906,7 +13906,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-349"
+<script>(function(){var VER="b20261114-350"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -17773,7 +17773,12 @@ return m==="0"?"off":m==="all"?"all":"need"}catch(e){return"need"}},APON=functio
 function apWhen(q,DL){if(APM()==="all")return true
 var weak=!DL||DL.weak||/찾지 못했/.test(DL.main||""),prem=/(였|이었|었|았|했|렸|웠|였었)지\s*[?？]?\s*$|(맞지|아니지|그렇지)\s*[?？]?\s*$/.test(String(q).trim()),fol=/^\s*(그|그들|그녀|거기|그곳|그때|그 뒤|그 후|그 다음)(\s|은|는|이|가|을|를|의|에|에서|와|과)/.test(q)
 return weak||prem||fol}function apPrompt(q){var prev=S.talk.length>=2?S.talk[S.talk.length-2]:null
-return"성경(개역개정) 질문의 답이 들어 있는 절을 짚어 줘. 설명은 짧게.\n"+"- 한 줄에 하나씩, 많아야 3줄: 책약어 장:절 | 그 절에 나오는 답 낱말 그대로 | 한 줄 풀이\n"+"- 질문에 틀린 전제가 있으면 한 줄 풀이를 「아니다:」로 시작하고 바른 사실을 쓸 것\n"+"- 확실하지 않은 장절은 쓰지 말 것. 다른 말은 쓰지 말 것\n"+(prev&&prev.q?"[앞 질문] "+prev.q+(prev.ref?" (그때 보던 곳 "+prev.ref+")":"")+"\n":"")+"[질문] "+q}function apCheck(txt){var out=[]
+return"성경(개역개정) 질문의 답이 들어 있는 절을 짚어 줘. 설명은 짧게.\n"+"- 한 줄에 하나씩, 많아야 3줄: 책약어 장:절 | 그 절에 나오는 답 낱말 그대로 | 한 줄 풀이\n"+"- 질문에 틀린 전제가 있으면 한 줄 풀이를 「아니다:」로 시작하고 바른 사실을 쓸 것\n"+"- 확실하지 않은 장절은 쓰지 말 것. 다른 말은 쓰지 말 것\n"+function(){var o=""
+try{o="[지금 보는 곳] "+refT()+" (답이 다른 곳에 있으면 그곳을 짚어도 됨)\n"
+var nm=kjmAiData.names(S.b,S.c,null)||{},W={}
+String(q).replace(/[‘'「"]([^’'」"]{1,12})[’'」"]/g,function(_,w){W[w]=1})
+Object.keys(W).forEach(function(w){if((nm.L||[]).indexOf(w)>=0)o+="[참고] 「"+w+"」은 이 장에 나오는 지명\n"
+else if((nm.P||[]).indexOf(w)>=0)o+="[참고] 「"+w+"」은 이 장에 나오는 사람 이름\n"})}catch(e){}return o}()+(prev&&prev.q?"[앞 질문] "+prev.q+(prev.ref?" (그때 보던 곳 "+prev.ref+")":"")+"\n":"")+"[질문] "+q}function apCheck(txt){var out=[]
 String(txt||"").split(/\n+/).forEach(function(ln){if(out.length>=3)return
 var p=ln.split("|")
 if(p.length<2)return
@@ -17802,10 +17807,10 @@ Promise.resolve().then(function(){return window.kjmAiRaw(pq)}).then(function(r){
 L.forEach(function(x){if(!B.indexOf)return
 try{kjmAiData.prep(x.b)}catch(e){}})
 return Promise.all(L.map(function(x){return Promise.resolve(kjmAiData.prep(x.b)).catch(function(){})})).then(function(){return{r:r,L:apCheck(r.text)}})}).then(function(o){var L=o.L,ok=L.filter(function(x){return x.ok}),nr=L.filter(function(x){return x.near}),bad=L.filter(function(x){return!x.ok&&!x.near})
-var row=function(x){var rf=bk(x.b).abbr+" "+x.c+":"+x.v
-return'<div style="margin:4px 0"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+"</button> <b>"+E(x.w)+"</b>"+(x.why?" — "+E(x.why):"")+(x.t?'<div class="cb-note" style="margin:2px 0 0 4px">'+E(x.t)+"</div>":"")+"</div>"}
+var row=function(x){var rf=bk(x.b).abbr+" "+x.c+":"+x.v,far=x.b!==+S.b||x.c!==+S.c?' <span class="cb-note" style="color:#9a3412;background:#fff7ed;border-radius:6px;padding:0 5px">다른 장 — 확인 필요</span>':""
+return'<div style="margin:4px 0"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+"</button>"+far+" <b>"+E(x.w)+"</b>"+(x.why?" — "+E(x.why):"")+(x.t?'<div class="cb-note" style="margin:2px 0 0 4px">'+E(x.t)+"</div>":"")+"</div>"}
 var okHtml=ok.concat(nr).map(row).join("")+(nr.length&&!ok.length?'<div class="cb-note" style="color:#92400e">비슷함 — 본문으로 확인</div>':"")
-apFill(id,box('<div class="cb-note" style="font-weight:700;color:#3730a3">🤖 AI가 짚은 곳 <span style="font-weight:400">('+E(o.r.who||"AI")+" · 질문만 보냄 · "+E(o.r.info||"")+")</span></div>"+(ok.length?'<div class="cb-note" style="color:#047857">본문 대조 통과 — 짚은 낱말이 이 기기 본문 그 절(또는 앞뒤 절)에 있음</div>'+ok.map(row).join(""):'<div class="cb-note" style="color:#9a3412">짚은 곳이 본문 대조를 통과하지 못했습니다 — 아래 프로그램 답을 보세요</div>')+(nr.length?'<div class="cb-note" style="color:#92400e;background:#fffbeb;border-radius:6px;padding:2px 6px;margin-top:4px">비슷함 — AI가 쓴 낱말이 본문과 조금 다름 · 본문으로 확인</div>'+nr.map(row).join(""):"")+(bad.length?'<details><summary class="cb-note" style="cursor:pointer">본문에서 확인 안 된 것 '+bad.length+"</summary>"+bad.map(row).join("")+"</details>":"")+'<div class="cb-note">AI 짚기 <button class="cb-chip" data-apmode="need">필요할 때만</button> <button class="cb-chip" data-apmode="all">항상</button> <button class="cb-chip" data-apmode="off">끄기</button> <span style="color:#64748b">· 지금: '+{need:"필요할 때만",all:"항상",off:"끄기"}[APM()]+" · 위 「AI 짚기」 칸에서도 바꿈</span></div>"),ok.length+nr.length>0,'<div class="cb-note">'+E(o.r.who||"AI")+" · 질문만 보냄</div>"+okHtml)}).catch(function(e){apFill(id,box('<div class="cb-note" style="color:#9a3412">🤖 AI 짚기를 못 했습니다 — '+E(String(e&&e.message||e).slice(0,120))+" · 아래 프로그램 답을 보세요</div>"))})
+apFill(id,box('<div class="cb-note" style="font-weight:700;color:#3730a3">🤖 AI가 짚은 곳 <span style="font-weight:400">('+E(o.r.who||"AI")+" · 질문만 보냄 · "+E(o.r.info||"")+")</span></div>"+(ok.length?'<div class="cb-note" style="color:#047857">본문 대조 통과 — 짚은 낱말이 이 기기 본문 그 절(또는 앞뒤 절)에 있음 · 낱말이 있다는 뜻이지 풀이가 맞다는 뜻은 아님</div>'+ok.map(row).join(""):'<div class="cb-note" style="color:#9a3412">짚은 곳이 본문 대조를 통과하지 못했습니다 — 아래 프로그램 답을 보세요</div>')+(nr.length?'<div class="cb-note" style="color:#92400e;background:#fffbeb;border-radius:6px;padding:2px 6px;margin-top:4px">비슷함 — AI가 쓴 낱말이 본문과 조금 다름 · 본문으로 확인</div>'+nr.map(row).join(""):"")+(bad.length?'<details><summary class="cb-note" style="cursor:pointer">본문에서 확인 안 된 것 '+bad.length+"</summary>"+bad.map(row).join("")+"</details>":"")+'<div class="cb-note">AI 짚기 <button class="cb-chip" data-apmode="need">필요할 때만</button> <button class="cb-chip" data-apmode="all">항상</button> <button class="cb-chip" data-apmode="off">끄기</button> <span style="color:#64748b">· 지금: '+{need:"필요할 때만",all:"항상",off:"끄기"}[APM()]+" · 위 「AI 짚기」 칸에서도 바꿈</span></div>"),ok.length+nr.length>0,'<div class="cb-note">'+E(o.r.who||"AI")+" · 질문만 보냄</div>"+okHtml)}).catch(function(e){apFill(id,box('<div class="cb-note" style="color:#9a3412">🤖 AI 짚기를 못 했습니다 — '+E(String(e&&e.message||e).slice(0,120))+" · 아래 프로그램 답을 보세요</div>"))})
 return box('<div class="cb-note">🤖 AI가 어디를 볼지 짚는 중… (질문만 보냄)</div>')}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-apmode]")
 if(!b)return
 var m=b.dataset.apmode
@@ -19479,7 +19484,11 @@ var m=AQ.exec(x.q)
 if(m)anc[m[1]]=1})
 var miss=15-L.length
 if(miss>0&&n){var nm={P:[],L:[]}
-try{nm=kjmAiData.names(S.b,S.c,null)}catch(e){}for(var i=0;i<miss;i++){var lo=Math.floor(i*n/miss)+1,hi=Math.max(lo,Math.ceil((i+1)*n/miss)),T=V.filter(function(x){return x.v>=lo&&x.v<=hi}).map(function(x){return x.t}).join(" "),cand=[];(nm.P||[]).forEach(function(p){if(T.indexOf(p)>=0)cand.push(["인물",quoted(p,"’는 누구이며, 이 범위에서 무엇을 하거나 누구와 연결되나요?")])});(nm.L||[]).forEach(function(p){if(T.indexOf(p)>=0)cand.push(["지명",quoted(p,"’는 이 범위에서 어떤 곳이며, 어떤 일이 이 장소와 연결되나요?")])})
+try{nm=kjmAiData.names(S.b,S.c,null)}catch(e){}for(var i=0;i<miss;i++){var lo=Math.floor(i*n/miss)+1,hi=Math.max(lo,Math.ceil((i+1)*n/miss)),T=V.filter(function(x){return x.v>=lo&&x.v<=hi}).map(function(x){return x.t}).join(" "),cand=[]
+var hasNm=function(T,p){p=String(p||"")
+if(!p)return false
+var e=p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),J=p.length>=3?"":"(?:[^가-힣]|$|은|는|이|가|을|를|의|에|와|과|로|으로|도|만|까지|부터|왕|사람|족속|땅|성|산|골|높은|지경|주민)"
+try{return new RegExp("(^|[^가-힣])"+e+J).test(T)}catch(x){return T.indexOf(p)>=0}};(nm.P||[]).forEach(function(p){if(hasNm(T,p))cand.push(["인물",quoted(p,"’는 누구이며, 이 범위에서 무엇을 하거나 누구와 연결되나요?")])});(nm.L||[]).forEach(function(p){if(hasNm(T,p))cand.push(["지명",quoted(p,"’는 이 범위에서 어떤 곳이며, 어떤 일이 이 장소와 연결되나요?")])})
 var k=(S.b+S.c+i)%LENS.length
 cand=cand.concat(LENS.slice(k),LENS.slice(0,k))
 var nx=cand.find(function(c){var m=AQ.exec(c[1])
