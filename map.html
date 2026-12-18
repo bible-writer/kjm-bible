@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-342`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-343`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -12075,6 +12075,80 @@ bc.querySelectorAll(".verse-row.lab-pick").forEach(function(r){if(r!==row)r.clas
 row.classList.add("lab-pick")},true)
 setTimeout(decorate,800)})})()
 </script>
+<style id="kjm-vx-css">.vx-btn{margin-left:4px;font-size:.68em;color:#1f4232;background:#eef6ea;border:1px solid #9fc19a;border-radius:8px;padding:0 6px;cursor:pointer;vertical-align:1px;opacity:0}.verse-row.vx-pick>.vx-btn,.verse-row:hover>.vx-btn,.vx-btn:focus-visible{opacity:1}.vx-btn:focus-visible{outline:2px solid #146f95;outline-offset:2px}@media (hover:none){.vx-btn{display:none}.verse-row.vx-pick>.vx-btn{display:inline-block;opacity:1;font-size:.74em;padding:2px 8px}}#kjm-vx-ov{position:fixed;inset:0;z-index:20400;background:rgba(20,30,24,.35);display:flex;justify-content:flex-end}#kjm-vx{width:min(520px,100vw);height:100%;background:#fff;color:#1f2a24;display:flex;flex-direction:column;box-shadow:-8px 0 28px rgba(0,0,0,.18);font-size:15px}#kjm-vx .vx-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e2ebdf;background:#f7faf6}#kjm-vx .vx-h b{flex:1;font-size:17px}#kjm-vx .vx-act button,#kjm-vx .vx-h button{border:1px solid #b9cfb3;background:#fff;color:#24493a;border-radius:8px;padding:6px 10px;font-size:13.5px;cursor:pointer;min-height:36px}#kjm-vx .vx-b{flex:1;overflow-y:auto;padding:12px 14px 28px}#kjm-vx .vx-v{font-size:18px;line-height:1.75;padding:6px 2px 10px}#kjm-vx .vx-n{font-size:13.5px;line-height:1.65;color:#55645b;border-top:1px dashed #d5e2d1;padding-top:8px}#kjm-vx .vx-act{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#kjm-vx .vx-act button.pri{background:#315e48;color:#fff;border-color:#315e48}#kjm-vx details{border:1px solid #e2ebdf;border-radius:10px;margin:8px 0;background:#fbfdfa}#kjm-vx summary{cursor:pointer;padding:9px 12px;font-weight:700;color:#24493a;font-size:14.5px}#kjm-vx summary small{font-weight:400;color:#6b7a71}#kjm-vx .vx-s{white-space:pre-wrap;padding:0 12px 10px;font-size:13.5px;line-height:1.65;max-height:360px;overflow-y:auto}#kjm-vx .vx-note{font-size:12px;color:#6b7a71;margin-top:10px}body.dark-mode #kjm-vx{background:#1f2937;color:#e5e7eb}body.dark-mode #kjm-vx .vx-h,body.dark-mode #kjm-vx details{background:#111827;border-color:#374151}body.dark-mode #kjm-vx summary{color:#a7f3d0}</style>
+<script>(function(){var AB=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말","마","막","눅","요","행","롬","고전","고후","갈","엡","빌","골","살전","살후","딤전","딤후","딛","몬","히","약","벧전","벧후","요일","요이","요삼","유","계"]
+var ORD=[["성경사건연대기","🕰 사건 흐름",1],["관련 구절","🔗 관주 · 함께 읽을 절",1],["원어 번호","🔤 원어",0],["용어 사전","📘 낱말 (용어 사전)",0],["주석","📚 주석",0],["인물 사전","👤 인물",0],["지명 사전","📍 지명",0],["비유법","🎭 비유법",0],["사복음서","📖 사복음서 대조",0],["주제별 성경","🗂 주제별 성경",0],["한 장 정리","🗒 한 장 정리",0],["책 소개","📕 책 소개",0],["묵상 글","🕯 묵상 글",0]]
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function parse(txt){var a=txt.indexOf("=== 자료 시작 ==="),z=txt.indexOf("=== 자료 끝 ===")
+var body=a>=0?txt.slice(a+13,z>a?z:undefined):txt,out=[],cur=null
+body.split("\n").forEach(function(ln){var m=/^〔([^〕]*)〕\s*$/.exec(ln.trim())
+if(m){cur={h:m[1],t:[]}
+out.push(cur)
+return}if(cur)cur.t.push(ln)})
+return out.map(function(s){return{h:s.h,t:s.t.join("\n").trim()}}).filter(function(s){return s.t&&s.h&&!/^성경 본문/.test(s.h)})}function close(){var o=document.getElementById("kjm-vx-ov")
+if(o)o.remove()
+document.removeEventListener("keydown",onKey,true)}function onKey(e){if(e.key==="Escape"){e.stopPropagation()
+close()}}function open(b,c,v){close()
+var ov=document.createElement("div")
+ov.id="kjm-vx-ov"
+var ref=AB[b]+" "+c+":"+v
+ov.innerHTML='<div id="kjm-vx" role="dialog" aria-label="'+esc(ref)+' 풀이"><div class="vx-h"><b>📖 '+esc(ref)+" 풀이</b>"+'<button data-vx="p" aria-label="앞 절">‹ 앞 절</button><button data-vx="n" aria-label="다음 절">다음 절 ›</button><button data-vx="x" aria-label="닫기">✕</button></div>'+'<div class="vx-b"><div class="vx-note">자료를 모으는 중…</div></div></div>'
+ov.addEventListener("click",function(e){if(e.target===ov)return close()
+var t=e.target.closest("[data-vx]")
+if(!t)return
+var k=t.dataset.vx
+if(k==="x")return close()
+if(k==="p"||k==="n"){var n=v+(k==="p"?-1:1),L=[]
+try{L=kjmAiData.verses(b,c)||[]}catch(x){}if(n>=1&&(!L.length||n<=L.length))open(b,c,n)
+return}if(k==="chat"){close()
+try{kjmChat.open(b,c,v)}catch(x){}return}if(/^v\d+$/.test(k)){close()
+try{kjmAiAsk({kind:"verse",b:b,c:c,v:v,pick:k})}catch(x){}return}})
+document.body.appendChild(ov)
+document.addEventListener("keydown",onKey,true)
+try{ov.querySelector("[data-vx=x]").focus()}catch(e){}Promise.resolve(kjmAiData.prep(b)).then(function(){return kjmAiData({kind:"verse",b:b,c:c,v:v},"")}).then(function(txt){if(!document.getElementById("kjm-vx-ov"))return
+var L=[]
+try{L=kjmAiData.verses(b,c)||[]}catch(e){}var vt=function(n){var x=L.filter(function(o){return o.v===n})[0]
+return x?x.t:""}
+var S=parse(txt||""),used={},secs=[]
+ORD.forEach(function(o){S.forEach(function(s,i){if(used[i]||s.h.indexOf(o[0])!==0)return
+used[i]=1
+var src=s.h.slice(o[0].length).replace(/^\s*[·—-]?\s*/,"")
+secs.push({t:o[1],src:src,body:s.t,open:o[2]})})})
+S.forEach(function(s,i){if(!used[i])secs.push({t:s.h,src:"",body:s.t,open:0})})
+var h='<div class="vx-v"><b style="color:#a0522d">'+v+"</b> "+esc(vt(v))+"</div>"+(vt(v-1)||vt(v+1)?'<div class="vx-n">'+(vt(v-1)?"<div><b>"+(v-1)+"</b> "+esc(vt(v-1))+"</div>":"")+(vt(v+1)?"<div><b>"+(v+1)+"</b> "+esc(vt(v+1))+"</div>":"")+"</div>":"")+'<div class="vx-act"><button class="pri" data-vx="v11">🤖 AI 절 해설</button><button data-vx="v8">묵상·적용</button><button data-vx="v7">목장 나눔 질문</button><button data-vx="chat">💬 챗봇에서 이어 묻기</button></div>'+(secs.length?secs.map(function(s){return"<details"+(s.open?" open":"")+"><summary>"+esc(s.t)+(s.src?" <small>"+esc(s.src)+"</small>":"")+'</summary><div class="vx-s">'+esc(s.body)+"</div></details>"}).join(""):'<div class="vx-note">이 절에 붙은 앱 자료가 없습니다.</div>')+'<div class="vx-note">앱에 있는 자료만 모았습니다(새로 지은 풀이 없음). AI 단추는 누를 때만 AI 묻기 창을 엽니다 — 보내는 자료·모델은 그 창 설정 그대로.</div>'
+var bx=document.querySelector("#kjm-vx .vx-b")
+if(bx)bx.innerHTML=h}).catch(function(){var bx=document.querySelector("#kjm-vx .vx-b")
+if(bx)bx.innerHTML='<div class="vx-note">자료를 불러오지 못했습니다.</div>'})}window.kjmVerseExplain=open
+function decorate(){var bc=document.getElementById("bible-content")
+if(!bc)return
+bc.querySelectorAll(".verse-row[data-bc]").forEach(function(row){if(row.querySelector(":scope > .vx-btn"))return
+var p=row.dataset.bc.split("-").map(Number),v=parseInt(String(row.id).replace("verse-row-",""),10)
+var vt=row.querySelector(":scope > .verse-text")
+if(!v||!vt||!p[0]||!p[1])return
+var bt=document.createElement("button")
+bt.type="button"
+bt.className="vx-btn"
+bt.textContent="풀이"
+bt.title=AB[p[0]]+" "+p[1]+":"+v+" 풀이 — 앱 자료를 한 창에"
+bt.setAttribute("aria-label",AB[p[0]]+" "+p[1]+":"+v+" 풀이 보기")
+bt.onclick=function(e){e.stopPropagation()
+e.preventDefault()
+open(p[0],p[1],v)}
+var last=vt,nx=vt.nextElementSibling
+while(nx&&nx.classList&&(nx.classList.contains("xref-btn")||nx.classList.contains("lab-btn"))){last=nx
+nx=nx.nextElementSibling}last.insertAdjacentElement("afterend",bt)})}window.kjmVxDecorate=decorate
+document.addEventListener("DOMContentLoaded",function(){var bc=document.getElementById("bible-content")
+if(!bc)return
+var tm=null
+new MutationObserver(function(ml){if(ml.every(function(r){return Array.from(r.addedNodes).every(function(n){return n.classList&&(n.classList.contains("vx-btn")||n.classList.contains("lab-btn"))})}))return
+clearTimeout(tm)
+tm=setTimeout(decorate,200)}).observe(bc,{childList:true})
+bc.addEventListener("click",function(e){if(e.target.closest(".vx-btn"))return
+var row=e.target.closest(".verse-row[data-bc]")
+if(!row)return
+bc.querySelectorAll(".verse-row.vx-pick").forEach(function(r){if(r!==row)r.classList.remove("vx-pick")})
+row.classList.add("vx-pick")},true)
+setTimeout(decorate,900)})})()
+</script>
 <style id="map-concordance-reading-tune">#conc-modal .cc-l{overscroll-behavior:contain}#conc-modal .cc-v{cursor:default}#conc-modal .cc-go{display:inline-block;background:0 0;border:0;border-radius:4px;padding:1px 3px;color:#155466;cursor:pointer;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}#conc-modal .cc-go:focus-visible,#conc-modal .tp-back:focus-visible,#conc-modal .xr:focus-visible{outline:2px solid #146f95;outline-offset:2px}#conc-modal .tp-back{margin-inline-end:7px;border:1px solid #adbfcb;background:#fff;color:#234f5e;border-radius:6px;padding:3px 8px;font:inherit;white-space:nowrap;cursor:pointer}#conc-modal .cc-range{padding:4px 0 6px;border-bottom:1px solid #e2e8f0}#conc-modal .cc-range summary{cursor:pointer;color:#14576a;padding:4px 8px;font-size:13px}@media(max-width:768px){#conc-modal .cc-info .tp-back,#conc-modal .cc-range summary,#conc-modal .cc-v .cc-go,#conc-modal .cc-v .xr{min-height:30px}#conc-modal .cc-range summary{padding-block:7px}#conc-modal .cc-bks,#conc-modal .cc-org,#conc-modal .cc-rel{max-height:16dvh;overflow:auto;overscroll-behavior:contain}}</style>
 <script>(function(){var AB=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말","마","막","눅","요","행","롬","고전","고후","갈","엡","빌","골","살전","살후","딤전","딤후","딛","몬","히","약","벧전","벧후","요일","요이","요삼","유","계"]
 var LP=null,LEM=null,S2L=null,IDX=null,IDXDB=null
@@ -13580,7 +13654,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-342"
+var BUILD="b20261114-343"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13802,7 +13876,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-342"
+<script>(function(){var VER="b20261114-343"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -14212,7 +14286,7 @@ window.kjmAiAsk=function(o){css()
 close()
 myqMigrate()
 ST={o:o,K:kindsFor(o),tab:o.tab||"ask"}
-ST.kind=(ST.K.find(function(k){return k.id===(o.kind==="chapter"?"v2":qbDef(o)||(o.kind==="person"?"p3":o.kind==="place"?"l2":""))})||ST.K[0]).id
+ST.kind=(ST.K.find(function(k){return k.id===(o.pick&&ST.K.some(function(q){return q.id===o.pick})?o.pick:o.kind==="chapter"?"v2":qbDef(o)||(o.kind==="person"?"p3":o.kind==="place"?"l2":""))})||ST.K[0]).id
 ST.q=withApp((ST.K.find(function(k){return k.id===ST.kind})||ST.K[0]).q,o)
 if(o.ask){var vk=ST.K.find(function(k){return k.id==="vf"||k.id==="pf"||k.id==="lf"})
 if(vk){ST.kind=vk.id
