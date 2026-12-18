@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-346`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-347`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13684,7 +13684,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-346"
+var BUILD="b20261114-347"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13906,7 +13906,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-346"
+<script>(function(){var VER="b20261114-347"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -17777,10 +17777,10 @@ var p=ln.split("|")
 if(p.length<2)return
 var R=null
 try{R=qRef(p[0])}catch(e){}if(!R||!R.b||!R.c||!R.v1)return
-var w=String(p[1]||"").replace(/[「」"'.,·\s]/g,""),why=String(p.slice(2).join("|")||"").trim(),V=[]
+var w0=String(p[1]||"").replace(/[「」"'.,·]/g,"").trim(),w=w0.replace(/\s+/g,""),why=String(p.slice(2).join("|")||"").trim(),V=[]
 try{V=kjmAiData.verses(R.b,R.c)||[]}catch(e){}var near=V.filter(function(o){return o.v>=R.v1-1&&o.v<=(R.v2||R.v1)+1}),hit=near.filter(function(o){return w&&String(o.t).replace(/\s+/g,"").indexOf(w)>=0})[0]
 var self=V.filter(function(o){return o.v===R.v1})[0]
-out.push({b:R.b,c:R.c,v:hit?hit.v:R.v1,w:w,why:why,ok:!!hit,t:(hit||self||{}).t||""})})
+out.push({b:R.b,c:R.c,v:hit?hit.v:R.v1,w:w0||w,why:why,ok:!!hit,t:(hit||self||{}).t||""})})
 return out}function apFill(id,html){S.talk.forEach(function(t){if(t.h&&t.h.indexOf('id="'+id+'"')>=0)t.h=t.h.replace(new RegExp('<div id="'+id+'"[\\s\\S]*?\x3c!--/'+id+"--\x3e</div>"),html)})
 try{drawRight()}catch(e){}}function apHolder(q,DL){if(!APON()||typeof window.kjmAiHasKey!=="function"||!window.kjmAiHasKey()||!apWhen(q,DL))return""
 var id="kjm-ap-"+ ++APN,box=function(inner){return'<div id="'+id+'" class="cb-da" style="margin:0 0 8px;padding:7px 10px;border:1px solid #c7d2fe;background:#f5f7ff;border-radius:8px">'+inner+"\x3c!--/"+id+"--\x3e</div>"}
