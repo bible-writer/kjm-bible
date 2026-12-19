@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-369`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-370`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13684,7 +13684,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-369"
+var BUILD="b20261114-370"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13906,7 +13906,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-369"
+<script>(function(){var VER="b20261114-370"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -16658,7 +16658,11 @@ for(var k=1;k<H.length;k++)if(!CM_INTRO.test(H[k].ti))return H[k].i
 return-1}function cmIntroTitles(t,end){var o=[],re=/제\s?(\d+)\s?강/g,m
 t=String(t||"")
 while((m=re.exec(t))&&(end<0||m.index<end))if(o.indexOf(m[1])<0)o.push(m[1])
-return o.length?"제"+o.slice(0,4).join("·")+"강":"서론"}function cmText(vt,c,v,lim,r,b){var ks=[]
+return o.length?"제"+o.slice(0,4).join("·")+"강":"서론"}function cmBookIntro(h){h=String(h||"")
+var m=/^\s*(?:<[^>]+>\s*)+([^<]{1,20}?서론)\s*(?:<\/[^>]+>\s*)+/.exec(h)
+if(!m)return null
+var i=h.indexOf("<b>",m[0].length)
+return{ti:m[1].trim(),i:i}}function cmText(vt,c,v,lim,r,b){var ks=[]
 if(v!=null){if(vt[c+":"+v])ks=[c+":"+v]
 else{var best=null
 Object.keys(vt).forEach(function(k){var q=k.split(":")
@@ -16670,7 +16674,9 @@ if(q<r[0]&&q>0)pre=k
 return q>=r[0]&&q<=r[1]})
 if(pre&&!ks.some(function(k){return+k.split(":")[1]===r[0]}))ks.unshift(pre)
 v=null}var rows=ks.map(function(k){var vn=+k.split(":")[1],t0=cmPlain(cmNoFn(vt[k])),h0="["+(vn===0?"장 개요":vn+"절"+(v!=null&&vn!==v||r&&vn<r[0]?"부터":""))
-if(c===1&&vn<=1){var IB=cmIntroEnd(t0)
+if(c===1&&vn<=1){var BI=cmBookIntro(vt[k])
+if(BI){if(BI.i>0){h0+=" · 앞의 「"+BI.ti+"」은 건너뜀 — 서론은 "+(vn||1)+"절 풀이가 아님"
+t0=cmPlain(cmNoFn(String(vt[k]).slice(BI.i)))}else h0+=" · 「"+BI.ti+"」 — "+(vn||1)+"절 풀이가 아님(이 책 머리글)"}}if(c===1&&vn<=1){var IB=cmIntroEnd(t0)
 if(IB>0){h0+=" · 앞의 책 서론("+cmIntroTitles(t0,IB)+")은 건너뜀 — 서론은 "+(vn||1)+"절 풀이가 아님"
 t0=t0.slice(IB)}else if(IB<0)h0+=" · 책 서론 — "+(vn||1)+"절 풀이가 아님(이 책 머리글)"}return{vn:vn,h:h0+"] ",t:t0}}).filter(function(r){return r.t})
 rows.forEach(function(row){if(row.vn<=0)return
@@ -20296,7 +20302,7 @@ hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
 run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
-<script id="kjm-test-run">/* (b20261114-369 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
+<script id="kjm-test-run">/* (b20261114-370 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
 (function(){
   var RUN=null;
   function addBtn(){ var r=document.querySelector('#kjm-cb [data-act=reset]'); if(!r||document.getElementById('kjm-tr-btn')) return; var b=document.createElement('button'); b.id='kjm-tr-btn'; b.className=r.className; b.textContent='🧪 시험'; b.title='숨긴 문항 질문 파일(blind_NN.json)을 넣어 차례로 묻고 결과 파일을 내려받기'; b.onclick=pick; r.parentNode.insertBefore(b,r.nextSibling); }
@@ -20333,8 +20339,8 @@ else hook()})()
       } catch(e){ txt='ERR '+(e&&e.message||e); }
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:Date.now()-st, aiPoint:ai, txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-369', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
-    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b369_'+set+'_AI'+m+'_'+stamp+'.json';
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-370', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b370_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     say('🧪 시험 끝 — '+out.length+' / '+Q.length+'문항 · '+Math.round((Date.now()-t0)/1000)+'초 · AI 짚기: '+m+'<br>결과 파일 「'+name+'」을 내려받았습니다. 정답 채점은 이 앱에서 하지 않습니다. <button id="kjm-tr-x">닫기</button>'); bindX(); RUN=null; window.__kjmTestRun=false;
   }
