@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-368`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-369`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13684,7 +13684,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-368"
+var BUILD="b20261114-369"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13906,7 +13906,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-368"
+<script>(function(){var VER="b20261114-369"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -16649,7 +16649,16 @@ var flat=t.replace(/\s+/g,""),H=L.filter(function(x){if(x.c!==c||!x.p)return fal
 var k=x.p.replace(/\s+/g,"").slice(0,14)
 return k.length>=6&&flat.indexOf(k)>=0})
 if(!H.length)return t
-return t+"\n\n[⚠ 위 주석에서 성경 본문과 어긋난 곳 "+H.length+"곳 — 이 부분은 주석을 따르지 말고 성경 본문을 따를 것 · 교정 목록 기준]\n"+H.map(function(x){return"· 「"+x.p+"」 → "+x.w+(x.r?" (근거 "+x.r+")":"")}).join("\n")}function cmText(vt,c,v,lim,r,b){var ks=[]
+return t+"\n\n[⚠ 위 주석에서 성경 본문과 어긋난 곳 "+H.length+"곳 — 이 부분은 주석을 따르지 말고 성경 본문을 따를 것 · 교정 목록 기준]\n"+H.map(function(x){return"· 「"+x.p+"」 → "+x.w+(x.r?" (근거 "+x.r+")":"")}).join("\n")}var CM_INTRO=/서론|개론|서문|서언|입문|머리말|일반/
+function cmIntroEnd(t){t=String(t||"")
+var H=[],re=/제\s?\d+\s?강\s*([^\n\[]{0,30})/g,m
+while(m=re.exec(t))H.push({i:m.index,ti:m[1]})
+if(!H.length||H[0].i>200||!CM_INTRO.test(H[0].ti))return 0
+for(var k=1;k<H.length;k++)if(!CM_INTRO.test(H[k].ti))return H[k].i
+return-1}function cmIntroTitles(t,end){var o=[],re=/제\s?(\d+)\s?강/g,m
+t=String(t||"")
+while((m=re.exec(t))&&(end<0||m.index<end))if(o.indexOf(m[1])<0)o.push(m[1])
+return o.length?"제"+o.slice(0,4).join("·")+"강":"서론"}function cmText(vt,c,v,lim,r,b){var ks=[]
 if(v!=null){if(vt[c+":"+v])ks=[c+":"+v]
 else{var best=null
 Object.keys(vt).forEach(function(k){var q=k.split(":")
@@ -16660,8 +16669,10 @@ ks=ks.filter(function(k){var q=+k.split(":")[1]
 if(q<r[0]&&q>0)pre=k
 return q>=r[0]&&q<=r[1]})
 if(pre&&!ks.some(function(k){return+k.split(":")[1]===r[0]}))ks.unshift(pre)
-v=null}var rows=ks.map(function(k){var vn=+k.split(":")[1]
-return{vn:vn,h:"["+(vn===0?"장 개요":vn+"절"+(v!=null&&vn!==v||r&&vn<r[0]?"부터":""))+"] ",t:cmPlain(cmNoFn(vt[k]))}}).filter(function(r){return r.t})
+v=null}var rows=ks.map(function(k){var vn=+k.split(":")[1],t0=cmPlain(cmNoFn(vt[k])),h0="["+(vn===0?"장 개요":vn+"절"+(v!=null&&vn!==v||r&&vn<r[0]?"부터":""))
+if(c===1&&vn<=1){var IB=cmIntroEnd(t0)
+if(IB>0){h0+=" · 앞의 책 서론("+cmIntroTitles(t0,IB)+")은 건너뜀 — 서론은 "+(vn||1)+"절 풀이가 아님"
+t0=t0.slice(IB)}else if(IB<0)h0+=" · 책 서론 — "+(vn||1)+"절 풀이가 아님(이 책 머리글)"}return{vn:vn,h:h0+"] ",t:t0}}).filter(function(r){return r.t})
 rows.forEach(function(row){if(row.vn<=0)return
 var mm=/\([^()]*?(\d+):(\d+)\s*[-–~]\s*(?:(\d+):)?(\d+)\s*[;)]/.exec(cmComma(row.t.slice(0,160)))
 if(!mm||+mm[1]!==c||+mm[2]!==row.vn)return
@@ -16693,7 +16704,7 @@ rows.forEach(function(row){var t1=row.t.trim()
 if(!(cmPtrRe().test(t1)&&!t1.replace(cmPtrRe(),"").replace(/[\s.,]/g,"")))usedPtr[b+"/"+c+":"+row.vn]=1})
 var mapPtr=function(rows){return rows.map(function(row){var PR=cmPtrRe(),pm,cand=[],tt=row.t.trim()
 while(pm=PR.exec(tt))cand.push(cmPtrParse(pm,c,b))
-if(!cand.length&&tt.length<120&&/에\s*함께\s*풀었다\.?\s*$/.test(tt))return null
+if(!cand.length&&tt.length<120&&/에\s*함께\s*풀었다\.?\s*$/.test(tt))return{vn:row.vn,ptr:1,h:"["+row.vn+"절 · 연결 확인 불가] ",t:"이 주석에는 이 절을 푼 글이 없고, 「함께 풀었다」는 안내가 가리키는 곳(장·절)이 적혀 있지 않아 찾아갈 수 없습니다. 안내 문장은 풀이가 아니므로 옮기지 않습니다."}
 if(!cand.length||tt.replace(cmPtrRe(),"").replace(/[\s.,]/g,""))return row
 var key2=function(a,b2){return a*1e3+b2},here2=want?key2(c,want[0]):key2(c,row.vn)
 var inr=cand.filter(function(q){return key2(q.sc,q.sv)<=here2&&here2<=key2(q.ec,q.ev)})
@@ -16707,6 +16718,9 @@ if(usedPtr[m0.tb+"/"+pk])return null
 usedPtr[m0.tb+"/"+pk]=1
 var pt=tvt&&tvt[pk]?cmPlain(cmNoFn(tvt[pk])):""
 if(!pt)return row
+var IBp=cmIntroEnd(pt),introNote=""
+if(IBp>0){introNote=", 앞의 책 서론("+cmIntroTitles(pt,IBp)+") 줄임"
+pt=pt.slice(IBp)}else if(IBp<0)introNote=" · 이 글은 책 서론 강의("+cmIntroTitles(pt,-1)+")뿐이라 이 구간의 풀이가 아님"
 var cut0=""
 if(pt.length>1500&&want&&!CMFULL){try{var vtxt=vlines(b,c,want[0],want[1])||"",KW={}
 vtxt.replace(/[가-힣]{2,}/g,function(w){w=w.replace(/(으로|에서|에게|이라|이요|하고|하여|하니|하매|더라|었으니|였으니|이니|으니|니라|라|을|를|이|가|은|는|에|의|와|과|도|로)$/,"")
@@ -16737,25 +16751,27 @@ var p0=pt.indexOf(q[0]+":"+q[1],s0+1)
 if(p0>s0){var p1=Math.max(pt.lastIndexOf(". ",p0),pt.lastIndexOf("\n",p0))
 if(p1>s0&&p0-p1<300)p0=p1+1}if(p0>s0&&p0<e0)e0=p0})
 if(e0-s0>200)sec=[s0,e0]}}}catch(e){sec=null}if(sec)est=sec[0]
-var CH=400,best=-1,bi=0,lo=sec?sec[0]:est>=0?Math.max(0,est-3e3):0,hi=sec?sec[1]:est>=0?Math.min(pt.length,est+1e3):pt.length
+var IB2=sec?0:cmIntroEnd(pt)
+if(IB2>0&&est>=0)est=IB2+Math.floor((pt.length-IB2)*est/pt.length)
+var CH=400,best=-1,bi=0,lo=sec?sec[0]:est>=0?Math.max(IB2>0?IB2:0,est-3e3):IB2>0?IB2:0,hi=sec?sec[1]:est>=0?Math.min(pt.length,est+1e3):pt.length
 for(var i0=lo;i0<hi;i0+=CH/2){var seg=pt.slice(i0,i0+CH),sc=0
 kws.forEach(function(w){if(seg.indexOf(w)>=0)sc+=1})
 refs.forEach(function(rf){if(seg.indexOf(rf)>=0)sc+=3})
 if(sc>best){best=sc
 bi=i0}}if(!sec&&est>=0&&best<4){var gb=-1,gi=0
-for(var i1=0;i1<pt.length;i1+=CH/2){var sg=pt.slice(i1,i1+CH),s1=0
+for(var i1=IB2>0?IB2:0;i1<pt.length;i1+=CH/2){var sg=pt.slice(i1,i1+CH),s1=0
 kws.forEach(function(w){if(sg.indexOf(w)>=0)s1+=1})
 refs.forEach(function(rf){if(sg.indexOf(rf)>=0)s1+=3})
 if(s1>gb){gb=s1
 gi=i1}}if(gb>=3&&gb>=best+2){best=gb
 bi=gi}}if(best<2&&est>=0){best=2
-bi=sec?Math.max(1,sec[0]):Math.max(1,est-1500)}if(best>=2&&bi>0){var st=Math.max(0,bi-200),dot=pt.lastIndexOf(". ",st)
+bi=sec?Math.max(1,sec[0]):Math.max(IB2>0?IB2:1,est-1500)}if(best>=2&&bi>0){var st=Math.max(0,bi-200),dot=pt.lastIndexOf(". ",st)
 if(dot>st-300&&dot>0)st=dot+2
 if(sec&&st<=sec[0]+300)st=0
 var tl=sec&&sec[1]<pt.length?" …(뒷부분 줄임 — 이 강의가 함께 다룬 다른 본문 대목)":""
 pt=(st>0?"…(앞부분 줄임) ":"")+pt.slice(st,sec?sec[1]:pt.length)+tl
 cut0=st>0?", 물은 절과 맞는 대목부터":tl?", 물은 절이 든 본문 대목만":""}}catch(e){}}var wl=want?want[0]===want[1]?want[0]+"절":want[0]+"–"+want[1]+"절":row.vn+"절"
-return{vn:row.vn,ptr:1,h:"["+wl+" · 구간 공통 해설 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pkn+" 한 곳에 함께 풀었음"+(xbk?"(다른 책의 풀이)":"")+". "+wl+"만 푼 글이 아니니 이 절의 풀이로 쓰지 말고 배경으로만"+cut0+"] ",t:pt}}).filter(Boolean)}
+return{vn:row.vn,ptr:1,h:"["+wl+" · 구간 공통 해설 — 이 주석은 "+m[1]+":"+m[2]+(m[3]?"–"+m[3]+":"+m[4]:"")+"을 "+pkn+" 한 곳에 함께 풀었음"+(xbk?"(다른 책의 풀이)":"")+". "+wl+"만 푼 글이 아니니 이 절의 풀이로 쓰지 말고 배경으로만"+cut0+introNote+"] ",t:pt}}).filter(Boolean)}
 rows=mapPtr(rows)
 if(want)rows=rows.filter(function(row){if(row.vn>=want[0]||/ — 이 주석은 /.test(row.h))return true
 var nums=[],t=cmComma(row.t),mm,re1=/(\d+)\s*[-–~]\s*(\d+)\s*절/g,re2=/(\d+)\s*절/g,re3=new RegExp("(?:^|[^\\d:])"+c+":(\\d+)(?:\\s*[-–~]\\s*(\\d+)(?!:))?","g")
@@ -20280,7 +20296,7 @@ hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
 run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
-<script id="kjm-test-run">/* (b20261114-368 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
+<script id="kjm-test-run">/* (b20261114-369 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
 (function(){
   var RUN=null;
   function addBtn(){ var r=document.querySelector('#kjm-cb [data-act=reset]'); if(!r||document.getElementById('kjm-tr-btn')) return; var b=document.createElement('button'); b.id='kjm-tr-btn'; b.className=r.className; b.textContent='🧪 시험'; b.title='숨긴 문항 질문 파일(blind_NN.json)을 넣어 차례로 묻고 결과 파일을 내려받기'; b.onclick=pick; r.parentNode.insertBefore(b,r.nextSibling); }
@@ -20317,8 +20333,8 @@ else hook()})()
       } catch(e){ txt='ERR '+(e&&e.message||e); }
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:Date.now()-st, aiPoint:ai, txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-368', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
-    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b368_'+set+'_AI'+m+'_'+stamp+'.json';
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-369', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b369_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     say('🧪 시험 끝 — '+out.length+' / '+Q.length+'문항 · '+Math.round((Date.now()-t0)/1000)+'초 · AI 짚기: '+m+'<br>결과 파일 「'+name+'」을 내려받았습니다. 정답 채점은 이 앱에서 하지 않습니다. <button id="kjm-tr-x">닫기</button>'); bindX(); RUN=null; window.__kjmTestRun=false;
   }
