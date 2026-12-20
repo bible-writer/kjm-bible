@@ -8884,7 +8884,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-372`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-373`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13684,7 +13684,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-372"
+var BUILD="b20261114-373"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13906,7 +13906,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-372"
+<script>(function(){var VER="b20261114-373"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -18459,8 +18459,8 @@ if(!n||/[a-z]/i.test(Q))return true
 return nameAtBoundary(Q,n)})}}function intentOf(q){const t=S(q).replace(/\s+/g," ").trim(),bare=t.replace(/[?？.!！]+$/,"")
 const wh=/(무엇|무슨|뭐|누구|누가|어디|언제|몇|얼마|어떻게|어떤|어느|왜)/.test(t)
 const it={count:/병력|군사의 수|인원은|몇\s*(?:명|번|개|살|년|일|날|바구니|광주리|마리|사람|가지|차례|지파|규빗|세겔|달란트|척)?|얼마나\s*(?:되|많|거두)|인원|수는/.test(t),who:/누구|누가|어떤 사람|두 사람|세 사람|세 제자|이름은/.test(t),where:/어디|어느\s*(?:곳|성|강|산|땅|지역|마을|복음서)|위치|장소|향한 곳/.test(t),when:/언제|어느\s*때|시점|때는|때였/.test(t),why:/왜|이유/.test(t),compare:/차이|다른가|다른 점|비교|구분|같은\s*(?:사람|인물|곳|장소|성읍)|동일/.test(t),order:/먼저|뒤에|순서|다음에/.test(t),premise:/정확히|모두|만\s|만 한|거지|건가|맞나|맞아|라고\s*(?:성경|본문)|명시|기록하나|기록되어|바꿨|만든 것인가|지시로/.test(t),yesno:!wh&&/(?:나|니|가|지|까|냐|는가|인가|했나|였나|었나|맞나|거지|건가|있나|하나|되나|되는가|인가요|나요)$/.test(bare),commentary:/주석|헨리|콘스터블|마이어|해설/.test(t),carroll:/캐롤/.test(t),map:/MAP|맵|네이브|토리|관주/.test(t),original:/\b[HG]\d{1,5}\b|원어|히브리어|헬라어|스트롱/.test(t),uncertain:/좌표|정확한\s*(?:위치|지점|어종|종류)|현대\s*위치|확실한가|확정할 수|어종/.test(t),follow:/^\s*(?:그럼|그러면|그런데|그리고|그래서|그\s*다음|그다음)|(?:^|\s)(?:그|그는|그가|그의|그에게|그녀|그 사람|그 아이|거기|거기서|그곳|그때|그 때|그 돌|그 일)(?=\s|$|[은는이가을를의에])/.test(t)}
-return it}const SYN={"처음":"처음|첫","감옥":"감옥|옥|옥문","태어나셨":"태어나|나시|나셨","태어난":"태어나|나시|난","바울":"바울|사울","숨어":"숨고|숨어|숨었|숨기|숨으","숨었":"숨고|숨어|숨었|숨기","숨은":"숨고|숨어|숨은|숨기","숨어서":"숨고|숨어|숨었","시냇가":"시냇가|시내","부서진":"파선|깨어|부서","부서져":"파선|깨어|부서","부서지고":"파선|깨어|부서","난파":"파선|깨어","파선한":"파선|깨어","도르가":"도르가|다비다","다비다":"다비다|도르가","변화산":"변형|변화되|높은 산","설교":"말|이르되|전하","금지령":"금령|조서","더해진":"더하","병력":"명|사람","선발된":"택|뽑|남은|삼백","오병이어":"떡 다섯|물고기 두|오천","칠병이어":"떡 일곱|사천","은혜":"은혜|은총|선대|베풀","베푼":"베풀|베푸","회의":"모여|의논|회의","닭":"닭","울음":"울|울기","부인":"부인|모른다","시험":"시험|마귀","십자가":"십자가","지고":"지고|지워|지우","무덤":"무덤","성전":"성전|꼭대기","높은":"높은 산|지극히 높은","목자들":"목자","박사들":"박사","동방박사":"박사","정탐꾼":"정탐","금송아지":"송아지","구원받은":"구원","바치라는":"번제|바치|드리라","구별":"피|바르|표","구별했나":"피|바르|표","선발된":"택|뽑|남은","맞선":"선지자|예언자","씻었나":"씻|잠그|목욕","몸을":"몸","기도했나":"기도|무릎","더해진":"더하","맹세한":"맹세","발언하고":"말하|일어나","발언":"말하|일어나","식사":"먹|상","식사를":"먹|상","세웠어":"세우|세운|세웠|세워","세웠나":"세우|세운|세웠|세워","흐른":"흘러|흐르|흐른","다친":"절|저는|떨어|다쳐","다리를":"다리|절|저는","돌려준":"도로|돌려","남은":"남은|남았|거두","거두었나":"거두|거둔","먹은":"먹","바구니":"바구니|광주리","광주리":"광주리|바구니","음식":"떡|물고기","떡":"떡","물고기":"물고기|생선","만나를":"만나","평일":"날마다|매일|일용","안식일":"안식일|여섯째 날|제칠일","열매":"열매|실과","사과":"사과","이름까지":"이름","거주했나":"거하|사시|살","거주":"거하|사시|살","관계":"아들|딸|형제|누이|아버지|어머니|조카|아내|남편","어머니는":"어머니|낳","아버지는":"아버지|아들","아들은":"아들","조카인가":"조카|형제의 아들|아들","형들을":"형들","용서":"용서|선으로","고난이":"고난","성공한다는":"능력|할 수","회개":"회개","부활":"살아나|부활","세례":"세례","목자":"목자","사랑":"사랑","때문":"때문|인하여|말미암|까닭","때문인지":"인하여|말미암|까닭","버린":"버려|버리|던지|던져","버렸나":"버려|버리|던지|던져","가득했던":"가득|찼","가득한":"가득|찼","주로":"말하는|중에","붙였나":"하더라|라 하|불렀|부르","부른":"하더라|라 하|불렀|부르","사공들":"사공|선원|뱃사람","알려고":"알자|알려|알고자","이끌려":"이끌|데리고","배부르게":"배부르|배불"}
-const STOPX=/^(?:어디서|어디에|어디로|언제야|무엇이야|뭐야|언제|무엇|무슨|누구|누가|어떤|어느|얼마|얼마나|받은|받는|하는|있는|가진|된|한|먼저|성경|본문|기록|기록되어|명시|명시되나|말하는가|말하나|설명|설명해|연결|연결해|찾아|찾아줘|알려|알려줘|해줘|자료|자료에서|자료로|사전|사전으로|주석|주석으로|주석과|해답|해답과|대조|대조해|비교|비교해|MAP|맵|네이브|토리|관주|관주에서|관련|관련된|주제|주제로|무엇|어떤|어떻게|의미|뜻|정확히|정확한|실제|실제로|각각|모두|어느|사람|사건|장면|부분|처음|첫|전체|이야기|내용|권면|표현|차이|순서|동일한|같은|다른|인물|있나|했나|했어|인가|되었나|위치|지도|오늘날|표시해|표시해도|되는가|있었나|가져와|가져온|두기만|거지|건가|확인해|확인)$/
+return it}const SYN={"임한":"임한|임하|감동","임했":"임했|임하|감동","찢을":"찢","찢어":"찢","찢은":"찢","처음":"처음|첫","감옥":"감옥|옥|옥문","태어나셨":"태어나|나시|나셨","태어난":"태어나|나시|난","바울":"바울|사울","숨어":"숨고|숨어|숨었|숨기|숨으","숨었":"숨고|숨어|숨었|숨기","숨은":"숨고|숨어|숨은|숨기","숨어서":"숨고|숨어|숨었","시냇가":"시냇가|시내","부서진":"파선|깨어|부서","부서져":"파선|깨어|부서","부서지고":"파선|깨어|부서","난파":"파선|깨어","파선한":"파선|깨어","도르가":"도르가|다비다","다비다":"다비다|도르가","변화산":"변형|변화되|높은 산","설교":"말|이르되|전하","금지령":"금령|조서","더해진":"더하","병력":"명|사람","선발된":"택|뽑|남은|삼백","오병이어":"떡 다섯|물고기 두|오천","칠병이어":"떡 일곱|사천","은혜":"은혜|은총|선대|베풀","베푼":"베풀|베푸","회의":"모여|의논|회의","닭":"닭","울음":"울|울기","부인":"부인|모른다","시험":"시험|마귀","십자가":"십자가","지고":"지고|지워|지우","무덤":"무덤","성전":"성전|꼭대기","높은":"높은 산|지극히 높은","목자들":"목자","박사들":"박사","동방박사":"박사","정탐꾼":"정탐","금송아지":"송아지","구원받은":"구원","바치라는":"번제|바치|드리라","구별":"피|바르|표","구별했나":"피|바르|표","선발된":"택|뽑|남은","맞선":"선지자|예언자","씻었나":"씻|잠그|목욕","몸을":"몸","기도했나":"기도|무릎","더해진":"더하","맹세한":"맹세","발언하고":"말하|일어나","발언":"말하|일어나","식사":"먹|상","식사를":"먹|상","세웠어":"세우|세운|세웠|세워","세웠나":"세우|세운|세웠|세워","흐른":"흘러|흐르|흐른","다친":"절|저는|떨어|다쳐","다리를":"다리|절|저는","돌려준":"도로|돌려","남은":"남은|남았|거두","거두었나":"거두|거둔","먹은":"먹","바구니":"바구니|광주리","광주리":"광주리|바구니","음식":"떡|물고기","떡":"떡","물고기":"물고기|생선","만나를":"만나","평일":"날마다|매일|일용","안식일":"안식일|여섯째 날|제칠일","열매":"열매|실과","사과":"사과","이름까지":"이름","거주했나":"거하|사시|살","거주":"거하|사시|살","관계":"아들|딸|형제|누이|아버지|어머니|조카|아내|남편","어머니는":"어머니|낳","아버지는":"아버지|아들","아들은":"아들","조카인가":"조카|형제의 아들|아들","형들을":"형들","용서":"용서|선으로","고난이":"고난","성공한다는":"능력|할 수","회개":"회개","부활":"살아나|부활","세례":"세례","목자":"목자","사랑":"사랑","때문":"때문|인하여|말미암|까닭","때문인지":"인하여|말미암|까닭","버린":"버려|버리|던지|던져","버렸나":"버려|버리|던지|던져","가득했던":"가득|찼","가득한":"가득|찼","주로":"말하는|중에","붙였나":"하더라|라 하|불렀|부르","부른":"하더라|라 하|불렀|부르","사공들":"사공|선원|뱃사람","알려고":"알자|알려|알고자","이끌려":"이끌|데리고","배부르게":"배부르|배불"}
+const STOPX=/^(?:내었나|내었는가|냈나|냈는가|어디서|어디에|어디로|언제야|무엇이야|뭐야|언제|무엇|무슨|누구|누가|어떤|어느|얼마|얼마나|받은|받는|하는|있는|가진|된|한|먼저|성경|본문|기록|기록되어|명시|명시되나|말하는가|말하나|설명|설명해|연결|연결해|찾아|찾아줘|알려|알려줘|해줘|자료|자료에서|자료로|사전|사전으로|주석|주석으로|주석과|해답|해답과|대조|대조해|비교|비교해|MAP|맵|네이브|토리|관주|관주에서|관련|관련된|주제|주제로|무엇|어떤|어떻게|의미|뜻|정확히|정확한|실제|실제로|각각|모두|어느|사람|사건|장면|부분|처음|첫|전체|이야기|내용|권면|표현|차이|순서|동일한|같은|다른|인물|있나|했나|했어|인가|되었나|위치|지도|오늘날|표시해|표시해도|되는가|있었나|가져와|가져온|두기만|거지|건가|확인해|확인)$/
 const SUFFIX=/(?:께서는|께서|께|이었다고|였다고|이라고|이라는|에서는|에게서|으로는|이었나|였는가|이었는가|인가요|입니까|에서|에게|으로|라고|라는|까지|부터|처럼|보다|하고|이나|이랑|였나|였어|였지|이다|였다|인가|인지|은|는|이|가|을|를|의|에|도|만|로|와|과)$/
 const VEND=/(?:하였는가|하였나|했는가|했는지|했나요|했나|했어|했지|했다|하는가|하는지|하나요|하나|하는|하던|하다|했던|했을|한다|되었나|되었어|됐나|됐어|되나|되는)$/
 function jamo(ch){const c=ch.charCodeAt(0)-44032
@@ -18658,7 +18658,10 @@ else if(ph.length&&!unit)r.n+=.8}}if(r.n>0&&it.who&&peopleIn(k,qset).length)r.n+
 if(r.n>0&&it.where&&placesIn(k,new Set).length)r.n+=.6
 return r}).filter(r=>r.n>0)
 if(it.follow&&ctx?.chapters?.length){const CS=new Set(ctx.chapters.concat(ctx.chapters.map(c=>String(+c+1).padStart(5,"0"))))
-for(const r of rows)if(CS.has(chapterOf(r.k)))r.n+=.6}{const mh=rows.reduce((m,r)=>Math.max(m,new Set(r.hit).size),0)
+for(const r of rows)if(CS.has(chapterOf(r.k)))r.n+=.6
+const AK=(ctx.keys||[]).map(String)
+for(const r of rows){const k=String(r.k)
+if(AK.some(a=>a.slice(0,5)===k.slice(0,5)&&Math.abs(+a.slice(5)-+k.slice(5))<=4))r.n+=1}}{const mh=rows.reduce((m,r)=>Math.max(m,new Set(r.hit).size),0)
 for(const r of rows)if(evW.has(r.k)&&new Set(r.hit).size>=mh)r.n+=evW.get(r.k)}rows.sort((a,b)=>b.n-a.n||a.k.localeCompare(b.k))
 const need=explicit.keys?.length||it.follow||evs.length?.5:Math.min(1.6,(W.length+(bonus.length?1:0))*.6)
 rows=rows.filter(r=>r.n>=need)
@@ -20303,7 +20306,7 @@ hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
 run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
-<script id="kjm-test-run">/* (b20261114-372 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
+<script id="kjm-test-run">/* (b20261114-373 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
 (function(){
   var RUN=null;
   function addBtn(){ var r=document.querySelector('#kjm-cb [data-act=reset]'); if(!r||document.getElementById('kjm-tr-btn')) return; var b=document.createElement('button'); b.id='kjm-tr-btn'; b.className=r.className; b.textContent='🧪 시험'; b.title='숨긴 문항 질문 파일(blind_NN.json)을 넣어 차례로 묻고 결과 파일을 내려받기'; b.onclick=pick; r.parentNode.insertBefore(b,r.nextSibling); }
@@ -20340,8 +20343,8 @@ else hook()})()
       } catch(e){ txt='ERR '+(e&&e.message||e); }
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:Date.now()-st, aiPoint:ai, txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-372', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
-    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b372_'+set+'_AI'+m+'_'+stamp+'.json';
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-373', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b373_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     say('🧪 시험 끝 — '+out.length+' / '+Q.length+'문항 · '+Math.round((Date.now()-t0)/1000)+'초 · AI 짚기: '+m+'<br>결과 파일 「'+name+'」을 내려받았습니다. 정답 채점은 이 앱에서 하지 않습니다. <button id="kjm-tr-x">닫기</button>'); bindX(); RUN=null; window.__kjmTestRun=false;
   }
