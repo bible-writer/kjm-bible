@@ -8895,7 +8895,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-379`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-380`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13695,7 +13695,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-379"
+var BUILD="b20261114-380"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13917,7 +13917,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-379"
+<script>(function(){var VER="b20261114-380"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -20416,7 +20416,7 @@ hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
 run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
-<script id="kjm-test-run">/* (b20261114-379 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
+<script id="kjm-test-run">/* (b20261114-380 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
 (function(){
   var RUN=null;
   function addBtn(){ var r=document.querySelector('#kjm-cb [data-act=reset]'); if(!r||document.getElementById('kjm-tr-btn')) return; var b=document.createElement('button'); b.id='kjm-tr-btn'; b.className=r.className; b.textContent='🧪 시험'; b.title='숨긴 문항 질문 파일(blind_NN.json)을 넣어 차례로 묻고 결과 파일을 내려받기'; b.onclick=pick; r.parentNode.insertBefore(b,r.nextSibling); }
@@ -20443,23 +20443,25 @@ else hook()})()
       if(RUN.stop) break; var it=Q[i]||{}, q=String(it.question||''), st=Date.now();
       say('🧪 시험 중 — '+(i+1)+' / '+Q.length+' · '+set+' · AI 짚기: '+m+'<br><span style="color:#64748b">'+q.replace(/</g,'&lt;').slice(0,60)+'</span><br><button id="kjm-tr-stop">멈추고 여기까지 내려받기</button>');
       var sb=document.getElementById('kjm-tr-stop'); if(sb) sb.onclick=function(){ RUN.stop=true; };
-      var txt='', ai='';
+      var txt='', ai='', apBusy=false, tAp0=0, tAp1=0;
       try {
         if(!it.follow){ try { kjmChat.talkClear(); } catch(e){} }   /* (b-378 GPT 점검 2) 확인 창 누르기·기다림 없이 시험 대화만 비움 */
         var n0=document.querySelectorAll('#kjm-cb-out .cb-a').length, inp=document.getElementById('kjm-cb-q'), ta=Date.now(); inp.value=q; document.querySelector('#kjm-cb [data-act=ask]').click();   /* (b-378 GPT 점검) 시간은 질문 단추를 누르기 전부터 — 단추 안에서 답을 만드는 시간까지 넣음 */
-        var last='', same=0, tAns=0, tCard=0;   /* (b-376 kjm 「답변 처리 속도가 gpt가 훨씬 빠름」) 실제 답은 0.3~1.2초에 끝나는데 시험이 0.3초마다 세 번 같을 때까지(≥1.2초) 기다려 느려 보였음 → 0.1초마다 살피고 0.5초 그대로면 끝 · 걸린 시간은 「답이 마지막으로 바뀐 때」로 */
+        var last='', same=0, tAns=0, tCard=0, apBusy=false, tAp0=0, tAp1=0, AIWAIT=60000;   /* (b-376 kjm 「답변 처리 속도가 gpt가 훨씬 빠름」) 실제 답은 0.3~1.2초에 끝나는데 시험이 0.3초마다 세 번 같을 때까지(≥1.2초) 기다려 느려 보였음 → 0.1초마다 살피고 0.5초 그대로면 끝 · 걸린 시간은 「답이 마지막으로 바뀐 때」로 */
         /* (b-378 GPT 점검 1·4) 새 답 카드가 생긴 뒤 0.3초 그대로면 끝 · 「불러오는 중」(바깥 자료)이 남아도 카드가 생기고 2초 지나면 기다리지 않음 · 새 카드가 10초 안에 안 생기면 앞 답을 이번 답으로 적지 않고 「답 없음」 */
-        for(var k=0;k<200;k++){ await W(50); var A=document.querySelectorAll('#kjm-cb-out .cb-a'); if(A.length<=n0){ last=''; continue; } if(!tCard) tCard=Date.now(); var a=top(), s=a?a.innerText:''; var busy=/찾는 중|불러오는 중|검색 중|짚는 중/.test(s)&&Date.now()-tCard<2000; if(s&&s===last&&!busy){ if(++same>=6) break; } else { same=0; last=s; tAns=Date.now()-ta; } }
+        for(var k=0;;k++){ await W(50); if(RUN.stop&&k>20) break; var A=document.querySelectorAll('#kjm-cb-out .cb-a'); if(A.length<=n0){ last=''; if(k>=200) break; continue; } if(!tCard) tCard=Date.now(); var a=top(), s=a?a.innerText:''; var apE=a&&a.querySelector('[id^="kjm-ap-"]'); apBusy=!!(apE&&/짚는 중/.test(apE.innerText)); if(apE&&!tAp0) tAp0=Date.now(); if(apE&&!apBusy&&tAp0&&!tAp1) tAp1=Date.now();
+          var busy=(/찾는 중|불러오는 중|검색 중/.test(s)&&Date.now()-tCard<2000)||(apBusy&&Date.now()-tCard<AIWAIT);   /* (b-380 kjm 「ai 필요시 답변을 받을 시간이 없어 오답으로 나옴」) AI 짚기 칸이 「짚는 중」이면 AI 답이 붙을 때까지 기다림(최대 60초) — 전에는 2초 뒤 끊어 AI 답이 빠진 채 적혔음 */
+          if(s&&s===last&&!busy){ if(++same>=6) break; } else { same=0; last=s; tAns=Date.now()-ta; } if(Date.now()-ta>AIWAIT+5000) break; }
         if(!tCard){ last=''; }
         txt=last; var a2=top(), apb=a2&&a2.querySelector('[id^="kjm-ap-"]'); ai=apb?apb.innerText:'';
       } catch(e){ txt='ERR '+(e&&e.message||e); }
       var da='', refs=[]; try { var m0=/🎯[^\n]*\n+([^\n]+)/.exec(String(txt)); da=m0?m0[1]:''; } catch(e){}   /* (b-378 GPT 점검 3) 바로 답을 다시 계산하지 않고 화면에 그린 첫 줄을 그대로 */
       try { (String(txt).slice(0,1200).match(/(?:^|[^가-힣])((?:[1-3]?[가-힣]{1,3})\s?\d+:\d+)/g)||[]).forEach(function(x){ var r=x.replace(/^[^가-힣1-3]+/,''); if(refs.indexOf(r)<0&&refs.length<4) refs.push(r); }); } catch(e){}
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
-      out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
+      out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-379', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
-    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b379_'+set+'_AI'+m+'_'+stamp+'.json';
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-380', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b380_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
     say('🧪 시험 끝 — '+out.length+' / '+Q.length+'문항 · '+Math.round((Date.now()-t0)/1000)+'초 · AI 짚기: '+m+'<br>결과 파일 「'+name+'」을 내려받았습니다. 정답 채점은 이 앱에서 하지 않습니다. <button id="kjm-tr-x">닫기</button>'); bindX(); RUN=null; window.__kjmTestRun=false;
