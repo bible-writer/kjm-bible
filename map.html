@@ -8898,7 +8898,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-387`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-388`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13698,7 +13698,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-387"
+var BUILD="b20261114-388"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13920,7 +13920,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-387"
+<script>(function(){var VER="b20261114-388"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -18764,11 +18764,18 @@ if(i<0)continue
 const post=t.slice(i+n.length,i+n.length+4)
 if(/^의\s*(?:아들|딸|손자|아내)/.test(post)&&!/와|과/.test(t.slice(i-2,i)))continue
 if(/^\s*(?:자손|백성|땅|지파|족속|온|민족|나라|사람들|성읍)/.test(post))continue
-out.push({n:n,id:id,i:i})}return out.sort((a,b)=>a.i-b.i)}function placesIn(k,exclude){const t=vtext(k),ids=FULL_REFS[k]?.[4]||[],out=[]
+out.push({n:n,id:id,i:i})}try{const miss=ids.filter(id=>{const n=koName("people",id)
+return n&&!exclude.has(n)&&!out.some(x=>x.id===id)&&t.indexOf(n)<0})
+if(miss.length&&out.length){const re=/([가-힣]{2,4})(?:와|과)\s+/g
+let m
+while((m=re.exec(t))&&miss.length){const tok=m[1],nx=m.index+m[0].length
+if(/^(?:아들|딸|아내|형제|자손|백성|사람|종|아비|어미|아버지|어머니|그|저|나|너|우리)$/.test(tok)||exclude.has(tok)||out.some(x=>x.n===tok))continue
+if(out.some(x=>x.i===nx))out.push({n:tok,id:miss.shift(),i:m.index})}}}catch(e){}return out.sort((a,b)=>a.i-b.i)}function placesIn(k,exclude){const t=vtext(k),ids=FULL_REFS[k]?.[4]||[],out=[]
 for(const id of ids){const n=koName("places",id)
 if(!n||exclude.has(n)||out.some(x=>x.n===n))continue
-const i=t.indexOf(n.replace(/\s*\(.*$/,""))
+const nn=n.replace(/\s*\(.*$/,""),i=t.indexOf(nn)
 if(i<0)continue
+if(/^[가-힣]/.test(t.slice(i+nn.length))&&!/^[에의은는이가을를와과로도서까성산땅강골들]/.test(t.slice(i+nn.length)))continue
 out.push({n:n.replace(/\s*\(.*$/,""),id:id,i:i})}return out.sort((a,b)=>a.i-b.i)}function timeClause(k){const t=vtext(k)
 const m=/([^,.]{0,40}?(?:때에|때|동시에|후에|뒤에|전에|날에|해에|년에|아침에|저녁에)[^,.]{0,6})/.exec(t)
 return m?m[1].trim():""}function label(k){return S(FULL_REFS[k]?.[0])||k}function mark(t,hits){let s=H(t)
@@ -18947,7 +18954,25 @@ if(!/가로되|이르되|말하되/.test(t0)){for(const d of[1,2]){const kk=k0.s
 if(!FULL_REFS[kk])break
 const t=vtext(kk)
 if(/가로되|이르되|말하되/.test(t)&&QW.some(al=>al.some(x=>x&&x.length>=2&&t.includes(x)))){P.keys=[kk,...P.keys.filter(x=>x!==kk)]
-break}}}}}catch(e){}const notes=[]
+break}}}}}catch(e){}try{const m=/([가-힣]{3,})다고\s*(?:고백|말|기도|외치|부르짖)/.exec(S(q))
+if(m&&P.keys?.length&&!P.weak){const st=m[1],k0=String(P.keys[0])
+if(!vtext(k0).includes(st)){const c=k0.slice(0,5),v=+k0.slice(5)
+for(const d of[1,2,3,-1,4,5,6,-2]){const kk=c+String(v+d).padStart(3,"0")
+if(FULL_REFS[kk]&&vtext(kk).includes(st)){P.keys=[kk,...P.keys.filter(x=>String(x)!==kk)]
+break}}}}}catch(e){}try{const m=/(?:([가-힣]{2,})(?:을|를)\s+)?무엇(?:에|을|를|으로)\s+([가-힣]{2,})/.exec(S(q))
+if(m&&P.keys?.length&&!P.weak){const vb=m[2].replace(/(?:달라고|주라고|라고|고)$/,""),ob=m[1]||"",k0=String(P.keys[0]),t0=vtext(k0)
+const c=k0.slice(0,5),v=+k0.slice(5)
+for(const w of[vb,ob]){if(w.length<2||t0.includes(w))continue
+let got=""
+for(const d of[1,2,-1,3,-2]){const kk=c+String(v+d).padStart(3,"0")
+if(FULL_REFS[kk]&&vtext(kk).includes(w)){got=kk
+break}}if(got){P.keys=[got,...P.keys.filter(x=>String(x)!==got)]
+break}}}}catch(e){}try{const m=/^(.*?)(?:하기\s*)?(?:직전|바로\s*전)/.exec(S(q).replace(/[?？]/g,""))
+if(m&&P.keys?.length&&!P.weak){const k0=P.keys[0],t0=vtext(k0).replace(/\s+/g,"")
+const ws=(m[1].match(/[가-힣]{2,}/g)||[]).map(w=>w.replace(SUFFIX,"")).filter(w=>w.length>=2)
+const hit=ws.filter(w=>t0.includes(w)).length
+const kp=k0.slice(0,5)+String(+k0.slice(5)-1).padStart(3,"0")
+if(hit>=2&&FULL_REFS[kp]){P.keys=[kp,k0,...P.keys.filter(x=>x!==k0&&x!==kp)]}}}catch(e){}const notes=[]
 let main=""
 const exQ=new Set([...(P.named||[]).map(id=>koName("people",id))])
 const k=P.keys[0]
@@ -18974,7 +18999,7 @@ const sc=score(x,QW,[]).n
 if(!best||sc>best.sc)best={x:x,p:ph[0],sc:sc}}if(best){main="<b>"+H(best.p)+"</b> ("+H(label(best.x))+")"
 P.keys=[best.x,...P.keys.filter(y=>y!==best.x)]}}}const recName=id=>{try{return S(chatRecord("people",id,"")?.name).replace(/\s*\([^)]*\)\s*$/,"")}catch(e){return""}}
 const relM=/([가-힣]+?)(?:\s*(?:왕|선지자|제사장))?의\s*(아버지|어머니|아들|딸|아내|남편)/.exec(S(q).split(/[,，]\s*/).pop()),relAll=/관계|어떤 사람|조카/.test(q)
-if(!main&&P.named?.length&&(relM||relAll)){const out=[]
+if(!main&&P.named?.length&&(relM||relAll)&&!(/무엇(?:에|으로|을|를)/.test(S(q))&&!/이름/.test(S(q)))){const out=[]
 for(const x of tks){const ids=FULL_REFS[x]?.[3]||[]
 if(relM&&/아들|딸/.test(relM[2])){for(const id of ids){const d=recName(id)
 const par=d.split(" · ").slice(1).join(" · ")
@@ -20499,7 +20524,7 @@ hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
 run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
-<script id="kjm-test-run">/* (b20261114-387 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
+<script id="kjm-test-run">/* (b20261114-388 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
 (function(){
   var RUN=null;
   function addBtn(){ var r=document.querySelector('#kjm-cb [data-act=reset]'); if(!r||document.getElementById('kjm-tr-btn')) return; var b=document.createElement('button'); b.id='kjm-tr-btn'; b.className=r.className; b.textContent='🧪 시험'; b.title='숨긴 문항 질문 파일(blind_NN.json)을 넣어 차례로 묻고 결과 파일을 내려받기'; b.onclick=pick; r.parentNode.insertBefore(b,r.nextSibling); }
@@ -20543,8 +20568,8 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-387', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
-    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b387_'+set+'_AI'+m+'_'+stamp+'.json';
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-388', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b388_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
     say('🧪 시험 끝 — '+out.length+' / '+Q.length+'문항 · '+Math.round((Date.now()-t0)/1000)+'초 · AI 짚기: '+m+'<br>결과 파일 「'+name+'」을 내려받았습니다. 정답 채점은 이 앱에서 하지 않습니다. <button id="kjm-tr-x">닫기</button>'); bindX(); RUN=null; window.__kjmTestRun=false;
