@@ -8898,7 +8898,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-397`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-398`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13698,7 +13698,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-397"
+var BUILD="b20261114-398"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13920,7 +13920,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-397"
+<script>(function(){var VER="b20261114-398"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -19524,7 +19524,8 @@ N=(Q.P||[]).concat(Q.L||[])}catch(e){}if(!N.length){try{N=synWords(q).filter(fun
 if(!N.length)return""
 return'<div class="cb-wiki" style="margin-top:10px;padding:6px 9px;border:1px solid #dbeafe;background:#f8fbff;border-radius:8px"><button class="cb-chip" data-wiki="'+E(N.join("|"))+'">🌐 위키백과로 대조 — '+E(N.join(" · "))+'</button> <span class="cb-note">누를 때만 인터넷에서 불러옴 · 앱 자료와 다르면 성경 본문으로 확인</span><div class="cb-wiki-out"></div>'+extBtns(q)+"</div>"}function extBtns(q){var W=[]
 try{W=qWords(q).map(function(w){return String(w).split("|")[0]}).filter(function(w){return w.length>=2}).slice(0,6)}catch(e){}var qs=W.join(" ")
-return'<div class="cb-ext" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+(qs?'<button class="cb-chip" data-extw="'+E(qs)+'">📖 위키백과에서 질문으로 찾기</button><button class="cb-chip" data-extc="'+E(qs)+'">🎓 학술 자료 찾기</button>':"")+'<a class="cb-chip" href="https://www.google.com/search?q='+encodeURIComponent(String(q||""))+'" target="_blank" rel="noopener" title="질문을 그대로 구글에서 엶 — 새 창 · 앱이 받아 오지 않음" style="text-decoration:none">🌐 웹 전체 검색 열기 (구글 · 새 창)</a>'+(window.kjmAiWebOK&&window.kjmAiWebOK()?'<button class="cb-chip" data-extai="'+E(q)+'" style="border-color:#c4b5fd;background:#f5f3ff">🔎 인터넷에서 찾기 (AI · 질문만 보냄 · 약 1~5센트)</button>':"")+'</div><div class="cb-ext-out"></div>'}function extRefs(t){var O=[],seen={}
+var q2=String(q||"").replace(/이\s*(?:범위|대목|구간|본문|구절|절)(에서|에|의)?|여기(서|에서|에)?/g,function(){try{return refT()+"에서"}catch(e){return""}}).replace(/\s+/g," ").trim()
+return'<div class="cb-ext" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><div style="width:100%;display:flex;gap:6px;align-items:center"><span class="cb-note">검색어</span><input class="cb-ext-q" data-q0="'+E(q2)+'" value="'+E(q2)+'" title="고쳐 쓸 수 있음 — 아래 단추가 모두 이 칸의 글로 찾음 (위키백과 대조는 고쳤을 때만 이 칸의 글로)" style="flex:1;min-width:160px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font:inherit"><button class="cb-chip" data-extpull title="위의 질문 칸에 지금 쓴 글을 그대로 가져옴">↑ 위 질문 칸 가져오기</button></div>'+(qs?'<button class="cb-chip" data-extw="'+E(qs)+'">📖 위키백과에서 질문으로 찾기</button><button class="cb-chip" data-extc="'+E(qs)+'">🎓 학술 자료 찾기</button>':"")+'<button class="cb-chip" data-extg title="검색어 칸의 글을 그대로 구글에서 엶 — 새 창 · 앱이 받아 오지 않음">🌐 웹 전체 검색 열기 (구글 · 새 창)</button>'+(window.kjmAiWebOK&&window.kjmAiWebOK()?'<button class="cb-chip" data-extai="'+E(q)+'" style="border-color:#c4b5fd;background:#f5f3ff">🔎 인터넷에서 찾기 (AI · 질문만 보냄 · 약 1~5센트)</button>':"")+'</div><div class="cb-ext-out"></div>'}function extRefs(t){var O=[],seen={}
 String(t).replace(/([1-3]?[가-힣]{1,4})\s?(\d{1,3}):(\d{1,3})/g,function(m0,b0,c0,v0){var B=(BB()||[]).find(function(x){return x.abbr===b0||x.name===b0})
 if(!B)return m0
 var k=B.id+"."+c0+"."+v0
@@ -19533,25 +19534,29 @@ seen[k]=1
 O.push({b:B.id,c:+c0,v:+v0,rf:B.abbr+" "+c0+":"+v0})
 return m0})
 return O.slice(0,8)}if(!window.__kjmExtBound){window.__kjmExtBound=1
-document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("[data-extw],[data-extc],[data-extai]")
+document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("[data-extw],[data-extc],[data-extai],[data-extg],[data-extpull]")
 if(!b)return
 ev.preventDefault()
 ev.stopPropagation()
 var box=b.closest(".cb-wiki").querySelector(".cb-ext-out")
 if(!box)return
 var hd=function(x){return'<div class="cb-note" style="margin-top:6px;font-weight:600">'+x+"</div>"}
-if(b.hasAttribute("data-extw")){var qw=b.getAttribute("data-extw")
+var QI=b.closest(".cb-wiki").querySelector(".cb-ext-q"),qv=QI?String(QI.value||"").trim():"",ed=QI&&qv&&qv!==QI.getAttribute("data-q0")
+if(b.hasAttribute("data-extpull")){var tq=document.getElementById("kjm-cb-q"),tv=tq?String(tq.value||"").trim():""
+if(QI){if(tv){QI.value=tv
+box.innerHTML='<div class="cb-note">위 질문 칸의 글을 가져왔습니다 — 아래 단추를 누르세요.</div>'}else box.innerHTML='<div class="cb-note">위 질문 칸이 비어 있습니다 — 검색어 칸에 바로 쓰셔도 됩니다.</div>'}return}if(b.hasAttribute("data-extg")){if(qv)window.open("https://www.google.com/search?q="+encodeURIComponent(qv),"_blank","noopener")
+return}if(b.hasAttribute("data-extw")){var qw=ed?qv:b.getAttribute("data-extw")
 box.innerHTML='<div class="cb-note">위키백과에서 찾는 중…</div>'
 fetch("https://ko.wikipedia.org/w/api.php?action=query&list=search&srlimit=5&format=json&origin=*&srsearch="+encodeURIComponent(qw+" 성경")).then(function(r){return r.json()}).then(function(j){var L=(j.query||{}).search||[]
 box.innerHTML=hd("📖 위키백과 검색 「"+E(qw)+" 성경」 — 외부 자료 · 본문 검증 아님")+(L.length?L.map(function(x){var u="https://ko.wikipedia.org/wiki/"+encodeURIComponent(String(x.title).replace(/ /g,"_"))
 return'<div style="margin:4px 0"><a href="'+E(u)+'" target="_blank" rel="noopener"><b>'+E(x.title)+'</b></a> <span class="cb-note">'+E(String(x.snippet||"").replace(/<[^>]+>/g,"").replace(/&quot;/g,'"').slice(0,140))+"…</span></div>"}).join("")+'<div class="cb-note">출처: 한국어 위키백과 (CC BY-SA 4.0) · 제목과 검색 미리보기만</div>':'<div class="cb-note">맞는 문서가 없습니다.</div>')}).catch(function(){box.innerHTML='<div class="cb-note">위키백과에 연결하지 못했습니다.</div>'})
-return}if(b.hasAttribute("data-extc")){var qc=b.getAttribute("data-extc")
+return}if(b.hasAttribute("data-extc")){var qc=ed?qv:b.getAttribute("data-extc")
 box.innerHTML='<div class="cb-note">학술 자료(Crossref)에서 찾는 중…</div>'
 fetch("https://api.crossref.org/works?rows=6&select=DOI,title,author,issued,container-title&query="+encodeURIComponent(qc+" Bible")).then(function(r){return r.json()}).then(function(j){var L=(j.message||{}).items||[]
 box.innerHTML=hd("🎓 학술 자료 (Crossref) 「"+E(qc)+"」 — 논문 제목·서지만 · 본문 검증 아님")+(L.length?L.map(function(x){var y=((x.issued||{})["date-parts"]||[[]])[0][0]||"",au=(x.author||[]).slice(0,2).map(function(a){return(a.family||"")+(a.given?" "+a.given:"")}).join(", ")
 return'<div style="margin:4px 0"><a href="https://doi.org/'+E(x.DOI)+'" target="_blank" rel="noopener"><b>'+E((x.title||[""])[0])+'</b></a> <span class="cb-note">'+E(au)+(y?" · "+y:"")+((x["container-title"]||[])[0]?" · "+E(x["container-title"][0]):"")+"</span></div>"}).join("")+'<div class="cb-note">한국어 낱말이라 영어 자료가 덜 맞을 수 있음 · 제목을 보고 고르세요</div>':'<div class="cb-note">맞는 자료가 없습니다.</div>')}).catch(function(){box.innerHTML='<div class="cb-note">Crossref에 연결하지 못했습니다.</div>'})
 return}if(b.hasAttribute("data-extai")){if(!window.kjmAiWeb)return
-var qa=b.getAttribute("data-extai")
+var qa=qv||b.getAttribute("data-extai")
 b.disabled=true
 box.innerHTML='<div class="cb-note">Claude가 인터넷을 찾는 중… (보통 10~40초)</div>'
 window.kjmAiWeb(qa).then(function(r){b.disabled=false
@@ -19567,8 +19572,9 @@ ev.stopPropagation()
 var box=b.parentNode.querySelector(".cb-wiki-out")
 if(!box)return
 box.innerHTML='<div class="cb-note">위키백과에서 불러오는 중…</div>'
-Promise.all(String(b.getAttribute("data-wiki")).split("|").map(wikiOne)).then(function(R){if(R.some(function(x){return x==="ERR"})&&!R.some(function(x){return x&&x!=="ERR"})){box.innerHTML='<div class="cb-note">위키백과에 연결하지 못했습니다(인터넷 연결 또는 차단 확인).</div>'
-return}box.innerHTML=R.map(function(d,i){if(!d||d==="ERR")return'<div class="cb-note" style="margin:4px 0">「'+E(String(b.getAttribute("data-wiki")).split("|")[i])+"」 — 위키백과에서 맞는 문서를 찾지 못했습니다.</div>"
+var WQ=b.closest(".cb-wiki")&&b.closest(".cb-wiki").querySelector(".cb-ext-q"),wv=WQ?String(WQ.value||"").trim():"",NL=WQ&&wv&&wv!==WQ.getAttribute("data-q0")?[wv]:String(b.getAttribute("data-wiki")).split("|")
+Promise.all(NL.map(wikiOne)).then(function(R){if(R.some(function(x){return x==="ERR"})&&!R.some(function(x){return x&&x!=="ERR"})){box.innerHTML='<div class="cb-note">위키백과에 연결하지 못했습니다(인터넷 연결 또는 차단 확인).</div>'
+return}box.innerHTML=R.map(function(d,i){if(!d||d==="ERR")return'<div class="cb-note" style="margin:4px 0">「'+E(NL[i])+"」 — 위키백과에서 맞는 문서를 찾지 못했습니다.</div>"
 return'<div style="margin:6px 0;line-height:1.7"><b>'+E(d.t)+"</b>"+(d.dis?' <span class="cb-note">(동음이의 문서 — 맞는 항목을 위키백과에서 고르세요)</span>':"")+function(){var W=wikiTrim(d.x)
 return"<div>"+E(W.t)+'</div><div class="cb-note">출처: <a href="'+E(d.u)+'" target="_blank" rel="noopener">한국어 위키백과 「'+E(d.t)+'」</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a> · '+(W.cut?"일부 줄임(괄호 안 외국 문자 표기 뺌 · 그 밖은 원문 그대로)":"고치지 않고 보임")+" · 앱 사전과 별도</div>"}()+"</div>"}).join("")})},true)}var WX_REL={"아버지":["P22"],"어머니":["P25"],"부모":["P22","P25"],"아내":["P26"],"남편":["P26"],"아들":["P40"],"딸":["P40"],"자녀":["P40"],"형":["P3373"],"오빠":["P3373"],"동생":["P3373"],"형제":["P3373"],"누이":["P3373"],"누나":["P3373"],"언니":["P3373"],"자매":["P3373"],"장인":["P26","P22"],"장모":["P26","P25"],"시아버지":["P26","P22"],"시어머니":["P26","P25"]}
 var WX_C={}
@@ -20626,7 +20632,7 @@ hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
 run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
-<script id="kjm-test-run">/* (b20261114-397 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
+<script id="kjm-test-run">/* (b20261114-398 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
 (function(){
   var RUN=null;
   function addBtn(){ var r=document.querySelector('#kjm-cb [data-act=reset]'); if(!r||document.getElementById('kjm-tr-btn')) return; var b=document.createElement('button'); b.id='kjm-tr-btn'; b.className=r.className; b.textContent='🧪 시험'; b.title='숨긴 문항 질문 파일(blind_NN.json)을 넣어 차례로 묻고 결과 파일을 내려받기'; b.onclick=pick; r.parentNode.insertBefore(b,r.nextSibling); }
@@ -20670,8 +20676,8 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-397', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
-    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b397_'+set+'_AI'+m+'_'+stamp+'.json';
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-398', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b398_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
     say('🧪 시험 끝 — '+out.length+' / '+Q.length+'문항 · '+Math.round((Date.now()-t0)/1000)+'초 · AI 짚기: '+m+'<br>결과 파일 「'+name+'」을 내려받았습니다. 정답 채점은 이 앱에서 하지 않습니다. <button id="kjm-tr-x">닫기</button>'); bindX(); RUN=null; window.__kjmTestRun=false;
