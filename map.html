@@ -8898,7 +8898,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-406`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-407`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13698,7 +13698,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-406"
+var BUILD="b20261114-407"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13920,7 +13920,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-406"
+<script>(function(){var VER="b20261114-407"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -14390,7 +14390,7 @@ window.kjmAiData.names=function(b,c,r){try{return chNames(+b,+c,r)}catch(e){retu
 window.kjmAiData.cmSrc=function(){return CMX.list}
 window.kjmAiData.cmSearch=function(b,W,c0,lim){return Promise.resolve(loadComms(b)).catch(function(){}).then(function(){if(!W||!W.length||!CMX.list.length)return[]
 var EL=cmErrList()||[],ab=(bk(b)||{}).abbr||"",out=[]
-var code=function(n){return/캐롤/.test(n)?"car":/콘스터블/.test(n)?"con":/헨리/.test(n)?"henry":""}
+var code=function(n){return/캐롤/.test(n)?"car":/콘스터블/.test(n)?"con":/헨리/.test(n)?"henry":/존\s*길/.test(n)?"gill":/풀핏/.test(n)?"pulpit":/로버트슨/.test(n)?"rob":/스펄전/.test(n)&&/시편/.test(n)?"spps":/스펄전/.test(n)&&/복음/.test(n)?"spgo":""}
 CMX.list.forEach(function(x){var cc=code(x.n)
 Object.keys(x.vt).forEach(function(k){var q=k.split(":"),c=+q[0],v=+q[1]
 if(!(c>0&&v>0))return
@@ -16703,7 +16703,7 @@ function cmErrList(){if(window.__CMERR)return window.__CMERR
 if(!CMERR0){CMERR0=1
 window.kjmPriv.get("errata").then(function(d){if(d&&d.items)window.__CMERR=d.items})}return null}function cmErrNote(name,t){var L=cmErrList()
 if(!L||!t)return t
-var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":""
+var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":/존\s*길/.test(name)?"gill":/풀핏/.test(name)?"pulpit":/로버트슨/.test(name)?"rob":/스펄전/.test(name)&&/시편/.test(name)?"spps":/스펄전/.test(name)&&/복음/.test(name)?"spgo":""
 if(!c)return t
 var flat=t.replace(/\s+/g,""),H=L.filter(function(x){if(x.c!==c||!x.p)return false
 var k=x.p.replace(/\s+/g,"").slice(0,14)
@@ -18229,7 +18229,7 @@ if(CQZ&&CQZ.k===k)return cqzHtml(k,C)
 var mk=cqzMarks(),nOk=C.i.filter(function(i){return mk[i]==="ok"}).length,nAg=C.i.filter(function(i){return mk[i]==="again"}).length
 return'<details style="margin:.3em 0 .8em;border:1px solid #a7f3d0;border-radius:8px;background:#f0fdf4;padding:.2em .5em"><summary style="font-weight:700;color:#065f46">📝 캐롤 복습 질문과 해답 — '+E(C.c)+" 강의 ("+L.length+"문)"+(nOk||nAg?' <span class="cb-note" style="font-weight:400">· 알았음 '+nOk+" · 다시 볼 것 "+nAg+"</span>":"")+"</summary>"+'<div style="margin:.4em 0"><button type="button" data-cqz="start" data-k="'+k+'" style="padding:4px 10px;border:1px solid #315e48;border-radius:6px;background:#315e48;color:#fff;cursor:pointer">🧩 한 문씩 풀기</button>'+(nAg?' <button type="button" data-cqz="start" data-k="'+k+'" data-only="1" style="padding:4px 10px;border:1px solid #b45309;border-radius:6px;background:#fff7ed;color:#9a3412;cursor:pointer">↺ 다시 볼 것만 ('+nAg+")</button>":"")+'</div><div class="tx" style="white-space:normal">'+'<div class="cb-note" style="margin:0 0 .6em">캐롤 강의 끝의 복습 질문입니다. 원문에는 해답이 없어, 해답은 <b>캐롤 강의 내용만으로 정리한 것</b>입니다(캐롤의 견해이며 다른 해석이 있을 수 있음). 이 기기에만 있는 자료 · <a href="javascript:void 0" onclick="kjmPrivDrop(\'qa\',\'캐롤 질문·해답\')">빼기</a></div>'+L.map(function(x,j){var mm=cqzMarks()[C.i[j]]
 return'<div style="margin:0 0 .8em"><div style="font-weight:700;color:#1f5f4a">'+(j+1)+". "+(mm==="ok"?"✓ ":mm==="again"?"↺ ":"")+E(x.q)+'</div><div style="margin:.2em 0 0 .8em">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div></div>"}).join("")+"</div></details>"}).join("")}function errMark(name,html){if(!ERR||!html)return html
-var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":""
+var c=/캐롤/.test(name)?"car":/콘스터블/.test(name)?"con":/헨리/.test(name)?"henry":/존\s*길/.test(name)?"gill":/풀핏/.test(name)?"pulpit":/로버트슨/.test(name)?"rob":/스펄전/.test(name)&&/시편/.test(name)?"spps":/스펄전/.test(name)&&/복음/.test(name)?"spgo":""
 if(!c)return html
 var flat=html.replace(/<[^>]+>/g,"").replace(/&[a-z#0-9]+;/g,"").replace(/\s+/g,""),L=[]
 ERR.forEach(function(x){if(x.c!==c||!x.p)return
@@ -20607,7 +20607,7 @@ if(x)x.remove()
 document.removeEventListener("keydown",k)}})}})()
 </script>
 <script>(function(){var AB=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말","마","막","눅","요","행","롬","고전","고후","갈","엡","빌","골","살전","살후","딤전","딤후","딛","몬","히","약","벧전","벧후","요일","요이","요삼","유","계"]
-var NM={car:"캐롤",con:"콘스터블",henry:"매튜 헨리"}
+var NM={car:"캐롤",con:"콘스터블",henry:"매튜 헨리",gill:"존 길",pulpit:"풀핏",rob:"로버트슨",spps:"스펄전 시편",spgo:"스펄전 사복음서"}
 var st=document.createElement("style")
 st.textContent="#err-badge{margin:4px 0 8px;padding:6px 10px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb;color:#92400e;font-size:13.5px;cursor:pointer;line-height:1.5}#err-badge:hover{background:#fef3c7}#err-badge small{color:#a16207}html.kjm-rb-dark #err-badge{background:#3a2e12;border-color:#a16207;color:#fde68a}html.kjm-rb-dark #err-badge small{color:#fcd34d}"
 document.head.appendChild(st)
@@ -20649,7 +20649,7 @@ var F={c:"",q:"",b:b0||0}
 ov=document.createElement("div")
 ov.id="err-browse"
 ov.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center"
-ov.innerHTML='<div style="background:#fff;color:#1f2937;width:min(980px,96vw);height:min(88vh,900px);border-radius:12px;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:14px">'+'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid #e2e8f0;background:#fffbeb;border-radius:12px 12px 0 0"><b style="color:#92400e">📋 주석 오류 교정 목록 <span id="eb-n" style="font-weight:400"></span></b>'+'<span style="flex:1"></span><select id="eb-c" style="padding:4px"><option value="">주석 모두</option><option value="car">캐롤</option><option value="con">콘스터블</option><option value="henry">매튜 헨리</option></select>'+'<input id="eb-q" placeholder="낱말 찾기 (예: 엘리야, 586)" style="padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;width:180px"><button id="eb-x" style="padding:4px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer">✕ 닫기</button></div>'+'<div style="display:flex;flex:1;min-height:0"><div id="eb-books" style="width:130px;overflow:auto;border-right:1px solid #e2e8f0;padding:6px"></div><div id="eb-list" style="flex:1;overflow:auto;padding:8px 12px"></div></div></div>'
+ov.innerHTML='<div style="background:#fff;color:#1f2937;width:min(980px,96vw);height:min(88vh,900px);border-radius:12px;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:14px">'+'<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid #e2e8f0;background:#fffbeb;border-radius:12px 12px 0 0"><b style="color:#92400e">📋 주석 오류 교정 목록 <span id="eb-n" style="font-weight:400"></span></b>'+'<span style="flex:1"></span><select id="eb-c" style="padding:4px"><option value="">주석 모두</option><option value="car">캐롤</option><option value="con">콘스터블</option><option value="henry">매튜 헨리</option><option value="gill">존 길</option><option value="pulpit">풀핏</option><option value="rob">로버트슨</option><option value="spps">스펄전 시편</option><option value="spgo">스펄전 사복음서</option></select>'+'<input id="eb-q" placeholder="낱말 찾기 (예: 엘리야, 586)" style="padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;width:180px"><button id="eb-x" style="padding:4px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer">✕ 닫기</button></div>'+'<div style="display:flex;flex:1;min-height:0"><div id="eb-books" style="width:130px;overflow:auto;border-right:1px solid #e2e8f0;padding:6px"></div><div id="eb-list" style="flex:1;overflow:auto;padding:8px 12px"></div></div></div>'
 document.body.appendChild(ov)
 var $=function(id){return document.getElementById(id)}
 function pass(x){if(F.c&&x.c!==F.c)return false
@@ -20699,7 +20699,7 @@ hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
 run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
-<script id="kjm-test-run">/* (b20261114-406 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
+<script id="kjm-test-run">/* (b20261114-407 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
 (function(){
   var RUN=null;
   function addBtn(){ var r=document.querySelector('#kjm-cb [data-act=reset]'); if(!r||document.getElementById('kjm-tr-btn')) return; var b=document.createElement('button'); b.id='kjm-tr-btn'; b.className=r.className; b.textContent='🧪 시험'; b.title='숨긴 문항 질문 파일(blind_NN.json)을 넣어 차례로 묻고 결과 파일을 내려받기'; b.onclick=pick; r.parentNode.insertBefore(b,r.nextSibling); }
@@ -20743,8 +20743,8 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-406', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
-    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b406_'+set+'_AI'+m+'_'+stamp+'.json';
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-407', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
     say('🧪 시험 끝 — '+out.length+' / '+Q.length+'문항 · '+Math.round((Date.now()-t0)/1000)+'초 · AI 짚기: '+m+'<br>결과 파일 「'+name+'」을 내려받았습니다. 정답 채점은 이 앱에서 하지 않습니다. <button id="kjm-tr-x">닫기</button>'); bindX(); RUN=null; window.__kjmTestRun=false;
