@@ -2105,7 +2105,8 @@ if(!m)return null
 const D=typeof strongKoDict!=="undefined"&&strongKoDict?strongKoDict:null
 if(!D)return null
 const k1=m[1]+m[2],k4=m[1]+m[2].padStart(4,"0"),sf=(m[3]||"").toLowerCase()
-if(sf&&(D[k1+sf]||D[k4+sf]))return D[k1+sf]||D[k4+sf]
+if(sf&&typeof skExt==="function"){const rk=skExt(c)
+if(rk&&D[rk])return D[rk]}if(sf&&(D[k1+sf]||D[k4+sf]))return D[k1+sf]||D[k4+sf]
 if(D[k1]||D[k4])return D[k1]||D[k4]
 const vs=[]
 for(const ch of"abcdefgh"){const v=D[k1+ch]||D[k4+ch]
@@ -2898,7 +2899,7 @@ rawdictCatFilter=btn.dataset.cat
 renderRawDictResults(true)})})
 loadRawDictionaries()})
 var hebKoDict=null
-const STRONGKO_VER="0.4.8"
+const STRONGKO_VER="0.4.9"
 var strongKoDict=null,strongKoLoading=null
 function ensureStrongKo(){if(strongKoDict)return Promise.resolve(strongKoDict)
 if(strongKoLoading)return strongKoLoading
@@ -2915,11 +2916,18 @@ const multi=ss.length>1
 const d=ss.map(x=>{const body=strongKoOutline(String(x.dk||"").trim())
 const head=multi?"["+(x.e||"")+"] "+(x.ko||""):""
 return head?head+(body?"\n"+body:""):body}).filter(Boolean).join("\n\n")
-return{l:String(e.w||"").replace(/^\//,""),t:[e.k,e.x].filter(Boolean).join(" "),m:e.m||"",g:e.gk||"",d:d,r:e.r||"",f:e.f||null,v:[],_src:"strongKo",_key:label||key}}function strongKoRaw(code){if(!strongKoDict)return null
+return{l:String(e.w||"").replace(/^\//,""),t:[e.k,e.x].filter(Boolean).join(" "),m:e.m||"",g:e.gk||"",d:d,r:e.r||"",f:e.f||null,v:[],_src:"strongKo",_key:label||key}}function skExt(code){if(!strongKoDict)return null
+if(!skExt.ix||skExt.d!==strongKoDict){const ix={}
+for(const k in strongKoDict){if(k==="_meta")continue
+const v=strongKoDict[k];(v&&v.s||[]).forEach(function(x){if(x&&x.e)ix[String(x.e).toUpperCase()]=k})}skExt.ix=ix
+skExt.d=strongKoDict}const m=String(code||"").trim().toUpperCase().match(/^([HG])0*(\d{1,5})([A-Z])$/)
+return m?skExt.ix[m[1]+m[2].padStart(4,"0")+m[3]]||null:null}function strongKoRaw(code){if(!strongKoDict)return null
 const mm=String(code||"").trim().match(/^([HGhg])0*(\d+)([A-Za-z]?)$/)
 if(!mm)return null
 const base=mm[1].toUpperCase()+String(parseInt(mm[2],10))
-if(mm[3]){const ex=base+mm[3].toLowerCase()
+if(mm[3]){const rk=skExt(code)
+if(rk&&strongKoDict[rk])return{e:strongKoDict[rk],k:rk}
+const ex=base+mm[3].toLowerCase()
 if(strongKoDict[ex])return{e:strongKoDict[ex],k:ex}
 const tr=typeof strongTR==="function"?strongTR(code):""
 if(tr){const tk=hebKoNorm(tr)
@@ -2931,7 +2939,9 @@ return{e:strongKoDict[k0],k:k0}}return null}function strongKoLookup(code){if(!st
 const mm=String(code||"").trim().match(/^([HGhg])0*(\d+)([A-Za-z]?)$/)
 if(!mm)return null
 const base=mm[1].toUpperCase()+String(parseInt(mm[2],10))
-if(mm[3]){const ex=base+mm[3].toLowerCase()
+if(mm[3]){const rk=skExt(code)
+if(rk&&strongKoDict[rk])return strongKoAsHebKo(strongKoDict[rk],rk)
+const ex=base+mm[3].toLowerCase()
 if(strongKoDict[ex])return strongKoAsHebKo(strongKoDict[ex],ex)
 const tr=typeof strongTR==="function"?strongTR(code):""
 if(tr){const tk=hebKoNorm(tr)
@@ -8898,7 +8908,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-411`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-413`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -11223,7 +11233,7 @@ parts.push(seg.join(" "))}if(!bad)out=out.slice(0,q[0])+parts.join(" … ")+out.
 krvDef._memo.set(e,memo)}memo[field]=[t,out]
 return out}catch(err){return t}}</script>
 <script>(function(){var DATA=null,P=null,curEra=-1,curSub=-1,curT="",VIEW="list",KO=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말"]
-function load(){if(!P)P=fetch("./chronology.json?v=v23",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){DATA=j
+function load(){if(!P)P=fetch("./chronology.json?v=v25",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){DATA=j
 window._chronoData=j
 return j}).catch(function(){return null})
 return P}window.loadChronology=load
@@ -13698,7 +13708,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-411"
+var BUILD="b20261114-413"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -13920,7 +13930,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-411"
+<script>(function(){var VER="b20261114-414"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -16525,7 +16535,7 @@ if(!w&&id==="vf")w="PLTXCOHIGMFYUD"}var o={}
 w.split("").forEach(function(c){o[c]=1})
 return o}var EX={ch:null,sa:null,tp:null,bf:null,op:{},opd:{},dv:null},EXP=null
 function gj(u){return fetch(u,{cache:"force-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}function loadExtra(b){var ps=[]
-if(!EXP)EXP=Promise.all([gj("./chronology.json?v=v23"),gj("./study_aids.json?v=108"),gj("./concord_topic.json?v=125"),gj("./bullinger_fig.json?v=136"),gj("./spurgeon_me.json"),gj("./spurgeon_fc.json"),gj("./murray_ab.json?v=103"),gj("./murray_hc.json?v=104"),gj("./murray_sp.json"),gj("./meyer_odh.json?v=v141")]).then(function(a){EX.ch=a[0]
+if(!EXP)EXP=Promise.all([gj("./chronology.json?v=v25"),gj("./study_aids.json?v=108"),gj("./concord_topic.json?v=126"),gj("./bullinger_fig.json?v=136"),gj("./spurgeon_me.json"),gj("./spurgeon_fc.json"),gj("./murray_ab.json?v=103"),gj("./murray_hc.json?v=105"),gj("./murray_sp.json"),gj("./meyer_odh.json?v=v141")]).then(function(a){EX.ch=a[0]
 EX.sa=a[1]
 EX.tp=a[2]
 EX.bf=a[3]
@@ -20904,7 +20914,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-411', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-413', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
