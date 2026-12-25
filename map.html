@@ -8912,7 +8912,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-424`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-426`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -11237,7 +11237,7 @@ parts.push(seg.join(" "))}if(!bad)out=out.slice(0,q[0])+parts.join(" … ")+out.
 krvDef._memo.set(e,memo)}memo[field]=[t,out]
 return out}catch(err){return t}}</script>
 <script>(function(){var DATA=null,P=null,curEra=-1,curSub=-1,curT="",VIEW="list",KO=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말"]
-function load(){if(!P)P=fetch("./chronology.json?v=v27",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){DATA=j
+function load(){if(!P)P=fetch("./chronology.json?v=v28",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){DATA=j
 window._chronoData=j
 return j}).catch(function(){return null})
 return P}window.loadChronology=load
@@ -11682,15 +11682,29 @@ for(var j=0;j<ORD.length;j++)if((ORD[j].R||[]).some(function(R){return R[0]===b&
 go(j,true)
 revLock=0
 return}}
-function stop(){if(playT){clearInterval(playT)
+function stop(){if(window._tmq)window._tmq.play(false)
+if(playT){clearInterval(playT)
 playT=null}var p=document.querySelector("#tmap-bar .tm-play")
 if(p){p.textContent="▶"
 p.classList.remove("on")}}function play(){stop()
 var p=document.querySelector("#tmap-bar .tm-play")
 p.textContent="⏸"
 p.classList.add("on")
-playT=setInterval(function(){if(cur>=ORD.length-1)stop()
-else go(cur+1,true)},spd*1e3)}function closeMap(){stop()
+if(window._tmq&&window._tmq.on){playT=setInterval(function(){},6e5)
+window._tmq.play(true)
+return}playT=setInterval(function(){if(cur>=ORD.length-1)stop()
+else go(cur+1,true)},spd*1e3)}
+window._tmapOrd=function(){return ORD}
+window._tmapPl=function(){return places()}
+window._tmapSpd=function(){return spd}
+window._tmapFol=function(){return follow}
+window._tmapCur=function(){return cur}
+window._tmapStop=function(){stop()}
+window._tmapPlay=function(){play()}
+window._tmapPlaying=function(){return!!playT}
+window._tmapGo=function(k){go(k,true)}
+window._tmapVerse=function(){if(sync)toVerse()}
+function closeMap(){stop()
 if(window._tmf)window._tmf.exit()
 try{clearMotion()}catch(e){}var b=document.getElementById("tmap-bar")
 if(b)b.style.display="none"
@@ -11718,11 +11732,14 @@ if(es1&&es1.value!==want)es1.value=want
 b.querySelector(".tm-cur").style.left="calc("+cur/(ORD.length-1)*100+"% - 1px)"
 var lo=Math.max(0,cur-6),hi=Math.min(ORD.length-1,cur+6),h=[]
 for(var i=lo;i<=hi;i++){var y=ORD[i]
-h.push('<span class="tm-c'+(i===cur?" now":"")+'" data-k="'+i+'" title="'+esc((y.y?y.y+" · ":"")+y.t+" — "+y.d)+(i===cur?" (한 번 더 누르면 본문으로)":"")+'">'+esc(y.i)+(y.r?"<small>"+esc(y.r)+"</small>":"")+"</span>")}var ev=b.querySelector(".tm-ev")
+h.push('<span class="tm-c'+(i===cur?" now":"")+'" data-k="'+i+'" title="'+esc((y.y?y.y+" · ":"")+y.t+" — "+y.d)+(i===cur?" (한 번 더 누르면 본문으로)":"")+'">'+esc(y.i)+(y.r?"<small>"+esc(y.r)+"</small>":"")+"</span>")}var ev=b.querySelector(".tm-ev"),o0=window._tmq&&window._tmq.on&&ev.querySelector('.tm-c[data-k="'+cur+'"]'),x0=o0?o0.offsetLeft-ev.scrollLeft:null
 ev.innerHTML=h.join("")
 var nw=ev.querySelector(".now")
-if(nw)ev.scrollLeft=nw.offsetLeft-ev.clientWidth/2+nw.clientWidth/2
-if(settle&&sync&&!revLock)toVerse()
+if(nw){var xl=nw.offsetLeft-ev.clientWidth/2+nw.clientWidth/2
+if(x0!=null&&x0>-300&&x0<ev.clientWidth+300){ev.scrollLeft=nw.offsetLeft-x0
+ev.scrollTo({left:xl,behavior:"smooth"})}else ev.scrollLeft=xl}
+if(window._tmq&&window._tmq.on)window._tmq.go(cur,settle)
+if(settle&&sync&&!revLock&&!(playT&&window._tmq&&window._tmq.on))toVerse()
 var wy=x.Y?x.Y[0]:null,ww=worldNear(wy,6)
 var kl=layerLine(wy)
 b.querySelector(".tm-k").innerHTML=kl?'<span class="wl">🕯 이 무렵</span>'+kl:""
@@ -11840,7 +11857,7 @@ seen[pid]=m
 layer.addLayer(m)})}layer.addTo(map)
 var big=window._tmf&&window._tmf.on,pv=lastPt
 if(big)window._tmf.draw(layer,mine,settle,follow,pv,ORD[cur])
-if(settle){try{motionTrail(mine,ORD[cur].N)}catch(e){}}if(!big&&settle&&follow&&mine.length){clearTimeout(flyT)
+if(settle&&!(window._tmq&&window._tmq.on)){try{motionTrail(mine,ORD[cur].N)}catch(e){}}if(!big&&settle&&follow&&mine.length){clearTimeout(flyT)
 flyT=setTimeout(function(){try{var bd=L.latLngBounds(mine),vb=map.getBounds()
 if(mine.length===1){if(!vb.contains(bd))map.flyTo(mine[0],Math.max(map.getZoom(),7),{duration:.8})}else if(!vb.contains(bd))map.flyToBounds(bd.pad(.4),{duration:.8,maxZoom:9})}catch(e){}},120)}}window._tmapRefresh=function(full){var b=document.getElementById("tmap-bar")
 if(!b||b.style.display==="none"||!ORD.length)return
@@ -11949,15 +11966,17 @@ st.textContent="body.tmf #map-pane{position:fixed!important;left:0!important;top
 +"body.tmf #tm-cap .tc-m{color:#fcd9a0;font-weight:700}"
 +".tmf-lb{white-space:nowrap;pointer-events:none!important;font-weight:800;line-height:1.2;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 1px 2px #fff}.tmf-lb.c{font-size:21px;color:#8f1d12}.tmf-lb.n{font-size:15px;color:#2b4a3e;font-weight:700}"
 +".tmf-w{white-space:nowrap;pointer-events:none!important;color:#3f7d99;font-size:13px;font-style:italic;font-weight:600;letter-spacing:.06em}.tmf-w.b{font-size:17px;letter-spacing:.2em;opacity:.75}.tmf-w span{position:absolute;transform:translate(-50%,-50%)}"
-+"#tmf-ctl .v.on,#tmf-ctl .f.on{background:#7d3529;color:#fff;border-color:#7d3529}#tmf-v{display:none;position:fixed;z-index:9415;right:12px;top:66px;width:380px;height:min(52vh,560px);min-width:240px;min-height:140px;max-width:96vw;max-height:88vh;flex-direction:column;background:#fffdf8;border:1px solid #d8cdb8;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.24);overflow:hidden;resize:both;color:#2e2922}body.tmf #tmf-v.on{display:flex}#tmf-v .h{display:flex;align-items:center;gap:5px;padding:7px 9px;background:#f3eadb;cursor:move;touch-action:none;user-select:none;flex:0 0 auto}#tmf-v .h b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7d3529}#tmf-v button{border:1px solid #d8cdb8;background:#fff;border-radius:7px;padding:3px 8px;font-size:13px;cursor:pointer;color:#2e2922;font-family:inherit;white-space:nowrap}#tmf-v .rs{display:flex;gap:5px;flex-wrap:wrap;padding:6px 9px 0;flex:0 0 auto}#tmf-v .rs:empty{display:none}#tmf-v .rs button.on{background:#7d3529;color:#fff}#tmf-v .t{flex:1;overflow:auto;padding:8px 10px 14px;line-height:1.7;overscroll-behavior:contain}#tmf-v .t p{margin:0;padding:3px 6px 3px 30px;position:relative;border-radius:6px;cursor:pointer}#tmf-v .t p i{position:absolute;left:4px;font-style:normal;font-size:.72em;color:#8a7c6b;top:.55em}#tmf-v .t p.hi{background:#fdf0c4;box-shadow:inset 3px 0 0 #d97706}#tmf-v .t p:not(.hi){color:#7a7166}#tmf-v .t h5{font-size:14px;margin:8px 4px 4px;color:#7d3529}"
++"#tmf-ctl .g{display:none;background:#1f6f8f;color:#fff;border-color:#1f6f8f}body.tmfq.tmfree #tmf-ctl .g{display:block}body.tmf:not(.tmf-s) #tmf-ctl .q{display:none}body.tmfq .leaflet-control-zoom,body.tmfq .leaflet-control-scale{display:none!important}body.tmfq #tm-cap>*{animation:tmqin .7s ease both}@keyframes tmqin{from{opacity:0}to{opacity:1}}#tmq-card{display:none;position:fixed;z-index:9425;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35);padding:14px}body.tmfq #tmq-card.on{display:block}#tmq-card .leaflet-popup{position:static;margin:0;text-align:left}#tmq-card .leaflet-popup-content{margin:0;width:auto!important;max-height:none!important}#tmq-card .qx{position:absolute;right:8px;top:8px;z-index:900;border:0;background:#f1ece2;border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer}@media (max-width:768px){#tmf-ctl .g{position:fixed;right:8px;top:36vh}}#tmf-ctl .q.on,#tmf-ctl .v.on,#tmf-ctl .f.on{background:#7d3529;color:#fff;border-color:#7d3529}#tmf-v{display:none;position:fixed;z-index:9415;right:12px;top:66px;width:380px;height:min(52vh,560px);min-width:240px;min-height:140px;max-width:96vw;max-height:88vh;flex-direction:column;background:#fffdf8;border:1px solid #d8cdb8;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.24);overflow:hidden;resize:both;color:#2e2922}body.tmf #tmf-v.on{display:flex}#tmf-v .h{display:flex;align-items:center;gap:5px;padding:7px 9px;background:#f3eadb;cursor:move;touch-action:none;user-select:none;flex:0 0 auto}#tmf-v .h b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7d3529}#tmf-v button{border:1px solid #d8cdb8;background:#fff;border-radius:7px;padding:3px 8px;font-size:13px;cursor:pointer;color:#2e2922;font-family:inherit;white-space:nowrap}#tmf-v .rs{display:flex;gap:5px;flex-wrap:wrap;padding:6px 9px 0;flex:0 0 auto}#tmf-v .rs:empty{display:none}#tmf-v .rs button.on{background:#7d3529;color:#fff}#tmf-v .t{flex:1;overflow:auto;padding:8px 10px 14px;line-height:1.7;overscroll-behavior:contain}#tmf-v .t p{margin:0;padding:3px 6px 3px 30px;position:relative;border-radius:6px;cursor:pointer}#tmf-v .t p i{position:absolute;left:4px;font-style:normal;font-size:.72em;color:#8a7c6b;top:.55em}#tmf-v .t p.hi{background:#fdf0c4;box-shadow:inset 3px 0 0 #d97706}#tmf-v .t p:not(.hi){color:#7a7166}#tmf-v .t h5{font-size:14px;margin:8px 4px 4px;color:#7d3529}"
 +"#tmf-f{display:none;position:fixed;z-index:9412;left:12px;bottom:12px;width:220px;background:#fffdf8;border:1px solid #d8cdb8;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.24);overflow:hidden}body.tmf #tmf-f.on{display:block}#tmf-f a{display:block;color:inherit;text-decoration:none}#tmf-f .i{position:relative;aspect-ratio:16/9;background:#1f3a5f}#tmf-f img{display:block;width:100%;height:100%;object-fit:cover}#tmf-f .i:after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:31px;line-height:31px;text-align:center;border-radius:9px;background:rgba(200,30,30,.9);color:#fff;font-size:15px}#tmf-f .n{padding:5px 9px 0;font-size:13.5px;font-weight:800;color:#7d3529}#tmf-f .c{padding:1px 9px 6px;font-size:11px;color:#7a7166;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tmf-f .x{position:absolute;right:5px;top:5px;z-index:2;border:0;border-radius:50%;width:24px;height:24px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;cursor:pointer;padding:0}"
 +"@media (max-width:768px){#tmf-ctl button span{display:none}#tmf-f{left:6px;width:118px}#tmf-f .n{font-size:11.5px;padding:3px 6px 0}#tmf-f .c{font-size:9.5px;padding:0 6px 4px}#tmf-f .i:after{width:32px;height:23px;line-height:23px;font-size:11px}#tmf-v{left:6px;right:6px;top:auto;width:auto;height:30vh;resize:none}#tmf-ctl{gap:4px}#tmf-ctl button{padding:6px 8px!important}body.tmf #tm-cap{left:50px;top:52px;max-width:calc(100vw - 62px);font-size:15px;padding:6px 11px}body.tmf #tm-cap .tc-d{font-size:12.5px}#tmf-ctl{top:8px;right:8px}#tmf-ctl button{padding:6px 10px;font-size:13px}body.tmf .tmf-lb.c{font-size:17px}body.tmf .tmf-lb.n{font-size:12.5px}}"
 document.head.appendChild(st)
 var d=document.createElement("div")
 d.id="tmf-ctl"
-d.innerHTML='<button class="v" title="이 사건의 성경 본문을 작은 창으로 띄움">📖 성경</button><button class="f" title="이 성경 책 요약 영상을 작은 사진으로 띄움 — 누르면 유튜브">🎬 영상</button><button class="b" title="글자 없는 단순 지도와 원래 지도를 바꿔 봄"></button><button class="x" title="Esc 를 눌러도 닫힘">✕ <span>크게 보기 </span>닫기</button>'
+d.innerHTML='<button class="v" title="이 사건의 성경 본문을 작은 창으로 띄움">📖 성경</button><button class="f" title="이 성경 책 요약 영상을 작은 사진으로 띄움 — 누르면 유튜브">🎬 영상</button><button class="g" title="지도를 손으로 옮긴 뒤 다시 이야기를 따라감">◎ 다시 따라가기</button><button class="q" title="이름표가 걸어가며 끊기지 않고 흐르는 보기 — 끄면 전처럼 한 칸씩">🎞 이어서</button><button class="b" title="글자 없는 단순 지도와 원래 지도를 바꿔 봄"></button><button class="x" title="Esc 를 눌러도 닫힘">✕ <span>크게 보기 </span>닫기</button>'
 document.body.appendChild(d)
 d.querySelector(".x").onclick=exit
+d.querySelector(".q").onclick=function(){window._tmq.toggle()}
+d.querySelector(".g").onclick=function(){window._tmq.again()}
 d.querySelector(".v").onclick=function(){vOn(!vis)}
 d.querySelector(".f").onclick=function(){fOn(!pic)}
 d.querySelector(".b").onclick=function(){simple=!simple
@@ -11973,6 +11992,9 @@ limits(true)}else{if(baseL)map.removeLayer(baseL)
 limits(false)
 layers(true)
 delete map.options.maxZoom}
+var bq=document.querySelector("#tmf-ctl .q")
+if(bq)bq.classList.toggle("on",window._tmq.want)
+window._tmq.sync()
 try{if(on&&map.hasLayer(krLabelGroup))map.removeLayer(krLabelGroup)
 if(on&&map.hasLayer(markerClusterGroup))map.removeLayer(markerClusterGroup)}catch(e){}
 water()}
@@ -12161,12 +12183,373 @@ return q.x>p.l&&q.x<s.x-p.r&&q.y>p.t&&q.y<s.y-p.b})
 z=Math.max(map.getMinZoom(),Math.floor(z*2)/2)
 if(ins&&Math.abs(cz-z)<.5)return
 L.Map.prototype.flyToBounds.call(map,bd,Object.assign({duration:.9},o))},140)}
+/* (b-426) 이어서 흐르기 — 이름표가 걸어가고 화면이 멈추지 않고 따라감. 한 칸씩 보기로 바꿀 수 있음 */
+window._tmq=function(){
+var qon=true,run=false,cv=null,g=null,W=1,H=1,D=1,E=null,SEG=[],BY=[],PL={},T=0,t=0,cam=null,vel=[0,0,0],cur=-1,fol=true,play=false,to=null,now=0,LAND,LAKE,RIV,LIVE={},ALP={},hold=null
+try{var q0=localStorage.getItem("kjm_tmf_flow")
+qon=q0==null?!matchMedia("(prefers-reduced-motion:reduce)").matches:q0==="1"}catch(e){}
+var FF='"Noto Sans KR","Malgun Gothic",sans-serif',BR={"예수님":1,"바울":1,"아브람":1,"아브라함":1,"모세":1,"이스라엘":1,"다윗":1,"엘리야":1,"이스라엘 포로":1},HU=["#1f6f6a","#6b3fa0","#b0386b","#2c5aa0","#a35a08","#4d6b1f","#5b4636","#7a2f5f"]
+function col(w){if(!w)return"#6b5a48"
+if(BR[w])return"#8f2d1c"
+var h=0
+for(var i=0;i<w.length;i++)h=h*31+w.charCodeAt(i)>>>0
+return HU[h%HU.length]}
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function my(l){return-Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*180/Math.PI}
+function lat(y){return(Math.atan(Math.exp(-y*Math.PI/180))-Math.PI/4)*360/Math.PI}
+function ds(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function ease(p){return p*p*p*(p*(p*6-15)+10)}
+function P2(rs,c){var p=new Path2D
+rs.forEach(function(r){dec(r).forEach(function(q,i){i?p.lineTo(q[1],my(q[0])):p.moveTo(q[1],my(q[0]))})
+if(c)p.closePath()})
+return p}
+function paths(){if(LAND)return
+LAND=BASE.L.map(function(r){return P2(r,1)})
+LAKE=BASE.W.map(function(r){return P2(r,1)})
+RIV=[0,1].map(function(k){var p=new Path2D
+BASE.R.forEach(function(r){if(!!r[0]===!!k)p.addPath(P2([r[1]]))})
+return p})}
+function curve(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],cx=(a[0]+b[0])/2-dy*.12,cy=(a[1]+b[1])/2+dx*.12,o=[]
+for(var i=0;i<=24;i++){var k=i/24,u=1-k
+o.push([u*u*a[0]+2*u*k*cx+k*k*b[0],u*u*a[1]+2*u*k*cy+k*k*b[1]])}
+return o}
+/* 사건 차례를 하나로 이어진 시간표로 */
+function build(){var O=window._tmapOrd(),pl=window._tmapPl()
+if(E&&E.src===O)return
+E=[]
+E.src=O
+SEG=[]
+BY=[]
+PL={}
+T=0
+var at={},lf=null
+O.forEach(function(x,i){var M=(x.M||[]).map(function(id){var p=pl[id]
+if(!p)return null
+if(!PL[id])PL[id]={id:id,n:String(p.name).replace(/\s*\(.*$/,"")||String(p.name),p:[+p.lng,my(+p.lat)],src:p,a:0,c:0,o:-1,v:0}
+return PL[id]}).filter(Boolean)
+var e={x:x,M:M,q:M.map(function(m){return m.p})},w=x.K||"",pts=[],br=0,Q=e.q
+if(Q.length&&!x.N&&(w||Q.length>1)){var a=w&&at[w]
+if(a&&a.e===x.e&&i-a.i<=(w==="예수님"||w==="바울"?60:14)&&ds(a.p,Q[0])>.03){pts=curve(a.p,Q[0])
+br=pts.length}else pts=[Q[0]]
+for(var j=1;j<Q.length;j++)if(ds(Q[j-1],Q[j])>.002)pts=pts.concat(curve(Q[j-1],Q[j]))}
+var L=0,cum=pts.map(function(p,j){return j?L+=ds(p,pts[j-1]):0})
+e.mv=L>.03?cl(1.6+1.55*Math.sqrt(L),1.8,7.5):0
+e.br=br>1
+e.s=T
+T+=e.mv+2.4+Math.min(1.9,String(x.i||"").length*.035)
+e.e=T
+if(pts.length){var s={i:i,w:w,pts:pts,cum:cum,L:L,br:br,s:e.s,mv:e.mv,u:i}
+SEG.push(s)
+BY[i]=s
+if(w)at[w]={p:pts[pts.length-1],i:i,e:x.e,s:s}}
+/* 이름 없이 같은 자리에서 이어지는 사건이면 그 사람은 그대로 서 있음 */
+for(var k in at){var z=at[k]
+if(z.i<i&&z.s.u===i-1&&z.e===x.e&&!w&&(!Q.length||ds(Q[0],z.p)<.05&&Q.length<2)){z.s.u=i
+z.i=i}if(i-z.i>60)delete at[k]}
+var f=pts.concat(Q)
+if(f.length){var X=f.map(function(p){return p[0]}),Y=f.map(function(p){return p[1]}),x0=Math.min.apply(0,X),x1=Math.max.apply(0,X),y0=Math.min.apply(0,Y),y1=Math.max.apply(0,Y),c=[(x0+x1)/2,(y0+y1)/2],sp=L>.03?cl(L*4,.9,2.6):lf&&ds(lf,c)<.35&&lf[2]<3.4?lf[2]/1.25:2.3
+lf=[c[0],c[1],Math.max(x1-x0,sp)*1.25,Math.max(y1-y0,sp*.75)*1.25]}
+e.f=lf||[37,my(32.5),8,7]
+E.push(e)})}
+function idx(x){var a=0,b=E.length-1
+while(a<b){var m=a+b>>1
+if(x<E[m].e)b=m
+else a=m+1}
+return a}
+var PD=null,pt=-9,LB=[]
+function frame(f){if(!PD||now-pt>.3){PD=pad()
+PD.b+=W<640?6:16
+pt=now}var p=PD,w=Math.max(60,W-p.l-p.r),h=Math.max(60,H-p.t-p.b),s=Math.min(w/f[2],h/f[3],W<640?230:330)
+return[f[0]-(p.l+w/2-W/2)/s,f[1]-(p.t+h/2-H/2)/s,Math.log(s)]}
+function whr(s,x){if(!s.mv||x>=s.s+s.mv)return[s.pts[s.pts.length-1],s.L]
+if(x<=s.s)return[s.pts[0],0]
+var d=ease((x-s.s)/s.mv)*s.L,j=1
+while(j<s.cum.length-1&&s.cum[j]<d)j++
+var a=s.pts[j-1],b=s.pts[j],k=(d-s.cum[j-1])/(s.cum[j]-s.cum[j-1]||1)
+return[[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],d]}
+function spr(k,v,sm,dt){var o=2/sm,x=o*dt,ex=1/(1+x+.48*x*x+.235*x*x*x),ch=cam[k]-v,m=(vel[k]+o*ch)*dt
+vel[k]=(vel[k]-o*m)*ex
+cam[k]=v+(ch+m)*ex}
+function sx(p){var z=Math.exp(cam[2])
+return[(p[0]-cam[0])*z+W/2,(p[1]-cam[1])*z+H/2]}
+function txt(s,x,y,f,c,al,no){g.globalAlpha=al
+g.font=f
+if(!no){g.lineJoin="round"
+g.lineWidth=5
+g.strokeStyle="rgba(255,253,244,.92)"
+g.strokeText(s,x,y)}g.fillStyle=c
+g.fillText(s,x,y)
+g.globalAlpha=1}
+function ln(p,c,w,al,da){if(p.length<2)return
+g.beginPath()
+p.forEach(function(q,j){q=sx(q)
+j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])})
+g.globalAlpha=al
+g.strokeStyle=c
+g.lineWidth=w
+g.lineCap=g.lineJoin="round"
+g.setLineDash(da||[])
+g.stroke()
+g.setLineDash([])
+g.globalAlpha=1}
+function draw(i,dt){var z=Math.exp(cam[2]),e=E[i],sm=W<640
+g.setTransform(D,0,0,D,0,0)
+g.fillStyle="#d6e6ec"
+g.fillRect(0,0,W,H)
+g.setTransform(D*z,0,0,D*z,D*(W/2-cam[0]*z),D*(H/2-cam[1]*z))
+g.fillStyle="#efeddc"
+g.strokeStyle="#8a9a80"
+g.lineWidth=1/z
+g.lineJoin="round"
+LAND.forEach(function(p){g.fill(p,"evenodd")
+g.stroke(p)})
+g.strokeStyle="#5b9dbb"
+g.globalAlpha=.6
+g.stroke(RIV[0])
+g.globalAlpha=1
+g.lineWidth=1.9/z
+g.stroke(RIV[1])
+g.fillStyle="#a9d0e0"
+g.strokeStyle="#6fa9c2"
+g.lineWidth=.8/z
+LAKE.forEach(function(p){g.fill(p,"evenodd")
+g.stroke(p)})
+g.setTransform(D,0,0,D,0,0)
+g.textAlign="center"
+g.textBaseline="middle"
+var lz=Math.log2(z*360/256)
+WAT.forEach(function(w){if(lz<w[3]-1.2)return
+var q=sx([w[2],my(w[1])])
+if(q[0]<-90||q[0]>W+90||q[1]<0||q[1]>H)return
+var hw=w[0].length*(w[4]?9:7),ht=LB.some(function(v){return q[0]-hw<v[2]&&q[0]+hw>v[0]&&q[1]-9<v[3]&&q[1]+9>v[1]})?0:.75
+w.q=(w.q==null?ht:w.q)+(ht-(w.q==null?ht:w.q))*(1-Math.exp(-dt*5))
+if(w.q>.03)txt(w[0],q[0],q[1],"italic 600 "+(w[4]?17:13)+"px "+FF,"#3f7d99",w.q,1)})
+/* 지나온 길 */
+for(var k=Math.max(0,i-16);k<=i;k++){var s=BY[k]
+if(!s||!s.mv||s.s>t||E[k].x.e!==e.x.e)continue
+var r=whr(s,t),d=r[1],al=k===i?1:Math.max(0,.62-(i-k-(t-e.s)/(e.e-e.s)*-1)*.045),n=s.pts.length,m=s.cum.findIndex(function(c){return c>d}),c=col(s.w)
+if(m<0)m=n
+if(al<.03)continue
+var a=s.pts.slice(0,Math.min(m,s.br)),b=s.pts.slice(Math.max(0,(s.br||1)-1),m)
+if(s.br){if(m<=s.br)a.push(r[0])
+ln(a,c,2.6,al*.65,[2,8])}
+if(!s.br||m>s.br){b.push(r[0])
+ln(b,"#fffdf4",7.5,al*.7)
+ln(b,c,4.2,al)}}
+/* 이름표 자리 먼저 */
+var MV={},BX=[]
+for(k=Math.max(0,i-24);k<=i;k++){s=BY[k]
+if(s&&s.w&&s.s<=t&&E[k].x.e===e.x.e)MV[s.w]=s}
+for(var w in MV){s=MV[w]
+var ta=i<=s.u?1:i-s.u<3?.6:0
+if(!(w in ALP))ALP[w]=0
+ALP[w]+=(ta-ALP[w])*(1-Math.exp(-dt*3.2))
+if(ALP[w]<.03&&!ta){delete MV[w]
+continue}var q=sx(whr(s,t)[0])
+if(ta)BX.push([q[0]-w.length*9-14,q[1]-60,q[0]+w.length*9+14,q[1]+10])}
+for(w in ALP)if(!MV[w])delete ALP[w]
+/* 지명 */
+var on_={},nr={}
+e.M.forEach(function(m){on_[m.id]=1})
+for(k=Math.max(0,i-3);k<=Math.min(E.length-1,i+3);k++){m=E[k].M
+if(m.length&&E[k].x.e===e.x.e)nr[m[m.length-1].id]=1}
+for(k in on_)LIVE[k]=1
+for(k in nr)LIVE[k]=1
+Object.keys(LIVE).map(function(k){return PL[k]}).sort(function(a,b){return(on_[b.id]||0)-(on_[a.id]||0)||a.id-b.id}).forEach(function(l){var ta=on_[l.id]?1:nr[l.id]?.72:0,kk=1-Math.exp(-dt*4)
+l.a+=(ta-l.a)*kk
+l.c+=((on_[l.id]?1:0)-l.c)*kk
+if(l.a<.02&&!ta){l.a=l.c=l.v=0
+l.o=-1
+delete LIVE[l.id]
+return}var q=sx(l.p),r=5+l.c*3.5
+g.globalAlpha=Math.min(1,l.a*1.2)
+g.beginPath()
+g.arc(q[0],q[1],r,0,7)
+g.fillStyle=l.c>.5?"#b42318":"#2f6f57"
+g.fill()
+g.lineWidth=2
+g.strokeStyle="#fff"
+g.stroke()
+g.globalAlpha=1
+var fs=(sm?12.5:15)+l.c*(sm?4.5:6),ft="700 "+fs+"px "+FF
+g.font=ft
+var tw=g.measureText(l.n).width,h=fs*1.3,O=[[tw/2+r+7,0],[-tw/2-r-7,0],[0,h/2+r+4],[0,-h/2-r-4]]
+function hit(o){var b=[q[0]+o[0]-tw/2,q[1]+o[1]-h/2,q[0]+o[0]+tw/2,q[1]+o[1]+h/2]
+return BX.some(function(v){return b[0]<v[2]&&b[2]>v[0]&&b[1]<v[3]&&b[3]>v[1]})?null:b}
+var n=l.o>=0&&hit(O[l.o])?l.o:O.findIndex(hit)
+l.v+=((n>=0?1:0)-l.v)*(1-Math.exp(-dt*6))
+if(n>=0){l.o=n
+BX.push(hit(O[n]))}
+if(l.v>.03&&l.o>=0)txt(l.n,q[0]+O[l.o][0],q[1]+O[l.o][1],ft,l.c>.5?"#8f1d12":"#2b4a3e",l.a*l.v)})
+LB=BX
+/* 이름표 */
+Object.keys(MV).sort(function(a,b){return MV[a].i-MV[b].i}).forEach(function(w){var al=ALP[w],q=sx(whr(MV[w],t)[0]),c=col(w)
+g.globalAlpha=al
+g.font="900 "+(sm?15:17)+"px "+FF
+var tw=g.measureText(w).width+24,h=sm?29:33,y=q[1]-24-h/2
+g.fillStyle="rgba(50,35,20,.22)"
+g.beginPath()
+g.ellipse(q[0],q[1]+3,13,5,0,0,7)
+g.fill()
+g.fillStyle=c
+g.beginPath()
+rr(q[0]-tw/2,y-h/2,tw,h)
+g.moveTo(q[0]-9,y+h/2-1)
+g.lineTo(q[0],q[1]-2)
+g.lineTo(q[0]+9,y+h/2-1)
+g.fill()
+g.strokeStyle="#fff"
+g.lineWidth=2
+g.beginPath()
+rr(q[0]-tw/2,y-h/2,tw,h)
+g.stroke()
+g.fillStyle="#fff"
+g.fillText(w,q[0],y+1)
+g.globalAlpha=1})}
+function rr(x,y,w,h){var r=h/2
+g.moveTo(x+r,y)
+g.arcTo(x+w,y,x+w,y+h,r)
+g.arcTo(x+w,y+h,x,y+h,r)
+g.arcTo(x,y+h,x,y,r)
+g.arcTo(x,y,x+w,y,r)
+g.closePath()}
+function tick(ts){if(!run)return
+requestAnimationFrame(tick)
+var dt=cl(ts/1e3-now,0,.05)
+now=ts/1e3
+if(play){t=Math.min(T-.01,t+dt*6/window._tmapSpd())
+if(t>=T-.02)window._tmapStop()}else if(to!=null){t=Math.min(to,t+dt)
+if(t>=to)to=null}
+var i=idx(t),e=E[i]
+if(i!==cur){cur=i
+if(play)window._tmapGo(i)}
+if(!cam)cam=frame(e.f)
+if(fol&&window._tmapFol()){var a=E[play?idx(Math.min(T-.02,t+.9)):i],f=a.f.slice(),s=BY[E.indexOf(a,Math.max(0,i-1))]
+if(s&&s.L>3&&t<s.s+s.mv){var p=whr(s,t+.6)[0],o=.45*Math.sin(Math.PI*cl((t+.4-s.s)/s.mv,0,1))
+f[0]+=(p[0]-f[0])*o
+f[1]+=(p[1]-f[1])*o
+f[2]*=1-o*.3
+f[3]*=1-o*.3}else if(play){var b=1+.05*Math.sin(t*.5)
+f[2]*=b
+f[3]*=b
+f[0]+=f[2]*.012*Math.sin(t*.33)}
+f=frame(f)
+spr(0,f[0],1.35,dt||.016)
+spr(1,f[1],1.35,dt||.016)
+spr(2,f[2],1.9,dt||.016)}
+draw(i,dt)
+var c=document.querySelector("#tmap-bar .tm-cur")
+if(c)c.style.left="calc("+(i+cl((t-e.s)/(e.e-e.s),0,1)*(play?1:0))/(E.length-1)*100+"% - 1px)"}
+function size(){D=Math.min(2,devicePixelRatio||1)
+W=innerWidth
+H=innerHeight
+cv.width=W*D
+cv.height=H*D
+cv.style.cssText="position:absolute;left:0;top:0;width:"+W+"px;height:"+H+"px;z-index:600;touch-action:none;cursor:grab"}
+function free(){fol=false
+document.body.classList.add("tmfree")}
+function again(){fol=true
+vel=[0,0,0]
+document.body.classList.remove("tmfree")}
+function card(l){var d=document.getElementById("tmq-card")
+if(!d){d=document.createElement("div")
+d.id="tmq-card"
+document.body.appendChild(d)
+d.addEventListener("click",function(e){if(e.target.closest(".qx"))d.classList.remove("on")})}
+var h=""
+try{h=generatePopupHtml(l.src)}catch(e){return}
+d.innerHTML='<button class="qx" title="닫기">✕</button><div class="leaflet-popup"><div class="leaflet-popup-content">'+h+"</div></div>"
+d.classList.add("on")}
+function init(){if(cv)return
+cv=document.createElement("canvas")
+cv.id="tmq"
+g=cv.getContext("2d")
+map.getContainer().appendChild(cv);["mousedown","touchstart","dblclick","wheel","click","contextmenu","pointermove","mousemove"].forEach(function(n){cv.addEventListener(n,function(e){e.stopPropagation()},{passive:true})})
+var P=new Map,mv=0
+cv.addEventListener("pointerdown",function(e){e.stopPropagation()
+P.set(e.pointerId,[e.clientX,e.clientY])
+if(P.size===1)mv=0
+try{cv.setPointerCapture(e.pointerId)}catch(x){}})
+cv.addEventListener("pointermove",function(e){var a=P.get(e.pointerId)
+if(!a||!cam)return
+var b=[e.clientX,e.clientY],o=null,z=Math.exp(cam[2])
+if(!mv&&Math.hypot(b[0]-a[0],b[1]-a[1])<5)return
+mv=1
+free()
+P.forEach(function(v,k){if(k!==e.pointerId)o=v})
+if(o)cam[2]=cl(cam[2]+Math.log(Math.hypot(b[0]-o[0],b[1]-o[1])/Math.max(1,Math.hypot(a[0]-o[0],a[1]-o[1]))),2,7.6)
+var k=o?.5:1
+cam[0]=cl(cam[0]-(b[0]-a[0])/z*k,2,62)
+cam[1]=cl(cam[1]-(b[1]-a[1])/z*k,my(48),my(16))
+P.set(e.pointerId,b)})
+function up(e){if(e.type==="pointerup"&&!mv&&P.size===1){var bs=null,bd=26
+Object.keys(LIVE).forEach(function(k){var l=PL[k],q=sx(l.p),d=Math.hypot(q[0]-e.clientX,q[1]-e.clientY)
+if(l.a>.3&&d<bd){bd=d
+bs=l}})
+var c=document.getElementById("tmq-card")
+if(bs)card(bs)
+else if(c)c.classList.remove("on")}P.delete(e.pointerId)}
+cv.addEventListener("pointerup",up)
+cv.addEventListener("pointercancel",up)
+cv.addEventListener("wheel",function(e){e.preventDefault()
+if(!cam)return
+free()
+var a=Math.exp(cam[2]),n=cl(cam[2]-e.deltaY*.0015,2,7.6),b=Math.exp(n),x=e.clientX-W/2,y=e.clientY-H/2
+cam[0]+=x/a-x/b
+cam[1]+=y/a-y/b
+cam[2]=n},{passive:false})
+addEventListener("resize",function(){if(run)size()})}
+var A={get want(){return qon},get on(){return run},toggle:function(){qon=!qon
+keep("kjm_tmf_flow",qon?"1":"0")
+window._tmapStop()
+apply()
+if(!run&&window._tmapRefresh)window._tmapRefresh(true)},
+sync:function(){var y=!!(on&&simple&&qon)
+document.body.classList.toggle("tmfq",y)
+if(y===run)return
+if(y){var was=window._tmapPlaying()
+if(was)window._tmapStop()
+init()
+paths()
+build()
+size()
+cv.style.display=""
+run=true
+cam=null
+vel=[0,0,0]
+cur=-1
+LIVE={}
+ALP={}
+again()
+A.go(window._tmapCur(),true)
+now=performance.now()/1e3
+PD=null
+requestAnimationFrame(tick)
+if(was)window._tmapPlay()}else{window._tmapStop()
+run=play=false
+cv.style.display="none"
+var d=document.getElementById("tmq-card")
+if(d)d.classList.remove("on")
+document.body.classList.remove("tmfree")
+if(cam)try{map.setView([lat(cam[1]),cam[0]],Math.round(cl(Math.log2(Math.exp(cam[2])*360/256),4,9)),{animate:false})}catch(e){}}},
+/* 시간 띠에서 사건을 옮김 */
+go:function(k,settle){if(!run||play&&k===cur)return
+again()
+var e=E[k]
+cur=k
+if(settle){t=e.s+.001
+to=play?null:e.s+Math.max(e.mv,.9)}else{t=e.s+e.mv
+to=null}},play:function(y){play=y&&run
+if(play)again()
+if(play&&to!=null)to=null},again:again,_t:function(){return{t:t,i:idx(t),cam:cam&&cam.slice(),E:E,SEG:SEG,play:play}}}
+return A}()
 /* 시간 띠가 지명을 새로 그릴 때마다 부름 */
 window._tmf={get on(){return on},draw:function(layer,mine,settle,follow,prev,ev){if(!on)return
 if(ev&&(settle||!evt)){if(ev!==evt)ri=0
 evt=ev
 vDraw()
 fDraw()}
+if(window._tmq.on)return
 if(settle)map.closePopup()
 var P=[]
 layer.eachLayer(function(m){var t=m.getTooltip&&m.getTooltip()
@@ -12225,6 +12608,7 @@ if(b&&!saved.mini)b.classList.remove("mini")
 if(innerWidth<=768&&typeof switchMobileTab==="function")try{switchMobileTab("map")}catch(e){}
 map.invalidateSize({pan:false})
 map.setZoom(Math.round(map.getZoom()),{animate:false})
+if(window._tmapVerse)window._tmapVerse()
 if(b&&b._place)b._place()
 if(window._tmapRefresh)window._tmapRefresh()}
 window.openTimeMapFull=enter
@@ -14071,7 +14455,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-424"
+var BUILD="b20261114-426"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -14293,7 +14677,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-424"
+<script>(function(){var VER="b20261114-426"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -16898,7 +17282,7 @@ if(!w&&id==="vf")w="PLTXCOHIGMFYUD"}var o={}
 w.split("").forEach(function(c){o[c]=1})
 return o}var EX={ch:null,sa:null,tp:null,bf:null,op:{},opd:{},dv:null},EXP=null
 function gj(u){return fetch(u,{cache:"force-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}function loadExtra(b){var ps=[]
-if(!EXP)EXP=Promise.all([gj("./chronology.json?v=v27"),gj("./study_aids.json?v=108"),gj("./concord_topic.json?v=126"),gj("./bullinger_fig.json?v=136"),gj("./spurgeon_me.json"),gj("./spurgeon_fc.json"),gj("./murray_ab.json?v=103"),gj("./murray_hc.json?v=105"),gj("./murray_sp.json"),gj("./meyer_odh.json?v=v141")]).then(function(a){EX.ch=a[0]
+if(!EXP)EXP=Promise.all([gj("./chronology.json?v=v28"),gj("./study_aids.json?v=108"),gj("./concord_topic.json?v=126"),gj("./bullinger_fig.json?v=136"),gj("./spurgeon_me.json"),gj("./spurgeon_fc.json"),gj("./murray_ab.json?v=103"),gj("./murray_hc.json?v=105"),gj("./murray_sp.json"),gj("./meyer_odh.json?v=v141")]).then(function(a){EX.ch=a[0]
 EX.sa=a[1]
 EX.tp=a[2]
 EX.bf=a[3]
@@ -19656,7 +20040,12 @@ var ab=bk(R.b).abbr,rf=function(x){return ab+" "+x.c+":"+x.v},desc=""
 if(who){try{var P=nix().pn[n]||[]
 P.sort(function(a,b){return(inCh(b)?1:0)-(inCh(a)?1:0)})
 if(P[0]&&(inCh(P[0])||P.length===1))desc=String(P[0].short_ko||P[0].briefest_ko||"").trim()
-else if(P.length>1)desc="같은 이름 "+P.length+"명 — 인물 사전에 이 장의 사람으로 이어진 기록이 없어 누구인지 본문으로 확인"}catch(x){}}var o={}
+else if(P.length>1)desc="같은 이름 "+P.length+"명 — 인물 사전에 이 장의 사람으로 이어진 기록이 없어 누구인지 본문으로 확인"}catch(x){}}else if(!tribe&&!book&&!jipa&&!gent&&!jas){/* (b-425) 「어떤 곳인가요」에 지명 사전 한 줄 설명을 답으로 */try{var nHit=function(p){var a=String(p.verse||"").split(/;\s*/),t=0
+L.forEach(function(x){if(a.indexOf(ab+x.c+":"+x.v)>=0)t+=5})
+a.forEach(function(r){if(r.indexOf(ab+R.c+":")===0)t++})
+return t}
+var QL=placeDatabase.filter(function(p){return String(p.name||"").split(/[\(\[\{]/)[0].trim()===n&&String(p.desc||"").trim()}).map(function(p){return{p:p,h:nHit(p)}}).sort(function(a,b){return b.h-a.h||(b.p.name===n?1:0)-(a.p.name===n?1:0)||(+b.p.verse_count||0)-(+a.p.verse_count||0)})
+if(QL[0]&&QL[0].h>0)desc=String(QL[0].p.desc).trim()}catch(x){}}var o={}
 for(var k in d||{})o[k]=d[k]
 o.main="<b>"+E(n)+"</b> — "+(desc?E(desc)+" · ":"")+(book?"책 이름 · 나오는 절":gent?"「"+E(n)+" 사람」 · 나오는 절":jas?"「"+E(n)+" 자손」 · 나오는 절":jipa?"지파 · 나오는 절":tribe?"족속 · 나오는 절":who?"나오는 절":"지명 · 나오는 절")+": "+L.slice(0,4).map(function(x){return"<b>"+E(rf(x))+"</b>"}).join(", ")
 o.notes=[(inR.length?"지금 구간("+E(ab+" "+R.c+":"+v1+(v2!==v1&&v2<999?"-"+v2:""))+")에 나옴":inC.length?"지금 구간엔 없고 같은 장에 나옴":"이 장엔 없고 같은 책에 나옴")+" · 따옴표 이름이 나오는 절만 찾음 · 본문으로 확인"]
@@ -20543,7 +20932,7 @@ if(!pr)continue
 var q=pr[0],sk=pr[1]
 if(typeof sk==="number"){var md=Q.M[sk]
 q=quoted(q,md[0])
-sk=md[1]}out.push([d.charCodeAt(i),d.charCodeAt(i+1),q,sk])}return out}var LENS=[["핵심","이 부분에서 꼭 기억할 한 가지는 무엇인가요?"],["자세히 보기","처음 읽을 때 놓치기 쉬운 것은 무엇인가요?"],["생각하기","읽으면서 궁금한 점은 무엇인가요?"],["누가 나오나","여기에 누가 나오고, 무엇을 하나요?"],["처음과 끝","처음과 끝은 무엇이 달라졌나요?"],["제목 붙이기","이 부분에 제목을 붙인다면 무엇이라고 하겠나요?"],["느낀 점","이 부분을 읽고 하나님은 어떤 분이라고 느꼈나요?"]]
+sk=md[1]}out.push([d.charCodeAt(i),d.charCodeAt(i+1),q,sk])}return out}var LENS=[["마음에 와닿는 말씀","이 장에서 마음에 와닿는 말씀은 어디인가요?"],["느낀 점","이 장을 읽고 하나님은 어떤 분이라고 느꼈나요?"]]
 function heads(){var o=[]
 try{var r=sqliteDbInstance.exec("SELECT verse, title FROM Heading WHERE book="+ +S.b+" AND chapter="+ +S.c+" ORDER BY ord")
 if(r.length)r[0].values.forEach(function(x){o.push({v:+x[0],t:String(x[1])})})}catch(e){}var n=vs().length
@@ -20552,7 +20941,7 @@ if(h.e<h.v)h.e=h.v})
 return o}function freq(){try{return JSON.parse(localStorage.getItem("kjm_cb_freq")||"{}")||{}}catch(e){return{}}}function bump(sk){if(!sk)return
 var f=freq()
 f[sk]=(f[sk]||0)+1
-try{localStorage.setItem("kjm_cb_freq",JSON.stringify(f))}catch(e){}}var QSHOW=15,QCORE=5,QPOOL=25
+try{localStorage.setItem("kjm_cb_freq",JSON.stringify(f))}catch(e){}}/* (b-425) 이상한 자동 질문을 없애고 직접 쓴 질문을 앞세움. 이름 질문은 널리 알려진 이름만 한 장에 셋까지 */var QSHOW=10,QCORE=6,QNAME=3
 function qWeek(){var d=new Date,m=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b0=new Date(1970,0,5)
 return Math.floor(Math.round((m-b0)/864e5)/7)}function qset(){/* (b-423) 계시록은 질문지를 내지 않음 */if(+S.b===66)return[]
 var WK=qWeek(),key=S.b+"."+S.c+(window.KJM_QB?"q":"")+".w"+WK
@@ -20575,6 +20964,16 @@ if(bkc===n)return"책"
 if(grp*2>=n)return jp*2>=grp?"지파":sp*2>grp?"출신":js*2>grp?"자손":"족속"
 if(plc===n)return"지명"
 return""}
+var mainP=function(p){try{var P=(nix().pn[p]||[]).slice()
+var own={"고멜":[28],"요엘":[29],"룻":[8],"아모스":[30],"스바냐":[36],"엘리바스":[18],"가말리엘":[44],"다니엘":[27,26,40],"미가":[33],"나훔":[34],"학개":[37,15],"호세아":[28],"요나":[32,40,42],"에스라":[15,16],"우리아":[10],"나단":[10,11]}[p]
+if(own&&own.indexOf(+S.b)<0)return false
+if(P.length<2)return true
+var vc=function(x){return(x.verses||[]).length||+x.verse_count||0},HH=P.filter(function(x){return inCh(x)}),H=HH[0]
+if(HH.length!==1)return false
+if(/^(히람|바로|마리아|헤롯|아비멜렉)$/.test(p))return true
+return!P.some(function(x){return vc(x)>vc(H)})}catch(e){return true}}
+var mainL=function(p){try{var a0=bk(S.b).abbr+S.c+":"
+return placeDatabase.some(function(x){return String(x.name||"").split(/[\(\[\{]/)[0].trim()===p&&String(x.desc||"").trim()&&String(x.verse||"").split(/;\s*/).some(function(r){return r.indexOf(a0)===0})})}catch(e){return true}}
 var nmQ=function(p,T){var k=kindOf(p,T)||kindOf(p,ALLT)
 if(k==="책"&&p==="모세")return["책",quoted(p,"’의 책대로 사람들은 무엇을 했나요?")]
 if(k==="자손"||k==="족속"&&p==="이스라엘")return["자손",quoted(p,"’ 자손은 여기서 무슨 일을 하나요?")]
@@ -20582,35 +20981,31 @@ if(k==="책")return["책",quoted(p,"’의 책은 어떤 책인가요?")]
 if(k==="출신")return["출신",quoted(p,"’ 사람은 여기서 누구를 가리키나요?")]
 if(k==="지파")return["지파",quoted(p,"’ 지파는 여기서 무슨 일을 하나요?")]
 if(k==="족속")return["족속",quoted(p,"’ 족속은 어떤 사람들인가요?")]
-if(k==="지명")return["지명",quoted(p,"’는 어떤 곳인가요? 여기서 무슨 일이 있었나요?")]
+if(k==="지명")return["지명",quoted(p,"’는 어떤 곳인가요?")]
 return null}
 if(Q){ed=Q.S[S.b]&&Q.S[S.b][S.c]
 var ex=Q.X[S.b]&&Q.X[S.b][S.c],meta=Array.isArray(ex)?ex:[null,ex,0]
 theme=ed&&ed[0]||meta[0]||Q.G[S.b-1]||"";(ed&&ed[1]||[]).forEach(function(x){L.push({r:[x[0],x[1]],t:"직접 쓴 질문",q:x[2],a:1,core:1})})
+var nmN=0
 unpack(meta[1]).forEach(function(x){var q=x[2],t=x[3]||"질문",mN=/^‘([^’]+)’(?:는|은)\s*(?:누구이며|누구인가요|이 범위에서 어떤 곳|어떤 곳인가요)/.exec(q)
 if(mN){try{var TT=V.filter(function(v){return v.v>=x[0]&&v.v<=x[1]}).map(function(v){return v.t}).join(" "),q2=nmQ(mN[1],TT)
-if(q2&&!(q2[0]==="지명"&&/어떤 곳/.test(q))&&!(q2[0]==="족속"&&/어떤 곳/.test(q))){t=q2[0]
-q=q2[1]}}catch(e){}}L.push({r:[x[0],x[1]],t:t,q:q,bk:1,core:x[4]===1?1:0})})}var used={},anc={},AQ=/^‘([^’]+)’/
+if(q2&&!(/^(지명|족속)$/.test(q2[0])&&/어떤 곳/.test(q)))return
+if(/누구인가요/.test(q)?!mainP(mN[1]):!mainL(mN[1]))return
+nmN++}catch(e){}}L.push({r:[x[0],x[1]],t:t,q:q,bk:1,core:x[4]===1?1:0})})}var used={},anc={},AQ=/^‘([^’]+)’/
 L.forEach(function(x){used[x.q]=1
 var m=AQ.exec(x.q)
 if(m)anc[m[1]]=1})
-var miss=QPOOL-L.length
-if(miss>0&&n){var nm={P:[],L:[]}
-try{nm=kjmAiData.names(S.b,S.c,null)}catch(e){}for(var i=0;i<miss;i++){var lo=Math.floor(i*n/miss)+1,hi=Math.max(lo,Math.ceil((i+1)*n/miss)),T=V.filter(function(x){return x.v>=lo&&x.v<=hi}).map(function(x){return x.t}).join(" "),cand=[]
-var hasNm=function(T,p){p=String(p||"")
-if(!p)return false
-var e=p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),J=p.length>=3?"":"(?:[^가-힣]|$|은|는|이|가|을|를|의|에|와|과|로|으로|도|만|까지|부터|왕|사람|족속|땅|성|산|골|높은|지경|주민)"
-try{return new RegExp("(^|[^가-힣])"+e+J).test(T)}catch(x){return T.indexOf(p)>=0}};(nm.P||[]).forEach(function(p){if(hasNm(T,p))cand.push(nmQ(p,T)||["인물",quoted(p,"’는 누구인가요?")])});(nm.L||[]).forEach(function(p){if(hasNm(T,p)){var q2=nmQ(p,T)
-cand.push(q2&&q2[0]!=="지명"&&q2[0]!=="족속"?q2:["지명",quoted(p,"’는 어떤 곳인가요? 여기서 무슨 일이 있었나요?")])}})
-var k=(S.b+S.c+i)%LENS.length
-cand=cand.concat(LENS.slice(k),LENS.slice(0,k))
-var nx=cand.find(function(c){var m=AQ.exec(c[1])
-return!used[c[1]]&&!(m&&anc[m[1]])})
-if(!nx)break
-used[nx[1]]=1
-var m2=AQ.exec(nx[1])
-if(m2)anc[m2[1]]=1
-L.push({r:[lo,hi],t:nx[0],q:nx[1]})}}L=L.filter(function(x){return x.r[0]>=1&&x.r[0]<=Math.max(n,1)}).sort(function(a,b){return a.r[0]-b.r[0]||a.r[1]-b.r[1]})
+if(n){var nm={P:[],L:[]},NW=Q&&Q.N||{P:[],L:[]}
+try{nm=kjmAiData.names(S.b,S.c,null)}catch(e){}var addN=function(p,W,sf,tt){if(nmN>=QNAME||!p||W.indexOf(p)<0||anc[p])return
+var e=String(p),J=e.length>=3?"":"(?:[^가-힣]|$|은|는|이|가|을|를|의|에|와|과|로|으로|도|만|까지|부터|왕|땅|성|산)",re=new RegExp("(^|[^가-힣])"+e+J),hv=V.filter(function(x){return re.test(x.t)})
+if(!hv.length||(tt==="인물"?!mainP(p):!mainL(p)))return
+var k=nmQ(p,ALLT)
+if(k&&!(k[0]==="지명"&&tt==="지명"))return
+anc[p]=1
+nmN++
+L.push({r:[+hv[0].v,+hv[0].v],t:tt,q:quoted(p,sf)})};(nm.P||[]).forEach(function(p){addN(p,NW.P,"’는 누구인가요?","인물")});(nm.L||[]).forEach(function(p){addN(p,NW.L,"’는 어떤 곳인가요?","지명")})
+LENS.forEach(function(l){L.push({r:[1,n],t:l[0],q:l[1],rf:1})})}var byR=function(a,b){return(a.rf||0)-(b.rf||0)||a.r[0]-b.r[0]||a.r[1]-b.r[1]}
+L=L.filter(function(x){return x.r[0]>=1&&x.r[0]<=Math.max(n,1)}).sort(byR)
 var ALL=L.length
 if(ALL>QSHOW){var C=[],take=function(x){if(C.length<QCORE&&C.indexOf(x)<0)C.push(x)}
 var even=function(A){var k=QCORE-C.length
@@ -20624,7 +21019,7 @@ for(var j=0;j<t.length;j++){h^=t.charCodeAt(j)
 h=Math.imul(h,16777619)}return h>>>0}
 var RQ=L.filter(function(x){return C.indexOf(x)<0}).sort(function(a,b){return hs(S.b+"."+S.c+a.q)-hs(S.b+"."+S.c+b.q)}),NR=QSHOW-C.length,st=RQ.length?WK*NR%RQ.length:0,Rp=[]
 for(var j=0;j<Math.min(NR,RQ.length);j++)Rp.push(RQ[(st+j)%RQ.length])
-L=C.concat(Rp).sort(function(a,b){return a.r[0]-b.r[0]||a.r[1]-b.r[1]})}L.all=ALL
+L=C.concat(Rp).sort(byR)}L.all=ALL
 L.rot=ALL>QSHOW
 L.theme=theme
 QS.L=L
@@ -20669,7 +21064,7 @@ w.document.write(html)
 w.document.close()}).catch(function(e){try{w.document.body.textContent="나눔지를 만들지 못했습니다: "+(e&&e.message||e)}catch(e2){}})}function qsetHtml(){var L=qset()
 if(!L.length)return""
 var B=bk(S.b),P=picks(),F=freq(),any=Object.keys(F).length
-var h='<div style="margin-top:8px;border:1px solid #e5e7eb;border-radius:8px;background:#fbfdfc"><div style="display:flex;align-items:center;padding:5px 10px;cursor:pointer" data-qs="t"><b style="flex:1">'+E(B.name+" "+S.c+U(S.b))+' 질문지 <span class="cb-chip" style="background:#ecfdf5">'+L.length+"문항</span>"+(L.rot?' <span class="cb-chip" style="background:#eef2ff;font-weight:400" title="장마다 쌓아 둔 '+L.all+'문항 가운데 고정 5개 + 주마다 바뀌는 10개를 보여 줍니다">이번 주 · 모두 '+L.all+"문항 · 월요일마다 바뀜</span>":"")+(L.theme?' <span class="cb-note" style="font-weight:400">'+E(L.theme)+"</span>":"")+'</b><span class="cb-note">'+(QS.open?"접기":"펼치기")+"</span></div>"+(QS.open?'<div class="cb-qgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;padding:0 8px 8px;max-height:300px;overflow:auto">'+L.map(function(x,i){return qcard(x,i)}).join("")+"</div>":"")+"</div>"+'<div style="margin-top:5px"><button type="button" data-act="share" title="이 장의 질문지·소제목·묵상 글로 목장 나눔지 한 장(새 창 · 인쇄·복사)" style="padding:4px 10px;border:1px solid #315e48;border-radius:6px;background:#fff;color:#315e48;cursor:pointer;font-size:13px">📄 목장 나눔지</button></div>'
+var h='<div style="margin-top:8px;border:1px solid #e5e7eb;border-radius:8px;background:#fbfdfc"><div style="display:flex;align-items:center;padding:5px 10px;cursor:pointer" data-qs="t"><b style="flex:1">'+E(B.name+" "+S.c+U(S.b))+' 질문지 <span class="cb-chip" style="background:#ecfdf5">'+L.length+"문항</span>"+(L.rot?' <span class="cb-chip" style="background:#eef2ff;font-weight:400" title="장마다 쌓아 둔 '+L.all+'문항 가운데 고정 6개 + 주마다 바뀌는 4개를 보여 줍니다">이번 주 · 모두 '+L.all+"문항 · 월요일마다 바뀜</span>":"")+(L.theme?' <span class="cb-note" style="font-weight:400">'+E(L.theme)+"</span>":"")+'</b><span class="cb-note">'+(QS.open?"접기":"펼치기")+"</span></div>"+(QS.open?'<div class="cb-qgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;padding:0 8px 8px;max-height:300px;overflow:auto">'+L.map(function(x,i){return qcard(x,i)}).join("")+"</div>":"")+"</div>"+'<div style="margin-top:5px"><button type="button" data-act="share" title="이 장의 질문지·소제목·묵상 글로 목장 나눔지 한 장(새 창 · 인쇄·복사)" style="padding:4px 10px;border:1px solid #315e48;border-radius:6px;background:#fff;color:#315e48;cursor:pointer;font-size:13px">📄 목장 나눔지</button></div>'
 if(P.length)h+='<div style="margin-top:6px"><b style="font-size:13px">'+E(refT())+" 추천 질문</b>"+(any?' <span class="cb-chip" style="background:#fef3c7;font-size:11.5px">자주 묻는 유형 우선</span>':"")+'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin-top:4px">'+P.slice(0,2).map(function(p){return qcard(p.x,p.i)}).join("")+"</div>"+(P.length>2?'<details style="border:0;background:none;margin:2px 0"><summary style="padding:2px 0;font-weight:400" class="cb-note">더 보기 '+(P.length-2)+'개</summary><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px">'+P.slice(2).map(function(p){return qcard(p.x,p.i)}).join("")+"</div></details>":"")+"</div>"
 return h}function drawRight(){var R=document.getElementById("kjm-cb-r")
 if(!R)return
@@ -21313,7 +21708,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-424', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-426', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
