@@ -8813,11 +8813,28 @@ chapterPlaceLayer=null}if(map.hasLayer(markerClusterGroup)){map.removeLayer(mark
 if(tags.length===0){if(showRegionKeyPlaces())return
 if(!map.hasLayer(markerClusterGroup))markerClusterGroup.addTo(map)
 document.getElementById("chapter-places-panel").style.display="none"
-return}const nameSet=new Set
+return}const _plM={},_plB=+(document.getElementById("book-select")||{}).value,_plC=+(document.getElementById("chapter-select")||{}).value
+const _kjmPlOf=name=>{if(_plM[name])return _plM[name]
+const all=(placeKeywordMap[name]||[]).slice()
+if(all.length<2)return _plM[name]=all
+const main=p=>String(p.name||"").split(/[\(\[]/)[0].replace(/\s+\d+$/,"").trim(),sc=new Map
+tags.forEach(t=>{if(t.textContent.trim()!==name)return
+const m=/,\s*(\d+),\s*(\d+),\s*(\d+)\)/.exec(t.getAttribute("onclick")||""),q=m&&window._placeTagIds&&window._placeTagIds[m[1]+"-"+m[2]+"-"+m[3]],ids=q&&q[name]
+if(!ids)return
+ids.forEach(id=>{const p=all.find(x=>x.id===Math.abs(id))
+if(p)sc.set(p,(sc.get(p)||0)+(main(p)===name?10:0)+(id>0?2:1))})})
+if(!sc.size){const bk=BIBLE_BOOKS.find(x=>x.id===_plB),h=bk&&bk.abbr+_plC+":"
+if(h)all.forEach(p=>{if(String(p.verse||"").split(/;\s*/).some(r=>r.startsWith(h)))sc.set(p,main(p)===name?10:1)})}
+if(!sc.size)return _plM[name]=all
+const o=new Map(all.map((p,i)=>[p,i]))
+all.sort((x,y)=>(sc.get(y)||0)-(sc.get(x)||0)||o.get(x)-o.get(y))
+if(window._kjmPlLog&&o.get(all[0]))window._kjmPlLog.push([_plB,_plC,name,[...o.keys()].find(p=>o.get(p)===0).name,all[0].name])
+return _plM[name]=all}
+const nameSet=new Set
 tags.forEach(tag=>nameSet.add(tag.textContent.trim()))
 const markers=[]
 const bounds=[]
-nameSet.forEach(name=>{let places=placeKeywordMap[name]||[]
+nameSet.forEach(name=>{let places=_kjmPlOf(name)
 if(places.length===0){places=placeDatabase.filter(p=>p.name&&p.name===name)}places=places.filter(p=>!/^사람/.test(p.terrainType||""))
 if(places.length===0)return
 const p=places[0]
@@ -8853,12 +8870,12 @@ const panel=document.getElementById("chapter-places-panel")
 const tagsList=document.getElementById("cp-tags-list")
 tagsList.innerHTML=""
 tagsList.style.cssText="display:flex;flex-wrap:wrap;gap:5px;align-items:center;"
-const sortedNames=[...nameSet].filter(name=>{let places=placeKeywordMap[name]||[]
+const sortedNames=[...nameSet].filter(name=>{let places=_kjmPlOf(name)
 if(places.length===0)places=placeDatabase.filter(p=>p.name&&p.name===name)
 return places.length>0&&!isNaN(parseFloat(places[0].lat))})
 sortedNames.forEach(name=>{const tag=document.createElement("span")
 tag.className="cp-tag"
-const tagVc=(placeKeywordMap[name]||[])[0]?.verse_count||0
+const tagVc=(_kjmPlOf(name))[0]?.verse_count||0
 const tagKey=tagVc>=20
 const tagBg=tagKey?"#ef4444":"#3b82f6"
 const tagHover=tagKey?"#b91c1c":"#1d4ed8"
@@ -8883,7 +8900,7 @@ kjmMergeSameSpot(chapterPlaceLayer)
 tag.style.background=tagBg
 tag.style.color="#fff"
 tag.style.boxShadow="none"
-tag.title=""}let places=placeKeywordMap[name]||[]
+tag.title=""}let places=_kjmPlOf(name)
 if(places.length===0)places=placeDatabase.filter(p=>p.name&&p.name===name)
 if(places.length===0)places=placeDatabase.filter(p=>p.name&&p.name.startsWith(name))
 if(places.length===0)places=placeDatabase.filter(p=>p.name&&p.name.includes(name))
@@ -8912,7 +8929,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-428`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-429`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -9321,19 +9338,26 @@ var chk=document.querySelector('.rte-chk[data-route="'+name+'"]')
 if(map.hasLayer(layer)){map.removeLayer(layer)
 if(chk)chk.checked=false}else{map.addLayer(layer)
 if(chk)chk.checked=true}}function showAllRoutes(){if(Object.keys(routeIndividualLayers).length===0)buildRouteLayers()
-Object.keys(routeIndividualLayers).forEach(function(n){map.addLayer(routeIndividualLayers[n])
-var c=document.querySelector('.rte-chk[data-route="'+n+'"]')
+Object.keys(routeIndividualLayers).forEach(function(n){var c=document.querySelector('.rte-chk[data-route="'+n+'"]')
+if(!c)return
+map.addLayer(routeIndividualLayers[n])
 if(c)c.checked=true})}function hideAllRoutes(){Object.keys(routeIndividualLayers).forEach(function(n){if(map.hasLayer(routeIndividualLayers[n]))map.removeLayer(routeIndividualLayers[n])
 var c=document.querySelector('.rte-chk[data-route="'+n+'"]')
 if(c)c.checked=false})}function initRoutePanel(){if(Object.keys(routeIndividualLayers).length===0)buildRouteLayers()
+var dup={"아브라함 여정 (우르→가나안)":1,"야곱 여정 (브엘세바→하란→세겜)":1,"요셉 애굽행":1,"출애굽 (이집트→가나안)":1,"예수님 공생애":1,"빌립 전도 여행":1,"바울 1차 선교여행":1,"바울 2차 선교여행":1,"바울 3차 선교여행":1,"바울 로마 호송 항해":1,"다윗의 도피길 (사울을 피해)":1,"엘리야의 길":1}
 var routes=[{name:"아브라함 여정 (우르→가나안)",color:"#8c564b",desc:"우르→마리→하란→다메섹→세겜→벧엘→헤브론→애굽"},{name:"야곱 여정 (브엘세바→하란→세겜)",color:"#e377c2",desc:"브엘세바→벧엘→하란→마하나임→세겜"},{name:"요셉 애굽행",color:"#bcbd22",desc:"도단→애굽→고센"},{name:"출애굽 (이집트→가나안)",color:"#e6550d",desc:"라암셋→시내산→가데스바네아→여리고"},{name:"포로기 (예루살렘→바벨론)",color:"#7f7f7f",desc:"예루살렘→리블라→바벨론"},{name:"에스라 귀환 (바벨론→예루살렘)",color:"#17becf",desc:"바벨론→갈그미스→하맛→다메섹→예루살렘"},{name:"예수님 공생애",color:"#ff7f0e",desc:"베들레헴→나사렛→갈릴리→예루살렘"},{name:"빌립 전도 여행",color:"#aec7e8",desc:"예루살렘→사마리아→가사→가이사랴"},{name:"바울 1차 선교여행",color:"#1f77b4",desc:"안디옥→구브로→비시디아→더베"},{name:"바울 2차 선교여행",color:"#2ca02c",desc:"안디옥→드로아→빌립보→고린도→에베소"},{name:"바울 3차 선교여행",color:"#9467bd",desc:"안디옥→에베소(2년)→고린도→예루살렘"},{name:"바울 로마 호송 항해",color:"#d62728",desc:"가이사랴→크레타→몰타→로마"},{name:"다윗의 도피길 (사울을 피해)",color:"#0f766e",desc:"기브아→놉→가드→아둘람→엔게디→시글락"},{name:"엘리야의 길",color:"#b45309",desc:"디셉→그릿→사르밧→갈멜→호렙→요단"},{name:"언약궤의 길",color:"#6d28d9",desc:"실로→블레셋 다섯 성 중 셋→벧세메스→기럇여아림→예루살렘"}]
 var h='<div style="display:flex;gap:6px;margin-bottom:8px">'+'<button onclick="showAllRoutes()" style="flex:1;padding:4px;border-radius:4px;border:1px solid #ccc;background:#e8f4e8;cursor:pointer;font-size:11px">전체 선택</button>'+'<button onclick="hideAllRoutes()" style="flex:1;padding:4px;border-radius:4px;border:1px solid #ccc;background:#f4e8e8;cursor:pointer;font-size:11px">전체 해제</button></div>'
 h+='<div style="font-size:11px;color:#7c2d12;background:#fff7ed;border-radius:5px;padding:4px 6px;margin-bottom:6px">▶ 를 누르면 길이 지도 위에 차례로 그려져요</div>'
+routes=routes.filter(function(r){return!dup[r.name]})
+h+='<div style="border-bottom:1px solid #f0f0f0;padding:2px 0 8px;margin-bottom:4px"><b style="font-size:12px">👤 사람을 따라가며 보기</b><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px">'+["아브라함","야곱","요셉","모세","여호수아","다윗","엘리야","예수님","빌립","바울"].map(function(n){return'<button class="rte-folk" data-n="'+n+'" style="border:1px solid #d9cbb6;background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;color:#2e2922;cursor:pointer">'+n+"</button>"}).join("")+"</div></div>"
 routes.forEach(function(r){if(!routeIndividualLayers[r.name])return
 h+='<div style="display:flex;align-items:center;gap:4px;border-bottom:1px solid #f0f0f0">'+'<label style="flex:1;display:flex;align-items:center;gap:4px;padding:4px 0;cursor:pointer;font-size:12px">'+'<input type="checkbox" class="rte-chk" data-route="'+r.name+'" style="margin:0">'+'<span style="display:inline-block;width:20px;height:3px;background:'+r.color+';flex-shrink:0;border-radius:1px"></span>'+"<span><b>"+r.name+'</b><br><span style="color:#888;font-size:10px">'+r.desc+"</span></span></label>"+'<button class="rte-play" data-route="'+r.name+'" title="길이 그려지는 모습 보기" style="flex:none;width:30px;height:30px;border-radius:50%;border:2px solid '+r.color+";background:#fff;color:"+r.color+';font-size:13px;cursor:pointer;padding:0">▶</button></div>'})
 var body=document.getElementById("route-panel-body")
 body.innerHTML=h
-body.addEventListener("click",function(e){var pb=e.target.closest&&e.target.closest(".rte-play")
+body.addEventListener("click",function(e){var fb=e.target.closest&&e.target.closest(".rte-folk")
+if(fb){document.getElementById("route-select-panel").style.display="none"
+if(window.kjmFollow)window.kjmFollow(fb.dataset.n)
+return}var pb=e.target.closest&&e.target.closest(".rte-play")
 if(pb&&window.RoutePlay){e.preventDefault()
 RoutePlay.start(pb.getAttribute("data-route"))}})
 body.addEventListener("change",function(e){var t=e.target
@@ -12731,6 +12755,14 @@ if(window._tmapVerse)window._tmapVerse()
 if(b&&b._place)b._place()
 if(window._tmapRefresh)window._tmapRefresh()}
 window.openTimeMapFull=enter
+/* 경로 창에서 사람 이름을 누르면 바로 그 사람 따라가기 */
+window.kjmFollow=function(n){try{RoutePlay.clear()}catch(e){}if(innerWidth<=768&&typeof switchMobileTab==="function")try{switchMobileTab("map")}catch(e){}
+var k=0
+;(window.loadChronology?window.loadChronology():Promise.resolve(null)).then(function(d){var f=d&&(d.folk||[]).filter(function(x){return x.n===n})[0]
+if(!f)return
+window.openTimeMap(f.l[0])
+;(function w(){if(window._tmapFolks&&window._tmapFolks().length&&document.getElementById("tmap-bar")){enter()
+pick(n)}else if(k++<60)setTimeout(w,100)})()})}
 document.addEventListener("click",function(e){if(!on)return
 var t=e.target.closest&&(e.target.closest(".leaflet-popup button,.leaflet-popup a")||e.target.closest("#tmap-bar .tm-c.now"))
 if(t&&(t.classList.contains("tm-c")||/본문 읽기/.test(t.textContent)))setTimeout(function(){exit()
@@ -14574,7 +14606,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-428"
+var BUILD="b20261114-429"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -14796,7 +14828,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-428"
+<script>(function(){var VER="b20261114-429"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21827,7 +21859,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-428', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-429', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
