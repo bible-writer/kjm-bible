@@ -444,12 +444,12 @@ try{n=localStorage.getItem("kjm_krv_name")||""}catch(e2){}return n?"성경 인�
 
   <!-- 주석 등록/관리 모달 -->
   <div id="commentary-modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:20000"></div>
-  <div id="commentary-modal" style="display:none;position:fixed;top:6%;left:50%;transform:translateX(-50%);width:min(560px,92vw);max-height:88vh;background:#fff;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.3);z-index:20001;flex-direction:column;overflow:hidden">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0">
+  <div id="commentary-modal" style="display:none;position:fixed;top:6%;left:50%;transform:translateX(-50%);width:min(560px,92vw);max-height:88vh;background:#fff;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.3);z-index:20001;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch"><!-- (b-424) 창 전체를 굴림 — 목록이 잘려 삭제할 수 없던 것 고침 -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:2;background:#fff;flex:none">
       <span style="font-weight:bold;font-size:1.1em">⚙ 주석(PDF 커멘터리) 관리</span>
       <button id="btn-close-commentary-modal" style="border:none;background:none;font-size:18px;cursor:pointer">✕</button>
     </div>
-    <div style="padding:14px 16px;border-bottom:1px solid #e2e8f0;background:#f8fafc">
+    <div style="padding:14px 16px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex:none">
       <div style="margin-bottom:12px;padding:8px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:8px">
         <button type="button" id="btn-gdcomm-sync" onclick="gdCommSync(true)" style="width:100%;padding:8px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.88em">☁ 구글 드라이브 주석 받기·업데이트</button>
         <label style="display:flex;align-items:center;gap:6px;font-size:0.76em;color:#1e3a8a;margin-top:6px;cursor:pointer"><input type="checkbox" id="gdcomm-auto" onchange="try{localStorage.setItem('gdcomm_auto',this.checked?'1':'0')}catch(e){}"> 앱을 열 때 새 판이 있으면 묻지 않고 저절로 받기 <span style="color:#64748b">(와이파이 쓰는 기기에 권장 · 이 기기에만 적용)</span></label>
@@ -476,7 +476,7 @@ try{n=localStorage.getItem("kjm_krv_name")||""}catch(e2){}return n?"성경 인�
       <button id="btn-commentary-add" style="width:100%;padding:8px;background:#b45309;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.9em">PDF 분석 후 추가 (절 번호 자동 매핑)</button>
       <div id="commentary-pdf-help-text" style="font-size:0.72em;color:#94a3b8;margin-top:6px">※ PDF 안에 "1:1", "3:16" 처럼 장:절 번호가 단독으로 적힌 줄이 있어야 절별로 자동 이동됩니다. 없으면 페이지 이동만 수동으로 가능합니다.</div>
     </div>
-    <div style="padding:8px 16px;border-bottom:1px solid #e2e8f0">
+    <div style="padding:8px 16px;border-bottom:1px solid #e2e8f0;flex:none">
       <input type="text" id="commentary-list-search" placeholder="🔍 이름이나 책으로 찾기 (예: 요한복음, 매튜헨리)" style="width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:0.85em">
       <div style="display:flex;gap:6px;margin-top:6px;align-items:center">
         <button id="btn-commentary-export" style="flex:1;padding:5px;background:#0f766e;color:#fff;border:none;border-radius:5px;font-size:0.75em;font-weight:600;cursor:pointer" title="텍스트 주석(JSON·CDB)을 파일로 저장">💾 주석 백업</button>
@@ -485,7 +485,7 @@ try{n=localStorage.getItem("kjm_krv_name")||""}catch(e2){}return n?"성경 인�
       </div>
       <div style="font-size:0.68em;color:#94a3b8;margin-top:4px">※ 주석은 브라우저에만 저장되어 캐시를 지우면 사라집니다. 가끔 백업해두세요. (PDF는 원본 파일을 따로 보관)</div>
     </div>
-    <div id="commentary-list" style="flex:1;overflow-y:auto;padding:6px 0"></div>
+    <div id="commentary-list" style="flex:none;padding:6px 0"></div>
   </div>
 
   <!-- 장 연결(챕터별 페이지 매핑) 모달 -->
@@ -5068,6 +5068,7 @@ this.value=""
 importTextCommentaries(f).catch(err=>{console.error("[주석 복원 실패]",err)
 showToast("복원 실패: "+(err.message||err),"error")})}}renderCommentaryList()
 document.getElementById("commentary-modal").style.display="flex"
+document.getElementById("commentary-modal").scrollTop=0
 document.getElementById("commentary-modal-backdrop").style.display="block"}window.kjmCommAsk=function(){try{var cv=Commentary.askCV
 if(!cv||!window.kjmChat)return
 var sel=""
@@ -8911,7 +8912,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-422`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-424`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -14070,7 +14071,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-422"
+var BUILD="b20261114-424"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -14292,7 +14293,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-422"
+<script>(function(){var VER="b20261114-424"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -20520,7 +20521,7 @@ var bo=BB().map(function(b){return'<option value="'+b.id+'"'+(b.id===S.b?" selec
 for(var c=1;c<=B.chapters;c++)co+='<option value="'+c+'"'+(c===S.c?" selected":"")+">"+c+U(S.b)+"</option>"
 var V=vs()
 L.innerHTML='<div class="cb-pad"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select id="kjm-cb-bk">'+bo+'</select><select id="kjm-cb-ch">'+co+'</select><button class="cb-btn" data-nav="-1">이전</button><button class="cb-btn" data-nav="1">다음</button></div>'+'<div class="cb-note" style="margin-top:6px">절을 누르면 기준 구절(폰은 바로 질문 칸으로) · 여러 절은 「범위」를 켜고 첫 절·끝 절 차례로 <label><input type="checkbox" id="kjm-cb-rg"> 범위</label></div></div>'+'<div class="cb-vs">'+(V.length?V.map(function(x){var H=heads()
-return H.map(function(h,hi){return h.v===x.v?'<div style="margin:10px 0 2px;font-weight:700;color:#7d3529">'+E(h.t)+' <button class="cb-chip" data-sec="'+hi+'" title="이 구간('+h.v+"–"+h.e+'절)을 고르고 질문지를 엶">이 구간 질문</button></div>':""}).join("")+'<div class="cb-v'+(x.v>=S.v1&&x.v<=S.v2?" on":"")+'" data-v="'+x.v+'"><span class="n">'+x.v+"</span><span>"+E(x.t)+"</span></div>"}).join(""):'<div class="cb-note" style="padding:20px">성경 DB를 먼저 등록해 주세요.</div>')+"</div>"
+return H.map(function(h,hi){return h.v===x.v?'<div style="margin:10px 0 2px;font-weight:700;color:#7d3529">'+E(h.t)+(+S.b===66?"":' <button class="cb-chip" data-sec="'+hi+'" title="이 구간('+h.v+"–"+h.e+'절)을 고르고 질문지를 엶">이 구간 질문</button>')+"</div>":""}).join("")+'<div class="cb-v'+(x.v>=S.v1&&x.v<=S.v2?" on":"")+'" data-v="'+x.v+'"><span class="n">'+x.v+"</span><span>"+E(x.t)+"</span></div>"}).join(""):'<div class="cb-note" style="padding:20px">성경 DB를 먼저 등록해 주세요.</div>')+"</div>"
 var on=L.querySelector(".cb-v.on")
 if(on)try{on.scrollIntoView({block:"center"})}catch(e){}}function chips(){var n={P:[],L:[]}
 try{n=kjmAiData.names(S.b,S.c,[S.v1,S.v2])}catch(e){}var JO=function(w){var c=String(w).charCodeAt(String(w).length-1)-44032
@@ -20553,7 +20554,8 @@ var f=freq()
 f[sk]=(f[sk]||0)+1
 try{localStorage.setItem("kjm_cb_freq",JSON.stringify(f))}catch(e){}}var QSHOW=15,QCORE=5,QPOOL=25
 function qWeek(){var d=new Date,m=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b0=new Date(1970,0,5)
-return Math.floor(Math.round((m-b0)/864e5)/7)}function qset(){var WK=qWeek(),key=S.b+"."+S.c+(window.KJM_QB?"q":"")+".w"+WK
+return Math.floor(Math.round((m-b0)/864e5)/7)}function qset(){/* (b-423) 계시록은 질문지를 내지 않음 */if(+S.b===66)return[]
+var WK=qWeek(),key=S.b+"."+S.c+(window.KJM_QB?"q":"")+".w"+WK
 if(QS.key===key)return QS.L
 QS.key=key
 var V=vs(),n=V.length,Q=window.KJM_QB,L=[],ed=null,theme=""
@@ -21311,7 +21313,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-422', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-424', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
