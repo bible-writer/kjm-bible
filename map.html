@@ -8911,7 +8911,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-419`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-420`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -11236,7 +11236,7 @@ parts.push(seg.join(" "))}if(!bad)out=out.slice(0,q[0])+parts.join(" … ")+out.
 krvDef._memo.set(e,memo)}memo[field]=[t,out]
 return out}catch(err){return t}}</script>
 <script>(function(){var DATA=null,P=null,curEra=-1,curSub=-1,curT="",VIEW="list",KO=["","창","출","레","민","신","수","삿","룻","삼상","삼하","왕상","왕하","대상","대하","스","느","에","욥","시","잠","전","아","사","렘","애","겔","단","호","욜","암","옵","욘","미","나","합","습","학","슥","말"]
-function load(){if(!P)P=fetch("./chronology.json?v=v26",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){DATA=j
+function load(){if(!P)P=fetch("./chronology.json?v=v27",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){DATA=j
 window._chronoData=j
 return j}).catch(function(){return null})
 return P}window.loadChronology=load
@@ -11628,7 +11628,7 @@ function qGo(){var q=b.querySelector(".tm-q").value.trim().toLowerCase()
 if(!q)return
 var P=places()
 for(var t=1;t<=ORD.length;t++){var i=(cur+t)%ORD.length,x=ORD[i]
-var txt=(x.t+" "+x.i+" "+x.d+" "+x.r+" "+(x.P||[]).map(function(p){return P[p]?P[p].name:""}).join(" ")).toLowerCase()
+var txt=(x.t+" "+x.i+" "+x.d+" "+x.r+" "+(x.M||[]).concat(x.P||[]).map(function(p){return P[p]?P[p].name:""}).join(" ")).toLowerCase()
 if(txt.indexOf(q)>=0){stop()
 go(i,true)
 return}}}b.querySelector(".tm-qgo").onclick=qGo
@@ -11731,39 +11731,42 @@ if(tipMode==="cur")curTip()
 else if(tipMode==="chip"){tipMode=null
 tip("")}if(settle){try{eraBanner(x)
 storyCap(x)}catch(e){}}drawPlaces(lo,hi,settle)}var trailL=null,lastPt=null,lastEra=null,trailN=0,eraT=null
-function motionTrail(mine){if(typeof map==="undefined"||typeof L==="undefined"||!mine.length)return
+function motionTrail(mine,nol){if(typeof map==="undefined"||typeof L==="undefined"||!mine.length)return
 if(!trailL)trailL=L.layerGroup().addTo(map)
 if(!map.hasLayer(trailL))trailL.addTo(map)
-var to=mine[0],from=lastPt
+var to=mine[mine.length-1],leg=[]
 lastPt=to
+for(var li=1;li<mine.length&&!nol;li++)if(Math.abs(mine[li-1][0]-mine[li][0])>=.004||Math.abs(mine[li-1][1]-mine[li][1])>=.004)leg.push([mine[li-1],mine[li]])
 var ring=L.marker(to,{icon:L.divIcon({className:"tm-ring",iconSize:[70,70]}),interactive:false,zIndexOffset:800})
 trailL.addLayer(ring)
 setTimeout(function(){trailL.removeLayer(ring)},2300)
-if(!from||Math.abs(from[0]-to[0])<.02&&Math.abs(from[1]-to[1])<.02)return
+if(!leg.length)return
 var gone=[]
 trailL.eachLayer(function(l){if(!l._tmTrail)return
 var a=l._tmAge=(l._tmAge||0)+1,o=[0,.3,.18,.1][a]
 if(!o){gone.push(l)
 return}l.setStyle(l._tmDot?{radius:3,opacity:o,fillOpacity:o,fillColor:"#8b7a6c"}:{opacity:o,weight:2.2,color:"#8b7a6c",dashArray:null})})
 gone.forEach(function(l){trailL.removeLayer(l)})
-var stop=L.circleMarker(from,{radius:4,color:"#fff",weight:1.5,fillColor:"#7d3529",fillOpacity:.9,interactive:false})
+leg.forEach(function(g){var stop=L.circleMarker(g[0],{radius:4,color:"#fff",weight:1.5,fillColor:"#7d3529",fillOpacity:.9,interactive:false})
 stop._tmTrail=true
 stop._tmDot=true
-trailL.addLayer(stop)
-var mx=(from[0]+to[0])/2,my=(from[1]+to[1])/2,dx=to[0]-from[0],dy=to[1]-from[1]
-var cx=mx-dy*.22,cy=my+dx*.22,pts=[]
-for(var i=0;i<=40;i++){var t=i/40,a=(1-t)*(1-t),b2=2*(1-t)*t,c=t*t
-pts.push([a*from[0]+b2*cx+c*to[0],a*from[1]+b2*cy+c*to[1]])}var line=L.polyline([pts[0]],{color:"#b42318",weight:4.5,opacity:.9,dashArray:"8,6",interactive:false})
+trailL.addLayer(stop)})
+var pts=[],SN=leg.length>1?16:40
+leg.forEach(function(g){var from=g[0],to=g[1],mx=(from[0]+to[0])/2,my=(from[1]+to[1])/2,dx=to[0]-from[0],dy=to[1]-from[1]
+var cx=mx-dy*.12,cy=my+dx*.12
+for(var i=0;i<=SN;i++){var t=i/SN,a=(1-t)*(1-t),b2=2*(1-t)*t,c=t*t
+pts.push([a*from[0]+b2*cx+c*to[0],a*from[1]+b2*cy+c*to[1]])}})
+var line=L.polyline([pts[0]],{color:"#b42318",weight:4.5,opacity:.9,dashArray:"8,6",interactive:false})
 line._tmTrail=true
 trailL.addLayer(line)
 var dot=L.circleMarker(pts[0],{radius:5,color:"#fff",weight:2,fillColor:"#b42318",fillOpacity:1,interactive:false})
 trailL.addLayer(dot)
-var t0=null,dur=900,my_n=++trailN
+var t0=null,dur=900+350*(leg.length-1),my_n=++trailN
 function step(ts){if(my_n!==trailN){trailL.removeLayer(dot)
 line.setLatLngs(pts)
 return}if(!t0)t0=ts
 var p=Math.min(1,(ts-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2
-var k=Math.max(1,Math.round(e*40))
+var k=Math.max(1,Math.round(e*(pts.length-1)))
 line.setLatLngs(pts.slice(0,k+1))
 dot.setLatLng(pts[k])
 if(p<1)requestAnimationFrame(step)
@@ -11792,7 +11795,8 @@ if(!mp||!x)return
 var el=document.getElementById("tm-cap")
 if(!el){el=document.createElement("div")
 el.id="tm-cap"
-mp.appendChild(el)}el.innerHTML='<span class="tc-y">'+esc(x.y||"")+"</span><b>"+esc(x.t||"")+"</b>"+(x.r?'<span class="tc-r">'+esc(x.r)+"</span>":"")+(x.d?'<span class="tc-d">'+esc(x.d)+"</span>":"")
+mp.appendChild(el)}el.innerHTML='<span class="tc-y">'+esc(x.y||"")+"</span><b>"+esc(x.t||"")+"</b>"+(x.r?'<span class="tc-r">'+esc(x.r)+"</span>":"")+(x.d?'<span class="tc-d">'+esc(x.d)+"</span>":"")+(x.M?'<span class="tc-d tc-m">'+(x.M.length?(x.M.length>1&&!x.N?"🚶 ":"📍 ")+x.M.map(function(q){q=places()[q]
+return q?esc(pn(q)):""}).filter(Boolean).join(x.N?" · ":" → "):"📍 본문에 자리가 분명하지 않은 사건")+"</span>":"")
 el.classList.remove("on")
 void el.offsetWidth
 el.classList.add("on")
@@ -11815,25 +11819,27 @@ var m=L.marker([a.lat,a.lng],{icon:L.divIcon({className:"tm-arch",html:"⚓",ico
 m.bindTooltip("⚓ "+esc(a.n),{permanent:true,direction:"right",offset:[10,0],className:"tm-alb"})
 m.bindPopup('<div style="max-width:300px;font-size:13px;line-height:1.55"><b>⚓ '+window.archKind(a)+" "+esc(a.n)+"</b>"+window.archDispute(a)+' <span style="color:#8a4b14;font-weight:700">'+esc(a.y)+"</span><br>"+(a.kind?'<small style="color:#64748b">'+esc(a.kind)+"</small><br>":"")+esc(a.d)+(a.fix?'<br><span style="color:#1d4ed8">▶ 고정되는 연대: '+esc(a.fix)+"</span>":"")+'<br><small style="color:#64748b">발견: '+esc(a.found||"")+"<br>소장: "+esc(a.at||"")+"</small>"+(a.r?"<br><small>📖 "+esc(a.r)+"</small>":"")+"</div>")
 aLayer.addLayer(m)})
-aLayer.addTo(map)}function drawPlaces(lo,hi,settle){if(typeof map==="undefined"||typeof L==="undefined")return
+aLayer.addTo(map)}function pn(p){var s=String(p.name),t=s.replace(/\s*\(.*$/,"")
+return t||s.replace(/^\(([^)]*)\).*$/,"$1")}function drawPlaces(lo,hi,settle){if(typeof map==="undefined"||typeof L==="undefined")return
 var P=places()
 if(layer)map.removeLayer(layer)
 layer=L.layerGroup()
 var seen={},mine=[]
-for(var i=lo;i<=hi;i++){var x=ORD[i],near=i===cur;(x.P||[]).forEach(function(pid){var p=P[pid]
+for(var i=lo;i<=hi;i++){var x=ORD[i],cu=i===cur,mm=x.M||x.P||[];(cu?mm.concat((x.P||[]).filter(function(q){return mm.indexOf(q)<0})):mm.slice(-1)).forEach(function(pid,ix){var p=P[pid],near=cu&&ix<mm.length
 if(!p)return
 if(near)mine.push([p.lat,p.lng])
-if(seen[pid]&&!near)return
-if(seen[pid]&&near){layer.removeLayer(seen[pid])}var d=Math.abs(i-cur)
+if(seen[pid]&&!near||near&&seen[pid]&&seen[pid]._cu)return
+if(seen[pid]&&near){layer.removeLayer(seen[pid])}var d=Math.abs(i-cur)||1
 var m=near?L.marker([p.lat,p.lng],{icon:L.divIcon({className:"tm-pl",iconSize:[16,16]}),zIndexOffset:1e3}):L.circleMarker([p.lat,p.lng],{radius:6,color:"#b42318",weight:1.5,fillColor:"#f59e0b",fillOpacity:Math.max(.25,.8-d*.09),opacity:Math.max(.3,.9-d*.09)})
-m.bindTooltip(esc(String(p.name).replace(/\s*\(.*\)/,"")),{permanent:near,direction:"top",offset:near?[0,-8]:[0,-4],className:near?"tm-lb":"tm-lb2"})
+m._cu=near
+m.bindTooltip(esc(pn(p)),{permanent:near,direction:"top",offset:near?[0,-8]:[0,-4],className:near?"tm-lb":"tm-lb2"})
 m.on("click",function(){if(window._tmf&&window._tmf.card(p))return
 if(window.BibleGeoEngine&&BibleGeoEngine.flyToPlace){try{BibleGeoEngine.flyToPlace(p)}catch(e){}}})
 seen[pid]=m
 layer.addLayer(m)})}layer.addTo(map)
 var big=window._tmf&&window._tmf.on,pv=lastPt
 if(big)window._tmf.draw(layer,mine,settle,follow,pv,ORD[cur])
-if(settle){try{motionTrail(mine)}catch(e){}}if(!big&&settle&&follow&&mine.length){clearTimeout(flyT)
+if(settle){try{motionTrail(mine,ORD[cur].N)}catch(e){}}if(!big&&settle&&follow&&mine.length){clearTimeout(flyT)
 flyT=setTimeout(function(){try{var bd=L.latLngBounds(mine),vb=map.getBounds()
 if(mine.length===1){if(!vb.contains(bd))map.flyTo(mine[0],Math.max(map.getZoom(),7),{duration:.8})}else if(!vb.contains(bd))map.flyToBounds(bd.pad(.4),{duration:.8,maxZoom:9})}catch(e){}},120)}}window._tmapRefresh=function(full){var b=document.getElementById("tmap-bar")
 if(!b||b.style.display==="none"||!ORD.length)return
@@ -11939,6 +11945,7 @@ st.textContent="body.tmf #map-pane{position:fixed!important;left:0!important;top
 +"body.tmf.tmf-s #map{background:#d6e6ec!important}"
 +"#tmf-ctl{display:none;position:fixed;right:12px;top:12px;z-index:9420;gap:6px}body.tmf #tmf-ctl{display:flex}#tmf-ctl button{border:1px solid #c9d6c9;background:#fffffff2;color:#26443a;border-radius:9px;padding:8px 13px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.14);font-family:inherit}#tmf-ctl .x{background:#2f5d4b;color:#fff;border-color:#2f5d4b}"
 +"body.tmf #tm-cap{left:64px;top:12px;max-width:min(620px,calc(100vw - 420px));transform:none!important;opacity:1!important;text-align:left;border-radius:14px;padding:9px 16px;font-size:18px}body.tmf #tm-cap .tc-d{display:block;font-size:14px;line-height:1.5;color:#f1e8dc;margin-top:2px}body.tmf #tm-cap .tc-r{font-size:13px}.tmf-hide{}body.tmf .tmf-hide,body.tmf .chapter-place-label,body.tmf #btn-bible-back,body.tmf .tm-alb,body.tmf .leaflet-top.leaflet-right{display:none!important}body.tmf .tm-arch{opacity:.85}body.tmf .leaflet-shadow-pane,body.tmf .leaflet-marker-pane>*:not(.tm-pl):not(.tmf-lb):not(.tmf-w):not(.tm-arch):not(.tm-ring):not(.rp-mover){display:none!important}"
++"body.tmf #tm-cap .tc-m{color:#fcd9a0;font-weight:700}"
 +".tmf-lb{white-space:nowrap;pointer-events:none!important;font-weight:800;line-height:1.2;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 1px 2px #fff}.tmf-lb.c{font-size:21px;color:#8f1d12}.tmf-lb.n{font-size:15px;color:#2b4a3e;font-weight:700}"
 +".tmf-w{white-space:nowrap;pointer-events:none!important;color:#3f7d99;font-size:13px;font-style:italic;font-weight:600;letter-spacing:.06em}.tmf-w.b{font-size:17px;letter-spacing:.2em;opacity:.75}.tmf-w span{position:absolute;transform:translate(-50%,-50%)}"
 +"#tmf-ctl .v.on,#tmf-ctl .f.on{background:#7d3529;color:#fff;border-color:#7d3529}#tmf-v{display:none;position:fixed;z-index:9415;right:12px;top:66px;width:380px;height:min(52vh,560px);min-width:240px;min-height:140px;max-width:96vw;max-height:88vh;flex-direction:column;background:#fffdf8;border:1px solid #d8cdb8;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.24);overflow:hidden;resize:both;color:#2e2922}body.tmf #tmf-v.on{display:flex}#tmf-v .h{display:flex;align-items:center;gap:5px;padding:7px 9px;background:#f3eadb;cursor:move;touch-action:none;user-select:none;flex:0 0 auto}#tmf-v .h b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7d3529}#tmf-v button{border:1px solid #d8cdb8;background:#fff;border-radius:7px;padding:3px 8px;font-size:13px;cursor:pointer;color:#2e2922;font-family:inherit;white-space:nowrap}#tmf-v .rs{display:flex;gap:5px;flex-wrap:wrap;padding:6px 9px 0;flex:0 0 auto}#tmf-v .rs:empty{display:none}#tmf-v .rs button.on{background:#7d3529;color:#fff}#tmf-v .t{flex:1;overflow:auto;padding:8px 10px 14px;line-height:1.7;overscroll-behavior:contain}#tmf-v .t p{margin:0;padding:3px 6px 3px 30px;position:relative;border-radius:6px;cursor:pointer}#tmf-v .t p i{position:absolute;left:4px;font-style:normal;font-size:.72em;color:#8a7c6b;top:.55em}#tmf-v .t p.hi{background:#fdf0c4;box-shadow:inset 3px 0 0 #d97706}#tmf-v .t p:not(.hi){color:#7a7166}#tmf-v .t h5{font-size:14px;margin:8px 4px 4px;color:#7d3529}"
@@ -12144,7 +12151,6 @@ function view(mine,settle,prev){if(!settle||!mine.length)return
 clearTimeout(moveT)
 moveT=setTimeout(function(){if(!on)return
 var p=pad(),s=map.getSize(),bd=L.latLngBounds(mine)
-if(prev&&bd.pad(0).extend(prev)&&map.distance(prev,mine[0])<9e5)bd.extend(prev)
 var mc=L.latLngBounds(mine).getCenter()
 if(last)last.pts.forEach(function(q){if(map.distance(mc,q.ll)<18e4)bd.extend(q.ll)})
 var o={paddingTopLeft:[p.l,p.t],paddingBottomRight:[p.r,p.b],maxZoom:9}
@@ -14064,7 +14070,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-419"
+var BUILD="b20261114-420"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -14286,7 +14292,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-419"
+<script>(function(){var VER="b20261114-420"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -16891,7 +16897,7 @@ if(!w&&id==="vf")w="PLTXCOHIGMFYUD"}var o={}
 w.split("").forEach(function(c){o[c]=1})
 return o}var EX={ch:null,sa:null,tp:null,bf:null,op:{},opd:{},dv:null},EXP=null
 function gj(u){return fetch(u,{cache:"force-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}function loadExtra(b){var ps=[]
-if(!EXP)EXP=Promise.all([gj("./chronology.json?v=v26"),gj("./study_aids.json?v=108"),gj("./concord_topic.json?v=126"),gj("./bullinger_fig.json?v=136"),gj("./spurgeon_me.json"),gj("./spurgeon_fc.json"),gj("./murray_ab.json?v=103"),gj("./murray_hc.json?v=105"),gj("./murray_sp.json"),gj("./meyer_odh.json?v=v141")]).then(function(a){EX.ch=a[0]
+if(!EXP)EXP=Promise.all([gj("./chronology.json?v=v27"),gj("./study_aids.json?v=108"),gj("./concord_topic.json?v=126"),gj("./bullinger_fig.json?v=136"),gj("./spurgeon_me.json"),gj("./spurgeon_fc.json"),gj("./murray_ab.json?v=103"),gj("./murray_hc.json?v=105"),gj("./murray_sp.json"),gj("./meyer_odh.json?v=v141")]).then(function(a){EX.ch=a[0]
 EX.sa=a[1]
 EX.tp=a[2]
 EX.bf=a[3]
@@ -21270,7 +21276,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-419', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-420', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
