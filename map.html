@@ -8936,7 +8936,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-432`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-433`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -12257,6 +12257,8 @@ fDraw()}}
 w.querySelector(".t").onclick=function(e){var p=e.target.closest("p[data-v]")
 if(!p||String(getSelection()))return
 var b=+p.dataset.b,c=+p.dataset.c,v=+p.dataset.v
+if(window.kjmChronoFrom())window.kjmChronoChip()
+else window.kjmTimeChip()
 exit()
 setTimeout(function(){navigateToBibleVerse(b,c,v)},60)}
 var h=w.querySelector(".h"),g=null
@@ -12847,7 +12849,8 @@ window.openTimeMap(f.l[0])
 pick(n)}else if(k++<60)setTimeout(w,100)})()})}
 document.addEventListener("click",function(e){if(!on)return
 var t=e.target.closest&&(e.target.closest(".leaflet-popup button,.leaflet-popup a")||e.target.closest("#tmap-bar .tm-c.now"))
-if(t&&(t.classList.contains("tm-c")||/본문 읽기/.test(t.textContent)))setTimeout(function(){window.kjmChronoChip()
+if(t&&(t.classList.contains("tm-c")||/본문 읽기/.test(t.textContent)))setTimeout(function(){if(window.kjmChronoFrom())window.kjmChronoChip()
+else window.kjmTimeChip()
 exit()
 if(innerWidth<=768&&typeof switchMobileTab==="function")switchMobileTab("bible")},0)})
 window.addEventListener("resize",function(){if(on)setTimeout(function(){map.invalidateSize({pan:false})
@@ -14689,7 +14692,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-432"
+var BUILD="b20261114-433"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -14911,7 +14914,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-432"
+<script>(function(){var VER="b20261114-433"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21945,7 +21948,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-432', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-433', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
@@ -22001,5 +22004,107 @@ else hook()})()
   document.addEventListener('keydown',function(e){ if(e.key!=='Enter'||!e.target) return; if(e.target.id==='commentary-find'){ e.preventDefault(); rdFind(); } else if(e.target.id==='kjm-cb-cmf-q'){ e.preventDefault(); e.stopPropagation(); var b=document.querySelector('#kjm-cb-cmf [data-act=cmf]'); if(b) b.click(); } },true);
 })();
 </script>
+<script>/* 돌아가기 — 어느 창에서 본문·지도로 가면 「↩ ○○로 돌아가기」를 남기고, 누르면 그 창을 보던 자리 그대로 다시 엶 */
+(function(){var NM={"conc-modal":"성구사전","aid-modal":"도우미","devo-modal":"묵상","dict-modal":"사전","catalog-modal":"도감","rawdict-modal":"원문사전","place-quick-panel":"지명 정보","person-info-panel":"인물 정보","term-info-panel":"용어 정보","strong-info-panel":"원어 정보","vlink-manager":"구절 연결","kjm-tt":"인물 여행","kjm-vx-ov":"구절 풀이","op-modal":"한 장 성경"}
+/* 제 돌아가기가 따로 있거나, 돌아올 것이 없는 것 */
+var SKIP=/^(chrono-modal|chrono-bk|kjm-find-ov|kjm-find-back|kjm-ai-ov|kjm-ai-back|kjm-chrono-ret|tmap-bar|tmf-.*|toast-container|mobile-tab-bar|btn-bible-back|left-pane|map-pane|kjm-tchip)$/
+var snap=null,fnBack=null,nmBack=""
+function ro(w){var c=w.charCodeAt(w.length-1)-44032,j=c>=0?c%28:0
+return w+(j===0||j===8?"로":"으로")}
+function vis(e){var c=getComputedStyle(e)
+if(c.display==="none"||c.visibility==="hidden")return false
+var r=e.getBoundingClientRect()
+return r.width>120&&r.height>80}
+function clear(){var c=document.getElementById("kjm-chrono-ret")
+if(c)c.remove()
+fnBack=null}
+window.kjmRetChip=function(name,fn){clear()
+fnBack=fn
+nmBack=name
+var c=document.createElement("div")
+c.id="kjm-chrono-ret"
+c.innerHTML='<button class="g">↩ '+ro(name)+' 돌아가기</button><button class="n" title="이 단추 치우기">✕</button>'
+c.querySelector(".g").onclick=function(){var f=fnBack
+clear()
+/* 누름이 다 지나간 뒤에 엶 — 「바깥을 누르면 닫힘」에 걸리지 않게 */
+setTimeout(function(){if(f)f()
+if(window.kjmBackLater)window.kjmBackLater()},30)}
+c.querySelector(".n").onclick=function(){clear()
+if(window.kjmBackLater)window.kjmBackLater()}
+document.body.appendChild(c)
+if(window.kjmBackLater)window.kjmBackLater()}
+function scrolls(root){var L=[]
+root.querySelectorAll("*").forEach(function(x){if(x.scrollTop>0)L.push([x,x.scrollTop])})
+if(root.scrollTop>0)L.push([root,root.scrollTop])
+return L}
+function tab(){var l=document.getElementById("left-pane")
+return l&&l.classList.contains("mob-hidden")?"map":"bible"}
+/* 누르는 순간 열려 있던 창을 적어 둠 */
+window.addEventListener("click",function(e){snap=null
+var t=e.target
+if(!t||!t.closest)return
+if(t.closest(".bsr-item")){var sc=[]
+for(var x=t.closest(".bsr-item").parentElement;x&&x!==document.body;x=x.parentElement)if(x.scrollTop>0)sc.push([x.id,x.scrollTop])
+snap={t:Date.now(),bs:1,q:(document.getElementById("bible-search-input")||{}).value,sc:sc}
+return}
+if(!window.kjmHandy||!window.kjmHandy())return
+var own=t
+while(own&&own.parentElement!==document.body)own=own.parentElement
+if(!own||own.id&&SKIP.test(own.id)||getComputedStyle(own).position!=="fixed"&&!own.classList.contains("verse-inline-popup"))return
+var L=[]
+Array.prototype.forEach.call(document.body.children,function(el){if(el.id&&SKIP.test(el.id)||el.classList.contains("verse-inline-popup")||getComputedStyle(el).position!=="fixed"||!vis(el))return
+L.push({el:el,st:el.getAttribute("style"),cl:el.className,nx:el.nextSibling,sc:scrolls(el),z:parseInt(getComputedStyle(el).zIndex,10)||0})})
+if(L.length)snap={t:Date.now(),L:L,tab:tab()}},true)
+function gone(S,toMap){var pane=document.getElementById(toMap?"map-pane":"left-pane"),pr=pane?pane.getBoundingClientRect():null,shut=[],name="",bz=-1
+S.L.forEach(function(o){var on=o.el.isConnected&&vis(o.el)
+if(on&&pr&&pr.width){var r=o.el.getBoundingClientRect(),w=Math.min(r.right,pr.right)-Math.max(r.left,pr.left),h=Math.min(r.bottom,pr.bottom)-Math.max(r.top,pr.top)
+/* 본문을 반 넘게 덮고 있으면 접음(아래에 붙여 쓰는 작은 창은 그대로 둠) */
+if(w>0&&h>0&&w*h>pr.width*pr.height*.55){o.st=o.el.getAttribute("style")
+o.cl=o.el.className
+o.el.style.display="none"
+on=false}}
+if(!on){shut.push(o)
+var n=NM[o.el.id]
+if(n&&o.z>=bz){name=n
+bz=o.z}}})
+if(!name)return
+/* 사전 → 인물 정보 → 본문처럼 이어 갔으면 차례로 되짚음 */
+var pv=/정보$/.test(name)&&fnBack&&nmBack!==name?[nmBack,fnBack]:null
+window.kjmRetChip(name,function(){if(pv)setTimeout(function(){window.kjmRetChip(pv[0],pv[1])},0)
+if(innerWidth<=768&&typeof switchMobileTab==="function")try{switchMobileTab(S.tab)}catch(e){}["person-info-panel","term-info-panel","place-quick-panel"].forEach(function(d){var x=document.getElementById(d)
+if(x&&!S.L.some(function(o){return o.el===x}))x.style.display="none"})
+shut.forEach(function(o){if(!o.el.isConnected)document.body.insertBefore(o.el,o.nx&&o.nx.parentNode===document.body?o.nx:null)
+if(o.st==null)o.el.removeAttribute("style")
+else o.el.setAttribute("style",o.st)
+o.el.className=o.cl
+o.sc.forEach(function(p){p[0].scrollTop=p[1]})})})}
+function after(toMap){var S=snap
+if(!S||Date.now()-S.t>600)return
+snap=null
+if(S.bs){if(!S.q)return
+window.kjmRetChip("검색 결과",function(){var i=document.getElementById("bible-search-input"),g=document.getElementById("bs-btn-go")
+if(!i||!g)return
+if(innerWidth<=768&&typeof switchMobileTab==="function")try{switchMobileTab("bible")}catch(e){}i.value=S.q
+g.click()
+setTimeout(function(){S.sc.forEach(function(p){var x=document.getElementById(p[0])
+if(x)x.scrollTop=p[1]})},250)})
+return}setTimeout(function(){gone(S,toMap)},toMap?380:60)}
+var nav=window.navigateToBibleVerse
+window.navigateToBibleVerse=function(){var r=nav.apply(this,arguments)
+try{after(false)}catch(e){}return r}
+if(typeof BibleGeoEngine!=="undefined"){var fly=BibleGeoEngine.flyToPlace
+BibleGeoEngine.flyToPlace=function(){var r=fly.apply(this,arguments)
+try{after(true)}catch(e){}return r}}
+[typeof PersonEngine!=="undefined"&&PersonEngine,typeof TermEngine!=="undefined"&&TermEngine].forEach(function(E){if(!E||!E.showPopup)return
+var sp=E.showPopup
+E.showPopup=function(){var r=sp.apply(this,arguments)
+try{if(snap&&!snap.bs&&snap.L.some(function(o){return o.el.id==="dict-modal"||o.el.id==="rawdict-modal"}))after(false)}catch(e){}return r}})
+/* 시간 지도 크게 보기에서 본문으로 갔을 때 */
+window.kjmTimeChip=function(){var O=window._tmapOrd&&window._tmapOrd(),x=O&&O[window._tmapCur()],who=window._tmapFolk&&window._tmapFolk()
+if(!x||!window.kjmHandy())return
+var n=x.n
+window.kjmRetChip("시간 지도",function(){if(who&&window.kjmFollow){var k=window._tmapCur()
+window.kjmFollow(who)
+setTimeout(function(){window._tmapGo(k)},900)}else window.openTimeMap(n)})}})()</script>
 </body>
 </html>
