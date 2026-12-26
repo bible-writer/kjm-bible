@@ -5,6 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>바이블 맵 스터디</title>
+<script>/* (b-444) 말소리 크기 — 모든 읽기에 */
+(function(){var Q=[]
+window.kjmVolGet=function(){var x=1
+try{x=parseFloat(localStorage.getItem("kjm_vol"))}catch(e){}return x>=.1&&x<=1?x:1}
+window.kjmVolSet=function(){var x=window.kjmVolGet()
+Q.forEach(function(u){try{u.volume=x}catch(e){}})}
+try{var P=window.SpeechSynthesis&&window.SpeechSynthesis.prototype,f=P&&P.speak
+if(f)P.speak=function(u){try{u.volume=window.kjmVolGet()
+Q.push(u)
+if(Q.length>400)Q.splice(0,200)
+var x=function(){var i=Q.indexOf(u)
+if(i>=0)Q.splice(i,1)}
+u.addEventListener("end",x)
+u.addEventListener("error",x)}catch(e){}return f.call(this,u)}}catch(e){}})()</script>
 <script>function chU(b){return+b===19?"편":"장"}function kjmDebounce(fn,ms){var t=null
 return function(){var self=this,a=arguments
 clearTimeout(t)
@@ -8943,7 +8957,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-443`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-444`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -9849,7 +9863,7 @@ btnPlay.style.cursor="not-allowed"
 return}const panel=document.createElement("div")
 panel.id="tts-settings"
 panel.style.cssText="display:none;position:absolute;top:36px;right:0;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:12px;z-index:9999;min-width:260px;font-size:12px;"
-panel.innerHTML=`\n        <div style="font-weight:700;margin-bottom:8px;color:#1e293b;">🔊 음성 설정</div>\n        <label style="display:block;margin-bottom:6px;color:#475569;">음성 선택</label>\n        <select id="tts-voice-select" style="width:100%;padding:5px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px;margin-bottom:10px;"></select>\n        <label style="display:block;margin-bottom:4px;color:#475569;">속도: <span id="tts-rate-val">0.9</span></label>\n        <input type="range" id="tts-rate" min="0.5" max="1.5" step="0.1" value="0.9" style="width:100%;margin-bottom:10px;">\n        <label style="display:block;margin-bottom:4px;color:#475569;">높낮이: <span id="tts-pitch-val">1.0</span></label>\n        <input type="range" id="tts-pitch" min="0.5" max="1.5" step="0.1" value="1.0" style="width:100%;margin-bottom:10px;">\n        <div style="display:flex;gap:6px;">\n          <button id="tts-test" style="flex:1;padding:5px;border:1px solid #3b82f6;border-radius:5px;background:#eff6ff;color:#2563eb;cursor:pointer;font-size:11px;font-weight:600;">미리 듣기</button>\n          <button id="tts-close" style="flex:1;padding:5px;border:1px solid #cbd5e1;border-radius:5px;background:#f8fafc;cursor:pointer;font-size:11px;">닫기</button>\n        </div>\n      `
+panel.innerHTML=`\n        <div style="font-weight:700;margin-bottom:8px;color:#1e293b;">🔊 음성 설정</div>\n        <label style="display:block;margin-bottom:6px;color:#475569;">음성 선택</label>\n        <select id="tts-voice-select" style="width:100%;padding:5px;border:1px solid #cbd5e1;border-radius:5px;font-size:12px;margin-bottom:10px;"></select>\n        <label style="display:block;margin-bottom:4px;color:#475569;">속도: <span id="tts-rate-val">0.9</span></label>\n        <input type="range" id="tts-rate" min="0.5" max="1.5" step="0.1" value="0.9" style="width:100%;margin-bottom:10px;">\n        <label style="display:block;margin-bottom:4px;color:#475569;">높낮이: <span id="tts-pitch-val">1.0</span></label>\n        <input type="range" id="tts-pitch" min="0.5" max="1.5" step="0.1" value="1.0" style="width:100%;margin-bottom:10px;">\n        <label style="display:block;margin-bottom:4px;color:#475569;">소리 크기: <span id="tts-vol-val">100</span>%</label>\n        <input type="range" id="tts-vol" min="10" max="100" step="5" value="100" style="width:100%;margin-bottom:10px;">\n        <div style="display:flex;gap:6px;">\n          <button id="tts-test" style="flex:1;padding:5px;border:1px solid #3b82f6;border-radius:5px;background:#eff6ff;color:#2563eb;cursor:pointer;font-size:11px;font-weight:600;">미리 듣기</button>\n          <button id="tts-close" style="flex:1;padding:5px;border:1px solid #cbd5e1;border-radius:5px;background:#f8fafc;cursor:pointer;font-size:11px;">닫기</button>\n        </div>\n      `
 btnPlay.parentElement.style.position="relative"
 btnPlay.parentElement.appendChild(panel)
 function loadVoices(){const voices=speechSynthesis.getVoices()
@@ -9886,7 +9900,8 @@ setTimeout(loadVoices,500)
 document.addEventListener("change",function(e){if(e.target.id==="tts-voice-select"){const voices=speechSynthesis.getVoices()
 selectedVoice=voices.find(v=>v.name===e.target.value)||null
 saveSettings()}})
-document.addEventListener("input",function(e){if(e.target.id==="tts-rate"){ttsRate=parseFloat(e.target.value)
+document.addEventListener("input",function(e){if(e.target.id==="tts-vol"){document.getElementById("tts-vol-val").textContent=e.target.value
+try{localStorage.setItem("kjm_vol",String(e.target.value/100))}catch(e){}window.kjmVolSet()}if(e.target.id==="tts-rate"){ttsRate=parseFloat(e.target.value)
 document.getElementById("tts-rate-val").textContent=ttsRate.toFixed(1)
 saveSettings()}if(e.target.id==="tts-pitch"){ttsPitch=parseFloat(e.target.value)
 document.getElementById("tts-pitch-val").textContent=ttsPitch.toFixed(1)
@@ -9899,7 +9914,10 @@ u.pitch=ttsPitch
 if(selectedVoice)u.voice=selectedVoice
 speechSynthesis.speak(u)}if(e.target.id==="tts-close"){panel.style.display="none"}})
 btnPlay.addEventListener("contextmenu",function(e){e.preventDefault()
-panel.style.display=panel.style.display==="none"?"block":"none"})
+panel.style.display=panel.style.display==="none"?"block":"none"
+const vr=document.getElementById("tts-vol")
+if(vr){vr.value=Math.round(window.kjmVolGet()*100)
+document.getElementById("tts-vol-val").textContent=vr.value}})
 function clearHighlights(){verseEls.forEach(el=>el.classList.remove("tts-highlight"))}function stopTTS(){speechSynthesis.cancel()
 isSpeaking=false
 currentIdx=-1
@@ -12127,6 +12145,7 @@ st.textContent="body.tmf #map-pane{position:fixed!important;left:0!important;top
 +"body.tmf #tm-cap .tc-m{color:#fcd9a0;font-weight:700}"
 +".tmf-lb{white-space:nowrap;pointer-events:none!important;font-weight:800;line-height:1.2;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 1px 2px #fff}.tmf-lb.c{font-size:21px;color:#8f1d12}.tmf-lb.n{font-size:15px;color:#2b4a3e;font-weight:700}"
 +".tmf-w{white-space:nowrap;pointer-events:none!important;color:#3f7d99;font-size:13px;font-style:italic;font-weight:600;letter-spacing:.06em}.tmf-w.b{font-size:17px;letter-spacing:.2em;opacity:.75}.tmf-w span{position:absolute;transform:translate(-50%,-50%)}"
++"#tmf-vol{display:none;position:fixed;z-index:9430;align-items:center;gap:8px;background:#fffffff7;color:#26443a;border:1px solid #c9d6c9;border-radius:12px;padding:8px 12px;box-shadow:0 3px 14px rgba(0,0,0,.2);font-size:15px}body.tmf #tmf-vol.on{display:flex}#tmf-vol input{width:130px;height:26px;accent-color:#2f5d4b;cursor:pointer}#tmf-vol b{min-width:44px;text-align:right;font-size:14px}"
 +"#tmf-ctl .g{display:none;background:#1f6f8f;color:#fff;border-color:#1f6f8f}body.tmfq.tmfree #tmf-ctl .g{display:block}body.tmf:not(.tmf-s) #tmf-ctl .q{display:none}body.tmfq .leaflet-control-zoom,body.tmfq .leaflet-control-scale{display:none!important}body.tmfq #tm-cap>*{animation:tmqin .7s ease both}@keyframes tmqin{from{opacity:0}to{opacity:1}}#tmq-card{display:none;position:fixed;z-index:9425;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35);padding:14px}body.tmfq #tmq-card.on{display:block}#tmq-card .leaflet-popup{position:static;margin:0;text-align:left}#tmq-card .leaflet-popup-content{margin:0;width:auto!important;max-height:none!important}#tmq-card .qx{position:absolute;right:8px;top:8px;z-index:900;border:0;background:#f1ece2;border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer}@media (max-width:768px){#tmf-ctl .g{position:fixed;right:8px;top:36vh}}#tmap-bar .tm-fl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:rgba(255,253,248,.72)}#tmap-bar .tm-cur{z-index:2}#tmap-bar .tm-fl path{stroke:#8f2d1c;stroke-width:2.5px;vector-effect:non-scaling-stroke;fill:none}#tmf-p{display:none;position:fixed;z-index:9430;right:12px;top:58px;width:min(420px,calc(100vw - 24px));max-height:min(64vh,560px);overflow:auto;background:#fffdf8;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.32);padding:12px 14px}body.tmf #tmf-p.on{display:block}#tmf-p .h{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:8px;color:#5b2a1c}#tmf-p .g{display:flex;flex-wrap:wrap;gap:7px}#tmf-p button{border:1px solid #d9cbb6;background:#fff;border-radius:10px;padding:9px 12px;font-size:15px;font-weight:700;color:#2e2922;cursor:pointer;font-family:inherit}#tmf-p button small{font-weight:500;color:#8a7a68;margin-left:5px}#tmf-p button.on{background:#7d3529;color:#fff;border-color:#7d3529}#tmf-p button.on small{color:#f1dccf}#tmf-ctl .p.on,#tmf-ctl .q.on,#tmf-ctl .v.on,#tmf-ctl .f.on{background:#7d3529;color:#fff;border-color:#7d3529}#tmf-v{display:none;position:fixed;z-index:9415;right:12px;top:66px;width:380px;height:min(52vh,560px);min-width:240px;min-height:140px;max-width:96vw;max-height:88vh;flex-direction:column;background:#fffdf8;border:1px solid #d8cdb8;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.24);overflow:hidden;resize:both;color:#2e2922}body.tmf #tmf-v.on{display:flex}#tmf-v .h{display:flex;align-items:center;gap:5px;padding:7px 9px;background:#f3eadb;cursor:move;touch-action:none;user-select:none;flex:0 0 auto}#tmf-v .h b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7d3529}#tmf-v button{border:1px solid #d8cdb8;background:#fff;border-radius:7px;padding:3px 8px;font-size:13px;cursor:pointer;color:#2e2922;font-family:inherit;white-space:nowrap}#tmf-v .rs{display:flex;gap:5px;flex-wrap:wrap;padding:6px 9px 0;flex:0 0 auto}#tmf-v .rs:empty{display:none}#tmf-v .rs button.on{background:#7d3529;color:#fff}#tmf-v .t{flex:1;overflow:auto;padding:8px 10px 14px;line-height:1.7;overscroll-behavior:contain}#tmf-v .t p{margin:0;padding:3px 6px 3px 30px;position:relative;border-radius:6px;cursor:pointer}#tmf-v .t p i{position:absolute;left:4px;font-style:normal;font-size:.72em;color:#8a7c6b;top:.55em}#tmf-v .t p.hi{background:#fdf0c4;box-shadow:inset 3px 0 0 #d97706}#tmf-v .t p:not(.hi){color:#7a7166}#tmf-v .t h5{font-size:14px;margin:8px 4px 4px;color:#7d3529}"
 +"#tmf-f{display:none;position:fixed;z-index:9412;left:12px;bottom:12px;width:220px;background:#fffdf8;border:1px solid #d8cdb8;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.24);overflow:hidden}body.tmf #tmf-f.on{display:block}#tmf-f a{display:block;color:inherit;text-decoration:none}#tmf-f .i{position:relative;aspect-ratio:16/9;background:#1f3a5f}#tmf-f img{display:block;width:100%;height:100%;object-fit:cover}#tmf-f .i:after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:31px;line-height:31px;text-align:center;border-radius:9px;background:rgba(200,30,30,.9);color:#fff;font-size:15px}#tmf-f .n{padding:5px 9px 0;font-size:13.5px;font-weight:800;color:#7d3529}#tmf-f .c{padding:1px 9px 6px;font-size:11px;color:#7a7166;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tmf-f .x{position:absolute;right:5px;top:5px;z-index:2;border:0;border-radius:50%;width:24px;height:24px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;cursor:pointer;padding:0}"
 +"@media (max-width:768px){#tmf-ctl button span{display:none}#tmf-f{left:6px;width:118px}#tmf-f .n{font-size:11.5px;padding:3px 6px 0}#tmf-f .c{font-size:9.5px;padding:0 6px 4px}#tmf-f .i:after{width:32px;height:23px;line-height:23px;font-size:11px}#tmf-v{left:6px;right:6px;top:auto;width:auto;height:30vh;resize:none}#tmf-ctl{gap:4px}#tmf-ctl button{padding:6px 8px!important}body.tmf #tm-cap{left:50px;top:52px;max-width:calc(100vw - 62px);font-size:15px;padding:6px 11px}body.tmf #tm-cap .tc-d{font-size:12.5px}#tmf-ctl{top:8px;right:8px}#tmf-ctl button{padding:6px 10px;font-size:13px}body.tmf .tmf-lb.c{font-size:17px}body.tmf .tmf-lb.n{font-size:12.5px}}"
@@ -12155,6 +12174,7 @@ d.querySelector(".s").onclick=function(){window.kjmSceneSend()}
 d.querySelector(".q").onclick=function(){window._tmq.toggle()}
 d.querySelector(".g").onclick=function(){window._tmq.again()}
 d.querySelector(".t").onclick=function(){tOn(!tal)}
+d.querySelector(".t").onmouseenter=function(){slShow(3000)}
 d.querySelector(".t").classList.toggle("on",tal)
 d.querySelector(".v").onclick=function(){vOn(!vis)}
 d.querySelector(".p").onclick=function(){var p=document.getElementById("tmf-p")
@@ -12313,8 +12333,37 @@ l.appendChild(a)})
 d.querySelector("img").src=m.src
 d.querySelector("p").textContent=document.querySelector("#tmf-f .n").textContent+" ("+document.querySelector("#tmf-f .c").textContent+")"
 d.classList.add("on")}
+/* (b-444) 말소리 크기 0.1~1 */
+function slGet(){var x=1
+try{x=parseFloat(localStorage.getItem("kjm_vol"))}catch(e){}return x>=.1&&x<=1?x:1}
+var slT=null
+function slBox(){var d=document.getElementById("tmf-vol")
+if(d)return d
+d=document.createElement("div")
+d.id="tmf-vol"
+d.innerHTML='<span>🔉</span><input type="range" min="10" max="100" step="5" aria-label="말소리 크기"><b></b>'
+document.body.appendChild(d)
+var r=d.querySelector("input"),b=d.querySelector("b")
+r.oninput=function(){b.textContent=r.value+"%"
+try{localStorage.setItem("kjm_vol",String(r.value/100))}catch(e){}window.kjmVolSet&&window.kjmVolSet()
+slHide(4000)}
+r.onchange=function(){if(tal&&TS)tSay(120,TI)}
+d.onmouseenter=function(){clearTimeout(slT)}
+d.onmouseleave=function(){slHide(1200)}
+return d}
+function slHide(w){clearTimeout(slT)
+slT=setTimeout(function(){var d=document.getElementById("tmf-vol")
+if(d)d.classList.remove("on")},w)}
+function slShow(w){if(!tal||!on)return
+var d=slBox(),r=document.querySelector("#tmf-ctl .t").getBoundingClientRect(),x=Math.round(slGet()*100)
+d.querySelector("input").value=x
+d.querySelector("b").textContent=x+"%"
+d.classList.add("on")
+d.style.top=r.bottom+6+"px"
+d.style.left=Math.max(8,Math.min(innerWidth-d.offsetWidth-8,r.left+r.width/2-d.offsetWidth/2))+"px"
+slHide(w)}
 /* 말로 설명 */
-var tk=0,tq=null,TS=false
+var tk=0,tq=null,TS=false,TI=0
 try{tal=localStorage.getItem("kjm_tmf_t")==="1"}catch(e){}
 function tStop(){tk++
 clearTimeout(tq)
@@ -12325,29 +12374,34 @@ return}tal=y
 keep("kjm_tmf_t",y?"1":"0")
 var b=document.querySelector("#tmf-ctl .t")
 if(b)b.classList.toggle("on",y)
-if(y)tSay(60)
-else tStop()}
-function tSay(w){tStop()
+if(y){tSay(60)
+slShow(5000)}else{tStop()
+slHide(0)}}
+function tSay(w,from){tStop()
+TI=from||0
 if(!tal||!on||!evt||!window.speechSynthesis)return
 var k=tk,x=evt
 TS=true
 tq=setTimeout(function(){if(k!==tk)return
 var cl0=function(s){return String(s||"").replace(/\s*[(（][^)）]*[)）]/g,"").replace(/[·∙]/g,", ").replace(/[「」『』]/g,"")}
-var L=[cl0(x.i)+"."].concat(cl0(x.d).split(/(?<=[.!?])\s+/)).filter(function(s){return s.trim().length>1}),V=speechSynthesis.getVoices(),S={}
+var L=[cl0(x.i)+"."].concat(cl0(x.d).split(/(?<=[.!?])\s+/)).filter(function(s){return s.trim().length>1}).slice(TI),t0=TI,V=speechSynthesis.getVoices(),S={}
 try{S=JSON.parse(localStorage.getItem("ttsSettings")||"{}")}catch(e){}
 var v=V.find(function(a){return a.name===S.voice&&a.name!==window._tmfBadV&&/^ko/i.test(a.lang)})||V.filter(function(a){return/^ko/i.test(a.lang)&&(!a.name||!window._tmfBadV||a.name!==window._tmfBadV)}).sort(function(a,b){var r=function(z){return/Natural|Online|Neural/i.test(z.name)?0:/Google/i.test(z.name)?1:2};return r(a)-r(b)})[0],left=L.length,last=Date.now()
 function done(){if(k===tk&&--left<=0)tq=setTimeout(function(){if(k===tk)TS=false},500)}
-L.forEach(function(s){var u=new SpeechSynthesisUtterance(s)
+L.forEach(function(s,si){var u=new SpeechSynthesisUtterance(s)
 u.lang="ko-KR"
 if(v)u.voice=v
 u.rate=+S.rate||1
 u.pitch=+S.pitch||1
-u.onstart=u.onboundary=function(){last=Date.now()}
+u.volume=slGet()
+u.onstart=function(){last=Date.now()
+if(k===tk)TI=t0+si}
+u.onboundary=function(){last=Date.now()}
 u.onend=function(){last=Date.now()
 done()}
 u.onerror=function(e){last=Date.now()
 if(k===tk&&v&&!v.localService&&!/interrupted|canceled|not-allowed/.test(e&&e.error||"")&&window._tmfBadV!==v.name&&V.some(function(a){return/^ko/i.test(a.lang)&&a.localService})){window._tmfBadV=v.name
-tSay(100)
+tSay(100,TI)
 return}done()}
 speechSynthesis.speak(u)})
 /* 소리가 안 나는 기기에서 멈춰 서지 않게 */
@@ -14917,7 +14971,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-443"
+var BUILD="b20261114-444"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15139,7 +15193,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-443"
+<script>(function(){var VER="b20261114-444"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -22179,7 +22233,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-443', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-444', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
