@@ -50,6 +50,7 @@ try{n=localStorage.getItem("kjm_krv_name")||""}catch(e2){}return n?"성경 인�
 #tmap-bar .tm-top{flex-wrap:wrap}#tmap-bar .tm-e{min-width:150px}#tmap-bar .tm-top button{white-space:nowrap}#tmap-bar{max-width:calc(100vw - 16px);box-sizing:border-box}
 @media (min-width:769px) and (max-width:1100px) and (pointer:coarse){.map-header-bar{gap:4px!important;padding:4px 6px!important}.map-header-bar button,.map-header-bar select{margin-left:0!important;padding:6px 8px!important;font-size:13px!important}}
 #kjm-chrono-ret{position:fixed;z-index:4000;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));display:flex;border-radius:22px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.35)}#kjm-chrono-ret button{border:none;background:#7d3529;color:#fff;font-size:14px;font-weight:700;padding:11px 14px;cursor:pointer;font-family:inherit;white-space:nowrap}#kjm-chrono-ret .n{border-left:1px solid rgba(255,255,255,.35);padding:11px 13px}body.tmf #kjm-chrono-ret{display:none}@media (min-width:769px){#kjm-chrono-ret{right:auto;left:16px;bottom:58px}}
+#tmf-ctl .f i{font-style:normal}@media (max-width:768px){#tmf-ctl .s span{display:none}}@media (max-width:430px){#tmf-ctl .f i{display:none}}
 </style>
 </head>
 <body>
@@ -8936,7 +8937,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-433`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-434`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -12137,9 +12138,10 @@ st.textContent="body.tmf #map-pane{position:fixed!important;left:0!important;top
 document.head.appendChild(st)
 var d=document.createElement("div")
 d.id="tmf-ctl"
-d.innerHTML='<button class="p" title="한 사람을 골라 그 사람 사건만 이어서 봄">👤 인물</button><button class="v" title="이 사건의 성경 본문을 작은 창으로 띄움">📖 성경</button><button class="f" title="이 성경 책 요약 영상을 작은 사진으로 띄움 — 누르면 유튜브">🎬 영상</button><button class="g" title="지도를 손으로 옮긴 뒤 다시 이야기를 따라감">◎ 다시 따라가기</button><button class="q" title="이름표가 걸어가며 끊기지 않고 흐르는 보기 — 끄면 전처럼 한 칸씩">🎞<span> 이어서</span></button><button class="b" title="글자 없는 단순 지도와 원래 지도를 바꿔 봄"></button><button class="x" title="Esc 를 눌러도 닫힘">✕ <span>크게 보기 </span>닫기</button>'
+d.innerHTML='<button class="p" title="한 사람을 골라 그 사람 사건만 이어서 봄">👤 인물</button><button class="v" title="이 사건의 성경 본문을 작은 창으로 띄움">📖 성경</button><button class="f" title="이 성경 책 요약 영상을 작은 사진으로 띄움 — 누르면 유튜브">🎬<i> 영상</i></button><button class="s" title="지금 보는 장면의 링크를 카톡 등으로 보냄 — 받은 사람이 누르면 이 장면이 바로 열림">🔗<span> 보내기</span></button><button class="g" title="지도를 손으로 옮긴 뒤 다시 이야기를 따라감">◎ 다시 따라가기</button><button class="q" title="이름표가 걸어가며 끊기지 않고 흐르는 보기 — 끄면 전처럼 한 칸씩">🎞<span> 이어서</span></button><button class="b" title="글자 없는 단순 지도와 원래 지도를 바꿔 봄"></button><button class="x" title="Esc 를 눌러도 닫힘">✕ <span>크게 보기 </span>닫기</button>'
 document.body.appendChild(d)
 d.querySelector(".x").onclick=exit
+d.querySelector(".s").onclick=function(){window.kjmSceneSend()}
 d.querySelector(".q").onclick=function(){window._tmq.toggle()}
 d.querySelector(".g").onclick=function(){window._tmq.again()}
 d.querySelector(".v").onclick=function(){vOn(!vis)}
@@ -14692,7 +14694,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-433"
+var BUILD="b20261114-434"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -14914,7 +14916,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-433"
+<script>(function(){var VER="b20261114-434"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21948,7 +21950,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-433', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-434', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
@@ -22106,5 +22108,56 @@ var n=x.n
 window.kjmRetChip("시간 지도",function(){if(who&&window.kjmFollow){var k=window._tmapCur()
 window.kjmFollow(who)
 setTimeout(function(){window._tmapGo(k)},900)}else window.openTimeMap(n)})}})()</script>
+<script>/* 이 장면 링크 보내기 — 시간 지도에서 보던 사건(과 따라가던 사람)을 주소에 담아 보내고, 그 주소로 들어오면 바로 엶
+   주소: map.html?goto=책.장.절&scene=사건번호&who=사람 (goto는 뒤에 깔릴 본문) */
+(function(){var PUB="https://bible-writer.github.io/kjm-bible/map.html"
+function say(t,k,ms){try{showToast(t,k||"info",ms||3500)}catch(e){}}
+window.kjmSceneLink=function(){var O=window._tmapOrd&&window._tmapOrd(),x=O&&O[window._tmapCur()]
+if(!x)return null
+var R=x.R&&x.R[0],f=window._tmapFolk&&window._tmapFolk(),who=f?f.n:""
+var u=(/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?location.origin+location.pathname:PUB)+"?"+(R?"goto="+R[0]+"."+R[1]+"."+(R[2]||1)+"&":"")+"scene="+x.n+(who?"&who="+encodeURIComponent(who):"")
+return{url:u,text:"🗺 "+(x.y?x.y+" · ":"")+x.i+(x.r?" ("+x.r+")":"")+"\n"+(who?who+"의 길을 따라가는 ":"")+"성경 시간 지도 — 누르면 이 장면이 열립니다\n"+u}}
+window.kjmSceneSend=function(){if(window._tmapPlaying&&window._tmapPlaying())window._tmapStop()
+var o=window.kjmSceneLink()
+if(!o)return
+function copy(){var done=function(ok){if(ok)say("링크를 복사했습니다 — 카톡에 붙여 보내세요","success",4500)
+else window.prompt("아래 글을 복사해 보내세요",o.text)}
+function old(){try{var t=document.createElement("textarea")
+t.value=o.text
+t.style.cssText="position:fixed;left:0;top:0;opacity:0"
+document.body.appendChild(t)
+t.select()
+var k=document.execCommand("copy")
+t.remove()
+return k}catch(e){return false}}
+if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(o.text).then(function(){done(true)},function(){done(old())})
+else done(old())}
+if(navigator.share&&/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent||"")){navigator.share({text:o.text}).catch(function(e){if(!e||e.name!=="AbortError")copy()})
+return}copy()}
+/* 받은 쪽 */
+var q
+try{q=new URLSearchParams(location.search)}catch(e){return}
+var n=parseInt(q.get("scene"),10),who=(q.get("who")||"").slice(0,20)
+if(!n)return
+var t0=Date.now()
+function clean(){try{q.delete("scene")
+q.delete("who")
+q.delete("goto")
+var r=q.toString()
+history.replaceState(history.state,"",location.pathname+(r?"?"+r:"")+location.hash)}catch(e){}}
+function open(){window.loadChronology().then(function(d){clean()
+var x=d&&d.items.filter(function(i){return i.n===n})[0]
+if(!x){say(d?"보내 온 장면을 찾지 못했습니다 — 새로 고침 해 보세요":"연대기 자료를 받지 못했습니다 — 인터넷을 확인해 주세요","warn",6000)
+return}var f=who&&(d.folk||[]).filter(function(a){return a.n===who&&a.l.indexOf(n)>=0})[0]
+if(f)window.kjmFollow(who)
+else window.openTimeMap(n)
+var k=0
+;(function w(){var O=window._tmapOrd(),b=document.getElementById("tmap-bar"),in1=document.body.classList.contains("tmf")
+if(O.length&&b&&b.style.display!=="none"&&!in1&&!f)window.openTimeMapFull()
+var ff=window._tmapFolk&&window._tmapFolk()
+if(document.body.classList.contains("tmf")&&(!f||ff&&ff.n===who)){for(var i=0;i<O.length;i++)if(O[i].n===n&&window._tmapCur()!==i)window._tmapGo(i)
+return}if(k++<80)setTimeout(w,100)})()})}
+(function wait(){if((window._booting||!window._tmapOrd||!window.openTimeMapFull||typeof map==="undefined"||document.readyState!=="complete")&&Date.now()-t0<20000)return setTimeout(wait,200)
+setTimeout(open,900)})()})()</script>
 </body>
 </html>
