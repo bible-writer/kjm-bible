@@ -8943,7 +8943,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-442`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-443`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -9856,7 +9856,8 @@ function loadVoices(){const voices=speechSynthesis.getVoices()
 const select=document.getElementById("tts-voice-select")
 if(!select)return
 select.innerHTML=""
-const koVoices=voices.filter(v=>v.lang.startsWith("ko"))
+const vRank=v=>/Natural|Online|Neural/i.test(v.name)?0:/Google/i.test(v.name)?1:2
+const koVoices=voices.filter(v=>v.lang.startsWith("ko")).sort((a,b)=>vRank(a)-vRank(b))
 const otherVoices=voices.filter(v=>!v.lang.startsWith("ko"))
 if(koVoices.length){const grp=document.createElement("optgroup")
 grp.label="한국어"
@@ -12334,7 +12335,7 @@ tq=setTimeout(function(){if(k!==tk)return
 var cl0=function(s){return String(s||"").replace(/\s*[(（][^)）]*[)）]/g,"").replace(/[·∙]/g,", ").replace(/[「」『』]/g,"")}
 var L=[cl0(x.i)+"."].concat(cl0(x.d).split(/(?<=[.!?])\s+/)).filter(function(s){return s.trim().length>1}),V=speechSynthesis.getVoices(),S={}
 try{S=JSON.parse(localStorage.getItem("ttsSettings")||"{}")}catch(e){}
-var v=V.find(function(a){return a.name===S.voice&&/^ko/i.test(a.lang)})||V.find(function(a){return/^ko/i.test(a.lang)}),left=L.length,last=Date.now()
+var v=V.find(function(a){return a.name===S.voice&&a.name!==window._tmfBadV&&/^ko/i.test(a.lang)})||V.filter(function(a){return/^ko/i.test(a.lang)&&(!a.name||!window._tmfBadV||a.name!==window._tmfBadV)}).sort(function(a,b){var r=function(z){return/Natural|Online|Neural/i.test(z.name)?0:/Google/i.test(z.name)?1:2};return r(a)-r(b)})[0],left=L.length,last=Date.now()
 function done(){if(k===tk&&--left<=0)tq=setTimeout(function(){if(k===tk)TS=false},500)}
 L.forEach(function(s){var u=new SpeechSynthesisUtterance(s)
 u.lang="ko-KR"
@@ -12342,8 +12343,12 @@ if(v)u.voice=v
 u.rate=+S.rate||1
 u.pitch=+S.pitch||1
 u.onstart=u.onboundary=function(){last=Date.now()}
-u.onend=u.onerror=function(){last=Date.now()
+u.onend=function(){last=Date.now()
 done()}
+u.onerror=function(e){last=Date.now()
+if(k===tk&&v&&!v.localService&&!/interrupted|canceled|not-allowed/.test(e&&e.error||"")&&window._tmfBadV!==v.name&&V.some(function(a){return/^ko/i.test(a.lang)&&a.localService})){window._tmfBadV=v.name
+tSay(100)
+return}done()}
 speechSynthesis.speak(u)})
 /* 소리가 안 나는 기기에서 멈춰 서지 않게 */
 ;(function chk(){if(k!==tk||!TS)return
@@ -14912,7 +14917,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-442"
+var BUILD="b20261114-443"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15134,7 +15139,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-442"
+<script>(function(){var VER="b20261114-443"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -22174,7 +22179,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-442', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-443', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
