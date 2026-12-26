@@ -3786,7 +3786,7 @@ if(place.country)tg+=`<span class="pqp-tag pqp-tag-c">${escHtml(place.country)}<
 if(place.region)tg+=`<span class="pqp-tag">${escHtml(place.region)}</span>`
 html+=`<div class="pqp-tags">${tg}</div>`}if(place.ustrong&&/^[HG]\d{1,5}[A-Za-z]?$/.test(place.ustrong)){const safeUstrong=place.ustrong.replace(/'/g,"\\'")
 html+=`<div><span class="strong-tag" style="font-size:0.85em" onclick="StrongEngine.handleClick('${safeUstrong}','pqp-strong-inline')" title="원어 뜻 보기">[${escHtml(place.ustrong)}]</span></div><div id="pqp-strong-inline"></div>`}html+=placeStrongLine(place,"pqp-strong-edit")
-html+=`<button class="pqp-map-btn" style="margin-bottom:6px;" onclick="document.getElementById('place-quick-panel').style.display='none'; BibleGeoEngine.flyToPlace(placeDatabase.find(p=>p.id===${place.id}) || placeDatabase.find(p=>p.name==='${safeName}'))">🗺 지도에서 보기</button>`
+html+=`<button class="pqp-map-btn" style="margin-bottom:6px;" onclick="document.getElementById('place-quick-panel').style.display='none'; BibleGeoEngine.flyToPlace(placeDatabase.find(p=>p.id===${place.id}) || placeDatabase.find(p=>p.name==='${safeName}'))">🗺 지도에서 보기</button><button class="pqp-map-btn kjm-send" data-send="pl" data-id="${place.id}" style="margin-bottom:6px;">🔗 링크 보내기</button>`
 if(parsedRefs.length>0){html+=`<div style="font-size:0.82em;color:#475569;font-weight:700;margin-bottom:4px;">📖 관련 성경구절 (${parsedRefs.length}곳)</div>`
 const IPM={};(place.verse_interp||[]).forEach(x=>{try{const r0=parseBibleReferences(x.r)[0]
 if(r0)IPM[r0.bookId+"-"+r0.chapter+"-"+r0.verse]=x}catch(e){}})
@@ -6603,7 +6603,7 @@ let verseNavHtml=""
 if(parsedRefs.length>0){verseNavHtml=`<div class="verse-nav-btn-group">`
 parsedRefs.forEach(ref=>{verseNavHtml+=`\n            <div style="display:flex;align-items:center;gap:2px;margin-bottom:2px;">\n              <button class="link-btn-internal" onclick="navigateToBibleVerse(${ref.bookId}, ${ref.chapter}, ${ref.verse})" title="${escHtml(ref.label)} 본문으로 이동" style="flex:1;">\n                ▶ [${escHtml(ref.label)}] 본문 읽기\n              </button>\n              <button onclick="toggleVersePreview(this,${ref.bookId},${ref.chapter},${ref.verse},${escHtml(JSON.stringify(String(ref.label)))})" title="본문 미리보기" style="padding:3px 7px;border:1px solid #cbd5e1;border-radius:5px;background:#f8fafc;cursor:pointer;font-size:11px;flex-shrink:0;">👁</button>\n            </div>\n          `})
 verseNavHtml+=`</div>`}else if(item.verse){verseNavHtml=`<div style="font-size:12px; color:#475569; margin-top:4px;">${escHtml(item.verse)}</div>`}return`\n        <div class="popup-content">\n          <div class="popup-title">\n            <span id="name-display-${item.id}" style="cursor:pointer;border-bottom:1px dashed rgba(148,163,184,.8);" class="name-editable" title="클릭하여 지명 수정" onclick="if(!isAdminMode())return;this.style.display='none';document.getElementById('name-edit-${item.id}').style.display='block';var el=document.getElementById('name-input-${item.id}');if(el){el.focus();el.select();}">${escHtml(item.label||item.name)}</span>\n            <span id="name-edit-${item.id}" style="display:none;">\n              <input type="text" id="name-input-${item.id}" value="${escHtml(item.name||"")}" maxlength="40" style="width:130px;font-size:14px;padding:2px 5px;border:1px solid #94a3b8;border-radius:4px;" onkeydown="if(event.key==='Enter'){event.preventDefault();updatePlaceName(${item.id});}">\n              <button onclick="updatePlaceName(${item.id})" style="font-size:11px;padding:2px 8px;background:#3b82f6;color:#fff;border:none;border-radius:4px;cursor:pointer;">저장</button>\n              <button onclick="document.getElementById('name-edit-${item.id}').style.display='none';document.getElementById('name-display-${item.id}').style.display='inline';" style="font-size:11px;padding:2px 8px;background:#94a3b8;color:#fff;border:none;border-radius:4px;cursor:pointer;">취소</button>\n            </span>\n          </div>\n          <div><b>현대지명:</b> ${escHtml(item.modern||"-")}</div>\n          ${item.country||item.region?`<div class="pqp-tags" style="margin:3px 0 5px;">${item.country?`<span class="pqp-tag pqp-tag-c">${escHtml(item.country)}</span>`:""}${item.region?`<span class="pqp-tag">${escHtml(item.region)}</span>`:""}</div>`:""}\n          <div><b>원어/영문:</b> ${escHtml(item.orig||"-")}${item.ustrong&&/^[HG]\d{1,5}[A-Za-z]?$/.test(item.ustrong)?` <span class="strong-tag" style="font-size:0.85em" onclick="StrongEngine.handleClick('${item.ustrong.replace(/'/g,"\\'")}','place-strong-inline-${item.id}')" title="원어 뜻 보기">[${escHtml(item.ustrong)}]</span>`:""}</div>\n          <div id="place-strong-inline-${item.id}"></div>\n          ${placeStrongLine(item,"place-strong-edit-"+item.id)}\n          <div class="popup-coord-row" style="margin-top:4px;font-size:11px;color:#475569;">\n            <b>좌표:</b> \n            <span id="coord-display-${item.id}" class="name-editable" style="cursor:pointer;border-bottom:1px dashed #94a3b8;" onclick="if(!isAdminMode())return;this.style.display='none';document.getElementById('coord-edit-${item.id}').style.display='inline';" title="클릭하여 수정">${escHtml(String(item.lat))}, ${escHtml(String(item.lng))}</span>\n            <span id="coord-edit-${item.id}" style="display:none;">\n              <input type="text" id="coord-lat-${item.id}" value="${escHtml(String(item.lat))}" style="width:75px;font-size:11px;padding:1px 3px;border:1px solid #94a3b8;border-radius:3px;">\n              <input type="text" id="coord-lng-${item.id}" value="${escHtml(String(item.lng))}" style="width:75px;font-size:11px;padding:1px 3px;border:1px solid #94a3b8;border-radius:3px;">\n              <button onclick="updatePlaceCoords(${item.id})" style="font-size:10px;padding:1px 6px;background:#3b82f6;color:#fff;border:none;border-radius:3px;cursor:pointer;">적용</button>\n              <button onclick="document.getElementById('coord-edit-${item.id}').style.display='none';document.getElementById('coord-display-${item.id}').style.display='inline';" style="font-size:10px;padding:1px 6px;background:#94a3b8;color:#fff;border:none;border-radius:3px;cursor:pointer;">취소</button>\n            </span>\n          </div>\n          \n          ${placeCertHtml(item)}\n          <div class="popup-verse-box">\n            <div class="popup-verse-title">\n              <span>관련 성경 구절 (${parsedRefs.length}곳 연동)</span>\n            </div>\n            ${verseNavHtml}\n          </div>\n          \n          <div style="margin-top:6px;"><b>주요 역사 및 고증:</b> ${escHtml(krvDesc(item)||"-")}</div>\n          ${PlacePhotos.html(item)}\n          ${buildDictHtml(item)}\n          \n          <div style="margin-top:8px;">\n            <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">📷 성경 고고학 사진 검색</div>\n            <div class="popup-gallery" id="pg-${galleryId}">\n              \n            </div>\n          </div>\n          <div class="popup-links" style="margin-top:6px;">\n            <a class="link-btn primary" href="${encodeURI(mapUrl)}" target="_blank" rel="noopener">📍 구글 지도</a>\n            <a class="link-btn" href="https://www.google.com/maps?layer=c&cbll=${encodeURIComponent(item.lat)},${encodeURIComponent(item.lng)}" target="_blank" rel="noopener">📷 거리뷰</a>\n            <a class="link-btn" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent("성경 "+(item.name||"")+" "+englishName+" "+modernName+" 고고학 성지")}" target="_blank" rel="noopener">🖼 구글 이미지 더보기</a>\n            ${function(){var ev=window.kjmPlaceEvents?window.kjmPlaceEvents(item.id):null
-return item.id!=null&&(ev===null||ev.length)?`<a class="link-btn kjm-tt-open" href="#" data-pid="${item.id}" data-pname="${String(item.name||"").replace(/"/g,"")}" title="이 곳에서 일어난 일을 시대 차례로">🕰 시간 여행${ev&&ev.length?" "+ev.length:""}</a>`:""}()}\n            <a class="link-btn kjm-yt-open" data-ytkind="place" data-ytq="${escHtml(item.name||"")}" data-ytfull="${escHtml("성경 "+(item.name||"")+" 성지")}" href="https://www.youtube.com/results?search_query=${encodeURIComponent("성경 "+(item.name||"")+" 성지")}" target="_blank" rel="noopener">▶ 유튜브</a>\n            <a class="link-btn kjm-ai-open" href="#" data-aikind="place" data-ainame="${(item.name||"").replace(/"/g,"")}" title="이 지명에 대해 AI에게 묻기">🤖 AI</a>\n          </div>\n          <div style="margin-top:10px;padding-top:6px;border-top:1px dashed #e2e8f0;font-size:9px;color:#c4c9d4;line-height:1.4">좌표·사진 출처: OpenBible.info Bible Geocoding Data (CC BY 4.0, 사진은 사진마다 적힌 라이선스)${item.eastonId||item.smithId||item.eastonKo||item.eastonEn||item.smithKo||item.smithEn?" · 해설: Easton/Smith Bible Dictionary 참조":""}${item.isbeId!=null?" · ISBE(1915, Public Domain — CrossWire)":""} · 한글 번역 © kjm, 무단 전재·배포 금지 · ${kjmQuoteCredit()}</div>\n        </div>\n      `}function buildGeminiQuestion(term,bookLabel,body,strong){const raw=String(term||"").trim()
+return item.id!=null&&(ev===null||ev.length)?`<a class="link-btn kjm-tt-open" href="#" data-pid="${item.id}" data-pname="${String(item.name||"").replace(/"/g,"")}" title="이 곳에서 일어난 일을 시대 차례로">🕰 시간 여행${ev&&ev.length?" "+ev.length:""}</a>`:""}()}\n            <a class="link-btn kjm-yt-open" data-ytkind="place" data-ytq="${escHtml(item.name||"")}" data-ytfull="${escHtml("성경 "+(item.name||"")+" 성지")}" href="https://www.youtube.com/results?search_query=${encodeURIComponent("성경 "+(item.name||"")+" 성지")}" target="_blank" rel="noopener">▶ 유튜브</a>\n            <a class="link-btn kjm-ai-open" href="#" data-aikind="place" data-ainame="${(item.name||"").replace(/"/g,"")}" title="이 지명에 대해 AI에게 묻기">🤖 AI</a>\n            <a class="link-btn kjm-send" href="#" data-send="pl" data-id="${item.id}" title="이 지명의 링크를 카톡 등으로 보내기">🔗 보내기</a>\n          </div>\n          <div style="margin-top:10px;padding-top:6px;border-top:1px dashed #e2e8f0;font-size:9px;color:#c4c9d4;line-height:1.4">좌표·사진 출처: OpenBible.info Bible Geocoding Data (CC BY 4.0, 사진은 사진마다 적힌 라이선스)${item.eastonId||item.smithId||item.eastonKo||item.eastonEn||item.smithKo||item.smithEn?" · 해설: Easton/Smith Bible Dictionary 참조":""}${item.isbeId!=null?" · ISBE(1915, Public Domain — CrossWire)":""} · 한글 번역 © kjm, 무단 전재·배포 금지 · ${kjmQuoteCredit()}</div>\n        </div>\n      `}function buildGeminiQuestion(term,bookLabel,body,strong){const raw=String(term||"").trim()
 const mk=raw.match(/^(.*?)\s*\(([^)]+)\)\s*$/)
 const t=mk&&/[가-힣]/.test(mk[2])?mk[2].trim()+" ("+mk[1].trim()+")":raw
 const sc=String(strong||"").trim()
@@ -8937,7 +8937,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-434`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-435`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -14481,7 +14481,7 @@ e.stopPropagation()
 if(!VM){VM=document.createElement("div")
 VM.id="aid-vm"
 document.body.appendChild(VM)}var k=bc[0]+"-"+bc[1]+"-"+v,on=!!BM()[k],inMem=MEM().some(function(x){return x.r===bc[0]+"."+bc[1]+"."+v+"."+v})
-VM.innerHTML='<div style="padding:4px 12px;color:#64748b;font-size:12.5px">'+AB[bc[0]]+" "+bc[1]+":"+v+"</div>"+'<button data-vm="bm">'+(on?"🔖 책갈피 빼기":"🔖 책갈피 넣기")+"</button>"+'<button data-vm="mem">'+(inMem?"🧠 암송 목록에 있음 — 연습하기":"🧠 암송에 넣기")+"</button>"+'<button data-vm="xr">🔗 관주·이 절의 주제</button><button data-vm="cp">📋 이 절 복사</button><button data-vm="ai">🤖 AI에게 묻기</button><button data-vm="aid">📚 성경 도우미 열기</button>'
+VM.innerHTML='<div style="padding:4px 12px;color:#64748b;font-size:12.5px">'+AB[bc[0]]+" "+bc[1]+":"+v+"</div>"+'<button data-vm="bm">'+(on?"🔖 책갈피 빼기":"🔖 책갈피 넣기")+"</button>"+'<button data-vm="mem">'+(inMem?"🧠 암송 목록에 있음 — 연습하기":"🧠 암송에 넣기")+"</button>"+'<button data-vm="xr">🔗 관주·이 절의 주제</button><button data-vm="cp">📋 이 절 복사</button><button data-vm="send">📤 이 절 보내기</button><button data-vm="ai">🤖 AI에게 묻기</button><button data-vm="aid">📚 성경 도우미 열기</button>'
 var rc=num.getBoundingClientRect()
 VM.style.display="block"
 VM.style.left=Math.min(window.innerWidth-VM.offsetWidth-8,Math.max(8,rc.left))+"px"
@@ -14501,8 +14501,9 @@ window.openStudyAids("mem")
 ST.ml="mine"
 ST.mr=rr
 ST.lv=0
-loadAid().then(function(){render()})}else if(w==="xr"){try{window.openXref(bc[0],bc[1],v)}catch(x){}}else if(w==="cp"){var t=(row.querySelector(":scope > .verse-text")||row).textContent.replace(/🔗\d*|📜/g,"").replace(/\s+/g," ").trim()+" ("+AB[bc[0]]+" "+bc[1]+":"+v+")"
-try{navigator.clipboard.writeText(t).then(function(){toast("📋 복사했습니다")})}catch(x){}}else if(w==="ai"){if(window.kjmAiAsk)window.kjmAiAsk({kind:"verse",b:bc[0],c:bc[1],v:v})}else if(w==="aid"){window.openStudyAids()}}})
+loadAid().then(function(){render()})}else if(w==="xr"){try{window.openXref(bc[0],bc[1],v)}catch(x){}}else if(w==="cp"||w==="send"){var t=(row.querySelector(":scope > .verse-text")||row).textContent.replace(/🔗\d*|📜/g,"").replace(/\s+/g," ").trim()+" ("+AB[bc[0]]+" "+bc[1]+":"+v+")"
+if(w==="send"){window.kjmSendVerse(bc[0],bc[1],v,t)
+return}try{navigator.clipboard.writeText(t).then(function(){toast("📋 복사했습니다")})}catch(x){}}else if(w==="ai"){if(window.kjmAiAsk)window.kjmAiAsk({kind:"verse",b:bc[0],c:bc[1],v:v})}else if(w==="aid"){window.openStudyAids()}}})
 function decorate(){var o=BM()
 document.querySelectorAll("#bible-content .verse-row[data-bc]").forEach(function(row){var v=parseInt(String(row.id).replace("verse-row-",""),10),n=row.querySelector(".verse-num")
 if(!n||!v)return
@@ -14694,7 +14695,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-434"
+var BUILD="b20261114-435"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -14916,7 +14917,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-434"
+<script>(function(){var VER="b20261114-435"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -18587,7 +18588,13 @@ var s=document.createElement("span")
 s.className="kjm-ai-btn"
 s.textContent="🤖 AI"
 s.title="이 장에 대해 AI에게 묻기 (Gemini·ChatGPT·Claude)"
-t.appendChild(s)}document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".kjm-ai-btn, .kjm-ai-open")
+t.appendChild(s)
+var sd=document.createElement("span")
+sd.className="kjm-ai-btn kjm-send"
+sd.dataset.send="ch"
+sd.textContent="🔗"
+sd.title="이 장의 링크를 카톡 등으로 보내기"
+t.appendChild(sd)}document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".kjm-ai-btn:not(.kjm-send), .kjm-ai-open")
 if(!t)return
 e.preventDefault()
 e.stopPropagation()
@@ -21950,7 +21957,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-434', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-435', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
@@ -22112,15 +22119,52 @@ setTimeout(function(){window._tmapGo(k)},900)}else window.openTimeMap(n)})}})()<
    주소: map.html?goto=책.장.절&scene=사건번호&who=사람 (goto는 뒤에 깔릴 본문) */
 (function(){var PUB="https://bible-writer.github.io/kjm-bible/map.html"
 function say(t,k,ms){try{showToast(t,k||"info",ms||3500)}catch(e){}}
+function base(){return/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?location.origin+location.pathname:PUB}
+function bk(b){return BIBLE_BOOKS.find(function(x){return x.id===b})}
+function DB(k){try{return(k==="pe"?personDatabase:k==="te"?termDatabase:placeDatabase)||[]}catch(e){return[]}}
+function nm(k,x){return String(k==="pe"?x.name_ko:k==="te"?x.term_ko:x.name||"").trim()}
+/* 장 · 절 · 인물 · 용어 · 지명 */
+window.kjmSendVerse=function(b,c,v,t){send({text:t+"\n바이블 맵 스터디 — 누르면 이 절이 열립니다\n"+base()+"?goto="+b+"."+c+"."+v})}
+function sendItem(k,id){var x=DB(k).filter(function(a){return String(a.id)===String(id)})[0]
+if(!x)return
+var d=k==="pe"?x.briefest_ko||"":k==="pl"?x.modern||"":""
+send({text:(k==="pe"?"👤 ":k==="te"?"📖 ":"📍 ")+nm(k,x)+(d?" — "+d:"")+"\n바이블 맵 스터디 — 누르면 풀이가 열립니다\n"+base()+"?"+k+"="+encodeURIComponent(nm(k,x).replace(/\s*\(.*$/,"")+"~"+x.id)})}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".kjm-send")
+if(!t)return
+e.preventDefault()
+e.stopPropagation()
+var k=t.dataset.send
+if(k==="ch"){var row=document.querySelector("#bible-content .verse-row[data-bc]")
+if(!row)return
+var p=row.dataset.bc.split("-").map(Number),B=bk(p[0])
+send({text:"📖 "+(B?B.name:"")+" "+p[1]+chU(p[0])+"\n바이블 맵 스터디 — 누르면 이 "+chU(p[0])+"이 열립니다\n"+base()+"?goto="+p[0]+"."+p[1]+".1"})
+return}sendItem(k,t.dataset.id)},true)
+/* 인물·용어 창에 단추 */
+;[["pe",typeof PersonEngine!=="undefined"&&PersonEngine,"person-info-panel"],["te",typeof TermEngine!=="undefined"&&TermEngine,"term-info-panel"]].forEach(function(z){if(!z[1]||!z[1].showPopup)return
+var sp=z[1].showPopup
+z[1].showPopup=function(x){var r=sp.apply(this,arguments)
+try{var P=document.getElementById(z[2])
+if(P&&x&&x.id!=null&&!P.querySelector(".kjm-send")){var a=document.createElement("a")
+a.className="kjm-send"
+a.href="#"
+a.dataset.send=z[0]
+a.dataset.id=x.id
+a.textContent="🔗 보내기"
+a.title="이 풀이의 링크를 카톡 등으로 보내기"
+a.style.cssText="display:inline-block;font-size:0.85em;color:#166534;text-decoration:none;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;padding:2px 10px"
+var ai=P.querySelector(".kjm-ai-open")
+if(ai){ai.insertAdjacentElement("afterend",a)
+ai.insertAdjacentText("afterend"," ")}else{a.style.marginTop="8px"
+P.appendChild(a)}}}catch(e){}return r}})
 window.kjmSceneLink=function(){var O=window._tmapOrd&&window._tmapOrd(),x=O&&O[window._tmapCur()]
 if(!x)return null
 var R=x.R&&x.R[0],f=window._tmapFolk&&window._tmapFolk(),who=f?f.n:""
-var u=(/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?location.origin+location.pathname:PUB)+"?"+(R?"goto="+R[0]+"."+R[1]+"."+(R[2]||1)+"&":"")+"scene="+x.n+(who?"&who="+encodeURIComponent(who):"")
+var u=base()+"?"+(R?"goto="+R[0]+"."+R[1]+"."+(R[2]||1)+"&":"")+"scene="+x.n+(who?"&who="+encodeURIComponent(who):"")
 return{url:u,text:"🗺 "+(x.y?x.y+" · ":"")+x.i+(x.r?" ("+x.r+")":"")+"\n"+(who?who+"의 길을 따라가는 ":"")+"성경 시간 지도 — 누르면 이 장면이 열립니다\n"+u}}
 window.kjmSceneSend=function(){if(window._tmapPlaying&&window._tmapPlaying())window._tmapStop()
 var o=window.kjmSceneLink()
-if(!o)return
-function copy(){var done=function(ok){if(ok)say("링크를 복사했습니다 — 카톡에 붙여 보내세요","success",4500)
+if(o)send(o)}
+function send(o){function copy(){var done=function(ok){if(ok)say("링크를 복사했습니다 — 카톡에 붙여 보내세요","success",4500)
 else window.prompt("아래 글을 복사해 보내세요",o.text)}
 function old(){try{var t=document.createElement("textarea")
 t.value=o.text
@@ -22137,9 +22181,18 @@ return}copy()}
 /* 받은 쪽 */
 var q
 try{q=new URLSearchParams(location.search)}catch(e){return}
-var n=parseInt(q.get("scene"),10),who=(q.get("who")||"").slice(0,20)
-if(!n)return
-var t0=Date.now()
+var n=parseInt(q.get("scene"),10),who=(q.get("who")||"").slice(0,20),t0=Date.now(),kk=["pe","te","pl"].filter(function(k){return q.get(k)})[0]
+if(!n&&!kk)return
+/* 인물·용어·지명: 이름과 번호가 다 맞는 것 → 이름 → 없으면 알림 */
+function item(){var a=q.get(kk).split("~"),L=DB(kk),b=function(x){return nm(kk,x).replace(/\s*\(.*$/,"")}
+if(!L.length&&Date.now()-t0<20000)return setTimeout(item,300)
+var x=L.filter(function(x){return String(x.id)===a[1]&&b(x)===a[0]})[0]||L.filter(function(x){return b(x)===a[0]})[0]
+q.delete(kk)
+clean()
+if(!x){say("보내 온 풀이를 찾지 못했습니다: "+a[0],"warn",6000)
+return}if(kk==="pe")PersonEngine.showPopup(x,x.name_ko)
+else if(kk==="te")TermEngine.showPopup(x)
+else BibleGeoEngine.flyToPlace(x)}
 function clean(){try{q.delete("scene")
 q.delete("who")
 q.delete("goto")
@@ -22158,6 +22211,6 @@ var ff=window._tmapFolk&&window._tmapFolk()
 if(document.body.classList.contains("tmf")&&(!f||ff&&ff.n===who)){for(var i=0;i<O.length;i++)if(O[i].n===n&&window._tmapCur()!==i)window._tmapGo(i)
 return}if(k++<80)setTimeout(w,100)})()})}
 (function wait(){if((window._booting||!window._tmapOrd||!window.openTimeMapFull||typeof map==="undefined"||document.readyState!=="complete")&&Date.now()-t0<20000)return setTimeout(wait,200)
-setTimeout(open,900)})()})()</script>
+setTimeout(n?open:item,900)})()})()</script>
 </body>
 </html>
