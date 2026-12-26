@@ -6583,7 +6583,13 @@ return`<div class="pphoto" style="margin-top:8px;">\n            <div style="fon
 if(data)return block(item)
 load()
 return`<div class="pphoto-slot" data-ob="${esc(item.ob_id)}" data-name="${esc(item.name||item.label||"")}"></div>`}function fillSlots(){document.querySelectorAll(".pphoto-slot").forEach(el=>{el.outerHTML=block({ob_id:el.getAttribute("data-ob"),name:el.getAttribute("data-name")})})}setTimeout(load,4e3)
-return{html:html,load:load}}()
+/* 지명의 실제 사진(위성 사진은 뺌) — 시간 지도에서 씀 */
+function get(item){var p=data&&item&&item.ob_id?data[item.ob_id]:null
+if(!p||p[5])return null
+var L=LIC[p[3]]||[p[3],""]
+return{src:BASE+p[0],by:p[1],url:p[2],lic:L[0],lurl:L[1],n:String(item.name||"").replace(/^(.+?)\s+\(.*\)$/,"$1")}}
+return{html:html,load:load,get:get}}()
+window.kjmPhoto=PlacePhotos
 function placeCert(item){const v=parseInt(item&&item.ob_score,10)
 if(!isFinite(v))return null
 return v>=500?{k:"확실",c:"#047857",bg:"#d1fae5",v:v}:v>=300?{k:"유력",c:"#b45309",bg:"#fef3c7",v:v}:{k:"불확실",c:"#b91c1c",bg:"#fee2e2",v:v}}window.placeCert=placeCert
@@ -8937,7 +8943,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-438`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-440`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -12130,7 +12136,7 @@ st.textContent="body.tmf #map-pane{position:fixed!important;left:0!important;top
 +"@media (min-width:560px) and (max-width:768px){body.tmfq #tm-cap{max-width:min(520px,calc(100vw - 16px))}}"
 +"@media (max-width:400px){#tmf-ctl{left:6px;right:6px;gap:3px;justify-content:space-between}#tmf-ctl button{padding:6px 5px!important;font-size:12px}#tmf-ctl .p{max-width:76px}}"
 +"#tmf-ctl em{font-style:normal}#tmf-ctl .t.on{background:#1f6f8f;color:#fff;border-color:#1f6f8f}@media (max-width:480px){#tmf-ctl em{display:none}#tmf-ctl button{min-width:33px!important}}"
-+"#tmf-f.g{width:min(360px,30vw)}#tmf-f.g .i{cursor:zoom-in;background:#efe6d2;overflow:hidden}#tmf-f.g .i:after{display:none}#tmf-f.g img{position:absolute;inset:0;animation:tmgin 1s ease both}@keyframes tmgin{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}#tmf-f.g .n{padding:6px 10px 0;font-size:14px}#tmf-f.g .c{padding:0 10px 7px}#tmf-gl{display:none;position:fixed;inset:0;z-index:9440;background:rgba(20,14,8,.9);align-items:center;justify-content:center;flex-direction:column;cursor:zoom-out}#tmf-gl.on{display:flex}#tmf-gl img{max-width:96vw;max-height:80vh;border-radius:8px}#tmf-gl p{color:#f3e9d8;font-size:16px;margin:12px 16px 0;text-align:center}#tmf-gl button{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:18px;cursor:pointer}"
++"#tmf-f.g{width:min(360px,30vw)}#tmf-f.g .i{cursor:zoom-in;background:#efe6d2;overflow:hidden}#tmf-f.g .i:after{display:none}#tmf-f.g img{position:absolute;inset:0;animation:tmgin 1s ease both}@keyframes tmgin{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}#tmf-f.g .n{padding:6px 10px 0;font-size:14px}#tmf-f.g .c{padding:0 10px 7px}#tmf-gl{display:none;position:fixed;inset:0;z-index:9440;background:rgba(20,14,8,.9);align-items:center;justify-content:center;flex-direction:column;cursor:zoom-out}#tmf-gl.on{display:flex}#tmf-gl img{max-width:96vw;max-height:80vh;border-radius:8px}#tmf-gl p{color:#f3e9d8;font-size:16px;margin:12px 16px 0;text-align:center}#tmf-gl .l{margin-top:8px;text-align:center}#tmf-gl .l a{color:#bcd7ee;font-size:13px;margin:0 8px}#tmf-gl button{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:18px;cursor:pointer}"
 +"@media (max-width:768px){#tmf-f.g{width:min(74vw,330px)}#tmf-f.g .n{font-size:12.5px;padding:4px 8px 0}#tmf-f.g .c{font-size:10.5px;padding:0 8px 5px}body.tmf-vo #tmf-f.g{width:150px}}@media (min-width:561px) and (max-height:480px){body.tmf #tmf-f.g.on{display:block;width:190px}#tmf-f.g .n,#tmf-f.g .c{display:none}}"
 +"@media (max-width:480px){body.tmf #tmap-bar .tm-list{display:none}body.tmf #tmap-bar .tm-top{gap:4px}body.tmf #tmap-bar .tm-top button{min-width:32px}}"
 +"@media (min-width:769px) and (max-width:1279px){#tmf-ctl button span{display:none}body.tmf #tm-cap{max-width:min(560px,calc(100vw - 590px))}body.tmf #tmap-bar .tm-fol span,body.tmf #tmap-bar .tm-sync span{display:none}}"
@@ -12141,7 +12147,7 @@ st.textContent="body.tmf #map-pane{position:fixed!important;left:0!important;top
 document.head.appendChild(st)
 var d=document.createElement("div")
 d.id="tmf-ctl"
-d.innerHTML='<button class="p" title="한 사람을 골라 그 사람 사건만 이어서 봄">👤 인물</button><button class="v" title="이 사건의 성경 본문을 작은 창으로 띄움">📖<span> 성경</span></button><button class="f" title="이 사건의 그림을 띄움 — 그림이 없는 사건은 책 요약 영상(누르면 유튜브)">🎬<i> 영상</i></button><button class="t" title="사건 설명을 말로 읽어 줌 — 흐르는 동안에는 말이 끝날 때까지 기다렸다가 다음으로 감">🔊</button><button class="s" title="지금 보는 장면의 링크를 카톡 등으로 보냄 — 받은 사람이 누르면 이 장면이 바로 열림">🔗<span> 보내기</span></button><button class="g" title="지도를 손으로 옮긴 뒤 다시 이야기를 따라감">◎ 다시 따라가기</button><button class="q" title="이름표가 걸어가며 끊기지 않고 흐르는 보기 — 끄면 전처럼 한 칸씩">🎞<span> 이어서</span></button><button class="b" title="글자 없는 단순 지도와 원래 지도를 바꿔 봄"></button><button class="x" title="Esc 를 눌러도 닫힘">✕ <span>크게 보기 </span>닫기</button>'
+d.innerHTML='<button class="p" title="한 사람을 골라 그 사람 사건만 이어서 봄">👤 인물</button><button class="v" title="이 사건의 성경 본문을 작은 창으로 띄움">📖<span> 성경</span></button><button class="f" title="이 사건의 그림이나 그곳의 실제 사진을 띄움 — 없으면 책 요약 영상(누르면 유튜브)">🎬<i> 영상</i></button><button class="t" title="사건 설명을 말로 읽어 줌 — 흐르는 동안에는 말이 끝날 때까지 기다렸다가 다음으로 감">🔊</button><button class="s" title="지금 보는 장면의 링크를 카톡 등으로 보냄 — 받은 사람이 누르면 이 장면이 바로 열림">🔗<span> 보내기</span></button><button class="g" title="지도를 손으로 옮긴 뒤 다시 이야기를 따라감">◎ 다시 따라가기</button><button class="q" title="이름표가 걸어가며 끊기지 않고 흐르는 보기 — 끄면 전처럼 한 칸씩">🎞<span> 이어서</span></button><button class="b" title="글자 없는 단순 지도와 원래 지도를 바꿔 봄"></button><button class="x" title="Esc 를 눌러도 닫힘">✕ <span>크게 보기 </span>닫기</button>'
 document.body.appendChild(d)
 d.querySelector(".x").onclick=exit
 d.querySelector(".s").onclick=function(){window.kjmSceneSend()}
@@ -12236,18 +12242,35 @@ return r.arrayBuffer()}).catch(function(e){delete PB[b]
 throw e})
 return PU[i]=PB[b].then(function(a){return URL.createObjectURL(new Blob([a.slice(p[1],p[1]+p[2])],{type:"image/webp"}))}).catch(function(e){delete PU[i]
 throw e})}
+/* 그 사건이 일어난 곳(다음은 글에 나오는 곳)의 실제 사진 — 넷까지 번갈아 */
+function hFind(){var pl=window._tmapPl(),o=[],b={},j=0
+;(evt.M||[]).concat(evt.P||[]).forEach(function(q){var h=o.length<4&&!b[q]&&pl[q]&&window.kjmPhoto.get(pl[q])
+b[q]=1
+if(!h)return
+/* 예루살렘의 대표 사진은 오늘날의 이슬람 사원이라 쓰지 않고, 곁의 유적·골짜기로 */
+if(/m66c5b8[.]i6449a7[.]jpg|m6a8ed6[.]i6449a7[.]jpg/.test(h.src)){j=1
+return}if(!o.some(function(z){return z.src===h.src}))o.push(h)})
+if(!o.length&&j){var J=[732,899,272,1263,735]
+;[evt.n%5,(evt.n+2)%5].forEach(function(i){var h=pl[J[i]]&&window.kjmPhoto.get(pl[J[i]])
+if(h){h.n="예루살렘 "+h.n.replace(/^예루살렘 /,"")
+o.push(h)}})}
+return o.length?o:null}
 /* 바로 그 사건 그림, 없으면 같은 이야기 묶음에서 바로 앞에 나온 그림을 그대로 둠 */
 function pFind(P){var O=window._tmapOrd(),k=O.indexOf(evt)
-for(var j=k,z=0;j>=0&&z<7&&O[j].t===evt.t;j--,z++)if(P.e[O[j].n])return P.e[O[j].n]
+for(var j=k;j>=0&&O[j].t===evt.t;j--)if(P.e[O[j].n])return P.e[O[j].n]
 return null}
-function gShow(P,L,k){var key=L.join(),w=fBox()
+function gShow(P,L,k){var ph=typeof L[0]==="object",key=ph?L.map(function(h){return h.src}).join():L.join(),w=fBox()
 if(gi===key&&w.classList.contains("g")){w.classList.add("on")
 fPlace()
 return}clearTimeout(gt)
-var j=0;(function one(){pUrl(P,L[j]).then(function(u){if(k!==fk&&gi!==key||!on||!pic)return
+var j=0;(function one(){(ph?new Promise(function(y,n){var t=new Image
+t.onload=function(){y(L[j].src)}
+t.onerror=n
+t.src=L[j].src}):pUrl(P,L[j])).then(function(u){if(k!==fk&&gi!==key||!on||!pic)return
 gi=key
 fid=""
-var p=P.p[L[j]]
+var p=ph?[0,0,0,L[j].n+" (실제 사진)",(L[j].by?"사진 "+L[j].by+" · ":"사진 · ")+L[j].lic]:P.p[L[j]]
+w._h=ph?L[j]:null
 if(!w.classList.contains("g")||!w.querySelector(".i.p")){w.classList.add("g")
 w.innerHTML='<button class="x" title="닫기">✕</button><div class="i p" title="누르면 크게"></div><div class="n"></div><div class="c"></div>'}
 var i=w.querySelector(".i"),m=new Image
@@ -12256,19 +12279,32 @@ m.src=u
 i.appendChild(m)
 while(i.children.length>2)i.removeChild(i.firstChild)
 w.querySelector(".n").textContent=p[3]
-w.querySelector(".c").textContent=p[4]+" · AI로 만든 그림"
+w.querySelector(".c").textContent=ph?p[4]:p[4]+" · AI로 만든 그림"
 w.classList.add("on")
 fPlace()
 if(L.length>1)gt=setTimeout(function(){if(gi!==key||!on||!pic)return
 j=(j+1)%L.length
-one()},5200)}).catch(function(){if(k===fk)fVid(k)})})()}
+one()},5200)}).catch(function(){if(k!==fk)return
+if(ph)fVid(k)
+else{var H=hFind()
+if(H)gShow(P,H,k)
+else fVid(k)}})})()}
 function gBig(){var m=document.querySelector("#tmf-f .i img:last-child"),d=document.getElementById("tmf-gl")
 if(!m)return
 if(!d){d=document.createElement("div")
 d.id="tmf-gl"
-d.innerHTML='<button title="닫기">✕</button><img alt=""><p></p>'
+d.innerHTML='<button title="닫기">✕</button><img alt=""><p></p><div class="l"></div>'
 document.body.appendChild(d)
-d.addEventListener("click",function(){d.classList.remove("on")})}
+d.addEventListener("click",function(e){if(!e.target.closest("a"))d.classList.remove("on")})}
+var h=document.getElementById("tmf-f")._h,l=d.querySelector(".l")
+l.textContent=""
+if(h)[[h.url,"원본과 저작자 보기 (Wikimedia Commons, OpenBible.info 가공)"],[h.lurl,h.lic]].forEach(function(z){if(!z[0])return
+var a=document.createElement("a")
+a.href=z[0]
+a.target="_blank"
+a.rel="noopener"
+a.textContent=z[1]
+l.appendChild(a)})
 d.querySelector("img").src=m.src
 d.querySelector("p").textContent=document.querySelector("#tmf-f .n").textContent+" ("+document.querySelector("#tmf-f .c").textContent+")"
 d.classList.add("on")}
@@ -12315,8 +12351,10 @@ window._tmfTalkGo=function(){tSay(200)}
 function fDraw(){var w=fBox(),k=++fk,bt=document.querySelector("#tmf-ctl .f")
 if(bt)bt.classList.toggle("on",!!pic)
 if(!on||!pic||!evt){w.classList.remove("on")
-return}pxLoad().then(function(P){if(k!==fk||!on||!pic)return
-var L=pFind(P)
+return}Promise.all([pxLoad(),window.kjmPhoto.load()]).then(function(r){var P=r[0]
+if(k!==fk||!on||!pic)return
+/* 그 사건 그림 → 같은 이야기의 앞 사건 그림 → 그곳의 실제 사진 → 책 영상 */
+var L=pFind(P)||hFind()
 if(L)gShow(P,L,k)
 else fVid(k)})}
 function fVid(k){clearTimeout(gt)
@@ -14870,7 +14908,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-438"
+var BUILD="b20261114-440"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15092,7 +15130,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-438"
+<script>(function(){var VER="b20261114-440"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -22132,7 +22170,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-438', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-440', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
