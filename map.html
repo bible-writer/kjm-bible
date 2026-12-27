@@ -4444,7 +4444,7 @@ return new Promise((resolve,reject)=>{const tx=db.transaction("items","readonly"
 const req=tx.objectStore("items").getAll()
 req.onsuccess=function(){const idx={};(req.result||[]).forEach(it=>{(idx[it.bookId]=idx[it.bookId]||[]).push({id:it.id,name:it.name,bookId:it.bookId,type:it.type||"pdf",sourceType:it.sourceType||it.type||"pdf",pageCount:it.pageCount,verseCount:Object.keys(it.verseMap||it.versesText||{}).length})})
 commentaryIndexByBook=idx
-try{syncCommentaryButtons()}catch(e){}resolve(idx)}
+try{if(window.kjmErrBadge)kjmErrBadge()}catch(e){}try{syncCommentaryButtons()}catch(e){}resolve(idx)}
 req.onerror=reject})}function syncCommentaryButtons(){const rows=document.querySelectorAll("#bible-content .verse-row[data-bc]")
 rows.forEach(row=>{const[bookId,chapter]=row.dataset.bc.split("-").map(Number)
 const vNum=Number(String(row.id).replace("verse-row-",""))
@@ -8957,7 +8957,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-448`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-449`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -14964,7 +14964,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-448"
+var BUILD="b20261114-449"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15186,7 +15186,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-448"
+<script>(function(){var VER="b20261114-449"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -22221,17 +22221,25 @@ var NM={car:"캐롤",con:"콘스터블",henry:"매튜 헨리",gill:"존 길",pul
 var st=document.createElement("style")
 st.textContent="#err-badge{margin:4px 0 8px;padding:6px 10px;border:1px solid #fcd34d;border-radius:8px;background:#fffbeb;color:#92400e;font-size:13.5px;cursor:pointer;line-height:1.5}#err-badge:hover{background:#fef3c7}#err-badge small{color:#a16207}html.kjm-rb-dark #err-badge{background:#3a2e12;border-color:#a16207;color:#fde68a}html.kjm-rb-dark #err-badge small{color:#fcd34d}"
 document.head.appendChild(st)
+/* (b-449) 노란 줄: 일반 모드에서는 이 책에 실제로 등록된 주석 것만 */
+function regCodes(b){var o={},L=[]
+try{L=commentaryIndexByBook[b]||[]}catch(e){}L.forEach(function(x){var n=String(x.name||"")
+var k=/캐롤|carroll/i.test(n)?"car":/콘스터블|constable/i.test(n)?"con":/헨리|henry/i.test(n)?"henry":/존\s*길|john\s*gill/i.test(n)?"gill":/풀핏|pulpit/i.test(n)?"pulpit":/로버트슨|robertson/i.test(n)?"rob":/스펄전|spurgeon/i.test(n)?(b===19?"spps":"spgo"):""
+if(k)o[k]=1})
+return o}
 function run(){var bc=document.getElementById("bible-content")
 if(!bc)return
 var t=bc.querySelector(".chapter-title"),old=document.getElementById("err-badge")
 var bs=document.getElementById("book-select"),cs=document.getElementById("chapter-select")
 var b=bs?parseInt(bs.value,10):0,c=cs?parseInt(cs.value,10):0,E=window.__CMERR
 if(!t||!E||!E.length||!b||!c||!AB[b]){if(old)old.remove()
-return}var key=b+":"+c
+return}var adm=document.body.classList.contains("admin-mode"),RG=regCodes(b)
+var key=b+":"+c+":"+(adm?1:0)+Object.keys(RG).sort().join(",")
 if(old&&old.dataset.k===key&&old.isConnected&&old.previousElementSibling===t)return
 if(old)old.remove()
 var pre=AB[b]+" "+c+":",cnt={},n=0,v0=999
-E.forEach(function(x){var hit=(x.cells||[]).filter(function(s2){return s2.indexOf(pre)===0})
+E.forEach(function(x){if(!adm&&!RG[x.c])return
+var hit=(x.cells||[]).filter(function(s2){return s2.indexOf(pre)===0})
 if(!hit.length)return
 n++
 cnt[x.c]=(cnt[x.c]||0)+1
@@ -22242,7 +22250,7 @@ var d=document.createElement("div")
 d.id="err-badge"
 d.dataset.k=key
 d.title="이 기기에 넣은 주석 오류 교정 목록 기준 — 누르면 챗봇 주석 탭에서 봄"
-d.innerHTML="⚠ 이 장에 저장된 주석 글에 성경 본문과 어긋난 곳 <b>"+n+"곳</b> <small>("+Object.keys(cnt).map(function(k){return(NM[k]||k)+" "+cnt[k]}).join(" · ")+')</small> — 눌러서 보기 <span data-eball="1" style="margin-left:6px;padding:1px 8px;border:1px solid #fcd34d;border-radius:10px;background:#fff" title="교정 목록 전체를 책별로">📋 전체 목록</span>'
+d.innerHTML="⚠ "+(Object.keys(cnt).some(function(k){return RG[k]})?"이 장에 저장된 주석 글에":"(관리자) 교정 목록에 적힌 이 장 주석의")+" 성경 본문과 어긋난 곳 <b>"+n+"곳</b> <small>("+Object.keys(cnt).map(function(k){return(NM[k]||k)+" "+cnt[k]}).join(" · ")+')</small> — 눌러서 보기 <span data-eball="1" style="margin-left:6px;padding:1px 8px;border:1px solid #fcd34d;border-radius:10px;background:#fff" title="교정 목록 전체를 책별로">📋 전체 목록</span>'
 d.onclick=function(ev){if(ev&&ev.target.closest&&ev.target.closest("[data-eball]")){browse(b)
 return}try{if(!window.kjmChat)return
 kjmChat.open(b,c,v0<999?v0:1)
@@ -22306,7 +22314,10 @@ function hook(){var bc=document.getElementById("bible-content")
 if(!bc){setTimeout(hook,1e3)
 return}new MutationObserver(function(){clearTimeout(hook.t)
 hook.t=setTimeout(run,120)}).observe(bc,{childList:true})
-run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
+try{var aw=document.body.classList.contains("admin-mode")
+new MutationObserver(function(){var a=document.body.classList.contains("admin-mode")
+if(a!==aw){aw=a
+run()}}).observe(document.body,{attributes:true,attributeFilter:["class"]})}catch(e){}run()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook)
 else hook()})()
 </script>
 <script id="kjm-test-run">/* (b20261114-409 kjm 「시험 돌리기 만들어 줘」) 🧪 시험 — 숨긴 문항 질문 파일(blind_NN.json)을 넣으면 챗봇에 차례로 묻고 결과 JSON을 내려받음. 이 기기 AI 짚기 설정 그대로(항상이면 AI 칸까지). 정답표 파일은 받지 않음. */
@@ -22353,7 +22364,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-448', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-449', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
