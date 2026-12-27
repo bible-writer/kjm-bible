@@ -8957,7 +8957,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-447`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-448`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -14964,7 +14964,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-447"
+var BUILD="b20261114-448"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15186,7 +15186,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-447"
+<script>(function(){var VER="b20261114-448"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -19604,7 +19604,8 @@ try{if(window.kjmErrBadge)kjmErrBadge()}catch(e){}try{if(S.tab==="cm")drawOut()}
 function cqaLoad(){if(CQA0)return
 CQA0=1
 window.kjmPriv.get("qa").then(function(d){if(d&&d.items&&d.cells){CQA=d
-try{if(S.tab==="cm")drawOut()}catch(e){}}})}window.kjmPrivPick=function(){var inp=document.createElement("input")
+try{if(S.tab==="cm")drawOut()}catch(e){}}})}window.kjmPrivPick=function(){if(!privAdm())return
+var inp=document.createElement("input")
 inp.type="file"
 inp.accept=".json,application/json"
 inp.multiple=true
@@ -19618,13 +19619,22 @@ window.__CMERR=ERR
 try{if(window.kjmErrBadge)kjmErrBadge()}catch(e){}}try{drawOut()}catch(e){}})}
 rd.readAsText(f)})}
 inp.click()}
-window.kjmPrivDrop=function(k,label){cbConfirm("이 기기에 넣은 "+label+"을(를) 뺄까요?",function(){window.kjmPriv.del(k).then(function(){if(k==="qa")CQA=null
+window.kjmPrivDrop=function(k,label){if(!privAdm())return
+cbConfirm("이 기기에 넣은 "+label+"을(를) 뺄까요?",function(){window.kjmPriv.del(k).then(function(){if(k==="qa")CQA=null
 else{ERR=null
 window.__CMERR=null
 try{if(window.kjmErrBadge)kjmErrBadge()}catch(e){}}try{drawOut()}catch(e){}})})}
-function privBtn(){return'<button type="button" onclick="kjmPrivPick()" style="margin-left:4px;padding:2px 8px;border:1px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer">파일 넣기</button>'}function privPanel(){cqaLoad()
+function privBtn(){return'<button type="button" onclick="kjmPrivPick()" style="margin-left:4px;padding:2px 8px;border:1px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer">파일 넣기</button>'}/* (b-448) 비공개 자료 칸·캐롤 질문은 관리자 모드에서만 */
+function privAdm(){return document.body.classList.contains("admin-mode")}try{var privWas=privAdm();new MutationObserver(function(){var a=privAdm()
+if(a===privWas)return
+privWas=a
+if(!a)CQZ=null
+try{var o=document.getElementById("kjm-cb-out")
+if(S.tab==="cm"||!a&&o&&/캐롤 해답/.test(o.textContent))drawOut()}catch(e){}}).observe(document.body,{attributes:true,attributeFilter:["class"]})}catch(e){}
+function privPanel(){if(!privAdm())return""
+cqaLoad()
 var top=!ERR||!CQA
-return'<div class="cb-note" style="margin:'+(top?".3em 0 .8em":".8em 0 0")+';padding:.5em .6em;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc">🔒 <b>비공개 자료</b> (이 기기에만 보관) — ⚠ 주석 오류 교정 목록: '+(ERR?'<b style="color:#047857">넣음 ('+ERR.length+"개)</b>":'<span style="color:#9a3412">없음</span>')+" · 📝 캐롤 질문·해답: "+(CQA?'<b style="color:#047857">넣음 ('+CQA.items.length+"문)</b>":'<span style="color:#9a3412">없음</span>')+privBtn()+(ERR?' <button type="button" onclick="kjmErrBrowse('+S.b+')" style="margin-left:4px;padding:2px 8px;border:1px solid #fcd34d;border-radius:6px;background:#fffbeb;cursor:pointer">📋 교정 목록 둘러보기</button>':"")+(ERR?' <a href="javascript:void 0" onclick="kjmPrivDrop(\'errata\',\'주석 오류 교정 목록\')" style="font-size:.9em">교정 목록 빼기</a>':"")+'<div style="font-size:.88em;color:#64748b;margin-top:.2em">파일: comm_errata.json · carroll_qa.json (두 개 함께 골라도 됨)</div></div>'}function errNote(){return ERR?"":'<div class="cb-note" style="margin-top:.6em">⚠ 주석 오류 교정 목록(comm_errata.json)을 이 기기에 넣으면 주석에서 성경 본문과 어긋난 곳을 표시합니다.'+privBtn()+"</div>"}var CQZ=null,CQZK="kjm_cqa_marks"
+return'<div class="cb-note" style="margin:'+(top?".3em 0 .8em":".8em 0 0")+';padding:.5em .6em;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc">🔒 <b>비공개 자료</b> (이 기기에만 보관) — ⚠ 주석 오류 교정 목록: '+(ERR?'<b style="color:#047857">넣음 ('+ERR.length+"개)</b>":'<span style="color:#9a3412">없음</span>')+" · 📝 캐롤 질문·해답: "+(CQA?'<b style="color:#047857">넣음 ('+CQA.items.length+"문)</b>":'<span style="color:#9a3412">없음</span>')+privBtn()+(ERR?' <button type="button" onclick="kjmErrBrowse('+S.b+')" style="margin-left:4px;padding:2px 8px;border:1px solid #fcd34d;border-radius:6px;background:#fffbeb;cursor:pointer">📋 교정 목록 둘러보기</button>':"")+(ERR?' <a href="javascript:void 0" onclick="kjmPrivDrop(\'errata\',\'주석 오류 교정 목록\')" style="font-size:.9em">교정 목록 빼기</a>':"")+'<div style="font-size:.88em;color:#64748b;margin-top:.2em">파일: comm_errata.json · carroll_qa.json (두 개 함께 골라도 됨)</div></div>'}function errNote(){return ERR||!privAdm()?"":'<div class="cb-note" style="margin-top:.6em">⚠ 주석 오류 교정 목록(comm_errata.json)을 이 기기에 넣으면 주석에서 성경 본문과 어긋난 곳을 표시합니다.'+privBtn()+"</div>"}var CQZ=null,CQZK="kjm_cqa_marks"
 function cqzMarks(){try{return JSON.parse(localStorage.getItem(CQZK)||"{}")||{}}catch(e){return{}}}function cqzMark(i,v){var m=cqzMarks()
 if(v)m[i]=v
 else delete m[i]
@@ -19640,7 +19650,8 @@ if(!CQ_REF.test(y.q))break}return'<div style="margin:.4em 0 0;padding:.35em .55e
 if(!n){CQZ=null
 return""}if(CQZ.j>=n){var mk=cqzMarks(),ok=L.filter(function(i){return mk[i]==="ok"}).length,ag=L.filter(function(i){return mk[i]==="again"}).length
 return'<div style="margin:.3em 0 .8em;border:1px solid #315e48;border-radius:8px;background:#f5faf1;padding:.6em .7em"><b style="color:#315e48">🧩 '+E(C.c)+' 강의 — 다 풀었습니다</b><div style="margin:.4em 0">'+n+"문 가운데 알았음 <b>"+ok+'</b> · 다시 볼 것 <b style="color:#9a3412">'+ag+"</b></div>"+(ag?'<button type="button" data-cqz="start" data-k="'+k+'" data-only="1" style="padding:4px 10px;border:1px solid #b45309;border-radius:6px;background:#fff7ed;color:#9a3412;cursor:pointer">↺ 다시 볼 것만 다시</button> ':"")+'<button type="button" data-cqz="start" data-k="'+k+'" style="padding:4px 10px;border:1px solid #315e48;border-radius:6px;background:#fff;color:#315e48;cursor:pointer">처음부터</button> <button type="button" data-cqz="end" style="padding:4px 10px;border:1px solid #94a3b8;border-radius:6px;background:#fff;cursor:pointer">목록으로</button></div>'}var i=L[CQZ.j],x=CQA.items[i],mk2=cqzMarks()[i],bs="padding:5px 12px;border-radius:6px;cursor:pointer;"
-return'<div style="margin:.3em 0 .8em;border:1px solid #315e48;border-radius:8px;background:#f5faf1;padding:.6em .7em">'+'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="color:#315e48">🧩 '+E(C.c)+" 강의 "+(CQZ.only?"· 다시 볼 것 ":"")+(CQZ.j+1)+" / "+n+'</b><span><button type="button" data-cqz="prev" style="'+bs+'border:1px solid #c8dbca;background:#fff"'+(CQZ.j?"":" disabled")+'>◀</button> <button type="button" data-cqz="next" style="'+bs+'border:1px solid #c8dbca;background:#fff">▶</button> <button type="button" data-cqz="end" style="'+bs+'border:1px solid #94a3b8;background:#fff">목록</button></span></div>'+'<div style="height:4px;background:#dde8da;border-radius:2px;margin:.4em 0"><div style="height:4px;width:'+Math.round(100*(CQZ.j+1)/n)+'%;background:#315e48;border-radius:2px"></div></div>'+'<div class="cb-note" style="margin:.2em 0 0">'+E(C.c)+" 강의 · "+(x.n||"")+"번</div>"+cqzCtx(C,i)+'<div style="font-weight:700;color:#1f5f4a;margin:.5em 0;font-size:1.05em">'+(mk2==="ok"?"✓ ":mk2==="again"?"↺ ":"")+E(x.q)+"</div>"+(CQZ.show?'<div style="margin:.3em 0 .6em .2em;padding:.5em .6em;background:#fff;border-left:3px solid #315e48;border-radius:4px">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div>"+'<div><button type="button" data-cqz="ok" style="'+bs+'border:1px solid #047857;background:#ecfdf5;color:#047857">✓ 알았음</button> <button type="button" data-cqz="again" style="'+bs+'border:1px solid #b45309;background:#fff7ed;color:#9a3412">↺ 다시 볼 것</button></div>':'<div class="cb-note" style="margin:.3em 0 .5em">먼저 답을 생각해 보세요.</div><button type="button" data-cqz="show" style="'+bs+'border:1px solid #315e48;background:#315e48;color:#fff">해답 보기</button>')+'<div class="cb-note" style="margin-top:.5em">해답은 캐롤 강의 내용만으로 정리한 것입니다. 표시(✓·↺)는 이 기기에만 남습니다.</div></div>'}function cqz(d){if(d.cqz==="start"){var L=cqzList(d.k,!!d.only)
+return'<div style="margin:.3em 0 .8em;border:1px solid #315e48;border-radius:8px;background:#f5faf1;padding:.6em .7em">'+'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b style="color:#315e48">🧩 '+E(C.c)+" 강의 "+(CQZ.only?"· 다시 볼 것 ":"")+(CQZ.j+1)+" / "+n+'</b><span><button type="button" data-cqz="prev" style="'+bs+'border:1px solid #c8dbca;background:#fff"'+(CQZ.j?"":" disabled")+'>◀</button> <button type="button" data-cqz="next" style="'+bs+'border:1px solid #c8dbca;background:#fff">▶</button> <button type="button" data-cqz="end" style="'+bs+'border:1px solid #94a3b8;background:#fff">목록</button></span></div>'+'<div style="height:4px;background:#dde8da;border-radius:2px;margin:.4em 0"><div style="height:4px;width:'+Math.round(100*(CQZ.j+1)/n)+'%;background:#315e48;border-radius:2px"></div></div>'+'<div class="cb-note" style="margin:.2em 0 0">'+E(C.c)+" 강의 · "+(x.n||"")+"번</div>"+cqzCtx(C,i)+'<div style="font-weight:700;color:#1f5f4a;margin:.5em 0;font-size:1.05em">'+(mk2==="ok"?"✓ ":mk2==="again"?"↺ ":"")+E(x.q)+"</div>"+(CQZ.show?'<div style="margin:.3em 0 .6em .2em;padding:.5em .6em;background:#fff;border-left:3px solid #315e48;border-radius:4px">'+E(x.a)+(x.k==="일부"?' <span style="color:#9a3412;font-size:.85em">(강의에 일부만 있음)</span>':"")+"</div>"+'<div><button type="button" data-cqz="ok" style="'+bs+'border:1px solid #047857;background:#ecfdf5;color:#047857">✓ 알았음</button> <button type="button" data-cqz="again" style="'+bs+'border:1px solid #b45309;background:#fff7ed;color:#9a3412">↺ 다시 볼 것</button></div>':'<div class="cb-note" style="margin:.3em 0 .5em">먼저 답을 생각해 보세요.</div><button type="button" data-cqz="show" style="'+bs+'border:1px solid #315e48;background:#315e48;color:#fff">해답 보기</button>')+'<div class="cb-note" style="margin-top:.5em">해답은 캐롤 강의 내용만으로 정리한 것입니다. 표시(✓·↺)는 이 기기에만 남습니다.</div></div>'}function cqz(d){if(!privAdm())return
+if(d.cqz==="start"){var L=cqzList(d.k,!!d.only)
 if(!L.length)return
 CQZ={k:d.k,list:L,j:0,show:false,only:!!d.only}}else if(!CQZ)return
 else if(d.cqz==="show")CQZ.show=true
@@ -19653,7 +19664,8 @@ var O=document.getElementById("kjm-cb-out"),y=O?O.scrollTop:0
 drawOut()
 if(O)setTimeout(function(){var Q=O.querySelector("[data-cqz]")
 if(Q&&d.cqz!=="end"){var bx=Q.closest('div[style*="#315e48"]')||Q
-bx.scrollIntoView({block:"nearest"})}else O.scrollTop=y},0)}function cqaHtml(b,c,v){cqaLoad()
+bx.scrollIntoView({block:"nearest"})}else O.scrollTop=y},0)}function cqaHtml(b,c,v){if(!privAdm())return""
+cqaLoad()
 if(!CQA)return'<div class="cb-note" style="margin-top:.6em">📝 캐롤 복습 질문과 해답 자료(carroll_qa.json)를 이 기기에 넣으면 여기에 그 강의의 질문·해답이 보입니다.'+privBtn()+"</div>"
 var hit=[]
 Object.keys(CQA.cells).forEach(function(k){var a=k.split(":").map(Number),e=CQA.cells[k].e
@@ -19945,7 +19957,7 @@ return out},refs:function(q){var r=qRef(q)
 if(!r)return{keys:[]}
 var ks=chk[mk(r.b,r.c,0).slice(0,5)]||[],verse=/:|절/.test(r.raw||"")
 return verse?{keys:ks.filter(function(k){var v=+k.slice(5)
-return v>=r.v1&&v<=r.v2})}:{keys:ks.slice(),chapterOnly:true}},CH:function(){return CH},priv:{getData:function(){return{qa:CQA}}}}}function daMake(MAPD){var FULL_REFS=MAPD.FR,refRows=MAPD.rows,chapterKeys=MAPD.chk,PERSON_KO=MAPD.PK,makeKey=MAPD.mk,decodeKey=MAPD.dk,krPlaces=MAPD.krPlaces,chatRecord=function(kind,id){return MAPD.record(kind,id)},chatNameHits=function(q,kind){return MAPD.hits(q,kind)},chatFindRefs=function(q){return MAPD.refs(q)},chatVerseText=function(k){var r=FULL_REFS[k]
+return v>=r.v1&&v<=r.v2})}:{keys:ks.slice(),chapterOnly:true}},CH:function(){return CH},priv:{getData:function(){return{qa:privAdm()?CQA:null}}}}}function daMake(MAPD){var FULL_REFS=MAPD.FR,refRows=MAPD.rows,chapterKeys=MAPD.chk,PERSON_KO=MAPD.PK,makeKey=MAPD.mk,decodeKey=MAPD.dk,krPlaces=MAPD.krPlaces,chatRecord=function(kind,id){return MAPD.record(kind,id)},chatNameHits=function(q,kind){return MAPD.hits(q,kind)},chatFindRefs=function(q){return MAPD.refs(q)},chatVerseText=function(k){var r=FULL_REFS[k]
 return r?r[1]:""},chatPersonAliases=null,chatPlaceAliases=null,chatHistory=MAPD.hist,root={labPrivateStudy:MAPD.priv}
 const S=x=>String(x??"")
 const H=x=>S(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
@@ -20352,7 +20364,7 @@ if(shared.length&&a.length===1&&b.length===1)return"두 본문의 「"+n+"」은
 if(!shared.length)return"두 본문의 「"+n+"」은 서로 다른 "+(kind==="people"?"사람":"곳")+"이다: "+desc(a[0])+" / "+desc(b[0])+"."
 return""}function carrollNotes(q,k){const api=root.labPrivateStudy
 const d=api?.getData?.()?.qa
-if(!d?.items?.length)return["캐롤 해답 자료(carroll_qa.json)가 이 기기에 등록되어 있지 않아 확인할 수 없다."]
+if(!d?.items?.length)return["캐롤 해답 자료는 여기서 확인할 수 없다."]
 if(!k)return["질문에서 본문 위치를 찾지 못해 캐롤 해답을 고르지 못했다."]
 const[b,c,v]=decodeKey(k)
 const x=c*1e3+v
@@ -21492,7 +21504,7 @@ L.sort(function(a,b){return(q.indexOf(b.n)>=0)-(q.indexOf(a.n)>=0)})
 if(L.length)cards+='<div style="margin:6px 0 2px;font-weight:600">'+K+'</div><div class="cb-cards">'+L.slice(0,24).map(function(c){var hit=q.indexOf(c.n)>=0
 return'<div class="cb-card"'+(hit?' style="border:2px solid #1f5f4a;background:#ecfdf5"':"")+"><b>"+E(c.n)+"</b>"+(hit?' <span class="cb-note">← 질문한 이름</span>':"")+"<br>"+E(c.d)+"</div>"}).join("")+"</div>"})
 if(cards)h+='<div class="cb-sec">③ 핵심 인물·지명·용어·원어</div>'+cards
-h+='<div class="cb-note" style="margin:8px 0 2px">자료 요약 · 본문 '+V.length+"절 · 연결 구절 "+rr.length+"곳"+(XR&&wantXR(q)?" · 관주 "+xrFor(S.b,S.c,S.v1,S.v2).length+"곳":"")+" · 등록 주석 "+cm.length+"개"+(CQA?" · 캐롤 해답 있음":"")+"</div>"
+h+='<div class="cb-note" style="margin:8px 0 2px">자료 요약 · 본문 '+V.length+"절 · 연결 구절 "+rr.length+"곳"+(XR&&wantXR(q)?" · 관주 "+xrFor(S.b,S.c,S.v1,S.v2).length+"곳":"")+" · 등록 주석 "+cm.length+"개"+(CQA&&privAdm()?" · 캐롤 해답 있음":"")+"</div>"
 var NQ=/cb-card|cb-mini|👪/.test(I)
 if(S.comm&&cm.length&&!NQ){var HLW=hlWords(q,function(){var N0=qNames(q)
 return N0.P.concat(N0.L)}()),HLA=E(HLW.join("|"))
@@ -22341,7 +22353,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-447', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-448', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
