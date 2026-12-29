@@ -8958,7 +8958,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-458`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-460`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -14970,7 +14970,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-458"
+var BUILD="b20261114-460"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15192,7 +15192,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-458"
+<script>(function(){var VER="b20261114-460"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -20736,7 +20736,8 @@ return{li:out,keys:keys}}
 function sfOut(q,main,R,extra,n){var X=sfVs(R||[],n)
 return{q:q,main:main,notes:X.li.concat(extra||[]),verses:X.keys,flow:[],hits:[],weak:false,sf:true}}
 function sfNone(q,msg){return{q:q,main:"",notes:[],verses:[],flow:[],hits:[],weak:false,sf:true,none:msg}}
-function sfPick(n,q){var X=nix(),n0=n
+function sfPick(n,q){if(SF_KC&&SF_KC.n===n)return{n:n,L:SF_KC.L.slice(),q:true,lb:n}
+var X=nix(),n0=n
 if(!X.pn[n]&&!(X.pa&&X.pa[n])&&/님$/.test(n))n=n.slice(0,-1)
 var L=(X.pn[n]||[]).slice()
 if(!L.length&&n.length===1)L=(personDatabase||[]).filter(function(p){return p.name_ko===n});(X.pa&&X.pa[n]||[]).forEach(function(p){if(L.indexOf(p)<0)L.push(p)})
@@ -20843,7 +20844,8 @@ ob=ob||o}}})}
 if(!full.length)return sfNone(q,"이 앱의 인물 사전에서 "+nm+"의 "+r+" 이름을 찾지 못했습니다. 성경에 없다는 뜻은 아닙니다.")
 var ex=[]
 if(P.L.length>1&&!P.q)ex.push("같은 이름 "+P.L.length+"명 가운데 가장 많이 나오는 「"+E(p.briefest_ko||p.name_ko)+"」 기준으로 답함")
-if(/^(?:형|오빠|동생|누나|언니)$/.test(r))ex.push("손위·손아래는 사전에 없습니다. 본문으로 확인하세요")
+if(/^(?:형|오빠|동생|누나|언니)$/.test(r)){r=/누나|언니/.test(r)?"자매":"형제"
+ex.push("누가 손위인지는 사전에 적혀 있지 않아 「"+r+"」로 답했습니다")}
 ex.push("인물 사전의 가족 칸 · 본문으로 확인")
 var a=sfVs([],1),keys=[]
 var o=ob
@@ -21254,13 +21256,531 @@ for(i=0;i<SF_FAQ3.length;i++)if(SF_FAQ3[i][0].test(q))return sfOut(q,SF_FAQ3[i][
 return null}
 function sfJo(n){var c=String(n).charCodeAt(String(n).length-1)-44032
 return c>=0&&c%28?"은":"는"}
-function saFactDL(q,d,t){q=String(q||"").trim().replace(/\s+/g," ")
+/* (b-459 kjm 「검증」 — 가족 관계) 「이삭의 아내 리브가의 아버지」처럼 이어진 말과 할아버지·장인·며느리·조카 … 를 사슬로 따라감 */
+var SF_KX={
+"요아스|고모":["<b>여호세바</b>입니다",[[12,11,2,2]]],
+"마가|어머니":["<b>마리아</b>입니다. 마가는 요한이라고도 불렀습니다",[[44,12,12,12]]],
+"룻|첫남편":["<b>말론</b>입니다",[[8,4,10,10]]],
+"밧세바|첫남편":["<b>우리아</b>입니다",[[10,11,3,3]]],
+"아비가일|첫남편":["<b>나발</b>입니다",[[9,25,3,3]]],
+"헤로디아|첫남편":["<b>빌립</b>입니다",[[41,6,17,17]]],
+"다윗|맏형":["<b>엘리압</b>입니다",[[9,17,13,13],[9,17,28,28]]],
+"다윗|큰형":["<b>엘리압</b>입니다",[[9,17,13,13],[9,17,28,28]]],
+"아하수에로|첫왕비":["<b>와스디</b>입니다. 와스디가 물러난 뒤에 에스더가 왕후가 되었습니다",[[17,1,9,9],[17,2,17,17]]],
+"아하수에로|첫아내":["<b>와스디</b>입니다. 와스디가 물러난 뒤에 에스더가 왕후가 되었습니다",[[17,1,9,9],[17,2,17,17]]],
+"사울|사촌":["사울의 숙부 넬의 아들 <b>아브넬</b>입니다. 사울의 군대 장관이었습니다",[[9,14,50,50]]],
+"사울|삼촌":["<b>넬</b>입니다. 사울의 군대 장관 아브넬의 아버지입니다",[[9,14,50,50]]],
+"마가|사촌":["<b>바나바</b>입니다. 성경 번역에 따라 두 사람 사이를 다르게 옮깁니다. 개역한글은 마가를 바나바의 「생질」, 곧 누이의 아들이라고 적습니다",[[51,4,10,10]]],
+"마가|삼촌":["<b>바나바</b>입니다. 성경 번역에 따라 두 사람 사이를 다르게 옮깁니다. 개역한글은 마가를 바나바의 「생질」, 곧 누이의 아들이라고 적습니다",[[51,4,10,10]]],
+"마가|외삼촌":["<b>바나바</b>입니다. 성경 번역에 따라 두 사람 사이를 다르게 옮깁니다. 개역한글은 마가를 바나바의 「생질」, 곧 누이의 아들이라고 적습니다",[[51,4,10,10]]],
+"에스더|사촌":["<b>모르드개</b>입니다. 부모가 죽은 뒤 에스더를 딸같이 길렀습니다",[[17,2,7,7]]],
+"모르드개|사촌":["<b>에스더</b>입니다. 부모가 죽은 뒤 모르드개가 딸같이 길렀습니다",[[17,2,7,7]]],
+"모르드개|삼촌":["<b>아비하일</b>입니다. 에스더의 아버지입니다",[[17,2,15,15]]],
+"레아|맏아들":["<b>르우벤</b>입니다",[[1,29,32,32]]],
+"라헬|맏아들":["<b>요셉</b>입니다",[[1,30,22,24]]],
+"하와|맏아들":["<b>가인</b>입니다",[[1,4,1,1]]],
+"사무엘|맏아들":["<b>요엘</b>입니다",[[9, 8, 2, 2]]],
+"사무엘|둘째아들":["<b>아비야</b>입니다",[[9, 8, 2, 2]]],
+"기드온|맏아들":["<b>여델</b>입니다",[[7, 8, 20, 20]]],
+"기드온|막내아들":["<b>요담</b>입니다",[[7, 9, 5, 5]]],
+"이스마엘|맏아들":["<b>느바욧</b>입니다",[[1, 25, 13, 13]]],
+"에서|맏아들":["<b>엘리바스</b>입니다",[[1, 36, 15, 15]]],
+"여호사밧|맏아들":["<b>여호람</b>입니다",[[14, 21, 3, 3]]],
+"요시야|맏아들":["<b>요하난</b>입니다",[[13, 3, 15, 15]]],
+"요시야|둘째아들":["<b>여호야김</b>입니다",[[13, 3, 15, 15]]],
+"요시야|셋째아들":["<b>시드기야</b>입니다",[[13, 3, 15, 15]]],
+"나홀|맏아들":["<b>우스</b>입니다",[[1, 22, 21, 21]]],
+"가나안|맏아들":["<b>시돈</b>입니다",[[1, 10, 15, 15]]],
+"욥|맏딸":["<b>여미마</b>입니다",[[18, 42, 14, 14]]],
+"욥|둘째딸":["<b>긋시아</b>입니다",[[18, 42, 14, 14]]],
+"욥|셋째딸":["<b>게렌합북</b>입니다",[[18, 42, 14, 14]]],
+"욥|막내딸":["<b>게렌합북</b>입니다",[[18, 42, 14, 14]]],
+"갈렙|동생":["개역한글은 <b>옷니엘</b>을 「갈렙의 아우」요 그나스의 아들이라고 적습니다. <b>그나스</b>를 갈렙의 아우로 읽는 풀이도 있습니다",[[7,1,13,13]]],
+"헤로디아|딸":["성경 본문에는 이름이 없고 「헤로디아의 딸」이라고만 나옵니다. 성경 밖 기록(요세푸스)에는 <b>살로메</b>라고 나옵니다",[[40,14,6,6]]],
+"버니게|오빠":["성경은 버니게가 아그립바 왕과 함께 왔다고만 적습니다. 성경 밖 기록에는 <b>아그립바</b>의 누이로 나옵니다",[[44,25,13,13]]],
+"바나바|조카":["<b>마가</b>입니다. 개역한글은 「바나바의 생질」이라고 적고, 사촌으로 옮긴 번역도 있습니다",[[51,4,10,10]]]}
+/* 태어난 차례가 본문에 있는 집안: [아버지, 아버지 id, [[id,이름,남녀]…], 근거 절, 모두 적혔나] */
+var SF_ORD=[["아론","1",[["2124","나답","M"],["30","아비후","M"],["724","엘르아살","M"],["1315","이다말","M"]],[[4,3,2,2]],1],["아브라함","57",[["1298","이스마엘","M"],["1280","이삭","M"]],[[1,16,16,16],[1,21,5,5]],0],["아담","77",[["583","가인","M"],["12","아벨","M"],["2506","셋","M"]],[[1,4,1,2],[1,4,25,25]],1],["이삭","1280",[["876","에서","M"],["1307","야곱","M"]],[[1,25,25,26]],1],["라반","1790",[["1801","레아","F"],["2394","라헬","F"]],[[1,29,16,16]],0],["야곱","1307",[["2438","르우벤","M"],["2754","시므온","M"],["1808","레위","M"],["1734","유다","M"],["636","단","M"],["2143","납달리","M"],["914","갓","M"],["329","아셀","M"],["1309","잇사갈","M"],["2970","스불론","M"],["666","디나","F"],["1694","요셉","M"],["510","베냐민","M"]],[[1,29,32,35],[1,30,6,24],[1,35,18,18]],1],["유다","1734",[["870","엘","M"],["2251","오난","M"],["2596","셀라","M"],["2327","베레스","M"],["3021","세라","M"]],[[1,38,3,5],[1,38,29,30]],1],["요셉","1694",[["1922","므낫세","M"],["865","에브라임","M"]],[[1,41,51,52]],1],["아므람","235",[["2083","미리암","F"],["1","아론","M"],["2103","모세","M"]],[[2,7,7,7],[2,2,4,4]],1],["이새","1572",[["734","엘리압","M"],["43","아비나답","M"],["2688","시므아(삼마)","M"],["2185","느다넬","M"],["2395","랏대","M"],["2263","오셈","M"],["646","다윗","M"]],[[13,2,13,15],[9,16,11,11]],1],["사울","2481",[["1993","메랍","F"],["2068","미갈","F"]],[[9,14,49,49]],0],["다윗","646",[["226","암논","M"],["611","길르압","M"],["58","압살롬","M"],["96","아도니야","M"],["2666","스바댜","M"],["1321","이드르암","M"],["2772","솔로몬","M"]],[[10,3,2,5],[10,12,24,24]],0]]
+function sfOrd(q,p,r,lb){var i,k,G,O,ORDK={"맏아들":1,"첫째아들":1,"큰아들":1,"장남":1,"장자":1,"둘째아들":2,"셋째아들":3,"넷째아들":4,"다섯째아들":5,"여섯째아들":6,"일곱째아들":7,"여덟째아들":8,"아홉째아들":9,"열째아들":10,"열한째아들":11,"열두째아들":12,"막내아들":-1,"막내":-1,"맏딸":1,"첫째딸":1,"큰딸":1,"둘째딸":2,"작은딸":2}
+if(ORDK[r]){for(i=0;i<SF_ORD.length;i++){O=SF_ORD[i]
+if(O[1]!==String(p.id))continue
+G=O[2].filter(function(x){return x[2]===(/딸/.test(r)?"F":"M")})
+if(!G.length||ORDK[r]<0&&!O[4])return null
+k=ORDK[r]<0?G[G.length-1]:G[ORDK[r]-1]
+return k&&!(O[0]==="다윗"&&ORDK[r]>6)?sfOut(q,"<b>"+E(k[1])+"</b>입니다 — "+E(lb)+"의 "+E(r),O[3]):null}return null}
+var up=/^(?:형|오빠|누나|언니|맏형|큰형)$/.test(r),dn=/^(?:동생|여동생|남동생|아우)$/.test(r)
+if(!up&&!dn)return null
+var sx=/^(?:형|오빠|남동생|맏형|큰형)$/.test(r)?"M":/^(?:누나|언니|여동생)$/.test(r)?"F":""
+for(i=0;i<SF_ORD.length;i++){O=SF_ORD[i]
+for(k=0;k<O[2].length;k++)if(O[2][k][0]===String(p.id)){G=O[2].filter(function(x,j){return(up?j<k:j>k)&&(!sx||x[2]===sx)})
+if(/^맏형|^큰형/.test(r))G=G.slice(0,1)
+if(!G.length)return O[4]?sfOut(q,E(lb)+"의 "+E(r)+sfJo(r)+" 이 본문에 나오지 않습니다",O[3]):null
+return sfOut(q,G.map(function(x){return"<b>"+E(x[1])+"</b>"}).join(", ")+"입니다 — "+E(lb)+"의 "+E(r),O[3],O[4]?[]:["이 본문에 태어난 차례가 나오는 사람만 적었습니다"])}}
+return null}
+var SF_KR=["증조할아버지","증손자","증조할머니","외할아버지","외할머니","할아버지","할머니","시아버지","시어머니","외삼촌","작은아버지","큰아버지","삼촌","숙부","고모","이모","외손자","손자","손녀","조카","사촌","장인","장모","며느리","자부","사위","여동생","남동생","맏형","큰형","장남","장자","큰아들","둘째 아들","셋째 아들","넷째 아들","다섯째 아들","여섯째 아들","일곱째 아들","여덟째 아들","아홉째 아들","열째 아들","열한째 아들","열두째 아들","막내","첫째 딸","큰딸","둘째 딸","셋째 딸","막내딸","작은딸","아우","아버지","어머니","부모","첫 남편","전 남편","전남편","본남편","첫 아내","첫 왕비","아내","부인","남편","맏아들","첫째 아들","막내아들","아들","맏딸","딸","자녀","형제","자매","누이","누나","언니","오빠","형","동생","여종","시녀","하녀","종","유모","제자","친구","왕비","배우자"]
+var SF_KR0=/^(?:아버지|어머니|부모|아내|부인|남편|아들|맏아들|첫째 아들|막내아들|딸|맏딸|자녀|형제|자매|누이|누나|언니|오빠|형|동생|남동생|여종|시녀|하녀|종|유모|제자|친구|왕비)$/
+function sfKE(p,f){var X=nix(),o=[]
+String(p&&p[f]||"").split(/\s*[,+]\s*/).forEach(function(t){var x=/^(.+?)@([0-9A-Za-z]+\.\d+\.\d+[a-z]?)/.exec(t.trim()),r=x&&X.byKey[(x[1]+"@"+x[2]).toLowerCase()]
+if(r)o.push({p:r,u:/\(\?\)/.test(t)})})
+return o}
+/* L: [{p,u,h:[[앞사람,뒷사람],…]}] 를 한 걸음 옮김 */
+function sfKS(L,f,sx){var bk0={parents:"offspring",offspring:"parents",partners:"partners",siblings:"siblings"}[f],o=[],seen={}
+L.forEach(function(a){var E1=sfKE(a.p,f)
+if(f==="siblings")sfKE(a.p,"parents").forEach(function(d){if(!/^(?:Unnamed|husband_of|wife_of)/i.test(d.p.name_en))sfKE(d.p,"offspring").forEach(function(k){if(k.p!==a.p&&!E1.some(function(e){return e.p===k.p}))E1.push({p:k.p,u:k.u||d.u})})})
+E1.forEach(function(e){if(e.p===a.p||sx&&e.p.type&&e.p.type!==sx||seen[e.p.id])return
+seen[e.p.id]=1
+o.push({p:e.p,u:a.u||e.u,h:a.h.concat([[a.p,e.p]])})})})
+return o}
+function sfKRel(L,r){var S=sfKS,P="parents",C="offspring",W="partners",B="siblings",M="Male",F="Female",R=function(x,note){x.note=note||""
+return x},t
+switch(r){
+case"아버지":return S(L,P,M)
+case"어머니":return S(L,P,F)
+case"부모":return S(L,P)
+case"아내":case"부인":case"왕비":return S(L,W,F)
+case"남편":return S(L,W,M)
+case"아들":return S(L,C,M)
+case"딸":return S(L,C,F)
+case"배우자":return S(L,W)
+case"자녀":return S(L,C)
+case"형제":case"형":case"동생":case"남동생":case"오빠":return S(L,B,M)
+case"자매":case"누이":case"누나":case"언니":case"여동생":return S(L,B,F)
+case"할아버지":t=S(S(L,P,M),P,M)
+return t.length?t:R(S(S(L,P,F),P,M),"어머니 쪽")
+case"할머니":t=S(S(L,P,M),P,F)
+return t.length?t:R(S(S(L,P,F),P,F),"어머니 쪽")
+case"외할아버지":return S(S(L,P,F),P,M)
+case"외할머니":return S(S(L,P,F),P,F)
+case"증조할아버지":return S(S(S(L,P,M),P,M),P,M)
+case"증조할머니":return S(S(S(L,P,M),P,M),P,F)
+case"손자":return S(S(L,C),C,M)
+case"증손자":return S(S(S(L,C),C),C,M)
+case"외손자":return S(S(L,C,F),C,M)
+case"손녀":return S(S(L,C),C,F)
+case"삼촌":case"숙부":t=S(S(L,P,M),B,M)
+return t.length?t:R(S(S(L,P,F),B,M),"어머니 쪽")
+case"큰아버지":case"작은아버지":return S(S(L,P,M),B,M)
+case"외삼촌":return S(S(L,P,F),B,M)
+case"고모":return S(S(L,P,M),B,F)
+case"이모":return S(S(L,P,F),B,F)
+case"조카":return S(S(L,B),C)
+case"사촌":return S(S(S(L,P),B),C)
+case"장인":return S(S(L,W,F),P,M)
+case"장모":return S(S(L,W,F),P,F)
+case"시아버지":return S(S(L,W,M),P,M)
+case"시어머니":return S(S(L,W,M),P,F)
+case"동서":return S(S(S(L,W),B),W)
+case"며느리":case"자부":return S(S(L,C,M),W,F)
+case"사위":return S(S(L,C,F),W,M)}
+return null}
+function sfKD(p){return String(p.id)==="1307"?"야곱(이스라엘)":p.name_ko}
+var SF_ORDR=/^(?:형|오빠|누나|언니|동생|여동생|남동생|아우)$/
+function sfKNo(p){return/^(?:Unnamed|husband_of|wife_of)/i.test(p.name_en)||/미상|이름\s*없/.test(p.name_ko||"")||!p.name_ko}
+/* 두 사람이 함께 나오는 절 하나 */
+function sfKV(a,b){var NA=function(p){return[p.name_ko].concat(p.aliases_ko||[]).filter(Boolean)},A=NA(a),B=NA(b),best=null,bs=-1,seen={}
+;(a.verses||[]).concat(b.verses||[]).forEach(function(w){var k=w.book+"."+w.chapter+"."+w.verse
+if(seen[k])return
+seen[k]=1
+var t=avText(+w.book,+w.chapter,+w.verse)||"",hb=B.some(function(n){return t.indexOf(n)>=0}),ha=A.some(function(n){return t.indexOf(n)>=0})
+if(!hb)return
+var s=(ha?4:0)+(/아들|딸|아비|아버지|어미|어머니|모친|아내|낳|남편|형제|아우|누이|오라비|장인|자부|시모|장자/.test(t)?2:0)
+if(s>bs){bs=s
+best=[+w.book,+w.chapter,+w.verse,+w.verse]}})
+return best}
+function sfKin(q,force){var s=q.replace(/^성경(?:에서|에)\s*/,""),m=/^(.+?)(?:의\s*이름)?(?:은|는|이|가)?\s*(?:누구|무엇|뭐|이름이\s*(?:무엇|뭐))(?:였|이었|인|이|일|들|입|예|야|죠|지|요|시|신|[?\s]|$)[가-힣\s]*\??$/.exec(s)
+if(!m)return null
+s=m[1].replace(/([^아])들$|(아들)들$/,"$1$2").replace(/아내였던/g,"아내").replace(/남편이었던/g,"남편").trim()
+var TI="대왕|왕|선지자|사도|대제사장|제사장|사사",nm=new RegExp("^(?:(?:"+TI+"|유다\\s*왕|이스라엘\\s*왕)\\s+)?((?:세례|가룟)\\s+)?([가-힣]{1,7}?)(?:님)?(?:\\s+(?:"+TI+"))?의\\s*"),RL=SF_KR.map(function(r){return r.replace(/\s/g,"\\s*")}).join("|"),rr=new RegExp("^(?:(?:두|세|네|다섯|여섯|일곱|열|열두)\\s*)?("+RL+")(?:들)?(?=의\\s|\\s|$)"),x=nm.exec(s),n0,cur,hop=0,last="",first="",miss="",named=true,titled=false
+if(!x||!sfHas(x[2]))return null
+var take=function(x){var g=x[0].replace(/의\s*$/,""),P=sfPick(x[2],g+" ")
+n0=x[2]
+titled=P.q
+return{P:P,L:P.L,lb:(x[1]||"").trim()?(x[1].trim()+" "+x[2]):x[2]}}
+var T=take(x),lb=T.lb,PK=T.L
+s=s.slice(x[0].length)
+cur=null
+for(;;){x=rr.exec(s)
+if(!x)return null
+var r=x[1].replace(/\s+/g,"").replace(/^(?:전|본)남편$/,"첫남편")
+hop++
+s=s.slice(x[0].length)
+var end=!s.trim(),kx=named&&SF_KX[n0+"|"+r.replace(/^(?:첫째아들|큰아들|장남|장자)$/,"맏아들").replace(/^(?:첫째딸|큰딸)$/,"맏딸").replace(/^막내$/,"막내아들")]
+if(end&&kx)return sfOut(q,kx[0],kx[1])
+if(end){var p0=cur?(cur.length===1?cur[0].p:null):PK[0],od=p0&&sfOrd(q,p0,r,(first?first+" ":"")+lb)
+if(od)return od}
+if(end&&/(?:아들|딸)$/.test(r)&&!/^(?:아들|딸)$/.test(r)||end&&/^(?:막내|장남|장자)$/.test(r)){var kd=/딸$/.test(r)?"딸":"아들",kz=(sfKRel(cur||PK.slice(0,1).map(function(p){return{p:p,u:false,h:[]}}),kd)||[]).filter(function(e){return!sfKNo(e.p)})
+if(!kz.length)return sfNone(q,"이 앱의 인물 사전에서 "+E(lb)+"의 "+E(x[1])+" 이름을 찾지 못했습니다. 성경에 없다는 뜻은 아닙니다.")
+if(kz.length>1||!/^(?:맏|첫째|장남|장자|큰)/.test(r))return sfOut(q,"누가 "+E(x[1])+"인지는 이 앱에서 확인하지 못했습니다. 인물 사전에 적힌 "+E(lb)+"의 "+kd+"은 "+kz.slice(0,12).map(function(e){return"<b>"+E(sfKD(e.p))+"</b>"}).join(", ")+(kz.length>12?" 등 "+kz.length+"명":"")+"입니다",kz.slice(0,2).map(function(e){return sfKV(e.h[0][0],e.p)}).filter(Boolean))}
+if(/^(?:둘째|셋째|넷째|다섯|여섯|일곱|여덟|아홉|열|장남|장자|큰|작은딸|막내$)/.test(r)&&r!=="큰아버지")return null
+if(end&&hop===1&&!titled&&!cur&&!SF_ORDR.test(r)){/* 이름만 같고 다른 사람들이 저마다 그 관계를 가졌으면 나누어 답함 */
+var HM=PK.map(function(p){var z=sfKRel([{p:p,u:false,h:[]}],r)
+return{p:p,z:(z||[]).filter(function(e){return!sfKNo(e.p)&&!e.u})}}).filter(function(o){return o.z.length})
+if(HM.length>1&&(+HM[0].p.verse_count||0)<3*(+HM[1].p.verse_count||0)){var HR=[]
+return sfOut(q,"이름이 같은 사람이 여럿입니다. "+HM.slice(0,4).map(function(o){var v=sfKV(o.p,o.z[0].p)
+if(v)HR.push(v)
+return E(o.p.briefest_ko&&!/시대/.test(o.p.briefest_ko)?o.p.briefest_ko+" ":"")+E(sfKD(o.p))+"의 "+E(r)+": <b>"+o.z.slice(0,6).map(function(e){return E(sfKD(e.p))}).join(", ")+"</b>"}).join(" / ")+(HM.length>4?" / 그 밖에 "+(HM.length-4)+"명":""),HR)}}
+if(end&&hop===1&&!titled&&!force&&SF_KR0.test(x[1]))return null
+var from=cur||PK.map(function(p){return{p:p,u:false,h:[]}}),pass=/^(?:여종|시녀|하녀|종|유모|제자|친구)$/.test(r),nx=null,who=null
+if(!pass&&!/^첫|^맏|^큰형|막내/.test(r)){/* 같은 이름이 여럿이면 가장 많이 나오는 사람부터, 그 관계가 적힌 사람을 */
+if(cur)nx=sfKRel(cur,r)
+else for(var i=0;i<from.length;i++){nx=sfKRel([from[i]],r)
+if(nx&&nx.length){who=from[i].p
+break}}}else if(!pass){nx=sfKRel(from.slice(0,1),r.replace(/^첫째|^첫|^맏|^막내/,""))
+if(end)return null}
+if(end){if(!nx)return null
+var ok=nx.filter(function(e){return!sfKNo(e.p)}),un=nx.length-ok.length
+var ur=SF_ORDR.test(r),LB=(first?first+" ":"")+lb+"의 "+(ur?(/누나|언니|여동생/.test(r)?"자매":"형제"):x[1])
+if(!ok.length)return sfNone(q,"이 앱의 인물 사전에서 "+E(LB)+" 이름을 찾지 못했습니다. 성경에 없다는 뜻은 아닙니다.")
+var sure=ok.filter(function(e){return!e.u})
+if(sure.length)ok=sure
+if(ok.length>12)ok.sort(function(a,b){return(+b.p.verse_count||0)-(+a.p.verse_count||0)})
+var sh=ok.slice(0,12),R=[],seen={},id=who&&PK.length>1&&!titled&&(PK[0]!==who||(+PK[1].verse_count||0)*3>(+PK[0].verse_count||0))
+sh.slice(0,3).forEach(function(e){e.h.slice(-3).forEach(function(h){if(sfKNo(h[0])||sfKNo(h[1]))return
+var v=sfKV(h[0],h[1]),k=v&&v.join(".")
+if(v&&!seen[k]&&R.length<4){seen[k]=1
+R.push(v)}})})
+var path=sh.length===1&&sh[0].h.length>1?sh[0].h.filter(function(h,i){return i>0}).map(function(h){return h[0]}):[]
+path=path.filter(function(p){return!sfKNo(p)})
+return sfOut(q,sh.map(function(e){return"<b>"+E(sfKD(e.p))+"</b>"}).join(", ")+(ok.length>12?" 등 "+ok.length+"명":"")+"입니다 — "+E(LB)+(nx.note?" ("+nx.note+")":"")+(path.length?" ("+path.map(function(p){return E(sfKD(p))}).join(" → ")+E(sfJo(sfKD(path[path.length-1]).replace(/\(.*/,""))==="은"?"을":"를")+" 거쳐)":"")+(sure.length?"":" (추정)"),R,(miss?[miss]:[]).concat(id&&who.briefest_ko?["같은 이름 "+PK.length+"명 가운데 「"+E(who.briefest_ko)+"」 기준으로 답함"]:[]).concat(ur?["누가 손위인지는 사전에 적혀 있지 않아 「"+(/누나|언니|여동생/.test(r)?"자매":"형제")+"」로 답했습니다"]:[]))}
+if(/^의\s*/.test(s)){s=s.replace(/^의\s*/,"")
+if(!nx||!nx.length)return null
+cur=nx
+lb=lb+"의 "+x[1]
+named=false
+continue}
+s=s.trim()
+var y=nm.exec(s)
+if(!y||!sfHas(y[2]))return null
+var T2=take(y),A2=T2.L,hit=nx?A2.filter(function(p){return nx.some(function(e){return e.p===p})}):[]
+if(hit.length)PK=hit,titled=true
+else{PK=A2
+if(!pass)miss="인물 사전에는 "+E(T2.lb)+sfJo(T2.lb)+" 「"+E(lb+"의 "+x[1])+"」"+(/[가-힣]$/.test(x[1])&&(x[1].charCodeAt(x[1].length-1)-44032)%28?"으로":"로")+" 적혀 있지 않습니다. 이름만 보고 답했습니다"
+titled=titled||pass||!miss}
+first=first?first+" "+lb+"의 "+x[1]:lb+"의 "+x[1]
+lb=T2.lb
+cur=null
+hop=1
+named=true
+s=s.slice(y[0].length)}}
+/* 묻는 말투를 한 꼴로 / 거꾸로 묻기 / 두 사람 사이 */
+var SF_KEND="(?:인가|인지|이에요|예요|이야|야|입니까|이었|였|이냐|냐|일까|\\s*\\??$)"
+function sfKNorm(q){var m,s=q.replace(/\s*\?+$/,"").trim(),RL="(?:(?:두|세|네|다섯|여섯|일곱|열|열두)\\s+)?(?:"+SF_KR.map(function(r){return r.replace(/\s/g,"\\s*")}).join("|")+")(?:들)?"
+if(m=new RegExp("^누가\\s+(.+의\\s*"+RL+")"+SF_KEND).exec(s))return m[1]+"은 누구인가요?"
+if(m=new RegExp("^(.+의\\s*"+RL+")(?:의)?\\s*이름(?:은|이|들은)?(?:\\s*(?:무엇|뭐|누구|어떻게)[가-힣\\s]*)?$").exec(s))return m[1]+"은 누구인가요?"
+if(m=new RegExp("^(.+의\\s*"+RL+")(?:은|는|이|가)?$").exec(s))return m[1]+"은 누구인가요?"
+if(m=/^([가-힣]{1,7}?)(?:님)?(?:을|를)\s*낳은\s*(사람|분|이|어머니|아버지|여자|여인|부모)(?:은|는|이|가)?\s*(?:누구|이름)[가-힣\s]*$/.exec(s))return sfHas(m[1])?m[1]+"의 "+(/아버지/.test(m[2])?"아버지":/어머니|여/.test(m[2])?"어머니":"부모")+"는 누구인가요?":""
+if(m=/^([가-힣]{1,7}?)(?:와|과|하고|랑)\s*(?:결혼한|혼인한)\s*(사람|분|이|여자|여인|남자|왕)(?:은|는|이|가)?\s*(?:누구|이름)[가-힣\s]*$/.exec(s))return sfHas(m[1])?m[1]+"의 배우자는 누구인가요?":""
+if(m=/^누가\s+([가-힣]{1,7}?)(?:와|과|하고|랑)\s*(?:결혼|혼인)(?:했|하였)[가-힣\s]*$/.exec(s))return sfHas(m[1])?m[1]+"의 배우자는 누구인가요?":""
+return""}
+function sfKPool(p){var S={},Q=[p],n=0
+S[p.id]=1
+for(var d=0;d<3;d++){var N=[]
+Q.forEach(function(a){if(n>600)return;["parents","offspring","partners","siblings"].forEach(function(f){sfKE(a,f).forEach(function(e){if(!S[e.p.id]){S[e.p.id]=1
+n++
+N.push(e.p)}})})})
+Q=N}
+return Object.keys(S).filter(function(k){return k!==String(p.id)}).map(function(k){return(personDatabase||[]).filter(function(o){return String(o.id)===k})[0]}).filter(Boolean)}
+function sfKOrdTo(a,b){/* b 가 a 보다 먼저 났으면 1, 뒤면 -1, 모르면 0 */
+for(var i=0;i<SF_ORD.length;i++){var L=SF_ORD[i][2].map(function(x){return x[0]}),x=L.indexOf(String(a.id)),y=L.indexOf(String(b.id))
+if(x>=0&&y>=0)return[y<x?1:-1,SF_ORD[i][3]]}
+return[0]}
+function sfKInv(q){var m=new RegExp("^(?:(?:사도|선지자|제사장)\\s+)?([가-힣]{1,7}?)(?:님)?(?:은|는)\\s*누구의\\s*("+SF_KR.map(function(r){return r.replace(/\s/g,"\\s*")}).join("|")+")"+SF_KEND).exec(q)
+if(!m||!sfHas(m[1])||/^예수/.test(m[1])||/^(?:여종|시녀|하녀|종|유모|제자|친구)$/.test(m[2])||/^[가-힣]*째|^첫|^맏|^막내|^큰|^작은딸|^장/.test(m[2])&&m[2]!=="장인"&&m[2]!=="장모")return null
+var r=m[2].replace(/\s/g,""),P=sfPick(m[1],q),i,W=[],p=null
+if(r==="아우")r="동생"
+for(i=0;i<Math.min(P.L.length,6)&&!W.length;i++){p=P.L[i]
+W=sfKPool(p).filter(function(y){return!sfKNo(y)}).map(function(y){var z=(sfKRel([{p:y,u:false,h:[]}],r)||[]).filter(function(e){return e.p===p})[0]
+return z?{p:y,u:z.u}:null}).filter(Boolean)}
+var sure=W.filter(function(w){return!w.u})
+if(sure.length)W=sure
+if(!W.length)return sfNone(q,"이 앱의 인물 사전에서 "+E(P.lb)+sfJo(P.lb)+" 누구의 "+E(m[2])+"인지 찾지 못했습니다. 성경에 없다는 뜻은 아닙니다.")
+var lab=m[2],R=[],nt=[]
+if(SF_ORDR.test(r)){var K=W.map(function(w){return[w,sfKOrdTo(w.p,p)]}),up=/^(?:형|오빠|누나|언니)$/.test(r),G=K.filter(function(k){return k[1][0]===(up?1:-1)})
+if(G.length){W=G.map(function(k){return k[0]})
+R=G[0][1][1]}else if(K.some(function(k){return k[1][0]}))return null
+else{lab=p.type==="Female"?"자매":"형제"
+nt.push("누가 손위인지는 사전에 적혀 있지 않아 「"+lab+"」로 답했습니다")}}
+var CO=function(w){var v=sfKV(p,w.p)
+if(!v)return 0
+var t=avText(v[0],v[1],v[2])||""
+return[p.name_ko].concat(p.aliases_ko||[]).some(function(n){return n&&t.indexOf(n)>=0})?1:0}
+W.forEach(function(w){w.c=CO(w)})
+if(/며느리|자부|사위|장인|장모|시아버지|시어머니|조카/.test(r)&&W.some(function(w){return w.c}))W=W.filter(function(w){return w.c})
+W.sort(function(a,b){return b.c-a.c||(+b.p.verse_count||0)-(+a.p.verse_count||0)})
+if(!R.length)R=W.slice(0,2).map(function(w){return sfKV(p,w.p)||sfKV(w.p,p)}).filter(Boolean)
+if(P.L.length>1&&!P.q)nt.push("같은 이름 "+P.L.length+"명 가운데 「"+E(p.briefest_ko||p.name_ko)+"」 기준으로 답함")
+return sfOut(q,E(P.lb)+sfJo(P.lb)+" "+W.slice(0,8).map(function(w){return"<b>"+E(sfKD(w.p))+"</b>"}).join(", ")+(W.length>8?" 등 "+W.length+"명":"")+"의 "+E(lab)+"입니다"+(sure.length?"":" (추정)"),R,nt)}
+function sfKTwo(q){var dir=0,md=/^([가-힣]{1,7}?)(?:은|는)\s*([가-힣]{1,7}?)에게\s*어떤\s*관계/.exec(q),m=md||/^([가-힣]{1,7}?)(?:님)?(?:와|과|하고|이랑|랑)\s*([가-힣]{1,7}?)(?:님)?(?:은|는|의|이|가)?\s*(?:서로\s*)?(?:어떤|무슨)?\s*(?:가족\s*|친척\s*)?(?:관계|사이)(?:인가|인지|였|이었|이에요|예요|야|입니까|는|가|\s*\??$)/.exec(q)
+if(!m||!sfHas(m[1])||!sfHas(m[2]))return null
+if(md)dir=1
+var A=m[1],B=m[2],k,sw
+for(sw=0;sw<2;sw++){for(k in SF_KX)if(k.indexOf(A+"|")===0&&SF_KX[k][0].indexOf("<b>"+B+"</b>")>=0)return sfOut(q,E(A)+"의 "+E(k.split("|")[1].replace("첫남편","첫 남편"))+" — "+SF_KX[k][0],SF_KX[k][1])
+k=A
+A=B
+B=k}
+var PA=sfPick(A,q).L.slice(0,6),PB=sfPick(B,q).L.slice(0,6),RS=["아버지","어머니","아들","딸","남편","아내","형제","자매","할아버지","할머니","외할아버지","외할머니","손자","손녀","외삼촌","삼촌","고모","이모","조카","장인","장모","시아버지","시어머니","며느리","사위","증조할아버지","증조할머니","증손자","사촌","동서"],best=null
+PA.forEach(function(a,ia){PB.forEach(function(b,ib){if(a===b)return
+;(dir?[[b,a,B,A]]:[[a,b,A,B],[b,a,B,A]]).forEach(function(t,ti){var L=[],un=false
+RS.forEach(function(r){var z=sfKRel([{p:t[0],u:false,h:[]}],r),e=z&&z.filter(function(e){return e.p===t[1]})[0]
+if(!e||z.note||e.u&&L.length)return
+if(L.length&&/^(?:사촌|조카|증)/.test(r))return
+if(e.u)un=true
+L.push(r)})
+if(!L.length)return
+if(L[0]==="형제"&&t[0].type!==t[1].type)L[0]="형제",un=un
+var sc=(L[0]==="자매"&&t[0].type!==t[1].type?1:0)+(un?-50:0)-(ia+ib)*10-RS.indexOf(L[0])*0.1-ti*0.01
+if(!best||sc>best.s)best={s:sc,t:t,L:L,u:un}})})})
+if(!best)return null
+var t=best.t,o=sfKOrdTo(t[0],t[1]),L=best.L.slice(0,/^(?:아버지|어머니|아들|딸|남편|아내)$/.test(best.L[0])?1:2),R=[]
+if(/^(?:형제|자매)$/.test(L[0])&&o[0]){var fm=t[1].type==="Female"
+L[0]=o[0]>0?(fm?"누나 또는 언니":"형 또는 오빠"):"동생"
+if(o[0]>0)L[0]=fm?(t[0].type==="Female"?"언니":"누나"):(t[0].type==="Female"?"오빠":"형")
+R=o[1]}else{if(L[0]==="자매")L[0]="누이"
+var v=sfKV(t[0],t[1])||sfKV(t[1],t[0])
+if(v)R=[v]}
+return sfOut(q,"<b>"+E(t[3])+"</b>"+sfJo(t[3])+" "+E(t[2])+"의 "+L.map(function(x){return"<b>"+E(x)+"</b>"}).join("이며 ")+"입니다"+(best.u?" (추정)":""),R)}
+/* (b-460) 앞에 붙은 꾸밈말을 떼고, 여러 말투를 한 꼴로 */
+var SF_KTAIL="(?:의)?(?:\\s*이름)?(?:들)?(?:을|를|은|는|이|가)?\\s*(?:좀\\s*)?(?:차례대로\\s*)?(?:누구|무엇|뭐|뭔|어떤|알려|말해|가르쳐|적어|대\\s*봐|$)[가-힣\\s]*$"
+function sfKCore(q){var s=q.replace(/[?!.]+\s*$/,"").replace(/,/g," ").replace(/\s+/g," ").trim(),o=[],m,H=sfHas,add=function(x){if(o.indexOf(x)<0)o.push(x)}
+s=s.replace(/친할아버지/g,"할아버지").replace(/친할머니/g,"할머니").replace(/(?:큰|작은)?누님/g,"누나").replace(/(왕|선지자|사도|제사장|대제사장|회당장|군대\s*장관|총독|장군)\s+(?=[가-힣]{2,})/g," ").replace(/([가-힣]{2,})\s+(?:왕|선지자|사도)(?=은|는|이|가|의|과|와|을|를|\s)/g,"$1").replace(/여(?:선지자|사사)\s+/g," ").replace(/\s+/g," ").trim()
+var NMx="([가-힣]{1,7}?)(?:님)?",CH="(?:두|세|네|다섯|여섯|일곱|열|열두)?\\s*",KID="(아들|딸|자녀|자식|아이)(?:들)?"
+/* 둘 사이의 자녀 */
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:이|가|와|과)\\s*"+NMx+"(?:와의|과의|의)?\\s*사이에(?:서)?\\s*(?:태어난|난|낳은|얻은|생긴)?\\s*"+CH+KID+SF_KTAIL).exec(s)){if(H(m[1])&&H(m[2]))add(["child2",m[1],m[2],m[3]])}
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:와|과)\\s*"+NMx+"의\\s*"+CH+KID+SF_KTAIL).exec(s)){if(H(m[1])&&H(m[2]))add(["child2",m[1],m[2],m[3]])}
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:이|가)\\s*"+NMx+"에게\\s*낳아\\s*준\\s*"+CH+KID+SF_KTAIL).exec(s)){if(H(m[1])&&H(m[2]))add(["child2",m[1],m[2],m[3]])}
+/* X가 낳은 아들 */
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:이|가)\\s*낳은\\s*"+CH+KID+SF_KTAIL).exec(s)){if(H(m[1]))add(["q",m[1]+"의 "+m[2].replace(/자식|아이/,"자녀")+"은 누구인가요?",m[1],s.slice(0,m.index).trim()])}
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:을|를)\\s*낳은\\s*(?:사람|분|여인|여자|어머니)"+SF_KTAIL).exec(s)){if(H(m[1]))add(["q",m[1]+"의 "+(/낳은\s*(?:여|어머니)/.test(s)?"어머니":"부모")+"는 누구인가요?",m[1],s.slice(0,m.index).trim()])}
+/* 결혼 */
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:은|는|이|가)\\s*누구(?:와|과|랑|하고)\\s*(?:결혼|혼인|약혼)[가-힣\\s]*$").exec(s)){if(H(m[1]))add(["q",m[1]+"의 배우자는 누구인가요?"])}
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:와|과|랑|하고)\\s*(?:결혼한|혼인한|약혼한)\\s*(?:사람|분|이|여자|여인|남자|왕)"+SF_KTAIL).exec(s)){if(H(m[1]))add(["q",m[1]+"의 배우자는 누구인가요?"])}
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:이|가)\\s*"+NMx+"(?:와|과)\\s*(?:결혼|혼인)하기\\s*전(?:의)?\\s*(?:첫\\s*)?(남편|아내)"+SF_KTAIL).exec(s))add(["q",m[1]+"의 첫 "+m[3]+"은 누구인가요?"])
+/* 누구의 … */
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:은|는)\\s*(누구의\\s*[가-힣]+(?:\\s[가-힣]+)?)$").exec(s)){if(H(m[1]))add(["q",m[1]+"는 "+m[2]])}
+/* 두 사람 사이 */
+var RW="(?:서로\\s*)?(?:원래\\s*)?(?:어떤|무슨)\\s*(?:가족\\s*|친척\\s*)?(?:관계|사이|친척|가족)[가-힣\\s]*$"
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:은|는|이|가)\\s*(?:원래\\s*|본래\\s*)?"+NMx+"(?:에게|과|와|의|하고|한테|랑)\\s*"+RW).exec(s)||new RegExp("(?:^|\\s)"+NMx+"(?:와|과|하고|랑)\\s*"+NMx+"(?:은|는|의|이|가)?\\s*"+RW).exec(s)){if(H(m[1])&&H(m[2]))add(["q",/(?:은|는|이|가)$/.test(m[0].slice(0,m[0].indexOf(m[2],m[1].length+1)).trim())?m[1]+"는 "+m[2]+"에게 어떤 관계인가요?":m[1]+"와 "+m[2]+"는 어떤 관계인가요?"])}
+if(m=new RegExp("(?:^|\\s)"+NMx+"(?:은|는)\\s*"+NMx+"의\\s*(?:형|동생|누나|언니|오빠|누이|아우)(?:인가요|이에요|예요|이야|야|이었나요)?(?:\\s*(?:아니면\\s*)?(?:형|동생|누나|언니|오빠)[가-힣\\s]*)?$").exec(s)||new RegExp("(?:^|\\s)"+NMx+"(?:와|과|하고)\\s*"+NMx+"\\s*(?:중(?:에서?)?|가운데(?:에서?)?)\\s*(?:누가|맏이|맏아들|형|동생|언니|먼저)[가-힣\\s]*$").exec(s)){if(H(m[1])&&H(m[2]))add(["q",/(?:은|는)\s/.test(m[0].trim().slice(m[1].length,m[1].length+3))?m[1]+"는 "+m[2]+"에게 어떤 관계인가요?":m[1]+"와 "+m[2]+"는 어떤 관계인가요?"])}
+/* 꾸밈말 떼기: 「이름+의」가 시작되는 자리마다 */
+s.split(" ").forEach(function(w,i,A){var pre=A.slice(0,i).join(" ")
+m=/^([가-힣]{1,7}?)(?:님)?의$/.exec(w)
+if(!m||!H(m[1])||i&&/의$/.test(A[i-1]))return
+var t=A.slice(i).join(" ").replace(/([가-힣])\s*이름(?:들)?(?:을|은|이)?\s*(?:알려|말해|가르쳐|무엇|뭐|차례|어떻게)[가-힣\s]*$/,"$1은 누구인가요?").replace(/(?:을|를|은|는)?\s*(?:알려|말해|가르쳐)[가-힣\s]*$/,"은 누구인가요?").replace(/에게는\s*어떤\s*(아들|딸|자녀)(?:들)?이?\s*있[가-힣\s]*$/,"의 $1은 누구인가요?")
+add(["q",t,m[1],pre])})
+if(m=new RegExp("(?:^|\\s)"+NMx+"에게는\\s*어떤\\s*(아들|딸|자녀|형제)(?:들)?이?\\s*있").exec(s)){if(H(m[1]))add(["q",m[1]+"의 "+m[2]+"은 누구인가요?"])}
+return o}
+function sfKChild2(q,a,b,r){var A=sfPick(a,a).L.slice(0,5),B=sfPick(b,b).L.slice(0,5),out=null
+r=/딸/.test(r)?"딸":/아들/.test(r)?"아들":"자녀"
+A.some(function(x){return B.some(function(y){var z=sfKRel([{p:x,u:false,h:[]}],r).filter(function(e){return!sfKNo(e.p)&&sfKE(y,"offspring").some(function(o){return o.p===e.p})})
+if(z.length){out=[z,x,y]
+return true}
+return false})})
+if(!out)return null
+return sfOut(q,out[0].map(function(e){return"<b>"+E(sfKD(e.p))+"</b>"}).join(", ")+"입니다 — "+E(a)+sfKWa(a)+" "+E(b)+"의 "+r,out[0].slice(0,3).map(function(e){return sfKV(out[1],e.p)||sfKV(out[2],e.p)}).filter(Boolean))}
+function sfKWa(n){var c=n.charCodeAt(n.length-1)-44032
+return c>=0&&c%28?"과":"와"}
+/* 이름이 같은 사람이 여럿일 때, 앞에 붙은 꾸밈말로 누구인지 가림 */
+var SF_KC=null
+function sfKCtx(n,pre){var X=nix(),L=(X.pn[n]||[]).slice();(X.pa&&X.pa[n]||[]).forEach(function(p){if(L.indexOf(p)<0)L.push(p)})
+if(L.length<2)return null
+var S0=sfnStems(pre).filter(function(s){return s!==n})
+if(!S0.length)return null
+var P=S0.map(function(s){return new RegExp(sfnPat(s))})
+var R=L.map(function(p){var t=String(p.briefest_ko||"")+" "+String(p.short_ko||"")+" ",V=(p.verses||[]).slice(0,120)
+V.forEach(function(w){t+=" "+(avText(+w.book,+w.chapter,+w.verse)||"")})
+return[P.filter(function(r){return r.test(t)}).length,p]}).sort(function(a,b){return b[0]-a[0]||(+b[1].verse_count||0)-(+a[1].verse_count||0)})
+if(!R[0][0]||R[0][0]*2<S0.length||R[1][0]===R[0][0]&&(+R[0][1].verse_count||0)<8*(+R[1][1].verse_count||0))return[]
+return[R[0][1]]}
+function sfKin1(q){var n=sfKNorm(q),x,tr=/^(르우벤|시므온|레위|유다|단|납달리|갓|아셀|잇사갈|스불론|베냐민|요셉|에브라임|므낫세)\s*지파의\s*(?:조상|시조)(?:은|이)?\s*누구/.exec(q)
+if(tr)return/에브라임|므낫세/.test(tr[1])?sfOut(q,"요셉의 아들 <b>"+tr[1]+"</b>입니다. 야곱이 이 두 손자를 자기 아들로 삼았습니다",[[1,48,5,5]]):sfOut(q,"야곱의 아들 <b>"+tr[1]+"</b>입니다",[[1,35,22,26]])
+if(n){x=sfKin(n,1)
+if(x)return x}
+return sfKInv(q)||sfKTwo(q)||sfKin(q)}
+var SF_KASK=/(?:아들|딸|자녀|아버지|어머니|부모|아내|남편|부인|형제|누이|누나|언니|오빠|동생|(?:^|\s)형(?:은|이|을|인)|할아버지|할머니|손자|손녀|조카|삼촌|고모|이모|사촌|장인|장모|며느리|사위|시어머니|시아버지|결혼|친척|무슨\s*(?:사이|관계)|어떤\s*(?:사이|관계))/
+function sfKinX(q){var x=null,i,C,r,H=function(n,pre){SF_KC=null
+if(!pre||!n)return true
+var c=sfKCtx(n,pre)
+if(c&&!c.length)return false
+if(c)SF_KC={n:n,L:c}
+return true}
+if(/각각|차례대로|중\s*(?:누가\s*)?같|부모\s*중/.test(q))return null
+SF_KC=null
+C=sfKCore(q)
+/* 사람 이름 앞에 꾸밈말이 있으면 그 말로 사람을 가려서 풂 */
+var qn=/^(.*?)\s([가-힣]{1,7}?)(?:님)?(?:은|는)\s*누구의\s/.exec(q)
+if(qn&&sfHas(qn[2])&&!H(qn[2],qn[1]))return sfNone(q,"이름이 같은 사람이 여럿이어서 누구인지 가리지 못했습니다.")
+if(qn&&sfHas(qn[2]))C.unshift(["q",q.slice(qn[1].length+1),qn[2],qn[1]])
+else x=sfKin1(q)
+if(x&&x.main){x.q=q
+return x}
+for(i=0;i<C.length;i++){if(!H(C[i][2],C[i][0]==="q"?C[i][3]:"")){SF_KC=null
+continue}
+r=C[i][0]==="child2"?sfKChild2(q,C[i][1],C[i][2],C[i][3]):sfKin1(C[i][1])
+if(!r&&C[i][0]==="q")r=sfFam(C[i][1])||sfKin(C[i][1].replace(/([가-힣])$/,"$1"),1)
+SF_KC=null
+if(r&&r.main){r.q=q
+return r}}
+if(x)x.q=q
+return x}
+/* 가족을 물었는데 가족 계산으로 풀지 못했으면, 곁에 있는 이름을 늘어놓지 않음 */
+function sfKGate(q,d){if(!d||d.sf||d.who||d.weak||!d.main||/찾지 못했/.test(d.main)||!SF_KASK.test(q)||!/누구|이름|사이|관계|누가|친척|어떤|어느|알려/.test(q))return d
+var t=String(d.main).replace(/<[^>]+>/g,"")
+if(/인물 색인의 가족 관계/.test(t))return sfNone(q,"이 앱에서 확실한 답을 찾지 못했습니다. 성경에 없다는 뜻은 아닙니다.")
+if(!/가족 관계|^\s*[가-힣]{1,7}(?:,\s*[가-힣]{1,7})*\s*\(/.test(t)&&!/^\s*「/.test(t))return d
+if(!/(?:누구|누가|이름|알려)[가-힣\s]*\??$|(?:사이|관계|친척)[가-힣\s]*\??$/.test(q))return d
+return sfNone(q,"이 앱에서 확실한 답을 찾지 못했습니다. 성경에 없다는 뜻은 아닙니다.")}
+/* (b-460 kjm 「검증」 — 나이·수) 표: [낱말 조건(&=모두, /=어느 하나, !=없어야), 답, 근거 절] */
+var SF_NUM=[["성전&유대인/요한복음&몇년", "사십륙 년", [[43, 2, 20, 20]]], ["엘리사벳&숨/지냈/은거&몇달", "다섯 달", [[42, 1, 24, 24]]], ["라합&산&며칠/몇일", "사흘", [[6, 2, 16, 16]]], ["유다/향유&향유&얼마", "삼백 데나리온 이상", [[41, 14, 5, 5], [43, 12, 5, 5]]], ["모세&며칠/몇일/얼마&애도/애곡", "삼십 일", [[5, 34, 8, 8]]], ["비/홍수/방주&며칠/몇일/얼마&내렸/내린/왔/쏟아/띄운", "사십 주야", [[1, 7, 12, 12]]], ["홍수/물&며칠/얼마나/몇일&넘쳤/덮/창일/땅에", "백오십 일", [[1, 7, 24, 24]]], ["노아&몇살/나이/몇세&홍수/방주", "육백 세", [[1, 7, 6, 6]]], ["할례&이스마엘&몇살/나이/몇세", "십삼 세", [[1, 17, 25, 25]]], ["할례&아브라함&몇살/나이/몇세", "구십구 세", [[1, 17, 24, 24]]], ["할례&며칠/몇일/언제&난/태어/아기/아이/받", "난 지 팔 일 만", [[1, 17, 12, 12]]], ["이스마엘&몇살/나이/몇세&죽/살았/까지", "백삼십칠 세", [[1, 25, 17, 17]]], ["이스마엘&몇살/나이/몇세&낳/태어", "이스마엘이 태어날 때 아브라함은 팔십륙 세", [[1, 16, 16, 16]]], ["조카롯/롯을/롯&몇명/몇사람&데리/구하/용사/군사/병사/종", "삼백십팔 명", [[1, 14, 14, 14]]], ["십일조/멜기세덱&얼마/몇분", "십분의 일", [[1, 14, 20, 20]]], ["소돔&의인&몇명/몇사람&마지막/끝", "열 명", [[1, 18, 32, 32]]], ["소돔&의인&몇명/몇사람&처음", "오십 명", [[1, 18, 24, 24]]], ["막벨라/굴&얼마/몇세겔", "은 사백 세겔", [[1, 23, 15, 16]]], ["리브가&약대/낙타&몇", "약대 열 필", [[1, 24, 10, 10]]], ["이삭&몇살/나이/몇세&결혼/아내/리브가", "사십 세", [[1, 25, 20, 20]]], ["이삭&몇살/나이/몇세&야곱/쌍둥이", "육십 세", [[1, 25, 26, 26]]], ["에서&몇살/나이/몇세&결혼/아내", "사십 세", [[1, 26, 34, 34]]], ["라헬&몇년/몇해/얼마&일/섬", "칠 년. 레아를 먼저 얻은 뒤 라헬을 위해 다시 칠 년을 일했습니다", [[1, 29, 20, 20], [1, 29, 27, 27], [1, 29, 30, 30]]], ["라반&몇년/몇해/얼마&집/섬/일/있", "이십 년. 두 딸을 위해 십사 년, 양 떼를 위해 육 년입니다", [[1, 31, 41, 41]]], ["라반&품삯&몇번", "열 번", [[1, 31, 7, 7]]], ["에서&몇명/몇사람&데리/거느/오", "사백 명", [[1, 32, 6, 6]]], ["야곱&절/엎드/몸을&몇번", "일곱 번", [[1, 33, 3, 3]]], ["요셉&얼마/은&팔", "은 이십 개", [[1, 37, 28, 28]]], ["요셉&몇살/나이/몇세&팔", "십칠 세 소년 때. 양을 치던 때의 나이이며, 이 장에서 팔렸습니다", [[1, 37, 2, 2], [1, 37, 28, 28]]], ["풍년&몇년/몇해/얼마", "칠 년", [[1, 41, 29, 29]]], ["흉년&애굽/요셉&몇년/몇해/얼마", "칠 년", [[1, 41, 30, 30]]], ["흉년&다윗&몇년/몇해", "삼 년", [[10, 21, 1, 1]]], ["흉년&엘리사/수넴&몇년/몇해", "칠 년", [[12, 8, 1, 1]]], ["베냐민&몇배&음식/먹/식물/많", "다섯 배", [[1, 43, 34, 34]]], ["베냐민&은&얼마/몇", "은 삼백 개와 옷 다섯 벌", [[1, 45, 22, 22]]], ["야곱&애굽&몇살/나이/몇세&갔/내려/만/바로", "백삼십 세", [[1, 47, 9, 9]]], ["야곱&애굽&몇년/몇해/얼마", "십칠 년", [[1, 47, 28, 28]]], ["야곱&애굽&몇명/몇사람", "칠십 명", [[1, 46, 27, 27]]], ["요셉&형제&몇명/몇사람&!팔", "열한 명. 요셉까지 야곱의 아들은 열둘입니다", [[1, 35, 22, 26]]], ["요셉&애굽&곡식/세금/토지&얼마/몇분", "오분의 일", [[1, 47, 26, 26]]], ["아기/갓난/모세&몇달/얼마&숨", "석 달", [[2, 2, 2, 2]]], ["미디안제사장/이드로/르우엘&딸&몇", "일곱", [[2, 2, 16, 16]]], ["재앙&애굽/바로/이집트/모세&몇", "열 가지. 피, 개구리, 이, 파리, 생축의 악질, 독종, 우박, 메뚜기, 흑암, 장자의 죽음입니다", [[2, 7, 20, 20], [2, 12, 29, 29]]], ["흑암/어둠&애굽&며칠/몇일/얼마", "삼 일", [[2, 10, 22, 22]]], ["어둠/캄캄&며칠/몇일&!십자가", "삼 일", [[2, 10, 22, 22]]], ["이스라엘&애굽&몇년/몇해/얼마&!뒤/후", "사백삼십 년", [[2, 12, 40, 40]]], ["출애굽/애굽에서나&몇명/사람/장정", "장정이 육십만 명쯤", [[2, 12, 37, 37]]], ["무교병/누룩없는/무교절&며칠/몇일/얼마", "칠 일", [[2, 12, 15, 15]]], ["엘림&샘/물/종려/야자", "물샘 열둘과 종려 칠십 주", [[2, 15, 27, 27]]], ["만나&몇년/몇해/얼마나/얼마동안&먹", "사십 년", [[2, 16, 35, 35]]], ["만나&얼마/몇&한사람/하루/거두", "한 사람에 한 오멜씩", [[2, 16, 16, 16]]], ["시내산/산에/산위/산꼭대기&모세&며칠/몇일/얼마", "사십 일 사십 야", [[2, 24, 18, 18], [2, 34, 28, 28]]], ["십계명&몇개/몇가지/몇계명", "열 가지", [[2, 34, 28, 28]]], ["돌판&몇", "두 개", [[2, 31, 18, 18]]], ["언약궤/법궤&크기/길이/얼마", "길이 두 규빗 반, 너비 한 규빗 반, 높이 한 규빗 반", [[2, 25, 10, 10]]], ["등대/등잔대/촛대&가지&몇", "여섯 가지. 가운데 줄기까지 등잔은 일곱입니다", [[2, 25, 32, 32], [2, 25, 37, 37]]], ["진설병/떡상&몇", "열두 덩이", [[3, 24, 5, 5]]], ["금송아지&몇명/몇사람&죽", "삼천 명쯤", [[2, 32, 28, 28]]], ["안식년&몇년/몇해", "일곱째 해", [[3, 25, 4, 4]]], ["희년&몇년/몇해", "오십 년째 되는 해", [[3, 25, 10, 10]]], ["정탐꾼/정탐&몇명/몇사람&!숨/라합/여리고", "열두 명", [[4, 13, 2, 15], [5, 1, 23, 23]]], ["정탐&며칠/몇일/얼마", "사십 일", [[4, 13, 25, 25]]], ["여리고&정탐/정탐꾼&몇명/몇사람", "두 명", [[6, 2, 1, 1]]], ["라합&정탐/정탐꾼&몇명/몇사람", "두 명", [[6, 2, 1, 1]]], ["광야&몇년/몇해/얼마&!예수", "사십 년", [[4, 14, 33, 33], [5, 8, 2, 2]]], ["고라&몇명/몇사람&!향/족장", "재앙으로 만 사천칠백 명이 죽었고, 고라의 일로 죽은 사람은 따로입니다", [[4, 16, 49, 49]]], ["고라&족장/향/분향/함께&몇명/몇사람", "이백오십 명", [[4, 16, 2, 2], [4, 16, 35, 35]]], ["아론&몇살/나이/몇세&죽/살았", "백이십삼 세", [[4, 33, 39, 39]]], ["아론/모세&몇일/며칠/얼마&애곡/울/슬퍼", "삼십 일", [[4, 20, 29, 29], [5, 34, 8, 8]]], ["발람&나귀&몇번&때", "세 번", [[4, 22, 28, 28]]], ["발람&제단/단&몇", "일곱", [[4, 23, 1, 1]]], ["바알브올/염병/싯딤&몇명/몇사람&죽", "이만 사천 명", [[4, 25, 9, 9]]], ["도피성&몇", "여섯 곳", [[4, 35, 6, 6]]], ["레위&성읍&몇", "사십팔 성읍", [[4, 35, 7, 7]]], ["레위&몇살/나이/몇세&봉사/일/섬", "삼십 세부터 오십 세까지. 민수기 8장은 이십오 세부터라고 적습니다", [[4, 4, 3, 3], [4, 8, 24, 24]]], ["이스라엘지파는/이스라엘의지파는/이스라엘지파가/이스라엘지파의수/이스라엘의지파&몇&!나누/못한", "열두 지파", [[1, 49, 28, 28]]], ["바산/옥&침상/침대&길이/크기/얼마", "길이 아홉 규빗, 너비 네 규빗", [[5, 3, 11, 11]]], ["매&몇대/얼마&때리/율법/넘", "사십을 넘기지 말라고 했습니다", [[5, 25, 3, 3]]], ["모세&모압/평지&며칠", "삼십 일", [[5, 34, 8, 8]]], ["요단&돌&몇개/몇", "열둘", [[6, 4, 3, 3]]], ["여리고&일곱째날/마지막날/제칠일/칠일째&몇번/몇바퀴", "일곱 번", [[6, 6, 4, 4], [6, 6, 15, 15]]], ["여리고&며칠/몇일/얼마", "엿새 동안 날마다 한 번씩 돌고, 일곱째 날에 일곱 번 돌았습니다. 모두 칠 일입니다", [[6, 6, 3, 4]]], ["여리고&몇바퀴/몇번", "엿새 동안 날마다 한 번, 일곱째 날에 일곱 번 돌았습니다", [[6, 6, 3, 4]]], ["여리고&제사장/나팔&몇", "제사장 일곱 명이 양각나팔 일곱을 잡았습니다", [[6, 6, 4, 4]]], ["아이성/아이&몇명/몇사람&죽/처음", "처음 싸움에서 이스라엘 사람이 삼십육 명쯤 죽었습니다", [[6, 7, 5, 5]]], ["여호수아&왕&몇&무찌/쳐/이긴/정복/죽", "요단 서편에서 친 왕은 서른한 명", [[6, 12, 24, 24]]], ["갈렙&몇살/나이/몇세&정탐/살피/엿보", "사십 세", [[6, 14, 7, 7]]], ["갈렙&몇살/나이/몇세&헤브론/산지/달라/땅/기업", "팔십오 세", [[6, 14, 10, 12]]], ["여호수아&몇살/나이/몇세&죽/살", "백십 세", [[6, 24, 29, 29]]], ["아도니베섹&왕&몇", "칠십 명", [[7, 1, 7, 7]]], ["에글론/모압왕&몇년/몇해", "십팔 년", [[7, 3, 14, 14]]], ["에훗&몇년/몇해/얼마&평온/태평", "팔십 년", [[7, 3, 30, 30]]], ["삼갈&몇명/몇사람", "육백 명", [[7, 3, 31, 31]]], ["시스라/야빈&철병거/병거&몇", "구백 승", [[7, 4, 3, 3]]], ["드보라/바락&몇년/몇해/얼마&평온/태평", "사십 년", [[7, 5, 31, 31]]], ["바락/드보라&몇명/몇사람&데리/군사/용사/군대", "일만 명", [[7, 4, 10, 10]]], ["야빈&몇년/몇해", "이십 년", [[7, 4, 3, 3]]], ["미디안&기드온/사사/이스라엘&몇년/몇해", "칠 년", [[7, 6, 1, 1]]], ["기드온&몇명/몇사람&처음", "처음에는 삼만 이천 명이 모였습니다", [[7, 7, 3, 3]]], ["기드온&몇명/몇사람&두려/떨/돌아", "이만 이천 명이 돌아가고 만 명이 남았습니다", [[7, 7, 3, 3]]], ["기드온&몇명/몇사람&아들", "칠십 명", [[7, 8, 30, 30]]], ["기드온&몇명/몇사람/용사/군사&!아들", "삼백 명", [[7, 7, 6, 7]]], ["기드온&평온/태평&몇년/얼마", "사십 년", [[7, 8, 28, 28]]], ["아비멜렉&몇년/몇해", "삼 년", [[7, 9, 22, 22]]], ["아비멜렉&형제&몇", "칠십 명", [[7, 9, 5, 5]]], ["입다&몇년/몇해", "육 년", [[7, 12, 7, 7]]], ["입다&딸&몇달/얼마", "두 달", [[7, 11, 37, 38]]], ["쉽볼렛/십볼렛/에브라임&몇명/몇사람&죽", "사만 이천 명", [[7, 12, 6, 6]]], ["삼손&몇년/몇해/얼마&사사", "이십 년", [[7, 15, 20, 20]]], ["삼손&턱뼈/나귀&몇명/몇사람", "일천 명", [[7, 15, 15, 15]]], ["삼손&여우&몇", "삼백 마리", [[7, 15, 4, 4]]], ["삼손&머리/털/가닥&몇", "일곱 가닥", [[7, 16, 13, 13]]], ["들릴라&은/얼마/돈", "블레셋 방백들이 저마다 은 천일백 개씩 주겠다고 했습니다", [[7, 16, 5, 5]]], ["삼손&지붕&몇명/몇사람", "삼천 명쯤", [[7, 16, 27, 27]]], ["삼손&옷/베옷/수수께끼&몇", "베옷 삼십 벌과 겉옷 삼십 벌", [[7, 14, 12, 12]]], ["삼손&수수께끼/잔치&며칠/몇일", "잔치하는 칠 일 동안", [[7, 14, 12, 12]]], ["블레셋&삼손/이스라엘&몇년/몇해", "사십 년", [[7, 13, 1, 1]]], ["나오미&모압&몇년/몇해/얼마", "십 년쯤", [[8, 1, 4, 4]]], ["보아스&보리&얼마/몇", "보리를 여섯 번 되어 주었습니다", [[8, 3, 15, 15]]], ["보아스&장로&몇", "열 명", [[8, 4, 2, 2]]], ["엘리&몇살/나이/몇세&죽", "구십팔 세", [[9, 4, 15, 15], [9, 4, 18, 18]]], ["엘리&몇년/몇해/얼마&사사/다스", "사십 년", [[9, 4, 18, 18]]], ["법궤/언약궤&블레셋&몇달/얼마", "일곱 달", [[9, 6, 1, 1]]], ["법궤/언약궤&기럇여아림&몇년/몇해/얼마", "이십 년", [[9, 7, 2, 2]]], ["사울&몇살/나이/몇세&왕", "사십 세", [[9, 13, 1, 1]]], ["골리앗&키/크기/신장", "여섯 규빗 한 뼘", [[9, 17, 4, 4]]], ["골리앗&며칠/몇일/얼마동안/얼마나&!갑옷/무게", "사십 일", [[9, 17, 16, 16]]], ["골리앗&창&무게/세겔", "창날의 철이 육백 세겔", [[9, 17, 7, 7]]], ["골리앗&갑옷/무게&!창", "갑옷은 놋 오천 세겔", [[9, 17, 5, 5]]], ["다윗&돌&몇", "다섯 개", [[9, 17, 40, 40]]], ["다윗/미갈&양피/블레셋&몇명/몇", "이백 명. 사울이 바란 것은 백 명이었습니다", [[9, 18, 25, 25], [9, 18, 27, 27]]], ["이새&아들&몇", "여덟 명", [[9, 17, 12, 12]]], ["사울&놉/제사장&몇명/몇사람", "팔십오 명", [[9, 22, 18, 18]]], ["다윗&아둘람/굴&몇명/몇사람", "사백 명쯤", [[9, 22, 2, 2]]], ["다윗&시글락/블레셋땅/블레셋지방&몇달/얼마/몇년", "일 년 사 개월", [[9, 27, 7, 7]]], ["나발&며칠/몇일", "열흘쯤 뒤", [[9, 25, 38, 38]]], ["나발&양/염소&몇", "양 삼천과 염소 일천", [[9, 25, 2, 2]]], ["사울&아들&몇&죽/전사", "세 아들", [[9, 31, 6, 6]]], ["다윗&몇살/나이/몇세&왕", "삼십 세", [[10, 5, 4, 4]]], ["다윗&헤브론&몇년/몇해/얼마", "칠 년 육 개월", [[10, 5, 5, 5]]], ["다윗&예루살렘&몇년/몇해/얼마", "삼십삼 년", [[10, 5, 5, 5]]], ["므비보셋&몇살/나이/몇세", "다섯 살에 절게 되었습니다", [[10, 4, 4, 4]]], ["법궤/언약궤&오벧에돔&몇달/얼마", "석 달", [[10, 6, 11, 11]]], ["바르실래&몇살/나이/몇세", "팔십 세", [[10, 19, 32, 32]]], ["압살롬&머리/털&무게/얼마", "이백 세겔", [[10, 14, 26, 26]]], ["압살롬&그술&몇년/몇해/얼마", "삼 년", [[10, 13, 38, 38]]], ["압살롬&왕의얼굴/얼굴/아버지를만&몇년/몇해/얼마", "이 년", [[10, 14, 28, 28]]], ["압살롬&창/작은창&몇", "셋", [[10, 18, 14, 14]]], ["다윗&인구/온역/전염병&몇명/몇사람&죽", "칠만 명", [[10, 24, 15, 15]]], ["인구&다윗&몇달/얼마나걸", "아홉 달 스무 날", [[10, 24, 8, 8]]], ["아라우나/타작마당&얼마/은", "은 오십 세겔", [[10, 24, 24, 24]]], ["솔로몬&첩/후궁&몇", "삼백 명", [[11, 11, 3, 3]]], ["솔로몬&아내/왕비/후비/부인&몇", "후비가 칠백 명, 빈장이 삼백 명", [[11, 11, 3, 3]]], ["솔로몬&잠언&몇", "삼천 가지", [[11, 4, 32, 32]]], ["솔로몬&노래&몇", "일천다섯 편", [[11, 4, 32, 32]]], ["솔로몬&병거&몇", "일천사백 승", [[11, 10, 26, 26]]], ["솔로몬&마병&몇", "일만 이천 명", [[11, 10, 26, 26]]], ["솔로몬&금&얼마/몇&!스바", "한 해에 들어온 금이 육백육십육 달란트", [[11, 10, 14, 14]]], ["스바&금&얼마/몇", "금 일백이십 달란트", [[11, 10, 10, 10]]], ["솔로몬&일천번제/번제/기브온&몇", "일천 번제", [[11, 3, 4, 4]]], ["성전&출애굽/애굽에서&몇년/몇해", "사백팔십 년째", [[11, 6, 1, 1]]], ["솔로몬/성전&두집/왕궁을합/성전과왕궁/성전과궁&몇년/몇해/얼마", "이십 년", [[11, 9, 10, 10]]], ["솔로몬/성전&몇년/몇해/얼마&지/건축/걸&!궁/자기집/왕궁", "칠 년", [[11, 6, 38, 38]]], ["솔로몬&궁/자기집/왕궁&몇년/몇해/얼마", "십삼 년", [[11, 7, 1, 1]]], ["성전&크기/길이&솔로몬", "길이 육십 규빗, 너비 이십 규빗, 높이 삼십 규빗", [[11, 6, 2, 2]]], ["놋바다&소&몇", "열둘", [[11, 7, 25, 25]]], ["여로보암/아히야&옷/조각&몇", "옷을 열두 조각으로 찢어 열 조각을 여로보암에게 주었습니다", [[11, 11, 30, 31]]], ["북이스라엘/여로보암&지파&몇", "열 지파", [[11, 11, 31, 31]]], ["그릿/까마귀&하루&몇번", "아침과 저녁, 두 번", [[11, 17, 6, 6]]], ["엘리야&비/가뭄&몇년/몇해/얼마", "삼 년 육 개월", [[59, 5, 17, 17], [42, 4, 25, 25]]], ["가뭄&아합&몇년/몇해/얼마", "삼 년 육 개월", [[59, 5, 17, 17], [42, 4, 25, 25]]], ["갈멜/바알&선지자&몇명/몇사람&!아세라/오바댜", "사백오십 명. 아세라의 선지자 사백 명도 따로 있었습니다", [[11, 18, 22, 22], [11, 18, 19, 19]]], ["아세라&선지자&몇", "사백 명", [[11, 18, 19, 19]]], ["오바댜&선지자&몇", "백 명", [[11, 18, 4, 4]]], ["엘리야&제단/단&돌&몇", "열두 개", [[11, 18, 31, 31]]], ["엘리야&물&몇번&!요단", "세 번", [[11, 18, 34, 34]]], ["엘리야&구름/바다/사환&몇번", "일곱 번", [[11, 18, 43, 44]]], ["엘리야&호렙&며칠/몇일/얼마", "사십 주 사십 야", [[11, 19, 8, 8]]], ["바알&무릎/꿇&몇", "칠천 명", [[11, 19, 18, 18]]], ["엘리야&찾&며칠/몇일", "사흘", [[12, 2, 17, 17]]], ["엘리사&영감/갑절/성령&몇배/얼마", "갑절", [[12, 2, 9, 9]]], ["엘리사&아이/곰/대머리&몇", "사십이 명", [[12, 2, 24, 24]]], ["수넴&아이/아들&재채기&몇", "일곱 번", [[12, 4, 35, 35]]], ["나아만&몇번", "일곱 번", [[12, 5, 14, 14]]], ["게하시&은/옷/얼마", "은 두 달란트와 옷 두 벌", [[12, 5, 23, 23]]], ["요아스&활/화살/땅&몇번", "세 번", [[12, 13, 18, 19]]], ["히스기야&병/생명/목숨/수명/더&몇년/몇해/얼마", "십오 년", [[12, 20, 6, 6]]], ["히스기야&해시계/그림자/일영&몇", "십 도", [[12, 20, 11, 11]]], ["앗수르/산헤립&몇명/몇사람/얼마&죽/천사/여호와의사자", "십팔만 오천 명", [[12, 19, 35, 35]]], ["아합&아들&몇", "칠십 명", [[12, 10, 1, 1]]], ["요아스&숨&몇년/몇해/얼마", "육 년", [[12, 11, 3, 3]]], ["바벨론&포로/포로생활&몇년/몇해/얼마", "칠십 년", [[24, 29, 10, 10], [14, 36, 21, 21]]], ["포로&귀환/돌아&몇명/몇사람", "처음 돌아온 회중이 사만 이천삼백육십 명", [[15, 2, 64, 64]]], ["느헤미야/성벽&며칠/몇일/얼마&!여리고", "오십이 일", [[16, 6, 15, 15]]], ["에스더&금식&며칠/몇일", "밤낮 삼 일", [[17, 4, 16, 16]]], ["아하수에로&잔치&며칠/몇일/얼마", "일백팔십 일. 그 뒤에 도성 백성을 위한 잔치를 칠 일 더 베풀었습니다", [[17, 1, 4, 5]]], ["아하수에로&도/지방&몇", "일백이십칠 도", [[17, 1, 1, 1]]], ["하만&나무/장대&높이/얼마/몇", "오십 규빗", [[17, 5, 14, 14]]], ["하만&아들&몇", "열 명", [[17, 9, 10, 10]]], ["하만&은/달란트&얼마/몇", "은 일만 달란트", [[17, 3, 9, 9]]], ["에스더&열두달/몸단장/정결/몸을&몇달/얼마", "열두 달", [[17, 2, 12, 12]]], ["에스더&부름/부르심/못했/부르지&며칠/몇일", "삼십 일", [[17, 4, 11, 11]]], ["부림절&며칠/몇일", "이틀", [[17, 9, 27, 27]]], ["욥&딸&몇", "세 명", [[18, 1, 2, 2]]], ["욥&아들&몇", "일곱 명", [[18, 1, 2, 2]]], ["욥&양&몇&!나중/뒤/후", "칠천 마리. 나중에는 일만 사천 마리가 되었습니다", [[18, 1, 3, 3], [18, 42, 12, 12]]], ["욥&약대/낙타&몇", "삼천 마리", [[18, 1, 3, 3]]], ["욥&친구&몇명/몇사람", "세 명", [[18, 2, 11, 11]]], ["욥&친구&며칠/몇일", "칠 일 칠 야", [[18, 2, 13, 13]]], ["욥&몇년/몇해/더살&시험/뒤/후/더", "일백사십 년", [[18, 42, 16, 16]]], ["욥&재산/소유/복&몇배", "갑절", [[18, 42, 10, 10]]], ["사람/인생/우리&수명/연수/연수는&몇/얼마&시편/모세", "칠십이요 강건하면 팔십", [[19, 90, 10, 10]]], ["스랍&날개&몇", "여섯", [[23, 6, 2, 2]]], ["그룹&얼굴&몇", "네 얼굴", [[26, 1, 10, 10]]], ["예레미야&바벨론&몇년", "칠십 년", [[24, 25, 11, 11]]], ["다니엘&하루&몇번&기도", "세 번", [[27, 6, 10, 10]]], ["다니엘&채식/채소/물&며칠/몇일", "열흘", [[27, 1, 12, 12]]], ["다니엘&친구&몇", "세 명. 하나냐, 미사엘, 아사랴입니다", [[27, 1, 6, 6]]], ["풀무&몇배", "칠 배", [[27, 3, 19, 19]]], ["풀무&몇명/몇사람&던져/던진/들어/떨어", "세 명", [[27, 3, 23, 23]]], ["풀무&걷/보인/보였/다니&몇", "네 명", [[27, 3, 25, 25]]], ["금신상/신상&느부갓네살&높이/크기", "높이 육십 규빗, 너비 여섯 규빗", [[27, 3, 1, 1]]], ["느부갓네살&짐승/들짐승/쫓&몇년/얼마/몇해", "일곱 때", [[27, 4, 25, 25]]], ["다니엘&짐승&몇", "네 짐승", [[27, 7, 3, 3]]], ["다니엘&이레&몇", "칠십 이레", [[27, 9, 24, 24]]], ["다니엘&슬퍼/금식&며칠/몇일/얼마", "세 이레", [[27, 10, 2, 2]]], ["요나&니느웨/니느웨가/무너&며칠/몇일&뒤/후/지나/무너/망", "사십 일", [[32, 3, 4, 4]]], ["요나&며칠/몇일&물고기/뱃속/배속", "밤낮 삼 일", [[32, 1, 17, 17]]], ["니느웨&몇명/사람/인구/좌우", "좌우를 분변하지 못하는 사람이 십이만여 명", [[32, 4, 11, 11]]], ["니느웨&크기/며칠길/얼마나큰", "사흘길", [[32, 3, 3, 3]]], ["스가랴&은/품삯&얼마/몇", "은 삼십", [[38, 11, 12, 12]]], ["예수&족보/대수/세대/대&아브라함/다윗&몇", "열네 대씩", [[40, 1, 17, 17]]], ["동방박사/박사&예물/선물&몇", "황금, 유향, 몰약 세 가지", [[40, 2, 11, 11]]], ["동방박사/박사&몇명/몇사람", "몇 명인지 성경에 적혀 있지 않습니다. 예물이 세 가지라서 흔히 세 사람으로 생각합니다", [[40, 2, 1, 1], [40, 2, 11, 11]]], ["헤롯&아기/아이/사내&몇살/이하", "두 살부터 그 아래", [[40, 2, 16, 16]]], ["예수&금식/광야/시험&며칠/몇일/얼마", "사십 일", [[40, 4, 2, 2]]], ["시험&예수/마귀/사탄&몇번/몇가지", "세 가지", [[40, 4, 3, 10]]], ["예수&몇살/나이/몇세&성전/선생/유월절/잃", "열두 살", [[42, 2, 42, 42]]], ["예수&몇살/나이/몇세&사역/시작/세례/가르/전도/공생애", "삼십 세쯤", [[42, 3, 23, 23]]], ["예수&할례/이름&며칠/몇일", "여드레", [[42, 2, 21, 21]]], ["예수&제자&둘씩/보내/전도/파송&몇", "열두 제자를 보내셨고, 그 뒤에 칠십 인을 둘씩 보내셨습니다", [[42, 9, 1, 2], [42, 10, 1, 1]]], ["제자&몇명/몇사람&예수/열둘/사도", "열두 명", [[40, 10, 2, 2]]], ["가나/포도주/항아리&몇&!통/물이", "여섯 개", [[43, 2, 6, 6]]], ["성전&사십륙/헤롯/짓&예수/유대인&몇년", "사십륙 년", [[43, 2, 20, 20]]], ["사마리아&남편&몇", "다섯 명", [[43, 4, 18, 18]]], ["베데스다/삼십팔&몇년/몇해/얼마", "삼십팔 년", [[43, 5, 5, 5]]], ["베데스다&행각&몇", "다섯", [[43, 5, 2, 2]]], ["날때부터/혈루/피흘리&몇년/몇해/얼마", "열두 해", [[42, 8, 43, 43]]], ["야이로&몇살/나이/몇세", "열두 살쯤", [[42, 8, 42, 42]]], ["꼬부라/굽은/허리&몇년/몇해/얼마", "십팔 년", [[42, 13, 11, 11]]], ["오병이어/떡다섯/보리떡/오천명/먹고남은/남은조각&바구니/광주리/남은/남았&몇/얼마&!사천/일곱", "열두 바구니", [[40, 14, 20, 20]]], ["오병이어/떡다섯/보리떡&몇명/몇사람", "여자와 아이 외에 오천 명쯤", [[40, 14, 21, 21]]], ["오병이어&떡&몇", "떡 다섯 개와 물고기 두 마리", [[40, 14, 17, 17]]], ["오병이어&물고기&몇", "두 마리", [[40, 14, 17, 17]]], ["떡일곱/칠병/사천명&바구니/광주리/남은&몇", "일곱 광주리", [[40, 15, 37, 37]]], ["떡일곱/칠병&몇명/몇사람", "여자와 아이 외에 사천 명", [[40, 15, 38, 38]]], ["떡&몇개&예수/먹이", "오천 명을 먹이실 때는 떡 다섯 개, 사천 명을 먹이실 때는 떡 일곱 개였습니다", [[40, 14, 17, 17], [40, 15, 34, 34]]], ["변화산/높은산&제자&몇", "세 명. 베드로, 야고보, 요한입니다", [[40, 17, 1, 1]]], ["용서&몇번&예수/일흔/대답/말씀", "일곱 번을 일흔 번까지", [[40, 18, 22, 22]]], ["용서&몇번&베드로/물었", "일곱 번", [[40, 18, 21, 21]]], ["잃은양/잃어버린양/길잃은양/길을잃은양&몇&!두고/남겨", "한 마리. 백 마리 가운데 하나입니다", [[42, 15, 4, 4]]], ["양&비유&두고/남겨/산에/들에&몇마리", "아흔아홉 마리", [[40, 18, 12, 12]]], ["양&목자/비유/백&몇마리", "백 마리 가운데 한 마리를 잃었습니다", [[42, 15, 4, 4]]], ["드라크마&몇", "열 개 가운데 하나를 잃었습니다", [[42, 15, 8, 8]]], ["일만달란트/빚진종/무자비한종&얼마/몇", "일만 달란트를 빚졌고, 동료에게서 받을 것은 백 데나리온이었습니다", [[40, 18, 24, 24], [40, 18, 28, 28]]], ["포도원&품삯/품꾼/일꾼&얼마/몇", "한 데나리온", [[40, 20, 2, 2]]], ["처녀&슬기/지혜/미련/어리석&몇", "열 처녀 가운데 다섯은 슬기 있고 다섯은 미련했습니다", [[40, 25, 2, 2]]], ["처녀&비유/신랑/등&몇", "열 명", [[40, 25, 1, 1]]], ["달란트&비유/종/주인/맡&몇/얼마", "세 종에게 다섯, 둘, 하나를 맡겼습니다", [[40, 25, 15, 15]]], ["므나&종/비유&몇/얼마", "열 종에게 열 므나", [[42, 19, 13, 13]]], ["나병/문둥/한센/나은사람&몇&돌아/감사/사례", "한 명", [[42, 17, 15, 16]]], ["나병/문둥/한센&몇명/몇사람", "열 명", [[42, 17, 12, 12]]], ["바리새인&금식&몇번", "이레에 두 번", [[42, 18, 12, 12]]], ["삭개오&몇배", "네 배", [[42, 19, 8, 8]]], ["삭개오&얼마/재산/절반", "재산의 절반", [[42, 19, 8, 8]]], ["과부&얼마/돈/헌금/넣&!재판", "두 렙돈, 곧 한 고드란트", [[41, 12, 42, 42]]], ["향유/옥합/나드&얼마/값", "삼백 데나리온 이상", [[41, 14, 5, 5]]], ["가룟/유다/예수&은/얼마/몇냥&팔/넘기", "은 삼십", [[40, 26, 15, 15]]], ["베드로&부인/모른다&몇번", "세 번", [[40, 26, 75, 75]]], ["베드로&닭/닭이&몇번", "세 번 부인할 것이라고 하셨습니다", [[40, 26, 34, 34]]], ["베드로&사랑하/물으/내양&몇번", "세 번", [[43, 21, 17, 17]]], ["겟세마네&기도&몇번", "세 번", [[40, 26, 44, 44]]], ["천사/열두영/영더&예수/겟세마네&몇", "열두 영 더 되는 천사", [[40, 26, 53, 53]]], ["십자가&몇시&못박/달리", "마가복음은 제삼 시(지금 시각으로 오전 아홉 시쯤)라고 적습니다. 요한복음은 빌라도의 재판을 제육 시쯤으로 적습니다", [[41, 15, 25, 25], [43, 19, 14, 14]]], ["십자가/예수&몇시&돌아/죽/운명/숨", "제구 시쯤(지금 시각으로 오후 세 시쯤)", [[40, 27, 46, 46], [40, 27, 50, 50]]], ["십자가/예수&어둠/캄캄/어두&몇시/몇시간/얼마", "제육 시부터 제구 시까지", [[40, 27, 45, 45]]], ["십자가/예수&함께/강도/양쪽&몇", "두 명", [[40, 27, 38, 38]]], ["십자가&말씀&몇", "복음서 네 권에 나뉘어 모두 일곱 마디가 나옵니다", [[42, 23, 34, 34], [42, 23, 43, 43], [43, 19, 26, 27], [40, 27, 46, 46], [43, 19, 28, 28], [43, 19, 30, 30], [42, 23, 46, 46]]], ["부활&예수&며칠/몇일&만에/뒤/후&!하늘/승천/계셨/동안/보이", "사흘 만에", [[46, 15, 4, 4]]], ["나사로&며칠/몇일/얼마", "나흘", [[43, 11, 17, 17]]], ["부활/승천&며칠/몇일/얼마&땅/계셨/계시/보이/승천/함께/머무", "사십 일", [[44, 1, 3, 3]]], ["부활/예수님을&형제/본&오백/한꺼번/일시/몇명", "오백여 형제", [[46, 15, 6, 6]]], ["물고기&그물/잡/제자/베드로/디베랴&몇", "백쉰세 마리", [[43, 21, 11, 11]]], ["오순절/마가다락방/다락방&전/모인/모여/기도&몇명/몇사람", "일백이십 명쯤", [[44, 1, 15, 15]]], ["오순절/베드로/설교&세례/믿/회개/더&몇명/몇사람", "삼천 명", [[44, 2, 41, 41]]], ["믿은/믿는&남자&몇", "오천 명쯤", [[44, 4, 4, 4]]], ["집사&몇", "일곱 명", [[44, 6, 3, 5]]], ["스데반&집사&몇", "일곱 명", [[44, 6, 3, 5]]], ["앉은뱅이/미문/성전미문&몇살/나이/몇세", "사십여 세", [[44, 4, 22, 22]]], ["애니아&몇년/몇해", "팔 년", [[44, 9, 33, 33]]], ["사울/바울&못보/보지못/눈/금식/앞&며칠/몇일/얼마", "사흘", [[44, 9, 9, 9]]], ["베드로&보자기/환상&몇번", "세 번", [[44, 10, 16, 16]]], ["베드로&옥/감옥/군사/군인&몇", "군사 네 명씩 네 패", [[44, 12, 4, 4]]], ["바울&고린도&몇년/얼마/몇해/몇달", "일 년 육 개월", [[44, 18, 11, 11]]], ["바울&두란노&몇년/몇해/얼마", "두 해", [[44, 19, 10, 10]]], ["바울&에베소&몇년/몇해/얼마", "삼 년", [[44, 20, 31, 31]]], ["바울&맹세/죽이기전/암살/당&몇명/몇사람", "사십여 명", [[44, 23, 12, 13]]], ["바울&배/풍랑/파선&몇명/몇사람", "이백칠십육 명", [[44, 27, 37, 37]]], ["바울&배/풍랑/표류&며칠/몇일", "열나흘", [[44, 27, 27, 27]]], ["멜리데/바울&섬/멜리데&몇달/얼마", "석 달", [[44, 28, 11, 11]]], ["바울&로마/셋집&몇년/몇해/얼마", "이 년", [[44, 28, 30, 30]]], ["바울&매/감한&몇번", "다섯 번", [[47, 11, 24, 24]]], ["바울&파선&몇번", "세 번", [[47, 11, 25, 25]]], ["바울&가시&몇번", "세 번 간구했습니다", [[47, 12, 8, 8]]], ["바울&셋째하늘/하늘&몇년", "십사 년 전", [[47, 12, 2, 2]]], ["바울&아라비아/예루살렘/회심&몇년/몇해", "삼 년 뒤에 예루살렘에 올라갔습니다", [[48, 1, 18, 18]]], ["성령의열매/성령의열매는&몇", "아홉 가지", [[48, 5, 22, 23]]], ["이방인의사도/바울편지/바울서신&몇", "바울의 이름으로 된 편지는 열세 권", [[45, 1, 1, 1], [57, 1, 1, 1]]], ["교회&계시록/소아시아/아시아/일곱교회&몇", "일곱 교회", [[66, 1, 11, 11]]], ["계시록/보좌&장로&몇", "이십사 장로", [[66, 4, 4, 4]]], ["계시록/보좌&생물&몇&!날개", "네 생물", [[66, 4, 6, 6]]], ["생물&날개&몇", "여섯", [[66, 4, 8, 8]]], ["인/봉한책/책&계시록/어린양&몇개", "일곱 인", [[66, 5, 1, 1]]], ["인침/인맞은/인을맞은&몇", "십사만 사천 명", [[66, 7, 4, 4]]], ["두증인/증인&며칠/몇일&예언/계시록", "일천이백육십 일", [[66, 11, 3, 3]]], ["용/붉은용&머리&몇", "머리가 일곱이고 뿔이 열", [[66, 12, 3, 3]]], ["용/붉은용&뿔&몇", "머리가 일곱이고 뿔이 열", [[66, 12, 3, 3]]], ["짐승&머리&몇", "머리가 일곱이고 뿔이 열", [[66, 13, 1, 1]]], ["짐승&뿔&몇", "머리가 일곱이고 뿔이 열", [[66, 13, 1, 1]]], ["짐승&수/숫자/표&얼마/몇", "육백육십육", [[66, 13, 18, 18]]], ["천년왕국/사탄/마귀/용&결박/갇/천년/무저갱&몇년/얼마", "천 년", [[66, 20, 2, 2]]], ["새예루살렘/거룩한성&문&몇", "열두 문", [[66, 21, 12, 12]]], ["새예루살렘/거룩한성&기초/기초석&몇", "열두 기초석", [[66, 21, 14, 14]]], ["새예루살렘/거룩한성&크기/길이", "일만 이천 스다디온이며 길이와 너비와 높이가 같습니다", [[66, 21, 16, 16]]], ["생명나무&열매&몇", "열두 가지", [[66, 22, 2, 2]]], ["안나&몇살/나이/몇세", "팔십사 세. 과부가 된 지 팔십사 년으로 읽는 번역도 있습니다", [[42, 2, 37, 37]]], ["마리아&엘리사벳&몇달/얼마", "석 달쯤", [[42, 1, 56, 56]]], ["엘리사벳/세례요한&몇달&숨/먼저/임신/잉태", "마리아가 천사를 만났을 때 엘리사벳은 여섯 달이었습니다", [[42, 1, 26, 26], [42, 1, 36, 36]]], ["유다왕요아스&몇살/나이", "칠 세", [[14, 24, 1, 1]]], ["요아스&몇살/나이/몇세&왕", "유다 왕 요아스는 칠 세에 왕이 되었습니다. 같은 이름의 북이스라엘 왕은 왕이 된 나이가 적혀 있지 않습니다", [[14, 24, 1, 1]]], ["하나님/천지/세상&며칠/몇일&만드/창조/지", "엿새 동안. 일곱째 날에 안식하셨습니다", [[2, 20, 11, 11], [1, 2, 2, 2]]], ["셈&몇살&아르박삿/낳", "일백 세", [[1, 11, 10, 10]]], ["방주&층&몇", "세 층", [[1, 6, 16, 16]]], ["방주&정결&몇", "정결한 짐승은 암수 일곱씩, 부정한 짐승은 둘씩", [[1, 7, 2, 2]]], ["노아&술/포도/홍수뒤/홍수후&몇년", "홍수 뒤에 삼백오십 년을 더 살았습니다", [[1, 9, 28, 28]]], ["노아&비둘기&며칠/몇일", "칠 일을 기다렸다가 다시 보냈습니다", [[1, 8, 10, 10]]], ["에스더&며칠째/며칠만/몇일째&왕", "제삼일", [[17, 5, 1, 1]]], ["지파&못한/받지못/나누지&몇", "일곱 지파", [[6, 18, 2, 2]]], ["하나님은/여호와는/여호와/하나님&몇분", "한 분", [[5, 6, 4, 4], [54, 2, 5, 5]]], ["라반/야곱&품삯&몇번", "열 번", [[1, 31, 7, 7]]], ["바로&꿈&몇년/몇해", "풍년 칠 년과 흉년 칠 년", [[1, 41, 29, 30]]], ["야곱&며칠/몇일&애굽/울/곡", "칠십 일", [[1, 50, 3, 3]]]]
+function sfNU(q){/* 묻는 단위 */
+if(!/몇|며칠|얼마(?!나\s*(?!되|많|오래|걸|주))|(?:기간|날수|횟수)(?:은|는)?\s*\??$|나이(?:는|가)?\s*(?:어떻|\?|$)/.test(q))return""
+return/몇\s*(?:살|세(?![겔대])(?:에|인|이|까|부|$|\?|\s))|나이/.test(q)?"age":/며칠|몇\s*일|몇\s*날/.test(q)?"day":/몇\s*(?:달|개월)/.test(q)?"mon":/몇\s*(?:년|해)/.test(q)?"year":/몇\s*(?:명|사람|분이|식구)/.test(q)?"man":/몇\s*(?:번|차례|바퀴)(?!째)/.test(q)?"time":/몇\s*시/.test(q)?"hour":/몇|얼마/.test(q)?"any":""}
+var SF_NRE={age:/세(?![겔대])|살/,day:/일(?!곱|백|천|만)|날|흘|틀|엿새|닷새|이레|여드레|야|주야/,mon:/달|개월/,year:/년|해|이태|때/,man:/명|인(?!치)|사람|형제|아들|장로|딸|왕/,time:/번|차례|바퀴/,hour:/시/}
+var SF_NW="(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉)?|스무|스물|서른|마흔|쉰|예순|일흔|여든|아흔|사흘|나흘|닷새|엿새|이레|여드레|아흐레|열흘|보름|이틀|하루|이태|하나|둘|셋|넷|절반|갑절|[일이삼사오육륙칠팔구십백천만][일이삼사오육륙칠팔구십백천만\\s]*|\\d+)"
+function sfNX(o){o.nx=1
+return o}
+function sfNum(q){var u=sfNU(q)
+if(/몇\s*년에\s*(?:기록|태어|일어|있었)|연도/.test(q))return null
+if(!u&&!/크기|길이|높이|무게|몇/.test(q))return null
+var sp=" "+q.replace(/[?!.,]/g," ").replace(/\s+/g," "),ns=sp.replace(/\s/g,""),i,j,k,G,has=function(w){return w.length===1?sp.indexOf(" "+w)>=0:ns.indexOf(w)>=0}
+for(i=0;i<SF_NUM.length;i++){G=SF_NUM[i][0].split("&")
+var ok=G.every(function(g){if(g.charAt(0)==="!")return!g.slice(1).split("/").some(has)
+return g.split("/").some(has)})
+if(!ok||/몇\s*번째/.test(q)&&!/째/.test(SF_NUM[i][1]))continue
+var a=SF_NUM[i][1],un=SF_NRE[u],anyU=/세(?![겔대])|살|일(?!곱|백|천|만|흔)|날|흘|이레|달(?!란)|개월|년|해|명|사람|번|시/.test(a.split(". ")[0])
+if(un&&!un.test(a)&&anyU)continue
+/* 질문 속 다른 이름이 표에도 근거 절에도 없으면 딴 이야기 */
+var vt=SF_NUM[i][2].map(function(r){var t="";kjmAiData.verses(r[0],r[1]).forEach(function(o){t+=" "+o.t});return t}).join(" "),ks=SF_NUM[i][0]+" "+a+" "+vt
+var N=[]
+try{N=qNames(q).P||[]}catch(e){}
+if(N.some(function(n){if(!n||n.length<2||SA_SKIP[n]||ks.indexOf(n)>=0||!new RegExp("(^|\\s)"+n+"(?=은|는|이|가|의|을|를|과|와|에게|에서|께|님|왕|도|로|만|[,?]|\\s|$)").test(q))return false
+var X=nix();return!(X.pn[n]||[]).concat(X.pa&&X.pa[n]||[]).some(function(p){return[p.name_ko].concat(p.aliases_ko||[]).some(function(o){return o&&ks.indexOf(o)>=0})})}))continue
+if(!sfnFit(q,{main:a,verses:SF_NUM[i][2].map(function(r){return sfKey(r[0],r[1],r[2])})},SF_NUM[i][0]))continue
+var dot=a.indexOf(". "),h=dot<0?a:a.slice(0,dot),t=dot<0?"":a.slice(dot+2),full=/(?:다|음)$/.test(h)
+return sfNX(sfOut(q,full?E(h)+(t?". "+E(t):""):"<b>"+E(h)+"</b>"+(/(?:은|때|만|뒤|동안)$/.test(h)?"":"")+(t?". "+E(t):""),SF_NUM[i][2]))}
+return null}
+function sfnPat(s){for(var k in SFN_SYN)if(s===k||k.length>=2&&s.indexOf(k)===0)return SFN_SYN[k]
+var e=s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")
+return s.length>=3?e+"|"+s.slice(0,Math.max(2,s.length-1)).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"):e}
+function sfnFit(q,d,key){var S0=sfnStems(q),t=" "+(key||"").replace(/[\/&!]/g," ")+" "+String(d.main||"").replace(/<[^>]+>/g,"")
+if(S0.length<2)return true
+;(d.verses||[]).slice(0,4).forEach(function(k){var p=kOf(k)
+for(var x=-2;x<=2;x++)t+=" "+(avText(p[0],p[1],p[2]+x)||"")})
+var fl=t.replace(/\s/g,""),I=sfnIndex(),tw=0,mw=0,mn=0
+S0.forEach(function(s){if(SFN_BK[s]||/^(?:이스라엘|하나님|여호와|예수|성경|백성|사람)/.test(s)||/했|었|았|겠|나요$|셨|졌|갔|왔|[나어진게]$/.test(s)&&!(nix().pn[s]||[]).length)return
+var pt=sfnPat(s),h=sfnHit(I,pt).length
+if(!h)return
+var w=Math.log(I.V.length/h)
+if(w<2.5)return
+tw+=w
+var X=nix(),al=(X.pn[s]||[]).concat(X.pa&&X.pa[s]||[]).slice(0,4).reduce(function(a,p){return a.concat([p.name_ko],p.aliases_ko||[])},[]).filter(Boolean)
+if(!new RegExp(pt).test(t)&&fl.indexOf(s)<0&&!al.some(function(a){return t.indexOf(a)>=0})){mw+=w
+mn++}})
+return!(mn>=2&&mw>tw*.4)}
+/* 표에 없으면: 단위·이름·낱말이 맞는 절의 수만 답하고, 아니면 모른다고 함 */
+function sfNGate(q,d){var u=sfNU(q)
+if(/횟수/.test(q)&&!u)u="time"
+if(!u||d&&d.sf)return d
+if(!/^(?:hour)$/.test(u)&&!/몇\s*년에\s*(?:기록|태어|일어)|연도/.test(q)){var fs=null
+try{fs=sfNum(q)||sfNSearch(q)}catch(e){console.warn("수 찾기",e)}if(fs)return fs}
+if(!d||d.who||d.weak||!d.main||/찾지 못했/.test(d.main))return d
+return sfNone(q,"이 앱에서 확실한 수를 찾지 못했습니다. 성경에 없다는 뜻은 아닙니다.")}
+/* 찾기 */ /* 표에 없는 수 질문: 수가 든 절 가운데 질문 낱말이 가장 잘 맞는 절. 확신이 없으면 답하지 않음 */
+var SFN_SYN={"낙타":"약대","무게":"중수|중량|무게|세겔|중","길이":"장이|장은|길이|장","너비":"광이|광은|너비|광","높이":"고가|높이|고","물고기":"물고기|생선|고기","임신":"잉태|수태","애도":"애곡|곡|애통","결혼":"장가|취하|아내|시집|출가","군인":"군인|군대|군사|싸움|계수함","성막":"성막|장막|회막","등잔대":"등대","등대":"등대","나병":"문둥","아이":"아이|소년","아기":"아기|아이|아들","금숟가락":"금숟가락|숟가락","거리":"거리|상거","광주리":"광주리|바구니","바구니":"바구니|광주리","대제사장":"대제사장","아프":"병|앓","아팠":"병|앓","환자":"병|병자","무너":"무너|엎드러","외쳤":"외쳐|부르짖","데려":"거느리|데리|데려","구하":"구원|구하|찾","조카":"조카","헌금":"연보","향유":"향유","값":"값|세겔|에 팔","가격":"값","초막":"초막","보병":"보병|보군","주막":"주막","증언":"증거|증인","고침":"깨끗|나은|고침","한목소리":"한 소리|일제히","죽었":"죽|치어","전염병":"염병|온역","고리":"고리","금고리":"금 고리|금고리|고리","보석":"보석","암양":"암양","수확":"얻었|거두","배":"배나|배","왕":"왕","다스":"치리|다스","낳":"낳","봉사":"봉사","건넜":"건너","숨":"숨","지팡이":"지팡이","바위":"반석","우물":"우물","양날칼":"좌우에 날선|칼","칼":"칼","땅":"땅","정탐":"탐지|정탐","살펴":"탐지|정탐|살피","귀고리":"귀고리","탕감":"탕감","빚":"빚","천국":"천국","동료":"동관","성전":"성전|전|여호와의 전","언약궤":"언약궤|궤|언약","여호와의궤":"궤","기간":"동안","하늘":"하늘","흉년":"흉년|기근","가뭄":"비|우로","우박":"우박","황충":"황충","괴롭":"괴롭","교회":"교회","편지":"편지|조서","포로":"사로잡","이혼":"이혼","제사":"제사","예물":"예물","숙소":"주막","사온":"사오|나오","말":"말","짓":"짓|건축|역사","지었":"짓|지었|건축","지은":"짓|지었|건축","잔치":"잔치","궁전":"궁","뽑":"뽑|택","모인":"모인|모였|모이","모으":"모으|모아","떠났":"죽|떠나","세상":"죽|세상","섰을":"서|설","외딸":"외딸","조서":"조서","맏아들":"맏아들|장자","동생":"동생|아우","형제":"형제","누이":"누이","우상":"우상","도시":"성읍|성","마을":"촌|향촌|성읍","재산":"소유|재산","동전":"드라크마|렙돈","돈":"은|돈|데나리온","옷":"옷|의복","집":"집|전|궁","아픈":"병","병자":"병","싸운":"싸우|쳐","싸움":"싸움|전쟁","전쟁":"싸움|전쟁","죽인":"죽이|죽인|쳐","태어":"낳|난지|나을","남편":"남편","감옥":"옥","갇":"갇|옥","금식":"금식|먹지도","기도":"기도|빌|간구","제자":"제자","천사":"천사|사자","비둘기":"비둘기","포도원":"포도원","품삯":"품삯|삯","왕위":"위","즉위":"위에 나아","시작":"시작|비로소","머물":"유하|거하|머물","묵":"유하","지냈":"유하|거하|있"},SFN_STOP={"가장":1,"각각":1,"개":1,"거야":1,"것":1,"그때":1,"그리고":1,"기간":1,"나오":1,"나오는":1,"나이":1,"년":1,"누가복음":1,"다시":1,"달":1,"당시":1,"대해":1,"동안":1,"동안에":1,"뒤":1,"따르면":1,"때":1,"마가복음":1,"마리":1,"마태복음":1,"며칠":1,"명":1,"몇":1,"모두":1,"무슨":1,"뭐야":1,"번":1,"사도행전":1,"사람":1,"사실":1,"살":1,"성경":1,"성경에":1,"어떤":1,"얼마":1,"얼마나":1,"요한계시록":1,"요한복음":1,"위하여":1,"위해":1,"이때":1,"이렇게":1,"있는":1,"자기":1,"자신":1,"전부":1,"정도":1,"창세기":1,"처음":1,"출애굽기":1,"하나":1,"하는":1,"해":1,"했던":1,"횟수":1,"후":1},SFN_BK={"창세기":1,"출애굽기":2,"민수기":4,"마태복음":40,"마가복음":41,"누가복음":42,"요한복음":43,"사도행전":44,"요한계시록":66,"계시록":66,"골로새서":51,"열왕기":11}
+var SFN_U={age:"세(?![겔대])|살",day:"일(?!곱|백|천|만)|날|주야",mon:"달(?!란)|개월",year:"년|해(?![가-힣]?하)",man:"명|인|사람|아들|딸|형제|장로|왕|제자|처녀|용사|족장|자녀|손자|아내|소년|종|선지자|증인|여자|남자",time:"번|차례",hour:"시",hr:"시간|시"},SFN_W={day:"사흘|나흘|닷새|엿새|이레|여드레|아흐레|열흘|이틀|하루",year:"이태"}
+var SFN_N="(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|열한|열두|열세|열네|스무|서른|마흔)",SFN_S="[일이삼사오육륙칠팔구십백천만][일이삼사오육륙칠팔구십백천만\\s]*",SFN_B="(?:^|[^가-힣])"
+var SFN_C="(?:규빗|세겔|달란트|데나리온|렙돈|므나|게라|개|마리|필|곳|성읍|도(?![가-힣]*지)|광주리|바구니|섬|에바|스아|고르|밧|호멜|오멜|스다디온|덩이|배|겹|승|척|단|문|채|층|기둥|날개|지파|무리|반열|세대|대|벌|가지|조각|부분|분|쌍|켤레|뿔|머리|등|인|명)"
+function sfnUnit(q){var u=sfNU(q),m
+if(/몇\s*시간/.test(q))return["hr"]
+if(/횟수/.test(q))return["time"]
+if(u&&u!=="any")return[u]
+m=/몇\s*([가-힣]+)/.exec(q)
+if(m){var x=m[1].replace(/(?:인가요|이었나요|였나요|이었어|이야|이나|이었|야|였어|나|를|을|씩|입니까|로|이).*$/,"")
+return["lit",x]}return["any"]}
+function sfnRe(U){var u=U[0],x=U[1],N="(?:"+SFN_N+"|"+SFN_S+")\\s*",B=SFN_B
+if(SFN_U[u])return B+N+"(?:여\\s*)?(?:"+SFN_U[u]+")"+(SFN_W[u]?"|"+B+"(?:"+SFN_W[u]+")":"")+(u==="man"?"|(?:사람|아들|딸|형제|여자|남자|명|선지자|종|왕|제자|이름)[이은을가와과의]?\\s?(?:하나|둘|셋|넷|다섯|여섯|일곱|여덟|아홉|열|"+SFN_S+")":"")
+if(u==="lit"&&x&&!/^(?:개|가지|곳|군데|마리|채|조각|덩이|척|대|도|문)$/.test(x))return B+N+"(?:금\\s*|은\\s*)?"+(x==="세겔"?"(?:세겔|개)":x==="광주리"?"(?:광주리|바구니)":x)
+return B+N+SFN_C+"|(?:하나|둘|셋|넷|다섯|여섯|일곱|여덟|아홉|열|열둘|스물|서른)(?=[이은을가와과로\\s,.]|$)|"+B+"[일이삼사오육륙칠팔구]?\\s?[십백천만][일이삼사오육륙칠팔구십백천만\\s]*(?=[^가-힣]|이|을|은|여|명|인|개|$)|절반|갑절"}
+function sfnStems(q){var out=[],JO=/(?:에게서는|에게서|에게는|에게|에서는|에서|에는|으로는|으로|이라고|라고|까지|부터|께서는|께서|님께|님은|님이|님의|님|은|는|이|가|을|를|의|에|도|와|과|로|만)$/,VE=/(?:했다고|하였다고|겠다고|으라고|라고|다고|했나요|했어요|했어|했나|하였나요|었나요|았나요|였나요|나요|었어|았어|였어|인가요|이야|야|해|지냈|했던|하던|던|려고|으려고|하려고|하는|했을|을|할|한|된|되는|인|은|는|고|기)$/
+q.replace(/[?!.,「」]/g," ").replace(/몇\s*[가-힣]+/g," ").split(/\s+/).forEach(function(w){if(!w||/^(?:몇|며칠|얼마)/.test(w))return
+var w0=w.replace(JO,"")
+if(!w0||SFN_STOP[w0]||SFN_STOP[w])return
+var s=w0,t=s.replace(VE,"")
+if(t&&t!==s)s=t
+if(SFN_STOP[s]||s.length<2&&"은금양소말칼돌떡활궤뿔".indexOf(s)<0){if(w0.length>=2)s=w0.slice(0,2)
+else return}
+if(out.indexOf(s)<0)out.push(s)})
+return out}
+var SFN_IX=null
+function sfnIndex(){if(SFN_IX&&SFN_IX.db===sqliteDbInstance)return SFN_IX
+avText(1,1,1)
+var V=allVerses().map(function(x){return[+x[0],+x[1],+x[2],String(x[4])]})
+return SFN_IX={db:sqliteDbInstance,V:V,H:{}}}
+function sfnHit(I,p){if(I.H[p])return I.H[p]
+var r=new RegExp(p),o=[]
+for(var i=0;i<I.V.length;i++)if(r.test(I.V[i][3]))o.push(i)
+return I.H[p]=o}
+function sfNSearch(q){var U=sfnUnit(q),S0=sfnStems(q),bkn=Object.keys(SFN_BK).filter(function(k){return q.indexOf(k)>=0}).map(function(k){return SFN_BK[k]})
+if(!S0.length)return null
+var I=sfnIndex(),V=I.V,pat=sfnRe(U),C={},tot=0,T={},MS={}
+sfnHit(I,pat).forEach(function(i){if(!bkn.length||bkn.indexOf(V[i][0])>=0)C[i]=1})
+var esc=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+S0.forEach(function(s){var p="",k
+for(k in SFN_SYN)if(s===k||k.length>=2&&s.indexOf(k)===0){p=SFN_SYN[k]
+break}
+if(!p)p=s.length>=3?esc(s)+"|"+esc(s.slice(0,Math.max(2,s.length-1))):esc(s)
+var h=sfnHit(I,p),w=h.length?Math.log((V.length+1)/(h.length+1)):4,m={}
+tot+=w
+h.forEach(function(i){[[0,1],[1,.7],[-1,.55],[2,.45],[-2,.3]].forEach(function(d){var j=i+d[0]
+if(C[j]&&V[j][0]===V[i][0]&&V[j][1]===V[i][1]&&(m[j]||0)<d[1])m[j]=d[1]})})
+for(k in m){T[k]=(T[k]||0)+m[k]*w
+MS[k]=(MS[k]||0)+1}})
+/* 질문 속 사람 이름은 그 절 가까이에 있어야 함 */
+var N=[],X=nix()
+try{N=(qNames(q).P||[]).filter(function(n){return n&&n.length>1&&!SA_SKIP[n]&&new RegExp("(^|\\s)"+n+"(?=은|는|이|가|의|을|를|과|와|에게|께|님|왕|도|,|\\s|$)").test(q)})}catch(e){}
+var AL=N.map(function(n){var a=[n];(X.pn[n]||[]).concat(X.pa&&X.pa[n]||[]).slice(0,3).forEach(function(p){a=a.concat([p.name_ko],p.aliases_ko||[])})
+return new RegExp("(^|[^가-힣])(?:"+a.filter(Boolean).map(esc).join("|")+")(?=[^가-힣]|은|는|이|가|의|을|를|과|와|에|께|도|로|여|왕|야|라|$)")})
+var L=Object.keys(T).map(function(k){return[T[k]/tot,+k]}).sort(function(a,b){return b[0]-a[0]}).slice(0,40)
+var near=function(j,r){var t=""
+for(var d=-r;d<=r;d++)if(V[j+d]&&V[j+d][0]===V[j][0]&&V[j+d][1]===V[j][1])t+=" "+V[j+d][3]
+return t}
+var bad=function(t){t=t.replace(/\s+/g," ")
+return/^(?:만\s?일|이|사|일|오|만|이 .*|사람이|사람은|왕이|아들이|딸이|종이|형제가|선지자.?|이름이|한 .*도)$/.test(t)||/^[이사일오만] /.test(t)||/^(?:사람|아들|딸|형제|여자|남자|명|선지자|종|왕|제자|이름)[이은을가와과의]?\s?[이일사오만]$/.test(t)}
+var nums=function(j){var r=new RegExp(pat,"g"),m,o=[]
+while(m=r.exec(V[j][3])){var t=m[0].replace(/^[^가-힣]+/,"").replace(/[\s,.]+$/,"")
+if(t&&!bad(t)&&!(/^한/.test(t)&&/^도/.test(V[j][3].slice(r.lastIndex)))&&!(/^하나$/.test(t)&&!/^(?:이|는|를|요|은)/.test(V[j][3].slice(r.lastIndex)))&&!(/^하루$/.test(t)&&/^는\s/.test(V[j][3].slice(r.lastIndex)))&&o.indexOf(t)<0)o.push(t)
+if(!m[0])r.lastIndex++}return o}
+var key=function(j){return nums(j).map(function(x){return x.replace(/\s/g,"")}).sort().join("|")}
+var nm=S0.length,okm=nm<3?0:Math.floor(nm/3)
+L=L.filter(function(x){return nums(x[1]).length&&(MS[x[1]]||0)>=nm-okm&&AL.every(function(r){return r.test(near(x[1],U[0]==="age"?1:3))})})
+if(!L.length)return null
+var top=L[0],k0=key(top[1]),nx=L.filter(function(x){return key(x[1])!==k0})[0]
+if(S0.length<2&&tot<6.5||top[0]*tot<6||top[0]<.6||nx&&top[0]-nx[0]<.06)return null
+var v=V[top[1]],ns=nums(top[1]),tx=E(v[3])
+ns.forEach(function(n){tx=tx.split(E(n)).join("<b>"+E(n)+"</b>")})
+return{q:q,main:(ns.length===1?"<b>"+E(ns[0])+"</b> — ":"이 절에 답이 있습니다: ")+"「"+tx+"」 ("+E(bk(v[0]).abbr+" "+v[1]+":"+v[2])+")",notes:["질문 낱말과 가장 잘 맞는 절을 찾은 것입니다. 앞뒤 본문으로 확인하세요"],verses:[sfKey(v[0],v[1],v[2])],flow:[],hits:[],weak:false,sf:true,nx:1}}
+
+/* 다른 바로 답이 수 질문에 나왔을 때: 수가 없거나 질문과 어긋나면 찾기로 */
+function sfNRe(q,x){var u=sfNU(q)
+if(/횟수/.test(q)&&!u)u="time"
+if(!u||!x||x.none&&!/확실한 수/.test(x.none)||/몇\s*년에\s*(?:기록|태어|일어)|연도|견해가\s*나뉩|찾지 못했|적혀 있지|이름이 같은|이름의 왕|칸입니다/.test(q+x.main))return x
+if(x.nx)return x
+var t=String(x.main||"").replace(/<[^>]+>/g,""),un=SF_NRE[u],W="(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|스무|서른|마흔|쉰|예순|일흔|여든|아흔|사흘|나흘|이틀|엿새|이레|여드레|하루|절반|갑절|[일이삼사오육칠팔구]?\\s?[십백천만][일이삼사오육칠팔구십백천만\\s]*|[일이삼사오육칠팔구])",U="(?:세(?![겔대])|살|일|날|년|해|달|개월|명|인|사람|번|차례|가지|개|곳|편|장|규빗|시)"
+if(u==="year"&&un)un=/년|해|이태|세(?![겔대])|살/
+var ok=!un?new RegExp(W).test(t):new RegExp(W+"[가-힣]{0,3}\\s*(?:"+un.source+")").test(t)||new RegExp("(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\\s*(?:가지|명|번|개)|사흘|나흘|엿새|이레|열둘").test(t)
+if(ok&&sfnFit(q,x,""))return x
+var fs=sfNum(q)
+try{fs=fs||sfNSearch(q)}catch(e){}
+return fs||sfNone(q,"이 앱에서 확실한 수를 찾지 못했습니다. 성경에 없다는 뜻은 아닙니다.")}
+function saFactDL(q,d,t){var x=saFactDL0(q,d,t)
+SF_KC=null
+return x===d?x:sfNRe(String(q||"").trim(),x)}
+function saFactDL0(q,d,t){q=String(q||"").trim().replace(/\s+/g," ")
 if(!q||q.length>60||/^\s*[‘'「"]/.test(q)||qRef(q)&&!/[가-힣]\s*[12]\s*세|몇\s*(?:장|편)/.test(q))return d
 var i,x
 for(i=0;i<SF_CLAIM.length;i++)if(SF_CLAIM[i][0].test(q)){x=(CH&&CH.claims||[]).filter(function(c){return c.t.indexOf(SF_CLAIM[i][1])>=0})[0]
 if(x){var rr=qRef(String(x.r).split(";")[0].replace("–","-"))
 return sfOut(q,"「"+E(x.t)+"」 — <b>"+E(x.st)+"</b>. "+E(x.j),rr&&rr.b?[[rr.b,rr.c,rr.v1||1,rr.v1||1]]:[],[E(x.c),"MAP 연대기의 「발견 주장」 자료 · "+E(x.as)+" 기준"])}}
-x=sfAl(q)||sfQ3(q)
+x=(/(?:을|를)\s*낳은/.test(q)?sfKinX(q):null)||(/요나.*니느웨|니느웨.*요나|솔로몬.*성전.*몇\s*년/.test(q)?sfNum(q):null)||sfAl(q)||sfQ3(q)
 if(x)return x
 for(i=0;i<SF_FAQ.length;i++)if(SF_FAQ[i][0].test(q)&&!(SF_FAQ[i][4]&&SF_FAQ[i][4].test(q)))return sfOut(q,SF_FAQ[i][1],SF_FAQ[i][2],[],SF_FAQ[i][3]||0)
 for(i=0;i<SF_FAQ2.length;i++)if(SF_FAQ2[i][0].test(q))return sfOut(q,SF_FAQ2[i][1],SF_FAQ2[i][2])
@@ -21268,9 +21788,12 @@ for(i=0;i<SF_DEB.length;i++)if(SF_DEB[i][0].test(q)){x=(CH&&CH.debate||[]).filte
 if(x)return sfOut(q,"「"+E(x.t)+"」는 견해가 나뉩니다",[],x.v.map(function(v){return"<b>"+E(v.y||v.k)+"</b>"+(v.on?" (이 앱 연대기의 기준)":"")+" — "+E(v.w)}).concat([E(x.e),"관련 구절 "+E(x.r)+" · MAP 연대기의 「⚖ 견해」 자료"]))}
 if(/예루살렘 교회.*(?:어디|피했|피난|도망)/.test(q)&&/전쟁|피했|피난|도망/.test(q)){x=(CH&&CH.items||[]).filter(function(c){return c.n===2656})[0]
 if(x)return sfOut(q,"성경 밖 전승에는 "+E(x.i.replace(/전해짐$/,"전해집니다"))+" ("+E(x.y)+")",[[42,21,20,21]],[E(x.d),"MAP 연대기의 「성경 밖 전승」 자료"])}
-x=sfDeath(q,d)||sfReign(q)||sfWhere(q)||sfFam(q)||sfWhoRel(q)||sfWho2(q)
+x=sfKinX(q)||sfDeath(q,d)||sfReign(q)||sfWhere(q)||sfFam(q)||sfWhoRel(q)||sfWho2(q)
+if(x&&x.none||!x&&d&&/찾지 못했/.test(d.main||"")){var kf=sfKin(q,1)
+if(kf&&kf.main)x=kf}
 if(x)return x
-if(!d||d.who||d.weak||!d.main||/찾지 못했/.test(d.main))return d
+d=sfKGate(q,sfNGate(q,d))
+if(!d||d.who||d.weak||d.none||!d.main||/찾지 못했/.test(d.main))return d
 var mw=/^([가-힣]{1,8}?)(?:은|는|이|가)?\s*누구(?:인가요|신가요|이신가요|입니까|십니까|이십니까|예요|야)?\s*\??$/.exec(q)
 if(mw){var wd=mw[1].replace(/님$/,""),vt0=(d.verses||[]).slice(0,1).map(function(k){var p=kOf(k)
 return avText(p[0],p[1],p[2])}).join("")
@@ -23095,7 +23618,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-458', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-460', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
