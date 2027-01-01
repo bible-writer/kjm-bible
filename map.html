@@ -8965,7 +8965,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-489`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-491`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -15042,7 +15042,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-489"
+var BUILD="b20261114-491"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15264,7 +15264,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-489"
+<script>(function(){var VER="b20261114-491"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21761,7 +21761,7 @@ var SFB_X="",SFB_D=0,SFB_T=[.7,.6,.7,1,.08]
 var SF_BANK=[],SF_BKP=null
 function sfBankLoad(){if(SF_BANK.length)return Promise.resolve(true)
 if(!SF_BKP)SF_BKP=new Promise(function(ok){var sc=document.createElement("script")
-sc.src="./chat_bank.js?v=489"
+sc.src="./chat_bank.js?v=491"
 sc.onload=function(){var B=window.KJM_BANK
 if(B&&B.L&&B.L.length){SF_BANK=B.L
 SFB=null
@@ -21971,6 +21971,7 @@ if(!ls){try{var V0=rkV(RK_F.verses?RK_F:(rkVerse(""),RK_F),q)
 if(rkVok(V0)&&V0.n>=5&&!(O.length&&rkP(O)>=.98))return rkVerse(q)}catch(e){console.warn('말씀 찾기',e)}}
 if(ls)return O.map(function(o){return{e:{q:o.e.q,o:o.e.q,a:o.e.a,r:o.e.r},s:o.s,c:o.cv}})
 var p=rkP(O),b
+if(sfbSel(q,O[0].e))return null
 if(p<(hi||SFS_CH?.93:RK_T)||hi&&(O.nw<4||O[0].cv<.75||O[0].rv<.7)){return null}
 var e=O[0].e,a=e.a,out=sfOut(q,/(?:다|요|음|함|기)(?:\s*\([^)]*\))?$/.test(a)?E(a):/\s\S*(?:하라|지라|리라|으라|니라)$/.test(a)?"<b>「"+E(a)+"」</b>입니다":"<b>"+E(a)+"</b>"+(/위해$|려고$|처럼$|로$|서$|에게$|에서$|까지$|부터$/.test(a)?"":"입니다"),e.r,O[0].cv>.99&&O[0].rv>.99?null:["맞춘 질문: 「"+E(e.q)+"」"])
 out.nx=1
@@ -22122,7 +22123,7 @@ if(w.length>1&&w.length<9&&!/누구(?:인가|야|예요|이에요)/.test(q.repla
 if(/죽음은 이 본문/.test(m)&&(!/죽|묻|장사|최후|마지막|돌아가|별세|끝/.test(q)||/누구\s*손|편지/.test(q)))return near()
 return x}
 /* 답의 낱말도 설치한 성경의 말로: [개역한글 말, 다른 판의 말, (본문에서 확인할 말)] — 근거 절에 앞의 말이 없고 뒤의 말이 있을 때만 바꿈 */
-var SFB_TR=[["감람목","감람나무"],["게르손","게르솜"],["군대장관","군대 대장"],["군대 장관","군대 대장"],["군사 네 명","군인 네 명","군인"],["금홀","금 규"],["나물밭","채소 밭"],["독종이","독한 종기가","종기"],["동편","동쪽"],["서편","서쪽"],["남편 ","남쪽 ","남쪽"],["북편","북쪽"],["강 서편","강 건너편","건너편"],["두목들","고관들"],["마문","말문"],["면류관","관"],["문루","문 위층"],["디베랴 바다","디베랴 호수","디베랴 호수"],["방백들","고관들"],["다른 방언","다른 언어","언어"],["부로닥발라단","브로닥발라단"],["후비가","후궁이","후궁"],["빈장이","첩이","첩"],["뽕나무","돌무화과나무"],["사단","사탄"],["살륙","죽임"],["수송아지","수소"],["수양","숫양"],["수염소","숫염소"],["상수리 수풀","상수리나무들"],["시위대장","사령관"],["신령과 진정","영과 진리"],["쓰스","제우스"],["허메","헤르메스"],["씹볼렛","십볼렛"],["약대","낙타"],["윗짝","위짝"],["잣나무","고페르 나무"],["전옥","간수장"],["정월 ","첫째 달 ","첫째 달"],["진흙","진창"],["패장들","기록원들"],["풀무의 재","화덕의 재"],["화염검","불 칼"],["회리바람","회오리바람"],["2000규빗","1000규빗","사방 천 규빗"],["문둥병","나병"],["문둥","나병"],["생질","조카"]]
+var SFB_TR=[["도적질","도둑질"],["망령되이","망령되게"],["감람목","감람나무"],["게르손","게르솜"],["군대장관","군대 대장"],["군대 장관","군대 대장"],["군사 네 명","군인 네 명","군인"],["금홀","금 규"],["나물밭","채소 밭"],["독종이","독한 종기가","종기"],["동편","동쪽"],["서편","서쪽"],["남편 ","남쪽 ","남쪽"],["북편","북쪽"],["강 서편","강 건너편","건너편"],["두목들","고관들"],["마문","말문"],["면류관","관"],["문루","문 위층"],["디베랴 바다","디베랴 호수","디베랴 호수"],["방백들","고관들"],["다른 방언","다른 언어","언어"],["부로닥발라단","브로닥발라단"],["후비가","후궁이","후궁"],["빈장이","첩이","첩"],["뽕나무","돌무화과나무"],["사단","사탄"],["살륙","죽임"],["수송아지","수소"],["수양","숫양"],["수염소","숫염소"],["상수리 수풀","상수리나무들"],["시위대장","사령관"],["신령과 진정","영과 진리"],["쓰스","제우스"],["허메","헤르메스"],["씹볼렛","십볼렛"],["약대","낙타"],["윗짝","위짝"],["잣나무","고페르 나무"],["전옥","간수장"],["정월 ","첫째 달 ","첫째 달"],["진흙","진창"],["패장들","기록원들"],["풀무의 재","화덕의 재"],["화염검","불 칼"],["회리바람","회오리바람"],["2000규빗","1000규빗","사방 천 규빗"],["문둥병","나병"],["문둥","나병"],["생질","조카"]]
 function sfbTr(x){if(!x||!x.main||x.none||!(x.verses||[]).length)return x
 var m=x.main,hit=SFB_TR.filter(function(p){return m.indexOf(p[0].trim())>=0})
 if(!hit.length||m.indexOf("「")>=0)return x
@@ -22133,6 +22134,34 @@ if(m===x.main)return x
 var o={};for(var k in x)o[k]=x[k]
 o.main=m
 return o}
+/* (b-490) 답을 말로 맺기 */
+function sfbFin(a){a=String(a).trim()
+var p=/^([^()]+?)\s*(\([^()]*\))$/.exec(a),b=p?p[1]:a,t=p?" "+E(p[2]):"",one=b.indexOf(" ")<0
+if(/습니다|입니다|세요|예요|이요$/.test(b.slice(-4))||/입니다[.]|습니다[.]|입니다\s*$/.test(b)||!one&&/(?:다|요|음|함|[가-힣]기)$/.test(b)&&!/(?:유다|메추라기|보배|바다|마음|처음|다음|물고기|고기|살코기|막대기|찌꺼기|아기|이야기|무기|향기|연기|안개|광기|열기)$/.test(b))return"<b>"+E(b)+"</b>"+t
+if(/\s\S*(?:하라|지라|리라|으라|니라)$/.test(b))return"<b>「"+E(b)+"」</b>입니다"+t
+return"<b>"+E(b)+"</b>"+(/(?:위해|위해서|려고|처럼|으로|에게|에게서|에서|까지|부터|해서|아서|어서|\?)$/.test(b)?"":"입니다")+t}
+/* (b-491) 고르는 말: 질문의 「계절·나이차·상징·첫째…」를 맞춘 질문이나 답이 채우지 못하면 딴 것을 답한 것 */
+var SFB_SEL=[[/계절/,/계절|봄|여름|가을|겨울|추수|거두|타작|때/],[/나이\s*차|몇\s*살\s*(?:차|많|어리|위|아래)/,/차이|많|어리|위|아래|이하|미만|부터/],[/차이(?:는|가|점|$)|다른\s*점/,/차이|다르|다른/],[/상징|의미|무슨\s*뜻|뜻(?:은|이|하)/,/상징|의미|뜻|가리키|나타내|말하|약속|언약|비유/],[/목적/,/목적|때문|려고|위해|위하|하게/],[/무슨\s*색|색깔|색은|색이/,/색|붉|희|흰|검|푸|누|금|은/],[/본명|본래|원래\s*이름|히브리\s*이름/,/본래|원래|처음|히브리|본명|전에/],[/별명/,/별명|불렀|불린|불리|이름|칭/],[/(?:한|하신|했던|들은|전한|외친)\s*(?:첫\s*|마지막\s*)?말(?:씀)?(?:은|는|이|$|\s*(?:뭐|무엇|이\s*뭐))/,/말|뭐라|외쳤|외친|대답|했습니다|고백|기도|「|부르|불렀|소리|인사|변명|물었|가라사대|축복|부탁|명령|약속|고 했|하라|비웃|사람도/],[/몇\s*(?:번째)/,/번째|첫|둘|셋|넷|다섯|째|마지막|일차|이차/],[/길이/,/길이|규빗|길|장|미터/],[/무게/,/무게|세겔|달란트|근|므나|리트라/]]
+var SFB_ORD=[/첫\s*째|첫\s*번\s*째|맨\s*처음|맏/,/둘\s*째|두\s*번\s*째/,/셋\s*째|세\s*번\s*째/,/넷\s*째|네\s*번\s*째/,/다섯\s*(?:번\s*)?째/,/여섯\s*(?:번\s*)?째|엿\s*새/,/일곱\s*(?:번\s*)?째|이레/]
+function sfbSel(q,e){var t=String(e.a),o=String(e.o||e.q),z=o+" "+t,li=/[,·]\s?[가-힣]|[가-힣](?:과|와)\s[가-힣]/.test(t)
+for(var i=0;i<SFB_SEL.length;i++)if(SFB_SEL[i][0].test(q)&&!SFB_SEL[i][1].test(z)&&!/(?:본래|원래)[^?]*인데|누가|누구/.test(q))return"고르는 말 "+SFB_SEL[i][0].source.slice(0,8)
+/* 두 사람의 나이 차이: 물은 이름이 모두 있어야 */
+if(/나이\s*차|살\s*차/.test(q)&&RK_F.names(q).some(function(a){return!a.some(function(n){return o.indexOf(n)>=0})}))return"차례 다름"
+/* 다섯 번째를 물었는데 첫째를 답한 것 */
+var qo=SFB_ORD.filter(function(x){return x.test(q)}),oo=SFB_ORD.filter(function(x){return x.test(o)})
+if(qo.length===1&&oo.length&&oo.indexOf(qo[0])<0&&!qo[0].test(t))return"차례 다름"
+for(i=0;i<SFB_ORD.length;i++)if(SFB_ORD[i].test(q)&&!SFB_ORD[i].test(z)&&li&&!/(?:두|세|네|여러)\s*(?:가지|개|사람|명)|들(?:은|이|의)/.test(q))return/니다$/.test(t)?"":"차례"
+if(/(?:중|중에|중에서|가운데|가운데서)\s/.test(q)&&!/니다$|곧\s/.test(t)&&!/(?:고난|전쟁|행군|여행|항해|식사|잔치|기도|싸움|풍랑|폭풍|꿈|밤|환난|흉년|가뭄)\s?중/.test(q)&&!SFB_ORD.some(function(x){return x.test(q)&&x.test(o)})&&!/(?:중|가운데)\s*(?:에|에서)?\s*(?:있|계|하나님|에도|불)/.test(q)&&li&&!/(?:중|가운데)/.test(o)&&!/(?:두|세|네|여러)\s*(?:가지|개|사람|명|제자)|들(?:은|이|의)|누구누구/.test(q))return"가운데"
+return""}
+/* 알아들은 질문의 답을 앞에 두어도 되는지: 묻는 말의 갈래가 다르거나, 여럿을 물었는데 하나만 답하면 되물음 */
+function sfbAmb(q,e){rkF0()
+var K=function(x){return rkTy(rkN(RK_F.norm(x)))},a=K(q),b=K(e.o),t=String(e.a)
+if(sfbTyBad(q,t)||sfbSel(q,e))return true
+if((a==="y")!==(b==="y")&&!(a==="y"&&/때문|려고|위해|까 봐|므로|하게 하려|까닭/.test(t)))return true
+if(a==="n"&&!/\d|[한두세네일이삼사오육칠팔구십백천만]|다섯|여섯|일곱|여덟|아홉|열|스물|스무|서른|마흔|사흘|나흘|닷새|하루/.test(t))return true
+if("npwt".indexOf(a)>=0&&"npwt".indexOf(b)>=0&&a!==b)return true
+if((/(?:^|\s)(?:두|세|네|다섯|여섯|일곱|열|열두)\s*[가-힣]{1,4}?(?:은|는|이|가)?\s*(?:이름|누구[가-힣]*|무엇[가-힣]*|뭐[가-힣]*|어디[가-힣]*)?(?:은|는)?\s*\??$/.test(q)||/각각|누구누구|이름들|것들은/.test(q))&&!/[,·]|[과와]\s|하고\s|이랑|\s및\s/.test(t))return true
+return false}
 /* 딱 맞는 답이 없을 때: 가장 가까운 질문과 답을 그 질문 그대로 보여 줌(답인 척하지 않음) */
 function sfbLike(q,x){if(/대해|핵심|주제|요약|어떤 분|알려\s*주|죽었|죽나/.test(q))return x
 var R=sfBank(q,0,1)||[],o=[],A=[]
@@ -22148,11 +22177,19 @@ return o.length>=3})
 if(!o.length)return x
 var P0=0
 try{P0=rkP(rkGo(q))}catch(e){}
+if(sfbSel(q,o[0])==="차례 다름"){var oj=o.filter(function(e){return sfbSel(q,e)!=="차례 다름"});if(oj.length)o=oj
+P0=Math.min(P0,.59)}
+/* 첫째가 고르는 말을 놓쳤고 아래 것이 채우면 그것을 위로(되물음으로 보임) */
+if(o.length>1&&/계절|나이\s*차|차이|색깔|무슨\s*색|무게|길이/.test(q)&&/^고르는/.test(sfbSel(q,o[0])))for(var j=1;j<o.length;j++)if(!sfbSel(q,o[j])){o.unshift(o.splice(j,1)[0]);if(P0>.84)P0=.84
+break}
 var Z={q:q,main:o.length>1?"가장 가까운 답 "+(o.length>2?"셋":"둘")+"입니다. 질문이 조금 다를 수 있으니 함께 보세요.":"가장 가까운 답입니다. 질문이 조금 다를 수 있으니 함께 보세요.",notes:o.map(function(e){var r=e.r[0],y=sfbTr({main:E(e.a),verses:e.r.map(function(z){return sfKey(z[0],z[1],z[2])})}),l=bk(r[0]).abbr+" "+r[1]+":"+r[2]
 return E(e.o)+" <br>→ <b>"+y.main+"</b> <button class=\"cb-chip\" data-ref=\""+l+"\">"+l+"</button>"}),verses:o.map(function(e){return sfKey(e.r[0][0],e.r[0][1],e.r[0][2])}),flow:[],hits:[],weak:false,sf:true,near:1,like:1}
 /* 거의 맞지만 자신이 모자랄 때: 맞춘 질문을 보여 주고 그 답을 말함 */
 if(P0>=.6){var e0=o[0]
-Z.main="이렇게 물으신 것이 맞나요? 「"+E(e0.o)+"」 → "+sfbTr({main:"<b>"+E(e0.a)+"</b>",verses:e0.r.map(function(z){return sfKey(z[0],z[1],z[2])})}).main
+var ky=e0.r.map(function(z){return sfKey(z[0],z[1],z[2])})
+/* 509개를 읽어 보니 자신 0.85 이상은 틀림 4%, 그 아래는 16% → 아래는 되물음 */
+if(P0<.85||sfbAmb(q,e0))Z.main="이렇게 물으신 것이 맞나요? 「"+E(e0.o)+"」 → "+sfbTr({main:"<b>"+E(e0.a)+"</b>",verses:e0.r.map(function(z){return sfKey(z[0],z[1],z[2])})}).main
+else Z.main=sfbTr({main:sfbFin(e0.a),verses:ky}).main+'<br><span style="display:inline-block;margin-top:6px;padding:4px 9px;border-left:4px solid #d97706;background:#fffbeb;color:#92400e;border-radius:5px;font-size:.92em;font-weight:400">이렇게 알아들었습니다: 「'+E(e0.o)+"」"+(o.length>1?" 다르면 아래 답도 보세요.":"")+"</span>",Z.got=1
 Z.notes=sfVs(e0.r).li.concat(Z.notes.slice(1).map(function(s){return"다른 비슷한 질문: "+s}))}
 return Z}
 /* 절을 던지거나 절 속 이름을 뽑은 답, 죽음 본문만 가리킨 답은 모음의 답이 있으면 양보 */
@@ -23148,7 +23185,8 @@ function sfnHit(I,p){if(I.H[p])return I.H[p]
 var r=new RegExp(p),o=[]
 for(var i=0;i<I.V.length;i++)if(r.test(I.V[i][3]))o.push(i)
 return I.H[p]=o}
-function sfNSearch(q){var U=sfnUnit(q),S0=sfnStems(q),bkn=Object.keys(SFN_BK).filter(function(k){return q.indexOf(k)>=0}).map(function(k){return SFN_BK[k]})
+function sfNSearch(q){if(/나이\s*차|차이/.test(q))return null
+var U=sfnUnit(q),S0=sfnStems(q),bkn=Object.keys(SFN_BK).filter(function(k){return q.indexOf(k)>=0}).map(function(k){return SFN_BK[k]})
 if(!S0.length)return null
 var I=sfnIndex(),V=I.V,pat=sfnRe(U),C={},tot=0,T={},MS={}
 sfnHit(I,pat).forEach(function(i){if(!bkn.length||bkn.indexOf(V[i][0])>=0)C[i]=1})
@@ -24684,7 +24722,7 @@ if(!QAP)QAP=new Promise(function(ok){var sc=document.createElement("script"),d=0
 d=1
 if(!window.KJM_QA)QAP=null
 ok(!!window.KJM_QA)}
-sc.src="./chat_answers.js?v=489"
+sc.src="./chat_answers.js?v=491"
 sc.onload=f
 sc.onerror=f
 setTimeout(f,6000)
@@ -25214,7 +25252,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-489', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-491', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
