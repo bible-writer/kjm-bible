@@ -8965,7 +8965,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-485`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-486`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -15042,7 +15042,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-485"
+var BUILD="b20261114-486"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15264,7 +15264,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-485"
+<script>(function(){var VER="b20261114-486"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21761,7 +21761,7 @@ var SFB_X="",SFB_D=0,SFB_T=[.7,.6,.7,1,.08]
 var SF_BANK=[],SF_BKP=null
 function sfBankLoad(){if(SF_BANK.length)return Promise.resolve(true)
 if(!SF_BKP)SF_BKP=new Promise(function(ok){var sc=document.createElement("script")
-sc.src="./chat_bank.js?v=485"
+sc.src="./chat_bank.js?v=486"
 sc.onload=function(){var B=window.KJM_BANK
 if(B&&B.L&&B.L.length){SF_BANK=B.L
 SFB=null
@@ -22442,6 +22442,33 @@ return o}
 function sfTopH(t){return String(t).replace(/([가-힣])다(?=\.|$)/g,function(z,c){var j=(c.charCodeAt(0)-44032)%28
 return j===20?c+"습니다":c==="이"?"입니다":c==="된"?"됩니다":c==="진"?"집니다":c==="한"?"합니다":c==="난"?"납니다":c==="온"?"옵니다":j===0?c+"입니다":z})}
 /* 「이어서 묻기」 단추: 처음 어떻게 나오나 · 몇 장에서 무엇을 하나 · 가족 관계 (전에는 늘 못 답했음) */
+/* (b-486) 「어디인가」: 어떤 곳인지를 먼저, 오늘날 자리를 뒤에 */
+function sfPlT(p,nm){var t={"유다":"예루살렘을 중심으로 한 남쪽 땅. 유다 지파가 받았고, 나라가 나뉜 뒤에는 남쪽 왕국의 이름"}[nm]||"",r
+if(t)return t
+try{if(!(personDatabase||[]).some(function(x){return x.name_ko===nm})){r=sfTopS(nm);if(r&&r.t)t=r.t[1]}}catch(e){}
+if(!t){t=p.desc||"";try{t=krvDesc(p)||t}catch(e){}}
+return String(t||"").replace(/&quot;/g,'"').replace(/&amp;/g,"&").trim().replace(/\s*\.$/,"")}
+function sfWhere(q){var O=sfWhere0(q)
+if(!O||!O.pl||!O.pl.length)return O
+var p=O.pl[0],nm=String(p.name).replace(/\s*\(.*$/,"").trim(),t=sfPlT(p,nm.replace(/\s/g,""))
+if(!t)return O
+var d=E(String(p.desc||"")),tt=E(/니다/.test(t)?t:sfTopH(t))
+if(O.many){if((p.verse_count||0)>=3*((O.pl[1]||{}).verse_count||1))O.main+=". 가장 많이 나오는 곳은 <b>"+E(nm)+"</b> — "+tt
+return O}
+O.notes=O.notes.filter(function(x){return x!==d&&x!==tt})
+var i=O.main.indexOf("</b> — "),h=i<0?"":O.main.slice(0,i+4),f=i<0?"":O.main.slice(i+7)
+if(!h)return O
+if(/^\s*\(/.test(f))f=""
+if(/^오늘날 /.test(f)&&!/있음\)$/.test(f))f+=f.replace(/<[^>]+>/g,"").slice(-1)?"입니다":""
+var co=String(p.country||"").trim()
+if(/(?:오늘날|현재)/.test(t)&&(!co||t.indexOf(co)>=0))f=""
+O.main=h+" — "+tt+(f?". "+f:"")
+return O}
+/* 그 절이 든 대목의 핵심 한 줄 */
+function sfCoreAt(b,c,vs,n){var o=[]
+mtCore(b,c).forEach(function(x){if(o.length<2&&vs.some(function(v){return v>=x.a&&v<=x.z}))o.push(x.x)})
+if(o.length&&n&&o.join(" ").indexOf(n)<0)o[0]="그 대목 이야기: "+o[0]
+return o}
 function sfNext(q){var s=String(q||"").trim(),m,k,R=qRefKo(s),n,b,c,v,L,J=function(w){return w+JO2(w)}
 if(m=/^(?:.+?\d+:\d+\s+)?(.+?)의\s*가족\s*관계(?:는|은|가)?(?:\s*(?:어떻게|뭐|무엇)[가-힣\s]*|\s*알려[가-힣\s]*)?\??$/.exec(s))k="C"
 else if(R&&(m=/^.+?\d+:\d+\s+(.+?)(?:은|는)\s*처음\s*어떻게\s*나오나\??$/.exec(s)))k="A"
@@ -22461,9 +22488,9 @@ if(!F.length){if(!R&&!/관계/.test(s))return null
 O=sfOut(q,"<b>"+E(sn)+"</b>의 가족은 인물 사전에 적혀 있지 않습니다",V.slice(0,1).map(vv),who?[E(who)]:[],1);O.q=q;O.nx=1;O.bk=["소개",1];return O}
 o="<b>"+E(sn)+"</b>의 가족 — "+F.join(" · ");if(who)N.push(E(who));N.push("인물 사전에 적힌 가족입니다. 본문으로 확인하세요")
 V=V.slice(0,2)}
-else if(k==="A"){b=bk(R.b);o="<b>"+E(sn)+"</b>"+JO2(sn)+" "+b.abbr+" "+R.c+":"+R.v1+"에 처음 나옵니다. 아래 본문을 읽어 보세요";if(who)N.push(E(who));V=at(p,1).slice(0,1)}
+else if(k==="A"){b=bk(R.b);o="<b>"+E(sn)+"</b>"+JO2(sn)+" "+b.abbr+" "+R.c+":"+R.v1+"에 처음 나옵니다"+(function(z){return z.length?". "+E(z[0]):". 아래 본문을 읽어 보세요"})(sfCoreAt(R.b,R.c,[R.v1],sn.split(" ")[0]));if(who)N.push(E(who));V=at(p,1).slice(0,1)}
 else{V=at(p,0);b=bk(R.b);var U=V.map(function(x){return+x.verse}).filter(function(x,i,A){return A.indexOf(x)===i}).sort(function(a,b){return a-b})
-o=b.abbr+" "+R.c+(R.b===19?"편":"장")+"에서 <b>"+E(sn)+"</b>"+JO2(sn)+" "+U.slice(0,12).join("·")+"절"+(U.length>12?" 등 모두 "+U.length+"절":"")+"에 나옵니다. 아래 본문에서 한 일을 읽어 보세요";if(who)N.push(E(who));V=U.slice(0,5).map(function(x){return{book:R.b,chapter:R.c,verse:x}})}
+o=b.abbr+" "+R.c+(R.b===19?"편":"장")+"에서 <b>"+E(sn)+"</b>"+JO2(sn)+" "+U.slice(0,12).join("·")+"절"+(U.length>12?" 등 모두 "+U.length+"절":"")+"에 나옵니다"+(function(z){return z.length?". "+E(z.join(" ")):". 아래 본문에서 한 일을 읽어 보세요"})(sfCoreAt(R.b,R.c,U,sn.split(" ")[0]));if(who)N.push(E(who));V=U.slice(0,5).map(function(x){return{book:R.b,chapter:R.c,verse:x}})}
 if(L.length>1&&R)N.push("이름이 같은 다른 사람도 이 자리에 나올 수 있습니다")
 O=sfOut(q,o,V.map(vv),N,1);O.q=q;O.nx=1;O.bk=["소개",1]
 return O
@@ -22551,7 +22578,7 @@ var ot=r.L.slice(1).filter(function(x){return(x.verses||[]).length>1&&(x.briefes
 if(ot.length)O.notes.push("이름이 같은 다른 사람도 있습니다: "+ot.join(" · "))
 O.notes.push("인물 사전 소개 · 본문으로 확인")}
 else if(r.P.length){if(W)return null
-O=sfWhere(r.n+"은 어디인가요")
+O=sfWhere0(r.n+"은 어디인가요")
 if(!O||!O.main)return null
 var pd=r.P[0].desc
 try{pd=krvDesc(r.P[0])||pd}catch(e){}
@@ -23342,7 +23369,7 @@ L.forEach(function(p){var a=/^\(/.test(p.name)?[p.name.replace(/^\(([^)]*)\).*/,
 a[0].split(/\s*\/\s*/).concat(p.aliases_ko||[]).forEach(function(n){n=k(n)
 if(n)(X[n]=X[n]||[]).indexOf(p)<0&&X[n].push(p)})})
 return SF_PX=X}
-function sfWhere(q){var m=/^(?:성경(?:에|의|에서|에\s*나오는)?\s+)?(.{1,16}?)(?:은|는|이|가)?\s*(?:오늘날(?:의|에는|에)?|지금(?:은|의)?|현재(?:는|의)?)?\s*(?:정확히\s*)?(?:어디(?:쯤|에|야|죠|지|예요|에요|인가요|인가|입니까|일까요?|인지요?|인지\s*알려\s*줘|\s*있(?:나요|어요|는가요?|습니까|지|니|을까요?|었나요|었어요|던\s*곳인가요)|에\s*있(?:나요|어요|는가요?|는지|습니까|지|니|을까요?|었나요|었어요|는\s*곳인가요)|쯤\s*(?:인가요|에\s*있(?:나요|었나요))|(?:에|쯤에)?\s*위치(?:하나요|해요|했나요|한\s*곳인가요))|(?:어느|무슨)\s*나라(?:인가요|예요|에요|야|입니까|에\s*있(?:나요|어요)|\s*땅인가요)?|위치(?:는|가)?(?:\s*어디(?:인가요|예요)?)?)\s*\??$/.exec(q)
+function sfWhere0(q){var m=/^(?:성경(?:에|의|에서|에\s*나오는)?\s+)?(.{1,16}?)(?:은|는|이|가)?\s*(?:오늘날(?:의|에는|에)?|지금(?:은|의)?|현재(?:는|의)?)?\s*(?:정확히\s*)?(?:어디(?:쯤|에|야|죠|지|예요|에요|인가요|인가|입니까|일까요?|인지요?|인지\s*알려\s*줘|\s*있(?:나요|어요|는가요?|습니까|지|니|을까요?|었나요|었어요|던\s*곳인가요)|에\s*있(?:나요|어요|는가요?|는지|습니까|지|니|을까요?|었나요|었어요|는\s*곳인가요)|쯤\s*(?:인가요|에\s*있(?:나요|었나요))|(?:에|쯤에)?\s*위치(?:하나요|해요|했나요|한\s*곳인가요))|(?:어느|무슨)\s*나라(?:인가요|예요|에요|야|입니까|에\s*있(?:나요|어요)|\s*땅인가요)?|위치(?:는|가)?(?:\s*어디(?:인가요|예요)?)?)\s*\??$/.exec(q)
 if(!m)return null
 var X=sfPlaces(),raw=m[1].replace(/의$/,"").trim(),n=raw.replace(/\s+/g,""),b=n.replace(/(?:지역|지방|땅|도시|성읍|마을|나라)$/,""),L=null
 ;[n,b,n+"산",n.replace(/산$/,""),n.replace(/강$/,""),n+"강",n.replace(/섬$/,""),n+"섬",n.replace(/(?:동산|성|광야|골짜기)$/,""),n+"광야",n+"골짜기"].some(function(z){return z.length>0&&(L=X[z])})
@@ -23352,6 +23379,9 @@ if(/동산$/.test(n))L=L.slice(0,1)
 L=L.filter(function(p){return!/같은 곳/.test(p.name)}).slice().sort(function(a,c){return(c.verse_count||0)-(a.verse_count||0)})
 var F=function(p){var mo=String(p.modern||"").trim(),un=/미상|알 수 없|모름|모르|확실하지/.test(mo),en=String(p.orig||"").replace(/\s*\d+$/,"").toLowerCase(),same=!mo||mo.replace(/\s*\d+$/,"").toLowerCase()===en,co=String(p.country||"").trim(),lo=(p.ob_score||0)<500&&!/추정|대표점/.test(mo)
 if(un)return"정확한 자리는 알 수 없습니다"+(mo?" — "+E(mo):"")
+mo={"Jerusalem":"예루살렘","Jordan River":"요단강","Nile River":"나일강"}[mo]||mo
+if(!same&&co&&!/[가-힣]/.test(mo))return"오늘날 <b>"+E(co)+"</b>의 "+E(mo)+(lo?" (추정 — 다른 자리로 보는 견해도 있음)":"")
+if(co&&mo.indexOf(co)>=0)co=""
 return(same?"":"오늘날 <b>"+E(mo)+"</b>")+(co?(same?"오늘날 <b>":" · ")+E(co)+(same?"</b>":""):"")+(lo?" (추정 — 다른 자리로 보는 견해도 있음)":"")}
 var V=function(p,c){var w=String(p.name).replace(/\s*\(.*$/,"").replace(/[\s()]/g,""),o=[]
 String(p.verse||"").split(/;\s*/).some(function(r){var u=qRef(r)
@@ -23365,12 +23395,13 @@ return o}
 if(L.length===1||(L[0].verse_count||0)>=8*((L[1]||{}).verse_count||1)){var p=L[0],ds=String(p.desc||"")
 var O=sfOut(q,"<b>"+E(String(p.name).replace(/^\(([^)]*)\).*/,"$1").replace(/\s*\(.*$/,L.length>1?"$&":""))+"</b> — "+F(p),V(p,2),[])
 if(ds)O.notes.unshift(E(ds))
+O.pl=L
 O.notes=O.notes.concat(L.length>1?["이름이 같은 다른 곳도 있습니다: "+L.slice(1,5).map(function(x){return E(x.name)}).join(" · ")]:[],["지명 사전 자료"])
 return O}
 var ks=[],li=L.slice(0,5).map(function(p){var Y=sfVs(V(p,1),1)
 ks=ks.concat(Y.keys)
 return"<b>"+E(p.name)+"</b> — "+F(p)+(p.desc?". "+E(p.desc):"")+" "+Y.li.join("")})
-return{q:q,main:"「"+E(raw)+"」"+sfIra(raw)+" 이름의 곳이 "+L.length+"곳입니다",notes:li.concat(L.length>5?["그 밖에 "+(L.length-5)+"곳이 더 있습니다"]:[],["지명 사전 자료"]),verses:ks,flow:[],hits:[],weak:false,sf:true}}
+return{pl:L,many:1,q:q,main:"「"+E(raw)+"」"+sfIra(raw)+" 이름의 곳이 "+L.length+"곳입니다",notes:li.concat(L.length>5?["그 밖에 "+(L.length-5)+"곳이 더 있습니다"]:[],["지명 사전 자료"]),verses:ks,flow:[],hits:[],weak:false,sf:true}}
 function saNameDL(q,d,ref){q=String(q||"")
 var m=/^\s*[‘'「"]([가-힣](?:[가-힣 ]{0,11}[가-힣])?)[’'」"](\s*족속|\s*지파|\s*사람|\s*자손|의\s*책)?(?:는|은|이|가)\s/.exec(q)
 if(!m||!m[2]&&!/누구이며|어떤\s*곳|어떤\s*사람들|무엇이며|지파는|가리키며/.test(q))return d
@@ -24629,7 +24660,7 @@ if(!QAP)QAP=new Promise(function(ok){var sc=document.createElement("script"),d=0
 d=1
 if(!window.KJM_QA)QAP=null
 ok(!!window.KJM_QA)}
-sc.src="./chat_answers.js?v=485"
+sc.src="./chat_answers.js?v=486"
 sc.onload=f
 sc.onerror=f
 setTimeout(f,6000)
@@ -25159,7 +25190,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-485', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-486', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
