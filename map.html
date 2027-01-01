@@ -80,6 +80,9 @@ try{n=localStorage.getItem("kjm_krv_name")||""}catch(e2){}return n?"성경 인�
       </div>
       <span style="display:flex;gap:6px;align-items:center"><button id="btn-help" title="바이블 맵 사용법 — 기능 안내" style="flex-shrink:0;background:#0f766e;color:#fff;border:1px solid #14b8a6;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">❓ 사용법</button>
       <button id="btn-pilsa" title="성경 필사 앱 — 지금 읽는 장을 필사 앱에서 엽니다" onclick="openPilsaApp()" style="flex-shrink:0;background:#7c5a2b;color:#fff;border:1px solid #b08850;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">✍ 필사</button>
+      <button id="btn-aud" class="hd-rd" title="녹음 낭독으로 이 장 듣기 (다시 누르면 멈춤) — 낭독 파일이 없으면 연결 창" aria-label="녹음 낭독" onclick="window.kjmAudGo&&kjmAudGo()" style="flex-shrink:0;background:#1d4ed8;color:#fff;border:1px solid #60a5fa;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">🎧<span> 낭독</span></button>
+      <button id="btn-read" class="hd-rd" title="기기 목소리로 이 장 읽기 (다시 누르면 멈춤)" aria-label="기기 목소리로 읽기" onclick="window.kjmRead&&kjmRead()" style="flex-shrink:0;background:#1d4ed8;color:#fff;border:1px solid #60a5fa;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">🔊<span> 읽기</span></button>
+      <style>@media (max-width:430px),(min-width:769px){.hd-rd{padding:6px 8px!important}.hd-rd span{display:none}}@media (min-width:769px){#left-pane>.panel-header{flex-wrap:wrap;row-gap:6px}#left-pane>.panel-header>div{flex:1 1 100%!important}#left-pane>.panel-header>span{flex:1 1 100%;flex-wrap:wrap}}</style>
       <button id="btn-find" title="말씀 찾기 도우미 — 이름·낱말·장절을 앱 자료에서 찾기 (AI 없음, 지어내지 않음)" onclick="window.kjmFind&&kjmFind()" style="flex-shrink:0;background:#0f766e;color:#fff;border:1px solid #14b8a6;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">💬 찾기</button>
       <button id="btn-toggle-map" class="btn-header-map-toggle" title="지도 패널 표시/숨김">🗺 지도</button></span>
     </div>
@@ -2922,7 +2925,7 @@ rawdictCatFilter=btn.dataset.cat
 renderRawDictResults(true)})})
 loadRawDictionaries()})
 var hebKoDict=null
-const STRONGKO_VER="0.4.11"
+const STRONGKO_VER="0.4.12"
 var strongKoDict=null,strongKoLoading=null
 function ensureStrongKo(){if(strongKoDict)return Promise.resolve(strongKoDict)
 if(strongKoLoading)return strongKoLoading
@@ -2958,7 +2961,9 @@ if(strongKoDict[tk])return{e:strongKoDict[tk],k:tk}}}if(strongKoDict[base])retur
 const subs="abcdefghijklmnopqrstuvwxyz".split("").map(function(l){return base+l}).filter(function(k){return strongKoDict[k]})
 if(subs.length){const nn=subs.filter(function(k){return!/^N:N--L$/.test(String(strongKoDict[k].g||""))})
 const k0=nn.length&&nn.length<subs.length?nn[0]:subs[0]
-return{e:strongKoDict[k0],k:k0}}return null}function strongKoLookup(code){if(!strongKoDict)return null
+return{e:strongKoDict[k0],k:k0}}return null}/* 갈래가 여럿인 번호: 성경에서 가장 많이 쓰인 갈래 (STEPBible 확장 번호로 셈, 첫 갈래면 뺌) */
+const SK_FIRST={};"b:H328 H441 H454 H738 H746 H899 H1004 H1238 H1268 H1436 H1713 H1754 H1799 H1803 H1861 H1933 H1984 H2048 H2094 H2131 H2286 H2290 H2300 H2403 H2492 H2575 H2686 H2717 H2720 H2790 H2818 H3162 H3239 H3272 H3384 H3581 H3641 H3856 H3867 H3886 H3971 H4024 H4057 H4118 H4149 H4207 H4245 H4364 H4531 H4569 H4609 H4654 H4659 H4686 H4723 H4880 H4893 H4911 H4915 H4924 H4938 H5007 H5034 H5035 H5130 H5132 H5144 H5198 H5218 H5292 H5322 H5362 H5410 H5425 H5483 H5512 H5526 H5531 H5541 H5587 H5591 H5592 H5599 H5607 H5710 H5713 H5749 H5753 H5766 H5849 H5860 H5892 H5945 H6014 H6030 H6031 H6049 H6075 H6121 H6131 H6152 H6163 H6306 H6452 H6537 H6544 H6571 H6572 H6601 H6635 H6695 H6743 H6800 H6848 H6867 H6869 H6892 H6957 H6965 H6996 H7014 H7024 H7050 H7114 H7183 H7280 H7356 H7363 H7384 H7397 H7411 H7442 H7447 H7462 H7488 H7623 H7641 H7663 H7685 H7704 H7711 H7722 H7739 H7754 H7777 H7936 H7975 H7997 H8088 H8110 H8138 H8163 H8173 H8175 H8178 H8186 H8227 H8302 H8336 H8385 H8433 H8438 H8556 H8615 H8632 H8649|c:H1817 H2490 H3651 H3733 H3833 H5737 H5848 H6793 H6862 H7991|d:H6887".split("|").forEach(p=>{const q=p.split(":");q[1].split(" ").forEach(c=>{SK_FIRST[c]=q[0]})})
+function strongKoLookup(code){if(!strongKoDict)return null
 const mm=String(code||"").trim().match(/^([HGhg])0*(\d+)([A-Za-z]?)$/)
 if(!mm)return null
 const base=mm[1].toUpperCase()+String(parseInt(mm[2],10))
@@ -2973,7 +2978,9 @@ const vs="abcdefghijklmnopqrstuvwxyz".split("").map(c=>base+c).filter(k=>strongK
 if(!vs.length)return null
 if(vs.length===1)return strongKoAsHebKo(strongKoDict[vs[0]],vs[0])
 const parts=vs.map(k=>strongKoAsHebKo(strongKoDict[k],k))
-const first=parts[0]
+const fl=SK_FIRST[base]
+if(fl){const j=parts.findIndex(x=>x._key===base+fl)
+if(j>0)parts.unshift(parts.splice(j,1)[0])}const first=parts[0]
 return{l:first.l,t:first.t,g:first.g,m:parts.map(x=>x._key+" "+x.m).join(" · "),d:parts.map(x=>"【"+x._key+"】 "+x.m+(x.d?"\n"+x.d:"")).join("\n\n"),r:first.r,f:null,v:[],_src:"strongKo",_key:base+" ("+vs.length+"갈래)"}}function hebKoNorm(code){var m=String(code||"").trim().toUpperCase().match(/^([HG])0*(\d+)/)
 return m?m[1]+String(parseInt(m[2],10)):""}function hebKoLookup(code){const hk=hebKoLookupOnly(code)
 return hk||strongKoLookup(code)}function hebKoLookupOnly(code){if(!hebKoDict)return null
@@ -8958,7 +8965,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-476`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-480`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -9919,13 +9926,38 @@ panel.style.display=panel.style.display==="none"?"block":"none"
 const vr=document.getElementById("tts-vol")
 if(vr){vr.value=Math.round(window.kjmVolGet()*100)
 document.getElementById("tts-vol-val").textContent=vr.value}})
+/* (b-480 kjm 「읽기 버튼을 찾기 옆에」「2개다」) 위쪽 낭독·읽기 단추 */
+window.kjmReadMark=function(){var a=!!(window.kjmAud&&window.kjmAud.on());[["btn-aud",a,"🎧","낭독"],["btn-read",isSpeaking,"🔊","읽기"]].forEach(function(x){var b=document.getElementById(x[0])
+if(!b)return
+b.innerHTML=(x[1]?"⏹":x[2])+"<span> "+(x[1]?"멈춤":x[3])+"</span>"
+b.style.background=x[1]?"#be123c":"#1d4ed8"})}
+let ttsSess=0
+/* 한 장을 다 읽으면 다음 장으로 이어 읽음 */
+function ttsNext(){const b=curBookId(),c=curChapterNo(),B=BIBLE_BOOKS.find(x=>x.id===b)
+if(!B||b===66&&c>=B.chapters)return
+const nb=c<B.chapters?b:b+1,nc=c<B.chapters?c+1:1,my=++ttsSess
+setSelectValuesAndLoad(nb,nc)
+let n=0
+const iv=setInterval(function(){n++
+if(my!==ttsSess||n>40||curBookId()!==nb||curChapterNo()!==nc){clearInterval(iv)
+window.kjmReadMark()
+return}if(contentEl.querySelector('.verse-row[data-bc="'+nb+"-"+nc+'"]')){clearInterval(iv)
+startTTS()
+window.kjmReadMark()}},250)}
+window.kjmTtsStop=function(){if(isSpeaking)stopTTS()}
+if(contentEl&&window.MutationObserver)new MutationObserver(function(){if(isSpeaking&&verseEls[0]&&!verseEls[0].isConnected)stopTTS()}).observe(contentEl,{childList:true,subtree:true})
+window.kjmRead=function(){if(isSpeaking)stopTTS()
+else{if(window.kjmAud&&window.kjmAud.on())window.kjmAud.pause()
+startTTS()}
+window.kjmReadMark()}
 function clearHighlights(){verseEls.forEach(el=>el.classList.remove("tts-highlight"))}function stopTTS(){speechSynthesis.cancel()
 isSpeaking=false
 currentIdx=-1
 clearHighlights()
 btnPlay.style.display=""
 btnPlay.classList.remove("tts-playing")
-btnStop.style.display="none"}function startTTS(){if(isSpeaking){stopTTS()
+btnStop.style.display="none"
+window.kjmReadMark()}function startTTS(){if(isSpeaking){stopTTS()
 return}if(!contentEl)return
 const lines=contentEl.querySelectorAll(".verse-line, .verse-text, p[data-verse]")
 if(!lines.length){const allText=contentEl.innerText.trim()
@@ -9940,7 +9972,8 @@ speechSynthesis.speak(utter)
 isSpeaking=true
 btnPlay.style.display="none"
 btnStop.style.display=""
-return}verseEls=Array.from(lines)
+return}const my=++ttsSess
+verseEls=Array.from(lines)
 utterances=[]
 verseEls.forEach(function(el){const text=el.innerText.trim()
 if(!text)return
@@ -9953,8 +9986,10 @@ utter.onstart=function(){clearHighlights()
 el.classList.add("tts-highlight")
 el.scrollIntoView({behavior:"smooth",block:"center"})}
 utter.onend=function(){el.classList.remove("tts-highlight")
+if(my!==ttsSess||!isSpeaking)return
 currentIdx++
-if(currentIdx>=utterances.length)stopTTS()}
+if(currentIdx>=utterances.length){stopTTS()
+ttsNext()}}
 utterances.push(utter)})
 if(!utterances.length){showToast("읽을 본문이 없습니다.","info")
 return}isSpeaking=true
@@ -9962,7 +9997,8 @@ currentIdx=0
 btnPlay.style.display="none"
 btnStop.style.display=""
 utterances.forEach(function(u){speechSynthesis.speak(u)})}btnPlay.addEventListener("click",function(e){if(panel.style.display!=="none"){panel.style.display="none"
-return}startTTS()})
+return}startTTS()
+window.kjmReadMark()})
 btnStop.addEventListener("click",stopTTS)})()
 </script>
   <!-- 모바일 하단 탭 바 -->
@@ -10183,7 +10219,30 @@ if(gdMap)gdMap.forEach(function(_,k){s.add(k)})
 return s.size}function hasKey(k){return mem.has(k)||storedKeys.has(k)||dirMap&&dirMap.has(k)||gdMap&&gdMap.has(k)}function renderPanel(){const n=count()
 panel.innerHTML='<div style="font-weight:700;margin-bottom:6px;color:#1e293b">🎧 성경 낭독</div>'+"<div>올어바웃 낭독과 같은 이름 규칙: <b>01_GEN_01.mp3</b>, 시편 <b>19_PSA_001.mp3</b> (대소문자·2/3자리 모두 됨)</div>"+'<div style="margin-top:6px">준비된 장: <b>'+n+"</b>"+(dirHandle?" · 폴더 「"+escHtml(dirHandle.name)+"」":"")+(gdFolder?" · 드라이브 「"+escHtml(gdFolder.name)+"」":"")+"</div>"+(hasKey(cur())?'<button class="ap-main" data-p="play">▶ '+bookName(cur())+" 듣기</button>":'<div style="margin-top:6px;color:#94a3b8">이 장('+bookName(cur())+")의 낭독 파일이 없습니다.</div>")+(window.showDirectoryPicker?'<button data-p="dir">📁 낭독 폴더 연결 (PC · 복사 없이)</button>':"")+'<button data-p="gd">☁️ 구글 드라이브 낭독 폴더'+(gdFolder?" 바꾸기":" 연결 (공유받은 폴더도 · 듣는 장만 받음)")+"</button>"+(gdPick?gdPick.length?gdPick.map(function(f,i){return'<button data-p="gdsel" data-i="'+i+'" style="padding-left:18px">📁 '+String(f.name).replace(/</g,"&lt;")+"</button>"}).join(""):'<div style="margin-top:4px;color:#b91c1c">드라이브에 「낭독」이 든 폴더가 없습니다. 폴더를 공유받았는지 확인해 주세요.</div>':"")+(gdFolder?'<button data-p="gdoff" style="color:#64748b">드라이브 낭독 연결 끊기</button>':"")+'<button data-p="files">🎵 낭독 파일 고르기 (기기에 보관 · 폰은 opus 가벼운판 권장)</button>'+'<button data-p="folder">📂 폴더째 고르기 (기기에 보관)</button>'+(storedKeys.size?'<button data-p="clear" style="color:#b91c1c">보관한 낭독 '+storedKeys.size+"장 지우기</button>":"")+'<div data-p="msg" style="margin-top:6px;color:#475569"></div>'+'<button data-p="x">닫기</button>'}function msg(t){const m=panel.querySelector('[data-p="msg"]')
 if(m)m.textContent=t}function cur(){return(typeof curBookId==="function"?curBookId():1)+"-"+(typeof curChapterNo==="function"?curChapterNo():1)}function refreshBtn(){btn.classList.toggle("has-audio",hasKey(cur()))
-btn.classList.toggle("playing",!audio.paused)}async function addFiles(list,store){let ok=0,skip=[]
+btn.classList.toggle("playing",!audio.paused)
+if(window.kjmReadMark)window.kjmReadMark()}
+window.kjmAud={on:function(){return!audio.paused},pause:function(){audio.pause()}}
+window.kjmAudGo=async function(){if(!audio.paused){audio.pause();return}
+if(window.kjmTtsStop)window.kjmTtsStop()
+try{if(gdFolder&&!gdMap&&!hasKey(cur())){try{await gdScan(false)}catch(e){}}
+if(dirHandle&&!dirMap&&!hasKey(cur()))await ensureDir()
+if(hasKey(cur())){if(curKey===cur()&&document.body.classList.contains("audio-on"))await audio.play()
+else await loadKey(cur(),true)
+return}}catch(e){}
+if(panel.style.display==="block"){panel.style.display="none"
+return}
+document.body.appendChild(panel)
+panel.style.position="fixed"
+panel.style.top="58px"
+panel.style.right="auto"
+var R=document.getElementById("btn-aud").getBoundingClientRect()
+panel.style.left=Math.max(8,Math.min(R.left-120,innerWidth-326))+"px"
+panel.style.maxHeight="78vh"
+panel.style.overflowY="auto"
+renderPanel()
+setTimeout(function(){panel.style.display="block"},30)}
+;["play","pause","ended"].forEach(function(n){audio.addEventListener(n,function(){if(window.kjmReadMark)window.kjmReadMark()})})
+async function addFiles(list,store){let ok=0,skip=[]
 const arr=Array.from(list)
 for(let i=0;i<arr.length;i++){const f=arr[i]
 const k=keyOf(f.name)
@@ -10204,19 +10263,21 @@ try{let p=await dirHandle.queryPermission({mode:"read"})
 if(p!=="granted")p=await dirHandle.requestPermission({mode:"read"})
 if(p!=="granted")return false
 dirMap=await scanDir(dirHandle)
-return true}catch(e){return false}}async function getBlob(k){if(mem.has(k))return mem.get(k)
+return true}catch(e){return false}}async function getBlob(k,quiet){if(mem.has(k))return mem.get(k)
 if(dirHandle&&!dirMap)await ensureDir()
 if(dirMap&&dirMap.has(k)){const f=await dirMap.get(k).getFile()
 return f}if(storedKeys.has(k)){const b=await idb("files","readonly",function(s){return s.get(k)})
 if(b)return b}if(gdFolder&&!gdMap){try{await gdScan(false)}catch(e){}}if(gdMap&&gdMap.has(k)){try{const D=window._kjmDrive
-const tk=await D.token(false)||await D.token(true)
-if(!tk)return null
-if(typeof showToast==="function")showToast(bookName(k)+" 낭독 받는 중…","info")
+const act=!navigator.userActivation||navigator.userActivation.isActive
+const tk=await D.token(false)||(act?await D.token(true):null)
+if(!tk){if(!act&&!quiet&&typeof showToast==="function")showToast("구글 로그인이 풀려 "+bookName(k)+" 낭독을 받지 못했습니다 — 위의 🎧 를 한 번 눌러 주세요","warn",9e3)
+return null}
+if(!quiet&&typeof showToast==="function")showToast(bookName(k)+" 낭독 받는 중…","info")
 const f=gdMap.get(k)
 const b=await(await D.api("https://www.googleapis.com/drive/v3/files/"+f.id+"?alt=media",tk)).blob()
 mem.set(k,b)
 if(mem.size>12){const old=mem.keys().next().value
-if(old!==k)mem.delete(old)}return b}catch(e){if(typeof showToast==="function")showToast("드라이브 낭독을 받지 못했습니다: "+e.message,"error")
+if(old!==k)mem.delete(old)}return b}catch(e){if(!quiet&&typeof showToast==="function")showToast("드라이브 낭독을 받지 못했습니다: "+e.message,"error")
 return null}}return null}const FPS=50
 const envCache=new Map
 let bounds=null,boundsKey=null,curVerse=0,syncMode=false,syncNext=0,lastUserScroll=0
@@ -10412,12 +10473,22 @@ if(!hasKey(nk)&&!dirHandle&&!gdFolder){if(typeof showToast==="function")showToas
 lastCur=null
 const p=nk.split("-")
 try{if(typeof setSelectValuesAndLoad==="function")setSelectValuesAndLoad(+p[0],+p[1])}catch(e){}lastCur=cur()
-return ok}let pre=null,preBusy=false,endedAt=0
+return ok}/* (b-480 kjm 「음원읽기 다음장으로 넘어가지 않아」) 드라이브 낭독은 로그인이 살아 있을 때 세 장을 미리 받아 둠 */
+let aheadBusy=false
+async function prefetchAhead(){if(aheadBusy||!curKey||!gdFolder||!$("cont").checked)return
+aheadBusy=true
+try{let k=curKey
+for(let i=0;i<3;i++){k=nextKeyOf(k)
+if(!k)break
+if(mem.has(k)||storedKeys.has(k)||dirMap&&dirMap.has(k))continue
+if(!await getBlob(k,true))break}}catch(e){}finally{aheadBusy=false}}
+audio.addEventListener("playing",function(){setTimeout(prefetchAhead,1500)})
+let pre=null,preBusy=false,endedAt=0
 async function prefetchNext(){if(preBusy||!curKey||!$("cont").checked)return
 const nk=nextKeyOf(curKey)
 if(!nk||pre&&pre.k===nk)return
 preBusy=true
-try{const b=await getBlob(nk)
+try{const b=await getBlob(nk,true)
 if(b&&curKey&&nextKeyOf(curKey)===nk){if(pre&&pre.url)URL.revokeObjectURL(pre.url)
 pre={k:nk,b:b,url:URL.createObjectURL(b)}}}catch(e){}finally{preBusy=false}}function tryPlay(n){const pr=audio.play()
 if(pr&&pr.catch)pr.catch(function(){if(n<2)setTimeout(function(){tryPlay(n+1)},400)
@@ -10456,7 +10527,8 @@ navigator.mediaSession.setActionHandler("previoustrack",function(){playNext(-1)}
 navigator.mediaSession.setActionHandler("seekbackward",function(){audio.currentTime=Math.max(0,audio.currentTime-10)})
 navigator.mediaSession.setActionHandler("seekforward",function(){audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10)})}catch(e){}}bar.addEventListener("click",function(ev){const a=ev.target.getAttribute&&ev.target.getAttribute("data-a")
 if(!a)return
-if(a==="play"){if(audio.paused)audio.play().catch(function(){})
+if(a==="play"){if(!curKey)window.kjmAudGo()
+else if(audio.paused)audio.play().catch(function(){})
 else audio.pause()}if(a==="back")audio.currentTime=Math.max(0,audio.currentTime-10)
 if(a==="fwd")audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10)
 if(a==="close"){audio.pause()
@@ -14970,7 +15042,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-476"
+var BUILD="b20261114-480"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15192,7 +15264,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-476"
+<script>(function(){var VER="b20261114-480"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -19229,8 +19301,9 @@ return[p[0],p[1]]}}catch(e){}return[S.b,S.c]}function css(){if(document.getEleme
 var st=document.createElement("style")
 st.id="kjm-cb-css"
 st.textContent="#kjm-cb{position:fixed;inset:0;z-index:9750;background:#eef2f0;display:flex;flex-direction:column;font-size:14.5px;color:#1e293b}"+"#kjm-cb .cb-h{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid #d1d5db}"+"#kjm-cb .cb-h b{font-size:17px;flex:1}#kjm-cb button{font:inherit;cursor:pointer}"+"#kjm-cb .cb-b{flex:1;display:flex;gap:10px;padding:10px;min-height:0}"+"#kjm-cb .cb-l,#kjm-cb .cb-r{background:#fff;border:1px solid #d1d5db;border-radius:10px;display:flex;flex-direction:column;min-height:0}"+"#kjm-cb .cb-l{flex:0 0 42%}#kjm-cb .cb-r{flex:1}"+"#kjm-cb .cb-pad{padding:10px 12px;border-bottom:1px solid #e5e7eb}"+"#kjm-cb .cb-vs{overflow:auto;flex:1;padding:6px 10px}"+"#kjm-cb .cb-v{display:flex;gap:8px;padding:6px 6px;border-bottom:1px solid #f1f5f9;cursor:pointer;border-radius:6px;line-height:1.7}"+"#kjm-cb .cb-v.on{background:#ecfdf5;outline:1px solid #6ee7b7}#kjm-cb .cb-v .n{min-width:24px;text-align:center;color:#64748b;font-size:12px;padding-top:3px}"+"#kjm-cb .cb-btn{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:3px 10px}#kjm-cb .cb-go{border:1px solid #1f5f4a;background:#1f5f4a;color:#fff;border-radius:8px;padding:6px 16px}"+"#kjm-cb .cb-chip{border:1px solid #cbd5e1;background:#f8fafc;border-radius:14px;padding:2px 10px;font-size:13px;margin:2px}"+"#kjm-cb .cb-tabs{display:flex;border-bottom:1px solid #e5e7eb}#kjm-cb .cb-tabs button{flex:1;border:0;background:#fff;padding:8px;border-bottom:3px solid transparent}#kjm-cb .cb-tabs button.on{border-bottom-color:#1f5f4a;font-weight:700}"+"#kjm-cb .cb-out{flex:1;overflow:auto;padding:10px 14px}"+"#kjm-cb mark.cb-hl{background:#fef3c7;color:inherit;padding:0 1px;border-radius:2px}#kjm-cb mark.cb-hl b{color:#92400e}"+"#kjm-cb .cb-say{margin-left:6px;padding:3px 9px;border:1px solid #a7f3d0;border-radius:12px;background:#ecfdf5;color:#065f46;font-size:12px;cursor:pointer;vertical-align:middle}#kjm-cb .cb-say.on{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}"+"#kjm-cb .cb-q{text-align:right;margin:8px 0}#kjm-cb .cb-q span{display:inline-block;background:#1f5f4a;color:#fff;border-radius:14px;padding:7px 14px;max-width:85%;text-align:left}"+"#kjm-cb .cb-a{border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin:6px 0 14px;background:#fff}"+"#kjm-cb .cb-sec{margin:10px 0 4px;font-weight:700;color:#1f5f4a}"+"#kjm-cb .cb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}"+"#kjm-cb .cb-card{border:1px solid #e5e7eb;border-radius:9px;padding:8px 10px;background:#fbfdfc;font-size:13.5px;line-height:1.6}#kjm-cb .cb-card b{color:#5b21b6}"+"#kjm-cb details{border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;background:#fcfcfd}#kjm-cb summary{cursor:pointer;padding:6px 10px;font-weight:600;font-size:13.5px}"+"#kjm-cb details .tx{white-space:pre-wrap;padding:4px 12px 10px;font-size:13.5px;line-height:1.7;max-height:420px;overflow:auto}"+"#kjm-cb .cb-note{font-size:12px;color:#64748b}"+"#kjm-cb .cb-sw{display:none}"+"#kjm-cb[data-th=lab]{background:#e4eee2;color:#26352e}#kjm-cb[data-th=lab] .cb-h{background:#f5faf1;border-bottom-color:#c8dbca}#kjm-cb[data-th=lab] .cb-l{background:#f5faf1;border-color:#c8dbca}#kjm-cb[data-th=lab] .cb-r{background:#f5f7f2;border-color:#c8dbca}#kjm-cb[data-th=lab] .cb-pad,#kjm-cb[data-th=lab] .cb-tabs{border-bottom-color:#c8dbca}#kjm-cb[data-th=lab] .cb-v{border-bottom-color:#dde8da}#kjm-cb[data-th=lab] .cb-v.on{background:#edf6e8;outline:0;box-shadow:inset 3px 0 0 #315e48}#kjm-cb[data-th=lab] .cb-v.on .n{color:#315e48;font-weight:700}#kjm-cb[data-th=lab] .cb-btn{border-color:#c8dbca;background:#fff;color:#26352e}#kjm-cb[data-th=lab] .cb-go,#kjm-cb[data-th=lab] .cb-q span{background:#315e48;border-color:#315e48}#kjm-cb[data-th=lab] .cb-chip{background:#e9efe6;border-color:#c8dbca;color:#315e48}#kjm-cb[data-th=lab] .cb-tabs button{background:#fff;color:#26352e}#kjm-cb[data-th=lab] .cb-tabs button.on{background:#edf6e8;border-bottom-color:#427760;color:#315e48}#kjm-cb[data-th=lab] .cb-sec{color:#315e48}#kjm-cb[data-th=lab] .cb-a,#kjm-cb[data-th=lab] .cb-card{border-color:#c8dbca;background:#fff}#kjm-cb[data-th=lab] details{border-color:#d3e3d4;background:#fbfdf9}#kjm-cb[data-th=lab] input,#kjm-cb[data-th=lab] select,#kjm-cb[data-th=lab] textarea{border:1px solid #c8dbca;background:#fff;color:#26352e}#kjm-cb[data-th=lab] .cb-sw{background:#f5faf1;border-bottom-color:#c8dbca}#kjm-cb[data-th=lab] .cb-sw button{border-color:#c8dbca}#kjm-cb[data-th=lab] .cb-sw button.on{background:#315e48;border-color:#315e48;color:#fff}"+"#kjm-cb .cb-vs>*,#kjm-cb .cb-out>*,#kjm-cb .cb-pad{zoom:var(--cbz,1)}#kjm-cb .cb-fz{min-width:34px;text-align:center;font-size:12px;color:#475569}"+"@media(max-width:768px){#kjm-cb{height:100dvh;font-size:15px}#kjm-cb .cb-h{padding:6px 8px;gap:4px;flex-wrap:wrap}#kjm-cb .cb-h b{font-size:15px}#kjm-cb .cb-h b .cb-note{display:none}#kjm-cb .cb-h .cb-btn{padding:4px 7px;font-size:12.5px}#kjm-cb .cb-h .cb-lbl{display:none}"+"#kjm-cb .cb-sw{display:flex;gap:0;padding:0 8px 6px;background:#fff;border-bottom:1px solid #d1d5db}#kjm-cb .cb-sw button{flex:1;border:1px solid #cbd5e1;background:#fff;padding:9px 4px;font-size:14.5px}#kjm-cb .cb-sw button:first-child{border-radius:8px 0 0 8px}#kjm-cb .cb-sw button:last-child{border-radius:0 8px 8px 0;border-left:0}#kjm-cb .cb-sw button.on{background:#1f5f4a;color:#fff;border-color:#1f5f4a;font-weight:700}"+"#kjm-cb .cb-b{padding:0;gap:0}#kjm-cb .cb-l,#kjm-cb .cb-r{flex:1 1 auto;border:0;border-radius:0}#kjm-cb[data-pane=l] .cb-r{display:none}#kjm-cb[data-pane=r] .cb-l{display:none}"+"#kjm-cb .cb-v{padding:9px 4px;font-size:16px}#kjm-cb .cb-pad{padding:8px 10px}#kjm-cb input,#kjm-cb select,#kjm-cb textarea{font-size:16px!important}#kjm-cb .cb-go{padding:8px 14px}"+"#kjm-cb .cb-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}#kjm-cb .cb-chips .cb-chip{flex:0 0 auto;padding:5px 11px;font-size:13.5px}"+"#kjm-cb .cb-qgrid{grid-template-columns:1fr!important;max-height:45vh!important}#kjm-cb .cb-cards{grid-template-columns:1fr}#kjm-cb .cb-tabs button{padding:10px 4px;font-size:14.5px}"+"#kjm-cb .cb-out{padding:8px 10px}#kjm-cb details .tx{max-height:none;font-size:15px}#kjm-cb .cb-q span{max-width:92%}#kjm-cb .cb-a{padding:8px 10px}#kjm-cb[data-pane=r] .cb-r{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}#kjm-cb .cb-r .cb-out{overflow:visible}#kjm-cb .cb-tabs{position:sticky;top:0;z-index:2;background:#fff}}"
-document.head.appendChild(st)}function secs(txt){var R=[],re=/〔([^〕]+)〕\n([\s\S]*?)(?=\n\n〔|$)/g,m
-while(m=re.exec(String(txt||"")))if(m[2].trim())R.push({h:m[1],t:m[2].trim()})
+document.head.appendChild(st)}function secs(txt){txt=String(txt||"").split("\n=== 자료 끝 ===")[0]
+var R=[],re=/〔([^〕]+)〕\n([\s\S]*?)(?=\n\n〔|$)/g,m
+while(m=re.exec(String(txt||"")))if(m[2].trim())R.push({h:m[1],t:m[2].trim().replace(/^이 기기에는 어절 원어 분석이 없어 원어 번호를 넣지 못했습니다\.[\s\S]*$/,"이 기기에는 낱말마다 원어를 이어 둔 자료가 없습니다")})
 return R}function cardsOf(t){return t.split("\n").map(function(l){var m=/^·\s*([^—]+?)\s+—\s+(.+)$/.exec(l.trim())
 return m?{n:m[1],d:m[2]}:null}).filter(Boolean)}var KIND=[[/^인물 사전|^같은 이름의 인물/,"인물"],[/^지명 사전/,"지명"],[/^용어 사전/,"용어"],[/^원어 번호|^이름 뜻/,"원어"]]
 function kindOf(h){for(var i=0;i<KIND.length;i++)if(KIND[i][0].test(h))return KIND[i][1]
@@ -19366,7 +19439,7 @@ return NIX={byKey:byKey,pn:pn,ln:ln,all:all,pa:pa}}var QSTOP={"사람":1,"아들
 function qBook(q){var L=BB().slice().sort(function(a,b){return b.name.length-a.name.length})
 for(var i=0;i<L.length;i++){var k=q.indexOf(L[i].name)
 if(k>=0&&!/[가-힣]/.test(q[k-1]||" ")&&!nix().all.some(function(w){return w.length>L[i].name.length&&w.indexOf(L[i].name)===0&&q.indexOf(w,k)===k})){var nx=q.slice(k+L[i].name.length)
-if(/^(은|는|이|가|와|과|의|를|을|께서|에게|도)(?![가-힣]*서)/.test(nx)&&!/^(서|에서|에|안|\s*\d+\s*[장편])/.test(nx)&&!/\d+\s*[장편:]/.test(q)){try{if((nix().pn[L[i].name]||[]).length)continue}catch(e){}}return{B:L[i],a:k,b:k+L[i].name.length}}}return null}function qNames(q){var X=nix(),used=[],hits=[],QB=qBook(q)
+if(/^(은|는|이|가|와|과|의|를|을|께서|에게|도)(?![가-힣]*서)/.test(nx)&&!/^(서|에서|에|안|\s*\d+\s*[장편])/.test(nx)&&!/\d+\s*[장편:]/.test(q)){try{if((nix().pn[L[i].name]||[]).length)continue}catch(e){}}return{B:L[i],a:k,b:k+L[i].name.length}}}return null}function qNames(q){q=String(q||"").replace(/(^|\s)(?:룻|욥)\s*\d+:\d+(?=\s)/g,"$1");var X=nix(),used=[],hits=[],QB=qBook(q)
 if(QB)used.push([QB.a,QB.b])
 var JO=/^(은|는|이|가|과|와|을|를|의|도|에게|에서|에|로|으로|하고|랑|이랑|이란|란|이라는|라는)?(?![가-힣])/
 var cand=X.all.slice()
@@ -19427,7 +19500,7 @@ C[k]=(C[k]||0)+1})
 var top=Object.keys(C).sort(function(a,b){return C[b]-C[a]})[0],f=V[0],Q=[]
 if(f){var B=bk(f.book)
 Q.push([B.abbr+" "+f.chapter+":"+f.verse+" "+n+J+" 처음 어떻게 나오나?","처음 나오는 "+B.abbr+" "+f.chapter+":"+f.verse])}if(top){var t=top.split("."),B2=bk(+t[0])
-if(!f||+t[0]!==f.book||+t[1]!==f.chapter)Q.push([B2.abbr+" "+t[1]+"장에서 "+n+J+" 무엇을 하나?",B2.abbr+" "+t[1]+"장 ("+C[top]+"절, 가장 많이)"])}if(famNames(p,"parents").length||famNames(p,"offspring").length)Q.push([n+"의 가족 관계는?","가족"])
+if(!f||+t[0]!==f.book||+t[1]!==f.chapter)Q.push([B2.abbr+" "+t[1]+"장에서 "+n+J+" 무엇을 하나?",B2.abbr+" "+t[1]+"장 ("+C[top]+"절, 가장 많이)"])}if(famNames(p,"parents").length||famNames(p,"offspring").length)Q.push([(f?bk(f.book).abbr+" "+f.chapter+":"+f.verse+" ":"")+n+"의 가족 관계는?","가족"])
 return'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center"><span class="cb-note">이어서 묻기</span>'+Q.map(function(x){return'<button class="cb-chip" data-ask="'+E(x[0])+'">'+E(x[1])+"</button>"}).join("")+'<button class="cb-chip" data-aip="'+E(p.id)+'" data-ain="'+E(n)+'" style="background:#eef2ff;border-color:#c7d2fe">🤖 AI 질문 만들기</button></div>'}function pCard(p,many,bid){var fam=[["부모","parents"],["배우자","partners"],["자녀","offspring"],["형제","siblings"]].map(function(x){var L=famNames(p,x[1])
 return L.length?x[0]+" "+L.join(", "):""}).filter(Boolean).join(" · ")
 var R=bid?inBook(p,bid).slice(0,8).map(function(x){return bk(x.book).abbr+" "+x.chapter+":"+x.verse}):pRefs(p,8),n=(p.verses||[]).length,nb=bid?inBook(p,bid).length:0
@@ -21688,7 +21761,7 @@ var SFB_X="",SFB_D=0,SFB_T=[.7,.6,.7,1,.08]
 var SF_BANK=[],SF_BKP=null
 function sfBankLoad(){if(SF_BANK.length)return Promise.resolve(true)
 if(!SF_BKP)SF_BKP=new Promise(function(ok){var sc=document.createElement("script")
-sc.src="./chat_bank.js?v=476"
+sc.src="./chat_bank.js?v=480"
 sc.onload=function(){var B=window.KJM_BANK
 if(B&&B.L&&B.L.length){SF_BANK=B.L
 SFB=null
@@ -22327,6 +22400,8 @@ new RegExp("^(.+?)(?:은|는|이|가|을|를)?\\s*(?:설명|소개|알려|말해
 function sfTopS(s){if(!SF_TOPM){SF_TOPM={};SF_TOP.forEach(function(t){t[0].forEach(function(n){SF_TOPM[n.replace(/\s/g,"")]=t})})}
 s=s.replace(/^(?:성경에?\s*(?:나오는|나온|의|에서)?|그|저기|혹시)\s+/,"").replace(/^성경의\s+/,"").trim()
 var k=s.replace(/\s/g,"")
+var FP=(personDatabase||[]).filter(function(p){return p.name_ko===s})
+if(FP.length&&(/[\s(]/.test(s)||k.length>6)&&!SF_TOPM[k])return{n:s.replace(/\s*\(이름 미상\)/,""),L:FP,P:[]}
 if(!k||k.length>10||!/^[가-힣0-9]+$/.test(k))return null
 if(SF_TOPM[k])return{n:s,t:SF_TOPM[k]}
 if(k.length>2&&/님$/.test(k)&&SF_TOPM[k.slice(0,-1)])return{n:s,t:SF_TOPM[k.slice(0,-1)]}
@@ -22355,7 +22430,36 @@ o.push(E(e[0])+" → <b>"+sfbTr({main:E(e[1]),verses:e[2].map(function(z){return
 return o}
 function sfTopH(t){return String(t).replace(/([가-힣])다(?=\.|$)/g,function(z,c){var j=(c.charCodeAt(0)-44032)%28
 return j===20?c+"습니다":c==="이"?"입니다":c==="된"?"됩니다":c==="진"?"집니다":c==="한"?"합니다":c==="난"?"납니다":c==="온"?"옵니다":j===0?c+"입니다":z})}
-function sfTopic(q){var sq=/^\s*[‘'「"]([^’'」"]{1,12})[’'」"]\s*(?:은|는|이|가)\s*(누구|어떤\s*곳|어디|어떤\s*사람)/.exec(String(q||"")),nx=!!sq
+/* 「이어서 묻기」 단추: 처음 어떻게 나오나 · 몇 장에서 무엇을 하나 · 가족 관계 (전에는 늘 못 답했음) */
+function sfNext(q){var s=String(q||"").trim(),m,k,R=qRefKo(s),n,b,c,v,L,J=function(w){return w+JO2(w)}
+if(m=/^(?:.+?\d+:\d+\s+)?(.+?)의\s*가족\s*관계(?:는|은|가)?(?:\s*(?:어떻게|뭐|무엇)[가-힣\s]*|\s*알려[가-힣\s]*)?\??$/.exec(s))k="C"
+else if(R&&(m=/^.+?\d+:\d+\s+(.+?)(?:은|는)\s*처음\s*어떻게\s*나오나\??$/.exec(s)))k="A"
+else if(R&&(m=/^.+?\d+\s*(?:장|편)에서\s+(.+?)(?:은|는)\s*무엇을\s*하나\??$/.exec(s)))k="B"
+else return null
+n=m[1].trim()
+L=(personDatabase||[]).filter(function(p){return p.name_ko===n})
+if(!L.length&&k==="C"){var r=sfTopS(n);L=r&&r.L||[]}
+var at=function(p,w){return(p.verses||[]).filter(function(x){return+x.book===R.b&&+x.chapter===R.c&&(!w||+x.verse===R.v1)})},vv=function(x){return[+x.book,+x.chapter,+x.verse,+x.verse]}
+if(R){var W=k!=="B";L=L.filter(function(p){return at(p,W).length}).sort(function(a,b){return at(b,W).length-at(a,W).length||(b.verses||[]).length-(a.verses||[]).length})
+if(k==="A"){var L1=L.filter(function(p){return at({verses:p.verses.slice(0,1)},1).length});if(L1.length)L=L1}}
+else L=L.slice().sort(function(a,b){return(b.verses||[]).length-(a.verses||[]).length})
+if(!L.length)return null
+var p=L[0],V=p.verses||[],o,N=[],who=sfTopH(String(p.short_ko||p.briefest_ko||"").replace(new RegExp("^"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?:은|는)\\s+(?!본래|본명)"),"")),sn=n.replace(/\s*\(이름 미상\)/,"")
+if(k==="C"){var F=[["부모","parents"],["배우자","partners"],["자녀","offspring"],["형제·자매","siblings"]].map(function(x){var a=famNames(p,x[1]).filter(function(z,i,A){return A.indexOf(z)===i});return a.length?x[0]+": <b>"+a.map(E).join(", ")+"</b>":""}).filter(Boolean)
+if(!F.length){if(!R&&!/관계/.test(s))return null
+O=sfOut(q,"<b>"+E(sn)+"</b>의 가족은 인물 사전에 적혀 있지 않습니다",V.slice(0,1).map(vv),who?[E(who)]:[],1);O.q=q;O.nx=1;O.bk=["소개",1];return O}
+o="<b>"+E(sn)+"</b>의 가족 — "+F.join(" · ");if(who)N.push(E(who));N.push("인물 사전에 적힌 가족입니다. 본문으로 확인하세요")
+V=V.slice(0,2)}
+else if(k==="A"){b=bk(R.b);o="<b>"+E(sn)+"</b>"+JO2(sn)+" "+b.abbr+" "+R.c+":"+R.v1+"에 처음 나옵니다. 아래 본문을 읽어 보세요";if(who)N.push(E(who));V=at(p,1).slice(0,1)}
+else{V=at(p,0);b=bk(R.b);var U=V.map(function(x){return+x.verse}).filter(function(x,i,A){return A.indexOf(x)===i}).sort(function(a,b){return a-b})
+o=b.abbr+" "+R.c+(R.b===19?"편":"장")+"에서 <b>"+E(sn)+"</b>"+JO2(sn)+" "+U.slice(0,12).join("·")+"절"+(U.length>12?" 등 모두 "+U.length+"절":"")+"에 나옵니다. 아래 본문에서 한 일을 읽어 보세요";if(who)N.push(E(who));V=U.slice(0,5).map(function(x){return{book:R.b,chapter:R.c,verse:x}})}
+if(L.length>1&&R)N.push("이름이 같은 다른 사람도 이 자리에 나올 수 있습니다")
+O=sfOut(q,o,V.map(vv),N,1);O.q=q;O.nx=1;O.bk=["소개",1]
+return O
+var O}
+function sfTopic(q){var nq=sfNext(q)
+if(nq)return nq
+var sq=/^\s*[‘'「"]([^’'」"]{1,12})[’'」"]\s*(?:은|는|이|가)\s*(누구|어떤\s*곳|어디|어떤\s*사람)/.exec(String(q||"")),nx=!!sq||/^[^?]{1,24}(?:은|는)\s(?:누구|어디)인가\?$/.test(String(q||"").trim())
 /* 질문지 단추는 속으로 「‘아담’은 누구이며, 이 범위에서 …」로 물음 */
 if(sq&&/누구이며|이\s*범위/.test(q))q=sq[1]+(/곳|어디/.test(sq[2])?"은 어떤 곳인가요":"은 누구인가요")
 var s=String(q||"").replace(/[?!.,~…"'「」‘’“”]/g," ").replace(/\s+/g," ").trim(),r=null,i,m
@@ -24015,12 +24119,54 @@ L.push({b:x.b,c:x.c,v:v,t:t,main:v===x.v})}})})
 if(!L.length)return""
 if(nm.length&&!L.some(function(x){return nm.some(function(n){return x.t.indexOf(n)>=0})}))return""
 return'<details open class="cb-da" style="margin:0 0 8px"><summary class="cb-note" style="cursor:pointer">🎯 바로 답 후보 — 확정 아님 <span style="font-weight:400">(질문 낱말 일부가 맞는 절과 앞뒤 절 · 본문으로 확인)</span></summary>'+L.slice(0,5).map(function(x){var rf=bk(x.b).abbr+" "+x.c+":"+x.v
-return'<div style="margin:3px 0'+(x.main?";font-weight:600":"")+'"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+"</button> "+E(x.t)+"</div>"}).join("")+"</details>"}function answer(q){var o={kind:"chapter",b:S.b,c:S.c,r:[S.v1,S.v2]}
+return'<div style="margin:3px 0'+(x.main?";font-weight:600":"")+'"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+"</button> "+E(x.t)+"</div>"}).join("")+"</details>"}/* 자료 단추 셋(핵심·원어·관련 구절): 물은 것을 맨 위에 바로 (전에는 셋 다 같은 자료 더미가 나왔음) */
+function mtKind(q){q=String(q||"").replace(/[?!.\s]/g,"").replace(/^(?:이|지금)?(?:본문|구절|절|말씀|장)?(?:이|의|은|을)?/,"")
+return/^(?:직접말하는)?(?:핵심|요지|중심내용)(?:은|이|을)?(?:뭐야|뭐예요|무엇인가요|무엇인가|알려줘)?$/.test(q)?"c":/^원어(?:로|는|뜻은)?(?:보면|보기|보여줘|알려줘|뭐야)?$/.test(q)?"o":/^(?:관련|연결|비슷한)(?:된|되는)?(?:구절|말씀|성구)(?:은|이|을)?(?:뭐야|뭐예요|무엇인가요|알려줘|보여줘|찾아줘)?$/.test(q)?"r":""}
+var MT_FN=/^(?:H0*(?:853|854|5921|413|834|3588|3605|5973|1931|1992|3651|3808|1571|996|5704|4480|2088|2063|428|518|408|1961|589|859|3426|369|2009|1931|3644|7945)|G0*(?:3588|846|1519|1722|1537|575|2532|1161|1063|3754|2443|1223|4314|1909|2596|3326|4012|5259|3956|3778|1473|4771|2257|2254|2248|5213|5216|5209|3427|3450|3165|4671|4675|4571|1510|3739|3767|3361|3756|302|1437|1487|235|2228|5620|5613|3844|4253|4862|1438|2071|2076|2258|1526|5607|5600|1488))$/
+/* 갈래가 여럿인 번호는 이 절에서 쓰인 뜻과 같은 갈래의 원어·읽기를 씀 */
+function mtR(x){var b=x.c.replace(/([HG])0+/,"$1"),nf=function(t){return String(t||"").replace(/\s+/g,"")}
+try{if(typeof strongKoDict!=="undefined"&&strongKoDict&&!strongKoDict[b]){var L=[]
+"abcdefghijklmnopqrstuvwxyz".split("").forEach(function(l){if(strongKoDict[b+l])L.push(strongKoDict[b+l])})
+var s=L.find(function(e){return x.v&&(e.s||[]).some(function(z){return nf(z.ko).slice(0,30)===nf(x.g).slice(0,30)})})
+if(!s&&L.length){var f=strongKoLookup(b),k0=f&&/^\S+/.exec(f.m||"");s=k0&&strongKoDict[k0[0]]||L[0];x.g=s.m||x.g}
+if(s){x.l=String(s.w||x.l).replace(/^\//,"");x.k=s.k||x.k}}}catch(e){}
+x.g=String(x.g).replace(/^(.+): \1$/,"$1")
+if(b[0]==="G")x.k=String(x.k).split(/\s+/)[0]
+return x}
+function mtO(L){var o=[],by={}
+L.forEach(function(t){String(t||"").split("\n").forEach(function(l){var m=/^·\s*(?:「([^」]*)」\s*)?([HG]\d+)\s+([^\s(·—]+(?:\s[^\s(·—]+)*)?\s*(?:\(([^)]*)\))?\s*(.*)$/.exec(l.trim())
+if(!m||MT_FN.test(m[2]))return
+var k=/읽기\s+([^·—]+?)(?=\s*(?:·|—|$))/.exec(m[5]),g=/·\s*뜻\s+(.+?)(?=\s*(?:\(이\s|·|—|$))/.exec(m[5]),x=by[m[2]]
+if(x){if(m[1]&&x.w.indexOf(m[1])<0)x.w.push(m[1]);return}
+x=by[m[2]]={c:m[2],w:m[1]?[m[1]]:[],l:m[3]||"",k:k?k[1].trim():"",v:/절에서 쓰인 뜻/.test(m[5]),g:g?g[1].trim().replace(/^[HG]\d+[a-z]\s+/,""):""}
+mtR(x);if(x.g)o.push(x)})})
+return o}
+/* 이 절을 담은 사건 가운데 범위가 가장 좁은 것 — 한 장을 넘는 사건은 쓰지 않음 */
+function mtEv(){if(!CH||!CH.items)return null
+var b=null,n=1e9
+CH.items.forEach(function(x){(x.R||[]).forEach(function(r){if(!x.i||!cov(r,S.b,S.c,S.v1))return
+var z=(r[3]-r[1])*1000+(r[4]-r[2])
+if(r[3]===r[1]&&z<n){n=z;b={i:x.i,t:x.t,r:rTxt(r),z:z}}})})
+return b&&b.z<=30?b:null}
+function mtHtml(k,ALL,V,OS,EV){var B='<div class="cb-da" style="margin:0 0 8px;padding:8px 10px;background:#f7fbf7;border:1px solid #cfe3d4;border-radius:10px">',h=""
+if(k==="r"){h=XR?xrHtml("관주").replace(/🔗 관주 — /,"🔗 관련 구절 — ").replace("🔗 관주</div>","🔗 관련 구절</div>").replace("붙은 관주가","이어진 구절이").replace("OpenBible·TSK 관련도 차례 · 내용이 같다는 뜻은 아님, 본문으로 확인","많이 이어지는 차례 · 내용이 같다는 뜻은 아님 · 자료: OpenBible·TSK"):""
+return h?B+h+"</div>":""}
+if(k==="o"){var L=mtO(OS)
+if(!L.length)return B+'<div class="cb-sec" style="margin-top:0">📜 원어로 보기 — '+E(refT())+'</div><div>'+(typeof krvnMorph!=="undefined"&&krvnMorph?"이 절은 낱말마다 원어를 이어 둔 자료가 없습니다.":"이 기기에는 낱말마다 원어를 이어 둔 자료가 없어 보여 드리지 못합니다.")+"</div></div>"
+return B+'<div class="cb-sec" style="margin-top:0">📜 원어로 보기 — '+E(refT())+' <span class="cb-note" style="font-weight:400">('+(S.b<40?"히브리어":"헬라어")+(S.b===19?" · 표제의 낱말이 섞일 수 있음":"")+" · 뜻이 있는 낱말만"+(V.length>3?" · 앞의 3절":"")+")</span></div>"+L.slice(0,24).map(function(x){return'<div style="margin:4px 0;line-height:1.7">'+(x.w.length?"<b>「"+E(x.w.join("·"))+"」</b> → ":"")+"<span style=\"font-size:1.12em\">"+E(x.l)+"</span> "+(x.k?"<b>"+E(x.k)+"</b>":"")+" — "+E(x.g)+' <span class="cb-note">'+E(x.c.replace(/([HG])0+/,"$1"))+"</span></div>"}).join("")+'<div class="cb-note">사전의 기본 뜻입니다. 이 절에서의 뜻은 앞뒤 문맥으로 확인하세요</div></div>'}
+var H=heads().filter(function(x){return x.v<=S.v1&&x.e>=S.v1})[0],fl=ALL.find(function(x){return/장별 흐름|편별 한 줄/.test(x.h)}),f=fl?String(fl.t).split("\n")[0].replace(/^·\s*/,""):"",ev=mtEv()
+h=B+'<div class="cb-sec" style="margin-top:0">📌 이 본문이 말하는 것 — '+E(refT())+"</div>"+V.slice(0,6).map(function(x){return'<div style="line-height:1.75"><b>'+x.v+"</b> "+E(x.t)+"</div>"}).join("")+(V.length>6?'<div class="cb-note">… 나머지는 왼쪽 본문에서</div>':"")
+var o=[]
+if(H&&H.t)o.push("<b>어느 대목:</b> "+E(H.t)+' <span class="cb-note">('+bk(S.b).abbr+" "+S.c+":"+H.v+(H.e>H.v?"–"+H.e:"")+")</span>")
+if(ev)o.push("<b>이 대목의 일:</b> "+E(ev.i)+' <span class="cb-note">('+E(ev.r)+")</span>")
+if(f)o.push("<b>이 장의 흐름:</b> "+E(f))
+return h+(o.length?'<ul style="margin:6px 0 2px;padding-left:20px;line-height:1.75">'+o.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>":"")+'<div class="cb-note">핵심은 위 본문 말씀 그대로입니다. 아래쪽은 이 말씀이 놓인 자리를 앱이 정리한 것이고, 절 하나하나를 풀이한 글은 아직 앱에 없습니다</div></div>'}
+function answer(q){var o={kind:"chapter",b:S.b,c:S.c,r:[S.v1,S.v2]},MK=mtKind(q),MOS=[]
 var OF=offInfo(q),PR=[]
 OF.forEach(function(x){PR.push(kjmAiData.prep(+x.f.book))
 PR.push(kjmAiData.prep(x.tb))})
 var FC=S.find&&!S.find.da&&(S.find.none||S.find.wide)&&S.find.W&&S.find.W.length&&kjmAiData.cmSearch?kjmAiData.cmSearch(S.b,S.find.W,S.c).catch(function(){return[]}):Promise.resolve([])
-return Promise.all([kjmAiData(o,q),S.hist?histFor(q):Promise.resolve([]),kjmAiData(o,""),S.comm?kjmAiData(o,"주석",{full:1}):Promise.resolve(""),Promise.all(PR).catch(function(){}),chLoad(),FC,wantXR(q)||synMode(q)==="explain"?xrLoad():Promise.resolve(null),wantTP(q)||synMode(q)==="explain"?tpLoad():Promise.resolve(null),synMode(q)==="orig"?Promise.all([typeof ensureStrongKo==="function"?ensureStrongKo().catch(function(){}):null,S.v1===S.v2?kjmAiData({kind:"verse",b:S.b,c:S.c,v:S.v1},"원어").catch(function(){return""}):""].map(function(p){return Promise.resolve(p)})).then(function(x){ORIGV=x[1]||""}):Promise.resolve(null)]).then(function(r){var D=secs(r[0]),ALL=secs(r[2]),H=r[1],V=vs().filter(function(x){return x.v>=S.v1&&x.v<=S.v2})
+return Promise.all([kjmAiData(o,q),S.hist?histFor(q):Promise.resolve([]),kjmAiData(o,""),S.comm?kjmAiData(o,"주석",{full:1}):Promise.resolve(""),Promise.all(PR).catch(function(){}),chLoad(),FC,MK==="r"||wantXR(q)||synMode(q)==="explain"?xrLoad():Promise.resolve(null),wantTP(q)||synMode(q)==="explain"?tpLoad():Promise.resolve(null),synMode(q)==="orig"?Promise.all([typeof ensureStrongKo==="function"?ensureStrongKo().catch(function(){}):null,S.v1===S.v2?kjmAiData({kind:"verse",b:S.b,c:S.c,v:S.v1},"원어").catch(function(){return""}):""].map(function(p){return Promise.resolve(p)})).then(function(x){ORIGV=x[1]||""}):Promise.resolve(null),MK==="o"?Promise.resolve(typeof ensureStrongKo==="function"?ensureStrongKo().catch(function(){}):null).then(function(){var L=[];for(var v=S.v1;v<=S.v2&&v<S.v1+3;v++)L.push(kjmAiData({kind:"verse",b:S.b,c:S.c,v:v},"원어").catch(function(){return""}));return Promise.all(L)}).then(function(x){MOS=x.map(function(t){var s=secs(t).find(function(y){return/^원어 번호/.test(y.h)});return s?s.t:""})}):Promise.resolve(null)]).then(function(r){var D=secs(r[0]),ALL=secs(r[2]),H=r[1],V=vs().filter(function(x){return x.v>=S.v1&&x.v<=S.v2})
 var cm=secs(r[3]).filter(function(x){return/^주석 · /.test(x.h)})
 var main=D.filter(function(x){return!/^성경 본문|^주석 · |^관련 구절/.test(x.h)&&!kindOf(x.h)})
 var F=S.find,EV=evRanges(S.b,S.c,S.v1)[0],top='<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;padding:6px 8px;background:#f5faf1;border:1px solid #d5e2d1;border-radius:8px"><span class="cb-note">지금 기준</span> <b>'+E(refT())+"</b>"+(EV?' <span class="cb-note">· '+E(EV.t||"")+"</span>":"")+'<span style="flex:1"></span>'+(F&&F.W&&F.W.length&&!(F.wide&&(F.cand||F.one))?'<button class="cb-chip" data-allfind="'+E(F.W.join(" "))+'" title="이 장·같은 사건 말고 성경 전체에서 이 낱말들이 함께 나오는 절 (이미 성경 전체에서 찾은 답이면 숨김 — b-395)">🔎 성경 전체에서 새로 찾기</button>':"")+"</div>"
@@ -24100,6 +24246,8 @@ h="<details"+(OPEN?" open":"")+' class="cb-da" style="margin:0 0 8px"><summary c
 CLMH=""}if(CLMH)h=CLMH+h}catch(e){}try{var BKA=bookAsk(q),BKC=BKA?bookCard(BKA):""
 if(BKC)h=BKC+'<details class="cb-basef" style="margin-top:8px;border:1px dashed #cbd5e1;border-radius:8px;padding:4px 8px"><summary class="cb-note" style="cursor:pointer">📖 읽던 본문 '+E(refT())+" 자료와 낱말로 찾은 절 — 질문과 직접 관련 없음 · 펼쳐 보기</summary>"+h+"</details>"}catch(e){console.warn("[책 소개]",e)}var WXH=""
 try{WXH=wxBox(BKC?BKA.n:q,typeof DA_CACHE!=="undefined"&&DA_CACHE&&DA_CACHE[DA_CACHE.length-1]||null)}catch(e){console.warn("[외부 자료]",e)}try{h+=WXH||wikiBox(BKC?BKA.n:q,BKC?[BKA.n]:null)}catch(e){}h+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="cb-go" data-ext="'+E(q)+'">🤖 외부 AI에게 이 질문 보내기</button><span class="cb-note">앱 자료로 답할 수 없는 것(뜻 풀이·해석)은 외부 AI 질문지로 — 위 자료가 질문지에 함께 들어갑니다</span></div>'
+if(MK)try{var MTH=mtHtml(MK,ALL,V,MOS,EV)
+if(MTH)h=MTH+'<details class="cb-basef" style="margin-top:8px;border:1px dashed #cbd5e1;border-radius:8px;padding:4px 8px"><summary class="cb-note" style="cursor:pointer">📖 '+E(refT())+" 다른 자료 — 때·인물·지명·용어·책 소개 · 펼쳐 보기</summary>"+h+"</details>"}catch(e){console.warn("[자료 단추]",e)}
 try{if(S.hist&&H&&H.sim&&H.sim.length){var x0=H.sim[0],bk0=(BB()||[]).find(function(z){return z.id===x0.b}),at0=bk0?bk0.abbr+" "+x0.c+(x0.kind==="chapter"?"장":":"+x0.v):""
 h='<details class="cb-simq" style="margin:0 0 8px;padding:4px 9px;border:1px dashed #cbd5e1;border-radius:8px;background:#fafafa"><summary class="cb-note" style="cursor:pointer">📌 비슷한 질문으로 전에 저장한 답이 있습니다'+(H.sim.length>1?" ("+H.sim.length+")":"")+" — 「"+E(String(x0.e.q||"").slice(0,60))+"」 · "+E(at0)+" · "+when(x0.e.t)+(String(x0.e.vr||"").trim()?" · ✅ 검증":" · 검증 안 함")+" · 참고용 · 본문 검증 아님 · 펼치기</summary>"+H.sim.map(function(x){return'<div style="white-space:pre-wrap;line-height:1.7;margin:4px 0;color:#475569">'+(H.sim.length>1?"<b>「"+E(String(x.e.q||"").slice(0,60))+"」</b>\n":"")+E(String(x.e.a||"").slice(0,2e3))+(String(x.e.a||"").length>2e3?"…":"")+"</div>"}).join("")+"</details>"+h}}catch(e){}return h})}function drawLeft(){var B=bk(S.b),L=document.getElementById("kjm-cb-l")
 if(!L)return
@@ -24924,7 +25072,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-476', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-480', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
