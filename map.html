@@ -8968,7 +8968,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-502`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-504`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -13437,6 +13437,7 @@ if(m=/^\s*>\s?(.*)$/.exec(l))return o.push("<div class=\"qt\">"+B(m[1])+"</div>"
 o.push("<p>"+B(l)+"</p>")})
 fl()
 return"<div class=\"kmd\">"+o.join("")+"</div>"}</script>
+<style>body:not(.admin-mode) #kjm-cb :is([data-act="bk"],label[title^="압축 백업"],[title^="숨긴 문항"],.cb-tabs [data-tab="da"],[data-tab="hist"],[data-aip],[data-ail],[data-ext],.w-adm),body:not(.admin-mode) #kjm-cb label:has(#kjm-cb-hs),body:not(.admin-mode) #kjm-cb div:has(>[data-ext]){display:none!important}</style>
 <style>.w42-d i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#b4451f;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);font:700 11px/1 sans-serif}.w42-d.g i{background:#fff;color:#8a3415;border:2px dashed #b4451f}.w42-g{display:inline-block;margin-left:6px;font-size:12px;color:#92400e}.w42-m{font-size:13.5px;line-height:1.5;margin-top:3px;color:#475569}</style>
 <style id="kjm-lab-btn-css">.lab-btn{margin-left:4px;font-size:.68em;color:#fff;background:#1f5f4a;border:1px solid #1f5f4a;border-radius:8px;padding:0 6px;cursor:pointer;vertical-align:1px}.lab-btn:focus-visible{outline:2px solid #146f95;outline-offset:2px}@media (max-width:768px){.lab-btn{font-size:.72em;padding:1px 6px}}</style>
 <script>(function(){var KEY="kjm_lab_url",OK=/^https:\/\/[^\s"'<>]+$/
@@ -15116,7 +15117,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-502"
+var BUILD="b20261114-504"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15338,7 +15339,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-502"
+<script>(function(){var VER="b20261114-504"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21871,7 +21872,7 @@ var SFB_X="",SFB_D=0,SFB_T=[.7,.6,.7,1,.08]
 var SF_BANK=[],SF_BKP=null
 function sfBankLoad(){if(SF_BANK.length)return Promise.resolve(true)
 if(!SF_BKP)SF_BKP=new Promise(function(ok){var sc=document.createElement("script")
-sc.src="./chat_bank.js?v=502"
+sc.src="./chat_bank.js?v=504"
 sc.onload=function(){var B=window.KJM_BANK
 if(B&&B.L&&B.L.length){SF_BANK=B.L
 SFB=null
@@ -22302,6 +22303,19 @@ var PR=/(?:^|\s)(?:이사야|예레미야|에스겔|다니엘|호세아|요엘|�
 if(p1)p1=p1.map(function(x){return x.trim()})
 if(p2)p2=p2.map(function(x){return x.trim()})
 if(p1&&p2&&!p2.some(function(x){return p1.indexOf(x)>=0})&&!p1.some(function(x){return t.indexOf(x)>=0}))return"차례 다름"
+/* (b-503 연습 TD3) 「이사야에서 …나의 벗이라고 부르신」에 창세기 문답: 책을 대고 물었으면 그 책(나란한 책 포함)의 문답만 */
+var bq=/^\s*(?:(?:구약|신약|성경)\s+)?([가-힣]{2,8})에서\s/.exec(q)
+if(bq){var BQ=BB().filter(function(b){return b.name===bq[1]||b.name+"서"===bq[1]}).map(function(b){return b.id})
+if(BQ.length===1){var GP=[[2,3,4,5],[9,10,13],[11,12,14,13,10],[40,41,42,43]].filter(function(g){return g.indexOf(BQ[0])>=0}).reduce(function(x,y){return x.concat(y)},BQ)
+var q9=q.slice(bq[0].length),nmB=RK_F.names(q9).filter(function(n){return!/^(?:하나님|여호와|예수|예수님|그리스도|주|성령|이스라엘)$/.test(n[0])&&n.some(function(x){return x.length>1&&z.indexOf(x)>=0})})
+if(/누가(?:의|는|와)\s/.test(q9)&&/누가(?:의|는|와)\s/.test(z))nmB.push(1)
+if(!nmB.length&&(e.r||[]).length&&e.r.every(function(r){return GP.indexOf(r[0])<0}))return"차례 다름"}}
+/* (b-504 시험 9040) 「살아남은 사람은 몇 명」에 보낸 사람 모두의 수 */
+if(/몇/.test(q)&&/살아\s*(?:남|돌아)|생존/.test(q)&&!/살|남|생존|돌아/.test(z))return"차례 다름"
+/* 따옴표로 댄 말은 문답이나 그 절에 있어야 함 */
+var qt=/['‘“"]([가-힣][가-힣\s]{2,14}[가-힣])['’”"]/.exec(q)
+if(qt){var qv=qt[1].replace(/\s/g,"")
+if((z+(e.r||[]).map(function(r){return avText(r[0],r[1],r[2])||""}).join("")).replace(/\s/g,"").indexOf(qv.slice(0,Math.max(3,qv.length-1)))<0)return"차례 다름"}
 /* 「고린도 성도들에게」라고 물었는데 다른 편지 */
 var ep=/(로마|고린도|갈라디아|에베소|빌립보|골로새|데살로니가)\s*(?:교회\s*)?(?:성도|교인|교회|사람)/.exec(q),EP={"로마":[45],"고린도":[46,47],"갈라디아":[48],"에베소":[49],"빌립보":[50],"골로새":[51],"데살로니가":[52,53]}
 if(ep&&/바울/.test(q)&&(e.r||[]).length&&e.r.every(function(r){return r[0]>44&&r[0]<59&&EP[ep[1]].indexOf(r[0])<0}))return"차례 다름"
@@ -23488,6 +23502,7 @@ var N=[]
 try{N=qNames(q).P||[]}catch(e){}
 if(N.some(function(n){if(!n||n.length<2||SA_SKIP[n]||ks.indexOf(n)>=0||!new RegExp("(^|\\s)"+n+"(?=은|는|이|가|의|을|를|과|와|에게|에서|께|님|왕|도|로|만|[,?]|\\s|$)").test(q))return false
 var X=nix();return!(X.pn[n]||[]).concat(X.pa&&X.pa[n]||[]).some(function(p){return[p.name_ko].concat(p.aliases_ko||[]).some(function(o){return o&&ks.indexOf(o)>=0})})}))continue
+if(/출애굽/.test(SF_NUM[i][0])&&/성막|회막|시내\s*(?:산|광야)|요단|가나안/.test(q)&&/날짜|몇월/.test(SF_NUM[i][0]))continue
 if(!sfnFit(q,{main:a,verses:SF_NUM[i][2].map(function(r){return sfKey(r[0],r[1],r[2])})},SF_NUM[i][0]))continue
 var dot=a.indexOf(". "),h=dot<0?a:a.slice(0,dot),t=dot<0?"":a.slice(dot+2),full=/(?:다|음)$/.test(h)
 var RR=sfNX(sfOut(q,full?E(h)+(t?". "+E(t):""):"<b>"+E(h)+"</b>"+(/(?:은|때|만|뒤|동안)$/.test(h)?"":"")+(t?". "+E(t):""),SF_NUM[i][2]))
@@ -24722,7 +24737,7 @@ var CMH=r[6]||[]
 if(F&&(F.none||F.wide)&&CMH.length){var BB0=bk(S.b)
 h+='<div class="cb-sec">📚 주석에서 찾은 후보 — 답이 아님, 본문으로 확인할 것</div><div class="cb-note">'+(F.none?"성경 본문에는":"이 장·같은 사건 본문에는")+" 「"+E(F.W.join("」「"))+"」이 없어 이 책에 넣은 주석에서도 찾았습니다. 주석이 그 낱말로 풀이한 절일 뿐, 본문이 그렇게 말한다는 뜻은 아닙니다. 교정 목록(⚠)에 걸린 문장은 뺐습니다.</div>"+CMH.map(function(o){var rf=BB0.abbr+" "+o.c+":"+o.v
 return'<div style="margin:5px 0;padding:5px 8px;border:1px dashed #cbd5e1;border-radius:8px"><button class="cb-chip" data-ref="'+E(rf)+'">'+E(rf)+"</button> <b>"+E(o.n)+'</b> <span class="cb-note">'+(o.rg?"구간 해설 "+E(o.rg)+" · ":"")+"「"+E(o.hit.join("」「"))+'」</span><div class="cb-note" style="margin-top:2px">'+E(o.snip)+"</div></div>"}).join("")
-F.cmn=CMH.length}if(F&&F.none)h+='<div class="cb-note" style="margin:6px 0;padding:6px 8px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px">이 장과 같은 사건 안에서 「'+E(F.W.join("」「"))+"」이 나오는 절을 찾지 못해 읽던 절을 보여 줍니다. 「🔎 성경 전체에서 새로 찾기」를 눌러 보세요. (이 질문은 검색 실패함에 모아 둠)</div>"
+F.cmn=CMH.length}if(F&&F.none)h+='<div class="cb-note" style="margin:6px 0;padding:6px 8px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px">이 장과 같은 사건 안에서 「'+E(F.W.join("」「"))+"」이 나오는 절을 찾지 못해 읽던 절을 보여 줍니다. 「🔎 성경 전체에서 새로 찾기」를 눌러 보세요.<span class=\"w-adm\"> (이 질문은 검색 실패함에 모아 둠)</span></div>"
 if(F&&F.cmn)h=h.replace("나오는 절을 찾지 못해 읽던 절을 보여 줍니다.","나오는 절을 찾지 못했습니다. 위 주석 후보에서 절을 눌러 고르세요.")
 if(F&&F.one&&F.ctx&&F.ctx.kind==="L"){var nb=[vOne(S.b,S.c,S.v1-1)].filter(function(x){return x&&ctxLabel(x)})
 h+='<div style="margin:6px 0;padding:6px 8px;background:#ecfdf5;border:1px solid #b7dcc6;border-radius:8px">📍 답: <b>'+E(F.ctx.lab)+"</b>"+(F.ctx.all>1?' <span class="cb-note">— 「'+E(F.ctx.nm)+"」 후보 "+F.ctx.all+"곳 가운데 이 구절이 나오는 곳</span>":"")+(nb.length?'<div style="margin-top:4px"><span class="cb-note">함께 볼 절</span> <b>'+nb[0].v+"</b> "+E(nb[0].t)+"</div>":"")+' <button class="cb-btn" data-place="'+E(F.ctx.nm)+'" style="margin-left:4px">🗺 지도에서 보기</button><div class="cb-note" style="margin-top:3px">오늘날 위치·좌표가 맞는지는 본문 연결과 따로 확인할 것</div></div>'}if(F&&F.cand&&F.wide)h=h.replace("질문에 맞는 절 후보 — 하나로 정하지 않음","이 장·같은 사건엔 없어 성경 전체에서 찾은 후보 — 하나로 정하지 않음")
@@ -24782,7 +24797,7 @@ return m&&m[1].split(/,\s*/).some(function(n){n=n.trim()
 return n&&DL.main.indexOf(n)>=0})}()
 OPEN=true
 if(DL.sf&&!/질문 속 사람/.test(h))h='<details class="cb-basef" style="margin-top:8px;border:1px dashed #cbd5e1;border-radius:8px;padding:4px 8px"><summary class="cb-note" style="cursor:pointer">📖 읽던 본문 '+E(refT())+" 자료와 낱말로 찾은 절 — 질문과 직접 관련 없을 수 있음 · 펼쳐 보기</summary>"+h+"</details>"
-h="<details"+(OPEN?" open":"")+' class="cb-da" style="margin:0 0 8px"><summary class="cb-note" style="cursor:pointer">'+(FAMX&&!CLM?"🎯 바로 답(시험) — 본문 절에서 찾은 이름 · 아래 인물 사전 가족 칸과 다름 · 본문으로 확인":OPEN?CLM&&(QT||/이렇게 말한다/.test(DL.main))?"🎯 바로 답(시험) — 질문의 말이 맞는지 이 근거 절로 견주어 보세요 · 자세히는 「🎯 바로 답」 탭":!SAME&&!qRef(q)&&RM?"🎯 바로 답(시험) — 질문에 한두 줄로 · ⚖ 아래 답변("+E(refT())+")과 다른 절 · 견주어 보세요":"🎯 바로 답(시험) — 질문에 한두 줄로 · 맞는지 본문으로 확인 · 자세히는 「🎯 바로 답」 탭":FAMX?"🎯 바로 답(시험)은 위 인물 사전 가족 칸과 다른 이름을 가리킴 — 눌러서 보기 (답으로 정하지 않음)":SAME?"🎯 바로 답(시험) — 근거 절 하나 (아래 ① 본문과 같은 장) · 눌러 보기":"🎯 바로 답(시험)은 다른 절을 가리킴 — 눌러서 견주어 보기 (답으로 정하지 않음)")+'</summary><div style="margin-top:4px"><div class="chat-direct-answer"><p class="direct-main" style="margin:0">'+DL.main+"</p>"+(DL.notes&&DL.notes.length?'<ul class="direct-notes"'+(DL.sf?' style="color:#334155"':"")+'>'+DL.notes.map(function(n){return"<li>"+n+"</li>"}).join("")+"</ul>":"")+"</div></div></details>"+CLMH+h
+h="<details"+(OPEN?" open":"")+' class="cb-da" style="margin:0 0 8px"><summary class="cb-note" style="cursor:pointer">'+(FAMX&&!CLM?"🎯 바로 답 — 본문 절에서 찾은 이름 · 아래 인물 사전 가족 칸과 다름 · 본문으로 확인":OPEN?CLM&&(QT||/이렇게 말한다/.test(DL.main))?"🎯 바로 답 — 질문의 말이 맞는지 이 근거 절로 견주어 보세요":!SAME&&!qRef(q)&&RM?"🎯 바로 답 — 질문에 한두 줄로 · ⚖ 아래 답변("+E(refT())+")과 다른 절 · 견주어 보세요":"🎯 바로 답 — 맞는지 본문으로 확인해 주세요":FAMX?"🎯 바로 답은 위 인물 사전 가족 칸과 다른 이름을 가리킴 — 눌러서 보기 (답으로 정하지 않음)":SAME?"🎯 바로 답 — 근거 절 하나 (아래 ① 본문과 같은 장) · 눌러 보기":"🎯 바로 답은 다른 절을 가리킴 — 눌러서 견주어 보기 (답으로 정하지 않음)")+'</summary><div style="margin-top:4px"><div class="chat-direct-answer"><p class="direct-main" style="margin:0">'+DL.main+"</p>"+(DL.notes&&DL.notes.length?'<ul class="direct-notes"'+(DL.sf?' style="color:#334155"':"")+'>'+DL.notes.map(function(n){return"<li>"+n+"</li>"}).join("")+"</ul>":"")+"</div></div></details>"+CLMH+h
 CLMH=""}if(CLMH)h=CLMH+h}catch(e){}try{var BKA=bookAsk(q),BKC=BKA?bookCard(BKA):""
 if(BKC)h=BKC+'<details class="cb-basef" style="margin-top:8px;border:1px dashed #cbd5e1;border-radius:8px;padding:4px 8px"><summary class="cb-note" style="cursor:pointer">📖 읽던 본문 '+E(refT())+" 자료와 낱말로 찾은 절 — 질문과 직접 관련 없음 · 펼쳐 보기</summary>"+h+"</details>"}catch(e){console.warn("[책 소개]",e)}var WXH=""
 try{WXH=wxBox(BKC?BKA.n:q,typeof DA_CACHE!=="undefined"&&DA_CACHE&&DA_CACHE[DA_CACHE.length-1]||null)}catch(e){console.warn("[외부 자료]",e)}try{h+=WXH||wikiBox(BKC?BKA.n:q,BKC?[BKA.n]:null)}catch(e){}h+='<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="cb-go" data-ext="'+E(q)+'">🤖 외부 AI에게 이 질문 보내기</button><span class="cb-note">앱 자료로 답할 수 없는 것(뜻 풀이·해석)은 외부 AI 질문지로 — 위 자료가 질문지에 함께 들어갑니다</span></div>'
@@ -24974,7 +24989,7 @@ setTimeout(function(){try{m.invalidateSize()}catch(e){}},200)}catch(e){}})}funct
 if(!O)return
 setTimeout(function(){try{hlApply(document.getElementById("kjm-cb-out"))}catch(e){}},0)
 if(S.tab==="ans"){O.innerHTML=S.talk.length?S.talk.slice().reverse().map(function(t,ti){var ix=S.talk.length-1-ti
-return'<div class="cb-q"><span>'+E((t.ref?t.ref+" · ":"")+(t.sq||t.q))+"</span>"+(TTS&&t.h.indexOf("자료를 찾는 중")<0?'<button type="button" class="cb-say" data-say="'+ix+'" title="이 답을 소리로 읽기 (다시 누르면 멈춤) — 접힌 칸·원어 글자는 건너뜀">'+(SAY.ix===ix?"⏹ 멈춤":"🔊 듣기")+"</button>":"")+'</div>'+tlBar(t)+nlBtn(t)+'<div class="cb-a" data-ai="'+ix+'">'+t.h+"</div>"}).join(""):'<div style="text-align:center;padding:40px 10px;color:#475569"><div style="font-size:28px">💬</div><b>성경을 읽으며 질문해 보세요</b><div class="cb-note" style="margin-top:6px">답은 AI가 아니라 앱 자료(본문·사전·원어·관련 구절·주석·저장한 AI 답)에서 찾아 보여 줍니다.</div></div>'
+return'<div class="cb-q"><span>'+E((t.ref?t.ref+" · ":"")+(t.sq||t.q))+"</span>"+(TTS&&t.h.indexOf("자료를 찾는 중")<0?'<button type="button" class="cb-say" data-say="'+ix+'" title="이 답을 소리로 읽기 (다시 누르면 멈춤) — 접힌 칸·원어 글자는 건너뜀">'+(SAY.ix===ix?"⏹ 멈춤":"🔊 듣기")+"</button>":"")+'</div>'+tlBar(t)+nlBtn(t)+'<div class="cb-a" data-ai="'+ix+'">'+t.h+"</div>"}).join(""):'<div style="text-align:center;padding:40px 10px;color:#475569"><div style="font-size:28px">💬</div><b>성경을 읽으며 질문해 보세요</b><div class="cb-note" style="margin-top:6px">답은 AI가 아니라 앱 자료(본문·사전·원어·관련 구절·주석)에서 찾아 보여 줍니다.</div></div>'
 O.scrollTop=0
 miniMaps(O)
 return}if(S.tab==="da"){O.innerHTML='<div class="cb-note">바로 답을 만드는 중…</div>'
@@ -25631,7 +25646,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-502', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-504', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
