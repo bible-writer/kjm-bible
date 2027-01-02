@@ -8965,7 +8965,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-493`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-494`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -15042,7 +15042,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-493"
+var BUILD="b20261114-494"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15264,7 +15264,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-493"
+<script>(function(){var VER="b20261114-494"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21761,7 +21761,7 @@ var SFB_X="",SFB_D=0,SFB_T=[.7,.6,.7,1,.08]
 var SF_BANK=[],SF_BKP=null
 function sfBankLoad(){if(SF_BANK.length)return Promise.resolve(true)
 if(!SF_BKP)SF_BKP=new Promise(function(ok){var sc=document.createElement("script")
-sc.src="./chat_bank.js?v=493"
+sc.src="./chat_bank.js?v=494"
 sc.onload=function(){var B=window.KJM_BANK
 if(B&&B.L&&B.L.length){SF_BANK=B.L
 SFB=null
@@ -22122,6 +22122,9 @@ o.main=t?"꼭 맞는 답은 아니지만, 가까운 본문입니다: "+E(t):"확
 o.near=1
 return o}
 if(ty==="num")return SFS_CH?near():x
+/* (b-494) 「무슨 일을 해?」에 사건 차례, 「뭘 달라고 했어?」에 가족 관계 */
+if(/^①/.test(m)&&/무슨\s*일을\s*(?:해|하|할)/.test(q)&&q.trim().split(/\s+/).length>=8)return near()
+if(/인물 색인의 가족 관계/.test(m)&&/달라고|부탁|구한|받은|준\s|말했|했다고/.test(q))return near()
 if(/^본문은 이렇습니다/.test(m)&&/뭐|뭘|무엇|무슨|왜/.test(q)&&sfbSt(q).length>2)return near()
 var ix=/^[가-힣]{1,8}(?:\s?[가-힣]{1,6})?(?:\s?[·,]\s?[가-힣]{1,8})*\s*\([가-힣]{1,2}\s?\d+:\d+\)/.test(m),many=ix&&/[,·]/.test(m.split("(")[0])||/\)\s·\s/.test(m)
 if(/인물 색인의 가족 관계/.test(m)){var lw=q.replace(/[?!.\s]+$/,"").split(/\s+/).pop().replace(/(?:은|는|이|가)$/,"")
@@ -22162,12 +22165,21 @@ return o.cv<.55&&rkP(rkGo(q))<.95&&sfbCov(q,{verses:o.e.r.map(function(z){return
 /* (b-491) 고르는 말: 질문의 「계절·나이차·상징·첫째…」를 맞춘 질문이나 답이 채우지 못하면 딴 것을 답한 것 */
 var SFB_SEL=[[/계절/,/계절|봄|여름|가을|겨울|추수|거두|타작|때/],[/나이\s*차|몇\s*살\s*(?:차|많|어리|위|아래)/,/차이|많|어리|위|아래|이하|미만|부터/],[/차이(?:는|가|점|$)|다른\s*점/,/차이|다르|다른/],[/상징|의미|무슨\s*뜻|뜻(?:은|이|하)/,/상징|의미|뜻|가리키|나타내|말하|약속|언약|비유/],[/목적/,/목적|때문|려고|위해|위하|하게/],[/무슨\s*색|색깔|색은|색이/,/색|붉|희|흰|검|푸|누|금|은/],[/본명|본래|원래\s*이름|히브리\s*이름/,/본래|원래|처음|히브리|본명|전에/],[/별명/,/별명|불렀|불린|불리|이름|칭/],[/(?:한|하신|했던|들은|전한|외친)\s*(?:첫\s*|마지막\s*)?말(?:씀)?(?:은|는|이|$|\s*(?:뭐|무엇|이\s*뭐))/,/말|뭐라|외쳤|외친|대답|했습니다|고백|기도|「|부르|불렀|소리|인사|변명|물었|가라사대|축복|부탁|명령|약속|고 했|하라|비웃|사람도/],[/몇\s*(?:번째)/,/번째|첫|둘|셋|넷|다섯|째|마지막|일차|이차/],[/길이/,/길이|규빗|길|장|미터/],[/무게/,/무게|세겔|달란트|근|므나|리트라/]]
 var SFB_ORD=[/첫\s*째|첫\s*번\s*째|맨\s*처음|맏/,/둘\s*째|두\s*번\s*째/,/셋\s*째|세\s*번\s*째/,/넷\s*째|네\s*번\s*째/,/다섯\s*(?:번\s*)?째/,/여섯\s*(?:번\s*)?째|엿\s*새/,/일곱\s*(?:번\s*)?째|이레/]
+function sfbUn(s){var m=/몇\s*([가-힣]+)/.exec(s);if(!m)return""
+m=m[1]
+return/^(?:명|사람|분|인)/.test(m)?"명":/^(?:세겔|달란트|므나)/.test(m)?"돈":/^(?:년|해|살|세(?!겔))/.test(m)?"년":/^(?:일|날)/.test(m)?"일":/^(?:달|개월)/.test(m)?"달":/^(?:규빗|리|길)/.test(m)?"길이":""}
 function sfbSel(q,e){var t=String(e.a),o=String(e.o||e.q),z=o+" "+t,li=/[,·]\s?[가-힣]|[가-힣](?:과|와)\s[가-힣]/.test(t)
+/* (b-494) 「몇 명」에 「몇 세겔」, 「뭘」에 「언제」로 물은 문답 */
+var u1=sfbUn(q),u2=sfbUn(o)
+if(u1&&u2&&u1!==u2)return"갈래"
+if(/언제/.test(o)&&!/언제|몇|며칠|무슨\s*(?:날|때)|어느\s*(?:날|때)|날은|때는|시기/.test(q)&&/뭘|무엇|뭐|누구|누가|어디|왜|무슨|어떤/.test(q))return"갈래"
 for(var i=0;i<SFB_SEL.length;i++)if(SFB_SEL[i][0].test(q)&&!SFB_SEL[i][1].test(z)&&!/(?:본래|원래)[^?]*인데|누가|누구/.test(q))return"고르는 말 "+SFB_SEL[i][0].source.slice(0,8)
 /* 둘을 함께 물었는데 하나만 답한 것 */
 if(/어머니와\s*아버지|아버지와\s*어머니|아들과\s*딸|첫째와\s*둘째|누구누구/.test(q)&&!/[,·]|[과와]\s|하고\s|이랑|및|둘째/.test(t))return"차례"
 /* 「이름을 뭐라고 지으라고」에 「천사의 이름은」 */
 if(/이름을\s*(?:뭐|무엇)[가-힣]*\s*(?:지으|짓|부르|하)/.test(q)&&!/지으|짓|부르|하라/.test(o))return"차례 다름"
+/* 「…한 사사는 누구」에 「자기의 외동딸」 */
+if(/(?:사사|왕|선지자|제사장|사도|장군|족장|총독)(?:은|는|이|가)?\s*(?:누구|이름|$)/.test(q.replace(/[?!.]+$/,""))&&/^(?:자기의|그의|자신의)\s/.test(t))return"차례 다름"
 /* 두 사람의 나이 차이: 물은 이름이 모두 있어야 */
 if(/나이\s*차|살\s*차/.test(q)&&RK_F.names(q).some(function(a){return!a.some(function(n){return o.indexOf(n)>=0})}))return"차례 다름"
 /* 다섯 번째를 물었는데 첫째를 답한 것 */
@@ -22180,6 +22192,9 @@ return""}
 function sfbAmb(q,e){rkF0()
 var K=function(x){return rkTy(rkN(RK_F.norm(x)))},a=K(q),b=K(e.o),t=String(e.a)
 if(sfbTyBad(q,t)||sfbSel(q,e))return true
+/* (b-494) 맞춘 질문에만 있는 딴 사람 — 다른 일일 수 있어 되물음 */
+var qn=RK_F.names(q)
+if(String(q).trim().split(/\s+/).length>=8&&RK_F.names(e.o).some(function(x){return new RegExp(x[0]+"(?:에게|께)").test(e.o)&&!x.some(function(n){return q.indexOf(n)>=0||t.indexOf(n)>=0})&&RK_F.cls(x[0])[0].length&&!/^(?:예수|하나님|여호와|그리스도|성령)/.test(x[0])}))return true
 if((a==="y")!==(b==="y")&&!(a==="y"&&/때문|려고|위해|까 봐|므로|하게 하려|까닭/.test(t)))return true
 if(a==="n"&&!/\d|[한두세네일이삼사오육칠팔구십백천만]|다섯|여섯|일곱|여덟|아홉|열|스물|스무|서른|마흔|사흘|나흘|닷새|하루/.test(t))return true
 if("npwt".indexOf(a)>=0&&"npwt".indexOf(b)>=0&&a!==b)return true
@@ -22202,6 +22217,11 @@ var P0=0
 try{P0=rkP(rkGo(q))}catch(e){}
 if(sfbSel(q,o[0])==="차례 다름"){var oj=o.filter(function(e){return sfbSel(q,e)!=="차례 다름"});if(oj.length)o=oj
 P0=Math.min(P0,.59)}
+/* (b-494) 물은 사람이 첫째에는 없고 아래 것에는 있으면 그것을 위로 */
+try{var qp=RK_F.names(q).filter(function(a){return RK_F.cls(a[0])[0].length&&!/^(?:예수|하나님|여호와|그리스도|성령)/.test(a[0])}),hn=function(e){var z=e.o+" "+e.a
+return qp.filter(function(a){return a.some(function(n){return z.indexOf(n)>=0})}).length}
+var fo=RK_F.names(o[0].o).some(function(a){return RK_F.cls(a[0])[0].length&&!/^(?:예수|하나님|여호와|그리스도|성령)/.test(a[0])&&!a.some(function(n){return q.indexOf(n)>=0})})
+if(qp.length&&!hn(o[0])&&(P0<.6||P0<.85&&fo)){for(var jn=1;jn<o.length;jn++)if(hn(o[jn])){o.unshift(o.splice(jn,1)[0]);P0=Math.min(P0,.59);break}}}catch(er){console.warn("이름 차례",er)}
 /* 첫째가 고르는 말을 놓쳤고 아래 것이 채우면 그것을 위로(되물음으로 보임) */
 if(o.length>1&&/계절|나이\s*차|차이|색깔|무슨\s*색|무게|길이/.test(q)&&/^고르는/.test(sfbSel(q,o[0])))for(var j=1;j<o.length;j++)if(!sfbSel(q,o[j])){o.unshift(o.splice(j,1)[0]);if(P0>.84)P0=.84
 break}
@@ -23317,7 +23337,7 @@ return null}
 function saFactDL(q,d,t){var q00=q
 q=sfQN(String(q||"").trim().replace(/(뭐|무엇|누구|어디)(?:이|였|이었|였었)?더라/,"$1야"))
 try{q=sfSp(q)}catch(e){console.warn("띄어 읽기",e)}
-if(SF_KASK.test(q)&&/각각|차례대로/.test(q))return sfNone(q,"이 앱에서 확실한 답을 찾지 못했습니다. 한 사람씩 나누어 물어 보세요.")
+if(SF_KASK.test(q)&&/각각|차례대로/.test(q)&&!/비유|비겼|빗대|비교/.test(q))return sfNone(q,"이 앱에서 확실한 답을 찾지 못했습니다. 한 사람씩 나누어 물어 보세요.")
 if(/^(?:이|지금|읽던)?\s*(?:본문|장|절|말씀|구절)?(?:이|은|을)?\s*(?:직접\s*말하는\s*핵심|원어로\s*보면|관련\s*구절|연결\s*구절|핵심은|뜻은|배경은)[가-힣]*\s*\??$/.test(q00.trim())||/^(?:이|지금)\s*(?:본문|장|절|말씀|구절)/.test(q00.trim())&&/핵심|요약|주제|뜻|배경|원어|관련|와닿|느낀|교훈/.test(q00))return null
 try{var tp=sfTopic(q00)||(q!==q00?sfTopic(q):null)}catch(e){console.warn("소개",e)}
 if(tp)return tp
@@ -23351,7 +23371,7 @@ return vv}}
 if(x&&x.near){var b2=sfBank(q)
 x=b2||rkQfill(q)||sfbLike(q,x)}
 else if((!x||x===d)&&(!d||d.weak||!d.main||/찾지 못했|가장 가까운 답|꼭 맞는 답은/.test(d.main))&&!/대해|주제|요약|뜻/.test(q))x=sfbLike(q,x)||x
-else if(x&&x!==d&&x.none&&/확실한 답을|확실한 수를|관한 답을/.test(x.none)&&!/아내|아버지|어머니/.test(x.none)||!x&&/누구|누가|어디|몇|며칠|무엇을|뭘|왜/.test(q)&&!/대해|핵심|주제|요약|뜻/.test(q))x=sfbLike(q,x)||x
+else if(x&&x!==d&&x.none&&/확실한 답을|확실한 수를|관한 답을/.test(x.none)&&(!/아내|아버지|어머니/.test(x.none)||q.split(" ").length>6)||!x&&/누구|누가|어디|몇|며칠|무엇을|뭘|왜/.test(q)&&!/대해|핵심|주제|요약|뜻/.test(q))x=sfbLike(q,x)||x
 if(x&&x!==d)x=sfbTr(x)}catch(e){console.warn("사실 답 거르기",e)}
 if(x&&x!==d)x.q=q00
 return x}
@@ -24745,7 +24765,7 @@ if(!QAP)QAP=new Promise(function(ok){var sc=document.createElement("script"),d=0
 d=1
 if(!window.KJM_QA)QAP=null
 ok(!!window.KJM_QA)}
-sc.src="./chat_answers.js?v=493"
+sc.src="./chat_answers.js?v=494"
 sc.onload=f
 sc.onerror=f
 setTimeout(f,6000)
@@ -25275,7 +25295,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-493', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-494', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
