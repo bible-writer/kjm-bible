@@ -8965,7 +8965,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-495`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-496`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -15042,7 +15042,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-495"
+var BUILD="b20261114-496"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15264,7 +15264,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-495"
+<script>(function(){var VER="b20261114-496"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21761,7 +21761,7 @@ var SFB_X="",SFB_D=0,SFB_T=[.7,.6,.7,1,.08]
 var SF_BANK=[],SF_BKP=null
 function sfBankLoad(){if(SF_BANK.length)return Promise.resolve(true)
 if(!SF_BKP)SF_BKP=new Promise(function(ok){var sc=document.createElement("script")
-sc.src="./chat_bank.js?v=495"
+sc.src="./chat_bank.js?v=496"
 sc.onload=function(){var B=window.KJM_BANK
 if(B&&B.L&&B.L.length){SF_BANK=B.L
 SFB=null
@@ -22028,6 +22028,10 @@ return{t:t.replace(/[,.]$/,""),b:p2[1],c:p2[2],v:p2[3],c1:p1[2],v1:p1[3],k:k}})
 var cm=/(\d+)\s*(?:장|편)/.exec(s)
 if(cm){C=C.filter(function(c){return c.c===+cm[1]})
 if(!C.length)return null}
+/* (b-496) 책을 말했으면 그 책의 말씀만 (「시편에서…」에 에스라가 나오던 것) */
+var bm=/(?:^|\s)([가-힣]{1,8})에서\s/.exec(s),bn=bm&&BIBLE_BOOKS.find(function(b){return b.name===bm[1]||b.id===66&&bm[1]==="계시록"})
+if(bn){C=C.filter(function(c){return c.b===bn.id})
+if(!C.length)return null}
 C.sort(function(a,b){return b.k-a.k})
 var top=C.filter(function(c){return c.k===C[0].k}),f=function(c){return c.t.replace(/\s/g,"").slice(0,4)}
 if(n<9&&H.length>2&&!C[0].k)return null
@@ -22087,7 +22091,7 @@ if(!S.length)return 0
 ;(x.verses||[]).slice(0,2).forEach(function(k){var p=kOf(k);for(var i=-1;i<=1;i++)t+=" "+(avText(p[0],p[1],p[2]+i)||"")})
 return S.filter(function(s){return sfbHas(s,t)}).length/S.length}
 /* 규칙 답이 묻는 것과 갈래부터 어긋난 때 */
-function sfbBad(q,m){return/^네살\s*\(/.test(m)||/사십 일/.test(m)&&/구름/.test(q)&&/덮/.test(q)||/^사흘길/.test(m)&&/외쳤|외치/.test(q)||/규빗, 너비 오십/.test(m)&&/창|문/.test(q.replace(/창세기/,""))||/죽음을 적지 않습니다|십자가에서 돌아가시고 사흘/.test(m)&&(/살리|살려|살린|씻|이름|친구|누구/.test(q)||/뭘|무엇/.test(q)&&!/죽|돌아가/.test(q))||/^야고보, 요셉, 시몬, 유다/.test(m)&&(!/형제|동생들|아우/.test(q)||/마르다|마리아 집/.test(q))||/출애굽은 언제인가/.test(m)&&!/언제|연도|몇\s*년|시기|연대/.test(q)||/^사울 다음 왕은/.test(m)&&/어디|곳|왜|몇/.test(q)||/나실인이라 머리털/.test(m)&&/누구|여인|여자/.test(q)||/^비는 사십 일/.test(m)&&/전에|전부터/.test(q)||/같은 사람의 두 이름/.test(m)&&/아버지|형|동생|아들/.test(q)||/이 절에 있습니다|이 본문에 있습니다\s*$/.test(m)&&!/죽|묻|장사|최후|마지막|끝|별세/.test(q)}
+function sfbBad(q,m){return/므리바/.test(m)&&/거룩함을/.test(m)&&!/들어가|들어갈|못\s*간|가지\s*못|므리바|죽|벌/.test(q)||/^네살\s*\(/.test(m)||/사십 일/.test(m)&&/구름/.test(q)&&/덮/.test(q)||/^사흘길/.test(m)&&/외쳤|외치/.test(q)||/규빗, 너비 오십/.test(m)&&/창|문/.test(q.replace(/창세기/,""))||/죽음을 적지 않습니다|십자가에서 돌아가시고 사흘/.test(m)&&(/살리|살려|살린|씻|이름|친구|누구/.test(q)||/뭘|무엇/.test(q)&&!/죽|돌아가/.test(q))||/^야고보, 요셉, 시몬, 유다/.test(m)&&(!/형제|동생들|아우/.test(q)||/마르다|마리아 집/.test(q))||/출애굽은 언제인가/.test(m)&&!/언제|연도|몇\s*년|시기|연대/.test(q)||/^사울 다음 왕은/.test(m)&&/어디|곳|왜|몇/.test(q)||/나실인이라 머리털/.test(m)&&/누구|여인|여자/.test(q)||/^비는 사십 일/.test(m)&&/전에|전부터/.test(q)||/같은 사람의 두 이름/.test(m)&&/아버지|형|동생|아들/.test(q)||/이 절에 있습니다|이 본문에 있습니다\s*$/.test(m)&&!/죽|묻|장사|최후|마지막|끝|별세/.test(q)}
 /* (b-493) 문답이 또렷이 맞는데 규칙이 먼저 끼어든 갈래만 문답에 자리를 내줌 */
 function sfbOver(q,x){if(!x||x.bk||x.none||!x.main)return null
 var O=rkGo(q);if(!O.length)return null
@@ -22126,7 +22130,7 @@ if(ty==="num")return SFS_CH?near():x
 if(/^①/.test(m)&&/무슨\s*일을\s*(?:해|하|할)/.test(q)&&q.trim().split(/\s+/).length>=8)return near()
 if(/인물 색인의 가족 관계/.test(m)&&/달라고|부탁|구한|받은|준\s|말했|했다고/.test(q))return near()
 if(/^본문은 이렇습니다/.test(m)&&/뭐|뭘|무엇|무슨|왜/.test(q)&&sfbSt(q).length>2)return near()
-var ix=/^[가-힣]{1,8}(?:\s?[가-힣]{1,6})?(?:\s?[·,]\s?[가-힣]{1,8})*\s*\([가-힣]{1,2}\s?\d+:\d+\)/.test(m),many=ix&&/[,·]/.test(m.split("(")[0])||/\)\s·\s/.test(m)
+var ix=/^[가-힣]{1,8}(?:\s?[가-힣]{1,6})?(?:\s?[·,]\s?[가-힣]{1,8}(?:\s[가-힣]{1,6})?)*\s*\([가-힣]{1,2}\s?\d+:\d+\)/.test(m),many=ix&&/[,·]/.test(m.split("(")[0])||/\)\s·\s/.test(m)
 if(/인물 색인의 가족 관계/.test(m)){var lw=q.replace(/[?!.\s]+$/,"").split(/\s+/).pop().replace(/(?:은|는|이|가)$/,"")
 if(!/누구|누군|이름|뭐|무엇|알려|몇|가족|관계|사이|있|낳|혈육|식구|자식|자녀|자매|부부|부인|배우자|엄마|아빠/.test(lw)&&!lw.match(SFB_RL))return near()}
 if(/인물 색인의 가족 관계/.test(m))return SF_KASK.test(q)&&!/왜|무엇|뭘|어떤\s*사람|요청/.test(q)?x:near()
@@ -22174,6 +22178,23 @@ var u1=sfbUn(q),u2=sfbUn(o)
 if(u1&&u2&&u1!==u2)return"갈래"
 if(/언제/.test(o)&&!/언제|몇|며칠|무슨\s*(?:날|때)|어느\s*(?:날|때)|날은|때는|시기/.test(q)&&/뭘|무엇|뭐|누구|누가|어디|왜|무슨|어떤/.test(q))return"갈래"
 /* (b-495) 「예수님을 보고 뭐라 외쳤나」에 「광야에서 무엇을 외쳤나」 */
+/* (b-496) 연습 200문제에서 틀린 모양: 네 강의 이름을 묻는데 하나만 답함, 「어떤 지파라고 말했어」에 이름, 누구를 묻는데 나이 */
+if(/(?:^|\s)(?:두|세|네|다섯|여섯|일곱|열|열두)\s*[가-힣]{1,4}(?:의)?\s*이름(?:이|은|을)?\s/.test(q+" ")&&!li&&!/[,·]|하고\s|이랑|\s및\s/.test(t))return"차례 다름"
+if(/(?:어떤|무슨)\s*[가-힣]{1,5}라고\s*(?:말|했|하|대답|불평|고백)/.test(q)&&!/라고|말했|했나|했어/.test(o))return"차례 다름"
+if(/(?:누구|누군)[가-힣]{0,4}\s*\??$/.test(q)&&/^[\s\d,일이삼사오육칠팔구십백천만한두세네다섯여섯일곱여덟아홉열스물서른마흔쉰예순]+(?:세|살|년|명|마리|번|일)(?:입니다)?$/.test(t))return"차례 다름"
+if(/누구(?:와|랑|하고)\s/.test(q)&&!/누구|누가|사람/.test(o))return"차례 다름"
+/* (b-496 시험 9038) 질문에 이미 나온 수를 답으로 냄: 「열두 조각으로 찢어 몇 조각을 주었지」에 열둘 */
+if(/몇|얼마/.test(q)){var an=sfbNums(t),qn0=sfbNums(q.replace(/(?:몇|얼마)[\s\S]*$/,""))
+if(an.length===1&&qn0.indexOf(an[0])>=0)return"차례 다름"}
+if(/왜|이유|까닭|때문/.test(o)&&/어떻게\s*(?:했|하였|됐|되었|하셨)/.test(q)&&!/왜|이유|까닭|때문/.test(q))return"차례 다름"
+/* 「스바냐 선지자는 어느 왕 시대」에 미가 */
+var PR=/(?:^|\s)(?:이사야|예레미야|에스겔|다니엘|호세아|요엘|아모스|오바댜|요나|미가|나훔|하박국|스바냐|학개|스가랴|말라기)(?=\s*선지자|은\s|는\s|이\s|가\s|의\s|에게|를\s|을\s)/g,p1=q.match(PR),p2=o.match(PR)
+if(p1)p1=p1.map(function(x){return x.trim()})
+if(p2)p2=p2.map(function(x){return x.trim()})
+if(p1&&p2&&!p2.some(function(x){return p1.indexOf(x)>=0})&&!p1.some(function(x){return t.indexOf(x)>=0}))return"차례 다름"
+/* 「고린도 성도들에게」라고 물었는데 다른 편지 */
+var ep=/(로마|고린도|갈라디아|에베소|빌립보|골로새|데살로니가)\s*(?:교회\s*)?(?:성도|교인|교회|사람)/.exec(q),EP={"로마":[45],"고린도":[46,47],"갈라디아":[48],"에베소":[49],"빌립보":[50],"골로새":[51],"데살로니가":[52,53]}
+if(ep&&/바울/.test(q)&&(e.r||[]).length&&e.r.every(function(r){return r[0]>44&&r[0]<59&&EP[ep[1]].indexOf(r[0])<0}))return"차례 다름"
 var sb=/([가-힣]{2,6}?)(?:님)?(?:을|를)\s*보고(?:\s|$)/.exec(q)
 if(sb&&/보고\s.*(?:뭐라|무엇이라|무슨\s*말|무엇을\s*외)/.test(q)&&RK_F.names(sb[1]).length&&z.indexOf(sb[1])<0&&!(e.r||[]).some(function(r){return String(avText(r[0],r[1],r[2])||"").indexOf(sb[1])>=0}))return"차례 다름"
 for(var i=0;i<SFB_SEL.length;i++)if(SFB_SEL[i][0].test(q)&&!SFB_SEL[i][1].test(z)&&!/(?:본래|원래)[^?]*인데|누가|누구/.test(q))return"고르는 말 "+SFB_SEL[i][0].source.slice(0,8)
@@ -22234,7 +22255,8 @@ return E(e.o)+" <br>→ <b>"+y.main+"</b> <button class=\"cb-chip\" data-ref=\""
 if(P0>=.6){var e0=o[0]
 var ky=e0.r.map(function(z){return sfKey(z[0],z[1],z[2])})
 /* 509개를 읽어 보니 자신 0.85 이상은 틀림 4%, 그 아래는 16% → 아래는 되물음 */
-if(P0<.85||sfbRole(q,e0.o)||sfbAmb(q,e0)||sfbThin(q,rkGo(q)[0]))Z.main="이렇게 물으신 것이 맞나요? 「"+E(e0.o)+"」 → "+sfbTr({main:"<b>"+E(e0.a)+"</b>",verses:e0.r.map(function(z){return sfKey(z[0],z[1],z[2])})}).main
+if(P0<.85||sfbWho1(q,e0.o)||sfbAmb(q,e0)||sfbThin(q,rkGo(q)[0]))Z.main="이렇게 물으신 것이 맞나요? 「"+E(e0.o)+"」 → "+sfbTr({main:"<b>"+E(e0.a)+"</b>",verses:e0.r.map(function(z){return sfKey(z[0],z[1],z[2])})}).main
+else if(sfbEcho(q,e0))Z.main="본문은 이렇습니다: 「"+E(avText(e0.r[0][0],e0.r[0][1],e0.r[0][2])||e0.a)+"」"
 else Z.main=sfbTr({main:sfbFin(e0.a),verses:ky}).main+'<br><span style="display:inline-block;margin-top:6px;padding:4px 9px;border-left:4px solid #d97706;background:#fffbeb;color:#92400e;border-radius:5px;font-size:.92em;font-weight:400">이렇게 알아들었습니다: 「'+E(e0.o)+"」"+(o.length>1?" 다르면 아래 답도 보세요.":"")+"</span>",Z.got=1
 Z.notes=sfVs(e0.r).li.concat(Z.notes.slice(1).map(function(s){return"다른 비슷한 질문: "+s}))}
 return Z}
@@ -22328,9 +22350,28 @@ if(r&&r.main&&String(q).trim().split(/\s+/).length>=7&&!/들|모두|명/.test(q)
 return r}
 
 /* (b-495) 「모세를 따라 나온 사람들이 왜」에 「모세는 왜」 — 물은 이가 다르면 되물음 */
-function sfbRole(q,o){var m=/^(?:[가-힣]+(?:서|장|편|복음|행전|기)에서\s+)?([가-힣]{2,6}?)(?:은|는|이|가)\s/.exec(o)
+function sfbWho1(q,o){var m=/^(?:[가-힣]+(?:서|장|편|복음|행전|기)에서\s+)?([가-힣]{2,6}?)(?:은|는|이|가)\s/.exec(o)
 if(!m||!RK_F.names(m[1]).length||/^(?:예수|하나님|여호와)/.test(m[1]))return false
 return new RegExp(m[1]+"(?:을|를)\\s").test(q)&&!new RegExp(m[1]+"(?:\\s?[가-힣]{1,4})?(?:은|는|이|가)(?:\\s|$)").test(q)&&/(?:사람|백성|무리|군사|형제|제자|여자|남자|왕|종|아들|신하)들?(?:은|는|이|가)\s/.test(q)}
+
+/* (b-496) 답이 질문의 말을 되풀이할 뿐이면(거꾸로 물은 것) 답 대신 그 절을 보임 */
+function sfbEcho(q,e){if(/^(?:who|where|num|rel)$/.test(sfbType(q)))return false
+var S=sfbSt(String(e.a).replace(/입니다|습니다/g,"")).filter(function(x){return x.length>1})
+return S.length>=3&&S.filter(function(x){return q.indexOf(x)>=0||q.indexOf(x.slice(0,2))>=0}).length/S.length>=.8}
+
+/* 글 속의 수를 모두 숫자로(열두→12, 십만→100000, 10만→100000) */
+function sfbNums(z){var D={"영":0,"일":1,"이":2,"삼":3,"사":4,"오":5,"육":6,"륙":6,"칠":7,"팔":8,"구":9},N={"하나":1,"한":1,"둘":2,"두":2,"셋":3,"세":3,"넷":4,"네":4,"다섯":5,"여섯":6,"일곱":7,"여덟":8,"아홉":9},T={"열":10,"스물":20,"스무":20,"서른":30,"마흔":40,"쉰":50,"예순":60,"일흔":70,"여든":80,"아흔":90},U={"십":10,"백":100,"천":1000},R=[],UN="(?:개|명|마리|번|년|일|달|세|살|규빗|세겔|달란트|조각|말|바구니|째|사람|지파|쯤|가량|배)"
+var hj=function(w){var v=0,c=0,e=0
+w.split("").forEach(function(x){if(x==="만"){v+=(e+c||1)*10000;e=0;c=0}
+else if(U[x]){e+=(c||1)*U[x];c=0}
+else c=D[x]})
+return v+e+c}
+String(z).replace(/<[^>]+>/g,"").replace(/(\d),(\d{3})/g,"$1$2").split(/[\s,.?!·「」()]+/).forEach(function(w){var m,v=0
+if(m=/^(\d+)(만|천|백)?/.exec(w))v=+m[1]*(m[2]==="만"?10000:U[m[2]]||1)
+else if((m=new RegExp("^([일이삼사오육륙칠팔구십백천만]+)(?:"+UN+".*|[으을이]?|입니다|여)$").exec(w))&&(m[1].length>1||/[십백천만]/.test(m[1])))v=hj(m[1])
+else if(m=new RegExp("^(열|스물|스무|서른|마흔|쉰|예순|일흔|여든|아흔)?(하나|한|둘|두|셋|세|넷|네|다섯|여섯|일곱|여덟|아홉)?(?:"+UN+".*|입니다)?$").exec(w))v=(T[m[1]]||0)+(N[m[2]]||0)
+if(v&&R.indexOf(v)<0)R.push(v)})
+return R}
 /* (b-471) 붙여 쓰고 줄여 쓴 말 띄어 읽기: 「사울눈뜨게 안수해준」 → 「사울 눈 뜨게 안수해 준」. 문답 모음에 나온 낱말로 가름 */
 var SFS_B=null,SFS_V=null,SFS_C=null
 function sfSpV(){if(SFS_B===SF_BANK&&SFS_V)return SFS_V
@@ -22505,11 +22546,34 @@ function nlAsk(q){var u=nlUrl()
 NLQ=q||""
 if(!u)return nlOpen()
 var t=(/이\s*(?:장|구절|절|말씀|본문)|여기/.test(q)?"("+bk(S.b).name+" "+S.c+U(S.b)+") ":"")+q+"\n성경 본문만 근거로 짧고 쉽게 답하고, 장과 절을 붙여 주세요."
-var go=function(ok){cbToast(ok?"질문을 복사했습니다. 노트북 질문 칸에 붙여넣으세요":"복사가 막혀 있습니다. 질문을 직접 적어 주세요",ok?"":"warn")
-window.open(u,"_blank","noopener")}
-Promise.resolve().then(function(){return navigator.clipboard.writeText(t)}).then(function(){go(1)},function(){go(0)})}
+nlGo(u,t)}
+/* (b-496 kjm 「저장만하고 안열려」) 기다림 없이 바로 복사하고 바로 엶. 창이 막히면 눌러서 여는 링크를 보임 */
+function nlCopy(t){var a=document.createElement("textarea"),ok=false,f=document.activeElement
+a.value=t
+a.style.cssText="position:fixed;left:0;top:0;opacity:0"
+document.body.appendChild(a)
+try{a.focus()
+a.select()
+a.setSelectionRange(0,t.length)
+ok=document.execCommand("copy")}catch(e){}
+a.remove()
+try{if(f)f.focus({preventScroll:true})}catch(e){}
+if(!ok)try{navigator.clipboard.writeText(t).catch(function(){})}catch(e){}
+return ok}
+function nlGo(u,t){var ok=t?nlCopy(t):true,w=null
+try{w=window.open(u,"_blank")
+if(w)w.opener=null}catch(e){}
+if(w)return cbToast(t?ok?"질문을 복사했습니다. 노트북 질문 칸에 붙여넣으세요":"질문을 노트북 칸에 직접 적어 주세요":"노트북을 열었습니다")
+nlOpen()
+var o=document.getElementById("kjm-nl"),e=o&&o.querySelector("[data-nlerr]")
+if(e)e.innerHTML='새 창이 막혀 있습니다. <a href="'+E(u)+'" target="_blank" rel="noopener" style="font-weight:700;color:#1d4ed8;text-decoration:underline">여기를 눌러 노트북 열기</a>'+(t&&ok?" (질문은 복사해 두었습니다)":"")}
+function nlNow(){var i=document.getElementById("kjm-cb-q"),q=i?i.value.trim():"",u=nlUrl()
+if(!u){NLQ=""
+return nlOpen()}
+if(q)nlAsk(q)
+else nlGo(u,"")}
 function nlHtml(){var G=nlGet(),B=nlBib()
-return'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">📓 노트북LM 지정</b><button class="cb-btn" data-nl="close">닫기</button></div><div class="cb-note" style="margin:6px 0 10px;line-height:1.6">노트북LM에서 성경 노트북을 연 뒤, 주소창의 주소를 복사해 붙여넣으세요. 설치한 성경에 맞는 노트북이 열립니다.<br>지금 설치한 성경: <b>'+NLB[B]+"</b></div>"+Object.keys(NLB).map(function(k){return'<label style="display:block;margin-bottom:8px;font-size:14px"><b>'+NLB[k]+"</b>"+(k===B?' <span class="cb-chip" style="background:#ecfdf5">지금 씀</span>':"")+'<input data-nlu="'+k+'" value="'+E(G[k]||"")+'" inputmode="url" placeholder="https://notebook.google.com/notebook/…" style="display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13.5px"></label>'}).join("")+'<div data-nlerr style="color:#b91c1c;font-size:13px;min-height:18px"></div><button class="cb-go" data-nl="save">저장'+(NLQ?"하고 물어보기":"")+'</button><div class="cb-note" style="margin-top:8px;line-height:1.6">앱이 답을 받아 오지는 못합니다. 질문을 복사하고 노트북을 열어 드리니 붙여넣어 물으세요. 주소는 이 기기에만 저장됩니다.</div>'}
+return'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">📓 노트북LM 지정</b><button class="cb-btn" data-nl="close">닫기</button></div><div class="cb-note" style="margin:6px 0 10px;line-height:1.6">노트북LM에서 성경 노트북을 연 뒤, 주소창의 주소를 복사해 붙여넣으세요. 설치한 성경에 맞는 노트북이 열립니다.<br>지금 설치한 성경: <b>'+NLB[B]+"</b></div>"+Object.keys(NLB).map(function(k){return'<label style="display:block;margin-bottom:8px;font-size:14px"><b>'+NLB[k]+"</b>"+(k===B?' <span class="cb-chip" style="background:#ecfdf5">지금 씀</span>':"")+'<input data-nlu="'+k+'" value="'+E(G[k]||"")+'" inputmode="url" placeholder="https://notebook.google.com/notebook/…" style="display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:13.5px"></label>'}).join("")+'<div data-nlerr style="color:#b91c1c;font-size:13px;min-height:18px"></div><button class="cb-go" data-nl="save">저장하고 열기</button><div class="cb-note" style="margin-top:8px;line-height:1.6">앱이 답을 받아 오지는 못합니다. 질문을 복사하고 노트북을 열어 드리니 붙여넣어 물으세요. 주소는 이 기기에만 저장됩니다.</div>'}
 function nlOpen(){var o=document.getElementById("kjm-nl")
 if(!o){o=document.createElement("div")
 o.id="kjm-nl"
@@ -22518,12 +22582,14 @@ o.innerHTML='<div style="background:#fff;color:#1e293b;border-radius:12px;paddin
 o.addEventListener("mousedown",function(e){if(e.target===o)o.remove()})}
 o.firstChild.innerHTML=nlHtml()}
 function nlBtn(t){return tlOn()&&t&&(t.sq||t.q)?'<div style="margin:0 2px 8px"><button type="button" class="cb-chip" data-nl="ask" data-q="'+E(t.sq||t.q)+'" title="질문을 복사하고 지정한 노트북LM을 엽니다 (관리자에게만 보임)">📓 노트북LM에 물어보기</button></div>':""}
-function nlSet(){return tlOn()?' &nbsp;<button type="button" class="cb-chip" data-nl="open" title="챗봇에서 열 노트북LM 주소를 지정 (관리자에게만 보임)">📓 노트북LM '+(nlUrl()?"✓":"지정")+"</button>":""}
+function nlSet(){if(!tlOn())return""
+return nlUrl()?' &nbsp;<button type="button" class="cb-chip" data-nl="now" title="지정한 노트북LM을 엽니다. 질문 칸에 적은 것이 있으면 복사해 갑니다">📓 노트북LM 열기</button> <button type="button" class="cb-chip" data-nl="open" title="노트북LM 주소 바꾸기" aria-label="노트북LM 주소 바꾸기">⚙</button>':' &nbsp;<button type="button" class="cb-chip" data-nl="open" title="챗봇에서 열 노트북LM 주소를 지정 (관리자에게만 보임)">📓 노트북LM 지정</button>'}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-nl]")
 if(!b)return
 e.stopPropagation()
 var a=b.dataset.nl
 if(a==="ask")return nlAsk(b.dataset.q)
+if(a==="now")return nlNow()
 if(a==="open"){NLQ=""
 return nlOpen()}
 var o=document.getElementById("kjm-nl")
@@ -22537,8 +22603,9 @@ try{localStorage.setItem(NLK,JSON.stringify(G))}catch(x){return cbToast("이 기
 var q=NLQ
 o.remove()
 drawRight()
-if(q&&nlUrl())nlAsk(q)
-else cbToast("노트북LM 주소를 저장했습니다")
+if(nlUrl()){if(q)nlAsk(q)
+else nlNow()}
+else cbToast(Object.keys(G).length?"저장했습니다. 지금 설치한 성경("+NLB[nlBib()]+") 칸은 비어 있어 열지 않았습니다":"노트북LM 주소를 지웠습니다","warn")
 return}
 if(o)o.remove()},true)
 /* 이름·낱말만 치거나 「…에 대해」「… 이야기」「…은 누구」「…이 뭐야」로 물으면 한눈에 소개 (kjm 「다윗도 못 찾아」) */
@@ -23334,7 +23401,7 @@ var top=L[0],k0=key(top[1]),nx=L.filter(function(x){return key(x[1])!==k0})[0]
 if(S0.length<2&&tot<6.5||top[0]*tot<6||top[0]<.6||nx&&top[0]-nx[0]<.06)return null
 var v=V[top[1]],ns=nums(top[1]),tx=E(v[3])
 ns.forEach(function(n){tx=tx.split(E(n)).join("<b>"+E(n)+"</b>")})
-return{q:q,main:(ns.length===1?"<b>"+E(ns[0])+"</b> — ":"이 절에 답이 있습니다: ")+"「"+tx+"」 ("+E(bk(v[0]).abbr+" "+v[1]+":"+v[2])+")",notes:["질문 낱말과 가장 잘 맞는 절을 찾은 것입니다. 앞뒤 본문으로 확인하세요"],verses:[sfKey(v[0],v[1],v[2])],flow:[],hits:[],weak:false,sf:true,nx:1}}
+return{q:q,main:(ns.length===1?"<b>"+E(ns[0])+"</b> — ":"수가 나오는 가까운 본문입니다: ")+"「"+tx+"」 ("+E(bk(v[0]).abbr+" "+v[1]+":"+v[2])+")",notes:["질문 낱말과 가장 잘 맞는 절을 찾은 것입니다. 앞뒤 본문으로 확인하세요"],verses:[sfKey(v[0],v[1],v[2])],flow:[],hits:[],weak:false,sf:true,nx:1}}
 
 /* 다른 바로 답이 수 질문에 나왔을 때: 수가 없거나 질문과 어긋나면 찾기로 */
 function sfNRe(q,x){var u=sfNU(q)
@@ -25357,7 +25424,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-495', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-496', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
