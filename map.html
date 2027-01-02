@@ -355,6 +355,7 @@ try{n=localStorage.getItem("kjm_krv_name")||""}catch(e2){}return n?"성경 인�
       <select id="map-layer-select" onchange="switchMapLayer(this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #3388ff;background:#3388ff;color:#fff;font-size:12px;font-weight:bold;cursor:pointer;outline:none;flex-shrink:0">
         <option value="soft" style="background:#fff;color:#333">🌫 연한 지도</option>
         <option value="softplain" style="background:#fff;color:#333">🤍 연한 지도(외국 글자 없음)</option>
+        <option value="plain" style="background:#fff;color:#333">⏳ 시간 지도 바탕(단순)</option>
         <option value="night" style="background:#fff;color:#333">🌙 밤 지도</option>
         <option value="osm" style="background:#fff;color:#333">🗺 일반</option>
         <option value="sat" style="background:#fff;color:#333">🛰 위성</option>
@@ -6873,9 +6874,11 @@ if(typeof map!=="undefined"&&map)switchMapLayer(currentMapLayer,true)}window._ap
 function switchMapLayer(mode,keepSaved){var _admin=_layerAdmin()
 if(!_admin&&Object.prototype.hasOwnProperty.call(_ESRI_MODES,mode))mode=_ESRI_MODES[mode]
 allBaseLayers.forEach(function(l){if(map.hasLayer(l))map.removeLayer(l)})
+if(mode==="plain"&&!window.kjmPlain)mode="soft"
+if(window.kjmPlain)window.kjmPlain(mode==="plain")
 if(mode==="osm"){map.addLayer(osmLayer)}else if(mode==="sat"){map.addLayer(satLayer)}else if(mode==="hybrid"){map.addLayer(satLayer)
 map.addLayer(labelsOverlay)}else if(mode==="terrain"){map.addLayer(terrainLayer)}else if(mode==="topo"){map.addLayer(topoLayer)}else if(mode==="soft"){map.addLayer(softLayer)}else if(mode==="softplain"){map.addLayer(softPlainLayer)}else if(mode==="night"){map.addLayer(_admin?nightLayer:_nightFallback)}if(!krLabelGroup)buildKrLabels()
-if(!map.hasLayer(krLabelGroup))map.addLayer(krLabelGroup)
+if(mode==="plain"){if(map.hasLayer(krLabelGroup))map.removeLayer(krLabelGroup)}else if(!map.hasLayer(krLabelGroup))map.addLayer(krLabelGroup)
 var isDark=mode==="sat"||mode==="hybrid"||mode==="night"
 setKrLabelStyle(isDark?"sat":"osm",mode==="night"&&!_admin?"night_osm":mode)
 try{map.getContainer().setAttribute("data-base",mode)}catch(e){}currentMapLayer=mode
@@ -8965,7 +8968,7 @@ if(bounds.length>1){map.fitBounds(bounds,{padding:[40,40],maxZoom:10})}else if(b
 if(n>0){const titleEl=document.getElementById("app-title")
 const subEl=document.getElementById("app-subtitle")
 if(titleEl)titleEl.textContent=`바이블 맵 스터디`
-if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-496`
+if(subEl)subEl.textContent=`읽고, 찾아가고, 원어로 깊이 · b20261114-497`
 document.title=`바이블 맵 스터디`}}const translationRegistry={master:{key:"master",label:"성경",abbr:"KRV",lang:"ko",type:"bdb",db:null,schema:null,color:"#059669",desc:"현재 로드된 마스터 DB"}}
 let activeTranslation="master"
 let compareTranslation=null
@@ -9352,7 +9355,7 @@ if(t.classList&&t.classList.contains("rgn-chk")){var rname=t.getAttribute("data-
 if(rname==="__12tribes__"){toggleAll12Tribes(t.checked)}else if(rname){toggleSingleRegion(rname)}}})
 var panel=document.getElementById("region-select-panel")
 if(panel&&L.DomEvent){L.DomEvent.disableClickPropagation(panel)
-L.DomEvent.disableScrollPropagation(panel)}}var BIBLE_ROUTES={"아브라함 여정 (우르→가나안)":{color:"#8c564b",weight:3,dashArray:"10,6",points:[[30.96,46.1,"우르 (갈대아)"],[36.86,39.03,"하란"],[32.21,35.28,"세겜"],[31.93,35.5,"벧엘"],[30.05,31.23,"애굽"],[31.25,34.84,"브엘세바"],[31.52,35.27,"헤브론 (마므레)"]]},"야곱 여정 (브엘세바→하란→세겜)":{color:"#e377c2",weight:3,dashArray:"10,6",points:[[31.25,34.84,"브엘세바"],[31.93,35.5,"벧엘 (야곱의 사닥다리)"],[36.86,39.03,"하란 (라반)"],[32.32,35.62,"마하나임"],[32.38,35.75,"브니엘 (씨름)"],[32.22,35.29,"세겜"]]},"요셉 애굽행":{color:"#bcbd22",weight:2.5,dashArray:"6,6",points:[[32.4,35.23,"도단 (형제에게 팔림)"],[30.05,31.23,"애굽 (바로 궁)"],[30.85,32.35,"고센 (가족 정착)"]]},"출애굽 (이집트→가나안)":{color:"#e6550d",weight:3,dashArray:"8,6",points:[[30.05,31.23,"라암셋"],[30.55,32,"숙곳"],[30.45,32.35,"에담"],[29.95,32.55,"비하히롯 (홍해 도하)"],[29.57,32.66,"마라"],[29.25,32.98,"엘림"],[28.7,33.62,"르비딤"],[28.54,33.98,"시내산"],[30.62,34.39,"가데스바네아"],[29.55,34.98,"에시온게벨"],[31.77,35.6,"여리고"]]},"포로기 (예루살렘→바벨론)":{color:"#7f7f7f",weight:3,dashArray:"12,8",points:[[31.78,35.23,"예루살렘 (멸망 BC586)"],[34.45,36.72,"리블라 (시드기야 심판)"],[36.83,38.01,"갈그미스 경유"],[36.86,39.03,"하란 경유"],[32.54,44.42,"바벨론 (포로)"]]},"에스라 귀환 (바벨론→예루살렘)":{color:"#17becf",weight:3,dashArray:"10,5",points:[[32.54,44.42,"바벨론 (출발)"],[36.83,38.01,"갈그미스 경유"],[35.13,36.75,"하맛 경유"],[33.51,36.29,"다메섹 경유"],[31.78,35.23,"예루살렘 (성전 재건)"]]},"예수님 공생애":{color:"#ff7f0e",weight:3,dashArray:"6,4",points:[[31.7,35.21,"베들레헴 (탄생)"],[30.05,31.23,"애굽 (피난)"],[32.7,35.3,"나사렛 (성장)"],[32.88,35.55,"가나 (첫 기적)"],[32.84,35.52,"갈릴리 호수"],[32.88,35.53,"가버나움 (사역 본부)"],[33.27,35.22,"두로시돈 지역"],[32.9,35.7,"벳새다"],[32.76,35.69,"데가볼리"],[33.25,35.6,"가이사랴 빌립보"],[32.28,35.2,"사마리아"],[31.86,35.46,"베다니"],[31.78,35.23,"예루살렘 (수난·부활)"],[31.78,35.24,"감람산 (승천)"]]},"빌립 전도 여행":{color:"#aec7e8",weight:2.5,dashArray:"6,6",points:[[31.78,35.23,"예루살렘 (출발)"],[32.28,35.25,"사마리아"],[31.5,34.46,"가사 광야 (에디오피아 내시)"],[31.82,34.65,"아소도"],[32.5,34.89,"가이사랴 (정착)"]]},"바울 1차 선교여행":{color:"#1f77b4",weight:3,dashArray:"10,5",points:[[36.2,36.15,"안디옥"],[36.12,35.92,"실루기아"],[35.18,33.92,"살라미"],[34.77,32.4,"바보"],[36.97,30.85,"버가"],[38.3,31.17,"비시디아안디옥"],[37.87,32.49,"이고니온"],[37.58,32.45,"루스드라"],[37.35,33.35,"더베"],[37.58,32.45,"루스드라(복귀)"],[38.3,31.17,"비시디아안디옥(복귀)"],[36.97,30.85,"버가(복귀)"],[36.88,30.63,"앗달리아"],[36.2,36.15,"안디옥(귀환)"]]},"바울 2차 선교여행":{color:"#2ca02c",weight:3,dashArray:"10,5",points:[[36.2,36.15,"안디옥"],[36.91,34.89,"다소"],[37.35,33.35,"더베"],[37.58,32.45,"루스드라"],[39.76,26.18,"드로아"],[40.94,24.41,"빌립보"],[40.62,22.97,"데살로니가"],[40.47,22.35,"베뢰아"],[37.97,23.72,"아덴"],[37.94,22.93,"고린도"],[37.94,27.34,"에베소"],[32.5,34.89,"가이사랴"],[31.78,35.23,"예루살렘"],[36.2,36.15,"안디옥(귀환)"]]},"바울 3차 선교여행":{color:"#9467bd",weight:3,dashArray:"10,5",points:[[36.2,36.15,"안디옥"],[37.87,32.49,"이고니온"],[37.94,27.34,"에베소"],[39.76,26.18,"드로아"],[40.94,24.41,"빌립보"],[40.62,22.97,"데살로니가"],[37.94,22.93,"고린도"],[40.94,24.41,"빌립보(복귀)"],[39.76,26.18,"드로아(복귀)"],[39.1,26.55,"미둘레네"],[37.53,27.28,"밀레도"],[36.41,28.22,"로도"],[33.27,35.2,"두로"],[32.5,34.89,"가이사랴"],[31.78,35.23,"예루살렘"]]},"바울 로마 호송 항해":{color:"#d62728",weight:3,dashArray:"5,8",points:[[32.5,34.89,"가이사랴"],[33.56,35.37,"시돈"],[36.6,34.63,"미라"],[34.93,24.8,"미항"],[35.93,14.41,"멜리데"],[37.06,15.28,"수라구사"],[38.11,15.64,"레기온"],[40.9,14.27,"보디올"],[41.9,12.5,"로마"]]},"다윗의 도피길 (사울을 피해)":{color:"#0f766e",weight:3,dashArray:"6,5",points:[[31.823,35.231,"기브아 (사울의 궁)"],[31.854,35.232,"라마 나욧 (사무엘)"],[31.793,35.244,"놉 (제사장의 성읍)"],[31.7,34.847,"가드 (아기스 왕)"],[31.652,35.002,"아둘람 굴"],[31.181,35.701,"모압 미스베 (부모를 맡김)"],[31.614,35.004,"그일라 (블레셋에게서 구함)"],[31.475,35.135,"십 광야"],[31.409,35.134,"마온 광야"],[31.45,35.383,"엔게디 (사울의 옷자락)"],[31.423,35.133,"갈멜 (나발과 아비가일)"],[31.7,34.847,"가드 (다시 아기스에게)"],[31.391,34.682,"시글락 (망명지)"]]},"엘리야의 길":{color:"#b45309",weight:3,dashArray:"6,5",points:[[32.402,35.682,"디셉 (길르앗)"],[32.395,35.591,"그릿 시냇가"],[33.464,35.295,"사르밧"],[32.672,35.023,"갈멜 산"],[32.558,35.328,"이스르엘 (아합보다 앞서 달림)"],[31.245,34.841,"브엘세바"],[28.54,33.973,"호렙 산 (세미한 소리)"],[32.374,35.561,"아벨므홀라 (엘리사를 부름)"],[31.923,35.241,"벧엘"],[31.872,35.445,"여리고"],[31.84,35.6,"요단 건너편 (하늘로 올라감)"]]},"언약궤의 길":{color:"#6d28d9",weight:3,dashArray:"6,5",points:[[32.056,35.29,"실로 (성막)"],[32.105,34.965,"에벤에셀 (빼앗김)"],[31.757,34.658,"아스돗 (다곤 신전)"],[31.7,34.847,"가드"],[31.777,34.852,"에그론"],[31.751,34.975,"벧세메스 (돌아옴)"],[31.809,35.104,"기럇여아림 (아비나답의 집, 20년)"],[31.777,35.234,"예루살렘 (다윗이 모셔 옴)"]]}}
+L.DomEvent.disableScrollPropagation(panel)}}var BIBLE_ROUTES={"아브라함 여정 (우르→가나안)":{color:"#8c564b",weight:3,dashArray:"10,6",points:[[30.96,46.1,"우르 (갈대아)"],[36.86,39.03,"하란"],[32.21,35.28,"세겜"],[31.93,35.5,"벧엘"],[30.05,31.23,"애굽"],[31.25,34.84,"브엘세바"],[31.52,35.27,"헤브론 (마므레)"]]},"야곱 여정 (브엘세바→하란→세겜)":{color:"#e377c2",weight:3,dashArray:"10,6",points:[[31.25,34.84,"브엘세바"],[31.93,35.5,"벧엘 (야곱의 사닥다리)"],[36.86,39.03,"하란 (라반)"],[32.32,35.62,"마하나임"],[32.38,35.75,"브니엘 (씨름)"],[32.22,35.29,"세겜"]]},"요셉 애굽행":{color:"#bcbd22",weight:2.5,dashArray:"6,6",points:[[32.4,35.23,"도단 (형제에게 팔림)"],[30.05,31.23,"애굽 (바로 궁)"],[30.85,32.35,"고센 (가족 정착)"]]},"출애굽 (이집트→가나안)":{color:"#e6550d",weight:3,dashArray:"8,6",points:[[30.79937,31.834217,"라암셋"],[30.55,32,"숙곳"],[30.45,32.35,"에담"],[29.95,32.55,"비하히롯 (홍해 도하)"],[29.57,32.66,"마라"],[29.25,32.98,"엘림"],[28.7,33.62,"르비딤"],[28.54,33.98,"시내산"],[30.62,34.39,"가데스바네아"],[29.55,34.98,"에시온게벨"],[31.77,35.6,"여리고"]]},"포로기 (예루살렘→바벨론)":{color:"#7f7f7f",weight:3,dashArray:"12,8",points:[[31.78,35.23,"예루살렘 (멸망 BC586)"],[34.45,36.72,"리블라 (시드기야 심판)"],[36.83,38.01,"갈그미스 경유"],[36.86,39.03,"하란 경유"],[32.54,44.42,"바벨론 (포로)"]]},"에스라 귀환 (바벨론→예루살렘)":{color:"#17becf",weight:3,dashArray:"10,5",points:[[32.54,44.42,"바벨론 (출발)"],[36.83,38.01,"갈그미스 경유"],[35.13,36.75,"하맛 경유"],[33.51,36.29,"다메섹 경유"],[31.78,35.23,"예루살렘 (성전 재건)"]]},"예수님 공생애":{color:"#ff7f0e",weight:3,dashArray:"6,4",points:[[31.7,35.21,"베들레헴 (탄생)"],[30.05,31.23,"애굽 (피난)"],[32.7,35.3,"나사렛 (성장)"],[32.88,35.55,"가나 (첫 기적)"],[32.84,35.52,"갈릴리 호수"],[32.88,35.53,"가버나움 (사역 본부)"],[33.27,35.22,"두로시돈 지역"],[32.9,35.7,"벳새다"],[32.76,35.69,"데가볼리"],[33.25,35.6,"가이사랴 빌립보"],[32.28,35.2,"사마리아"],[31.86,35.46,"베다니"],[31.78,35.23,"예루살렘 (수난·부활)"],[31.78,35.24,"감람산 (승천)"]]},"빌립 전도 여행":{color:"#aec7e8",weight:2.5,dashArray:"6,6",points:[[31.78,35.23,"예루살렘 (출발)"],[32.28,35.25,"사마리아"],[31.5,34.46,"가사 광야 (에디오피아 내시)"],[31.82,34.65,"아소도"],[32.5,34.89,"가이사랴 (정착)"]]},"바울 1차 선교여행":{color:"#1f77b4",weight:3,dashArray:"10,5",points:[[36.2,36.15,"안디옥"],[36.12,35.92,"실루기아"],[35.18,33.92,"살라미"],[34.77,32.4,"바보"],[36.97,30.85,"버가"],[38.3,31.17,"비시디아안디옥"],[37.87,32.49,"이고니온"],[37.58,32.45,"루스드라"],[37.35,33.35,"더베"],[37.58,32.45,"루스드라(복귀)"],[38.3,31.17,"비시디아안디옥(복귀)"],[36.97,30.85,"버가(복귀)"],[36.88,30.63,"앗달리아"],[36.2,36.15,"안디옥(귀환)"]]},"바울 2차 선교여행":{color:"#2ca02c",weight:3,dashArray:"10,5",points:[[36.2,36.15,"안디옥"],[36.91,34.89,"다소"],[37.35,33.35,"더베"],[37.58,32.45,"루스드라"],[39.76,26.18,"드로아"],[40.94,24.41,"빌립보"],[40.62,22.97,"데살로니가"],[40.47,22.35,"베뢰아"],[37.97,23.72,"아덴"],[37.94,22.93,"고린도"],[37.94,27.34,"에베소"],[32.5,34.89,"가이사랴"],[31.78,35.23,"예루살렘"],[36.2,36.15,"안디옥(귀환)"]]},"바울 3차 선교여행":{color:"#9467bd",weight:3,dashArray:"10,5",points:[[36.2,36.15,"안디옥"],[37.87,32.49,"이고니온"],[37.94,27.34,"에베소"],[39.76,26.18,"드로아"],[40.94,24.41,"빌립보"],[40.62,22.97,"데살로니가"],[37.94,22.93,"고린도"],[40.94,24.41,"빌립보(복귀)"],[39.76,26.18,"드로아(복귀)"],[39.1,26.55,"미둘레네"],[37.53,27.28,"밀레도"],[36.41,28.22,"로도"],[33.27,35.2,"두로"],[32.5,34.89,"가이사랴"],[31.78,35.23,"예루살렘"]]},"바울 로마 호송 항해":{color:"#d62728",weight:3,dashArray:"5,8",points:[[32.5,34.89,"가이사랴"],[33.56,35.37,"시돈"],[36.6,34.63,"미라"],[34.93,24.8,"미항"],[35.93,14.41,"멜리데"],[37.06,15.28,"수라구사"],[38.11,15.64,"레기온"],[40.9,14.27,"보디올"],[41.9,12.5,"로마"]]},"다윗의 도피길 (사울을 피해)":{color:"#0f766e",weight:3,dashArray:"6,5",points:[[31.823,35.231,"기브아 (사울의 궁)"],[31.854,35.232,"라마 나욧 (사무엘)"],[31.793,35.244,"놉 (제사장의 성읍)"],[31.7,34.847,"가드 (아기스 왕)"],[31.652,35.002,"아둘람 굴"],[31.181,35.701,"모압 미스베 (부모를 맡김)"],[31.614,35.004,"그일라 (블레셋에게서 구함)"],[31.475,35.135,"십 광야"],[31.409,35.134,"마온 광야"],[31.45,35.383,"엔게디 (사울의 옷자락)"],[31.423,35.133,"갈멜 (나발과 아비가일)"],[31.7,34.847,"가드 (다시 아기스에게)"],[31.391,34.682,"시글락 (망명지)"]]},"엘리야의 길":{color:"#b45309",weight:3,dashArray:"6,5",points:[[32.402,35.682,"디셉 (길르앗)"],[32.395,35.591,"그릿 시냇가"],[33.464,35.295,"사르밧"],[32.672,35.023,"갈멜 산"],[32.558,35.328,"이스르엘 (아합보다 앞서 달림)"],[31.245,34.841,"브엘세바"],[28.54,33.973,"호렙 산 (세미한 소리)"],[32.374,35.561,"아벨므홀라 (엘리사를 부름)"],[31.923,35.241,"벧엘"],[31.872,35.445,"여리고"],[31.84,35.6,"요단 건너편 (하늘로 올라감)"]]},"언약궤의 길":{color:"#6d28d9",weight:3,dashArray:"6,5",points:[[32.056,35.29,"실로 (성막)"],[32.105,34.965,"에벤에셀 (빼앗김)"],[31.757,34.658,"아스돗 (다곤 신전)"],[31.7,34.847,"가드"],[31.777,34.852,"에그론"],[31.751,34.975,"벧세메스 (돌아옴)"],[31.809,35.104,"기럇여아림 (아비나답의 집, 20년)"],[31.777,35.234,"예루살렘 (다윗이 모셔 옴)"]]}}
 var routeIndividualLayers={}
 function toggleRoutePanel(){if(typeof ensurePanelsInit==="function"){try{ensurePanelsInit()}catch(e){}}var p=document.getElementById("route-select-panel")
 if(!p)return
@@ -12217,7 +12220,7 @@ return baseL}
 function css(){if(st)return
 st=document.createElement("style")
 st.textContent="body.tmf #map-pane{position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;z-index:9400!important;display:flex!important}body.tmf #map-header-bar-el,body.tmf #chapter-places-panel{display:none!important}body.tmf #tmap-bar{z-index:9410;box-shadow:0 4px 18px rgba(0,0,0,.25)}body.tmf .tm-full,body.tmf .tm-x,body.tmf .tm-grip{display:none!important}body.tmf{overflow:hidden}body.tmf .leaflet-popup-content{max-height:calc(100vh - 400px)!important;overflow:auto!important}"
-+"body.tmf.tmf-s #map{background:#d6e6ec!important}"
++"body.tmf.tmf-s #map{background:#d6e6ec!important}#map[data-base=plain]{background:#e9e6dc}"
 +"#tmf-ctl{display:none;position:fixed;right:12px;top:12px;z-index:9420;gap:6px}body.tmf #tmf-ctl{display:flex}#tmf-ctl button{border:1px solid #c9d6c9;background:#fffffff2;color:#26443a;border-radius:9px;padding:8px 13px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.14);font-family:inherit}#tmf-ctl .x{background:#2f5d4b;color:#fff;border-color:#2f5d4b}"
 +"body.tmf #tm-cap{left:64px;top:12px;max-width:min(620px,calc(100vw - 420px));transform:none!important;opacity:1!important;text-align:left;border-radius:14px;padding:9px 16px;font-size:18px}body.tmf #tm-cap .tc-d{display:block;font-size:14px;line-height:1.5;color:#f1e8dc;margin-top:2px}body.tmf #tm-cap .tc-r{font-size:13px}.tmf-hide{}body.tmf .tmf-hide,body.tmf .chapter-place-label,body.tmf #btn-bible-back,body.tmf .tm-alb,body.tmf .leaflet-top.leaflet-right{display:none!important}body.tmf .tm-arch{opacity:.85}body.tmf .leaflet-shadow-pane,body.tmf .leaflet-marker-pane>*:not(.tm-pl):not(.tmf-lb):not(.tmf-w):not(.tm-arch):not(.tm-ring):not(.rp-mover){display:none!important}"
 +"body.tmf #tm-cap .tc-m{color:#fcd9a0;font-weight:700}"
@@ -12275,7 +12278,8 @@ if(b){b.textContent="👤 "+(n||"인물")
 b.classList.toggle("on",!!n)}
 if(n&&on){var f=window._tmapFolk()
 window._tmapGo(f.k[0])}}
-function layers(show){try{if(show){switchMapLayer(currentMapLayer,true)}else allBaseLayers.forEach(function(l){if(map.hasLayer(l))map.removeLayer(l)})}catch(e){}}
+function layers(show){try{if(show){switchMapLayer(currentMapLayer,true)}else{allBaseLayers.forEach(function(l){if(map.hasLayer(l))map.removeLayer(l)})
+window.kjmPlain(false)}}catch(e){}}
 function apply(){document.body.classList.toggle("tmf-s",on&&simple)
 var b=document.querySelector("#tmf-ctl .b")
 if(b)b.innerHTML="🗺<em> "+(simple?"원래":"단순")+"</em><span> 지도로</span>"
@@ -12285,7 +12289,7 @@ base().addTo(map)
 limits(true)}else{if(baseL)map.removeLayer(baseL)
 limits(false)
 layers(true)
-delete map.options.maxZoom}
+if(currentMapLayer!=="plain")delete map.options.maxZoom}
 var bq=document.querySelector("#tmf-ctl .q")
 if(bq)bq.classList.toggle("on",window._tmq.want)
 window._tmq.sync()
@@ -12303,13 +12307,41 @@ map.setMinZoom(sm?Math.min(iz,4.5):iz)
 map.setMaxBounds(sm?null:BOX)
 map.options.maxBoundsViscosity=1}else{map.setMaxBounds(null)
 map.setMinZoom(0)}}
+/* 평소 지도에서 쓰는 단순 지도: 자료가 있는 네모(이탈리아~바사만) 밖은 옅은 바탕 */
+var pOn=false,pBox=null,pWat=null
+function pDraw(){if(pWat)map.removeLayer(pWat)
+pWat=null
+if(!pOn)return
+pWat=wat().addTo(map)}
+window.kjmPlain=function(y){if(y===pOn&&!y)return
+pOn=y
+map.off("zoomend",pDraw)
+var at="단순 지도 Natural Earth"
+if(map.attributionControl)map.attributionControl.removeAttribution(at)
+if(!y){if(baseL&&map.hasLayer(baseL)&&!(on&&simple))map.removeLayer(baseL)
+if(pBox)map.removeLayer(pBox)
+pDraw()
+delete map.options.maxZoom
+return}
+css()
+base()
+if(!pBox)pBox=L.rectangle(BOX,{renderer:ren,pane:"tmfbase",interactive:false,stroke:false,fillColor:"#d6e6ec",fillOpacity:1})
+pBox.addTo(map)
+baseL.addTo(map)
+pBox.bringToBack()
+map.options.maxZoom=14
+if(map.getZoom()>14)map.setZoom(14)
+if(map.attributionControl)map.attributionControl.addAttribution(at)
+map.on("zoomend",pDraw)
+pDraw()}
 function water(){if(watL)map.removeLayer(watL)
 watL=null
 if(!on||!simple)return
-var z=map.getZoom()
-watL=L.layerGroup()
-WAT.forEach(function(w){if(z>=w[3])watL.addLayer(L.marker([w[1],w[2]],{interactive:false,keyboard:false,zIndexOffset:-900,icon:L.divIcon({className:"tmf-w"+(w[4]?" b":""),iconSize:[0,0],html:"<span>"+w[0]+"</span>"})}))})
+watL=wat()
 watL.addTo(map)}
+function wat(){var z=map.getZoom(),g=L.layerGroup()
+WAT.forEach(function(w){if(z>=w[3])g.addLayer(L.marker([w[1],w[2]],{interactive:false,keyboard:false,zIndexOffset:-900,icon:L.divIcon({className:"tmf-w"+(w[4]?" b":""),iconSize:[0,0],html:"<span>"+w[0]+"</span>"})}))})
+return g}
 /* 책 요약 영상 사진 한 장 */
 var pic=true,fk=0,fid=""
 try{pic=localStorage.getItem("kjm_tmf_f")!=="0"}catch(e){}
@@ -13177,7 +13209,7 @@ map.closePopup()
 map.options.zoomSnap=saved.snap
 apply()
 try{if(saved.cl)map.addLayer(markerClusterGroup)
-if(!map.hasLayer(krLabelGroup))map.addLayer(krLabelGroup)}catch(e){}
+if(currentMapLayer!=="plain"&&!map.hasLayer(krLabelGroup))map.addLayer(krLabelGroup)}catch(e){}
 if(b&&!saved.mini)b.classList.remove("mini")
 if(innerWidth<=768&&typeof switchMobileTab==="function")try{switchMobileTab("map")}catch(e){}
 map.invalidateSize({pan:false})
@@ -15042,7 +15074,7 @@ new MutationObserver(rDecorate).observe(body,{childList:true})})()})()
 </script>
 
 <script>(function(){var LOG="kjm_read_log",PLAN="kjm_read_plan",LASTBK="kjm_last_backup",SNOOZE="kjm_bk_snooze",SEEN="kjm_bk_seen"
-var BUILD="b20261114-496"
+var BUILD="b20261114-497"
 function ls(k,d){try{var v=localStorage.getItem(k)
 return v==null?d:JSON.parse(v)}catch(e){return d}}function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function esc(s){return String(s==null?"":s).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}function toast(m,t,d){try{showToast(m,t||"info",d||3e3)}catch(e){}}function books(){try{return BIBLE_BOOKS}catch(e){return[]}}function bookOf(id){var b=books()
@@ -15264,7 +15296,7 @@ setTimeout(checkBackup,8e3)}if(document.readyState==="loading")document.addEvent
 else init()})()
 </script>
 
-<script>(function(){var VER="b20261114-496"
+<script>(function(){var VER="b20261114-497"
 var VER_330="b20261114-330"
 var VER_221="b20261114-221"
 var VER_219="b20261114-219"
@@ -21761,7 +21793,7 @@ var SFB_X="",SFB_D=0,SFB_T=[.7,.6,.7,1,.08]
 var SF_BANK=[],SF_BKP=null
 function sfBankLoad(){if(SF_BANK.length)return Promise.resolve(true)
 if(!SF_BKP)SF_BKP=new Promise(function(ok){var sc=document.createElement("script")
-sc.src="./chat_bank.js?v=496"
+sc.src="./chat_bank.js?v=497"
 sc.onload=function(){var B=window.KJM_BANK
 if(B&&B.L&&B.L.length){SF_BANK=B.L
 SFB=null
@@ -22558,18 +22590,28 @@ a.setSelectionRange(0,t.length)
 ok=document.execCommand("copy")}catch(e){}
 a.remove()
 try{if(f)f.focus({preventScroll:true})}catch(e){}
-if(!ok)try{navigator.clipboard.writeText(t).catch(function(){})}catch(e){}
+/* 앱 껍데기(웹뷰)는 됐다고 하고 안 되는 때가 있어 두 길로 함께 복사 */
+try{navigator.clipboard.writeText(t).catch(function(){})}catch(e){}
 return ok}
 function nlGo(u,t){var ok=t?nlCopy(t):true,w=null
 try{w=window.open(u,"_blank")
 if(w)w.opener=null}catch(e){}
-if(w)return cbToast(t?ok?"질문을 복사했습니다. 노트북 질문 칸에 붙여넣으세요":"질문을 노트북 칸에 직접 적어 주세요":"노트북을 열었습니다")
+if(t||!w)nlCard(u,t,ok,!!w)
+else cbToast("노트북을 열었습니다")}
+/* (b-497 kjm 「넘어갈 때 질문이 복사가 안 되네」) 무엇을 복사했는지 보이고, 안 됐으면 다시 복사 */
+var NLT=""
+function nlCard(u,t,ok,w){var o=document.getElementById("kjm-nl")
+if(o)o.remove()
+NLT=t||""
 nlOpen()
-var o=document.getElementById("kjm-nl"),e=o&&o.querySelector("[data-nlerr]")
-if(e)e.innerHTML='새 창이 막혀 있습니다. <a href="'+E(u)+'" target="_blank" rel="noopener" style="font-weight:700;color:#1d4ed8;text-decoration:underline">여기를 눌러 노트북 열기</a>'+(t&&ok?" (질문은 복사해 두었습니다)":"")}
+o=document.getElementById("kjm-nl")
+o.firstChild.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">📓 노트북LM</b><button class="cb-btn" data-nl="close">닫기</button></div>'+(w?"":'<div style="color:#b91c1c;font-size:13.5px;margin-top:8px">새 창이 막혀 있습니다. 아래 「노트북 열기」를 눌러 주세요.</div>')+(t?'<div class="cb-note" style="margin:8px 0 4px;line-height:1.6">'+(ok?"아래 질문을 복사했습니다.":"아래 질문을 「다시 복사」로 복사해 주세요.")+' 노트북의 질문 칸을 <b>길게 눌러(PC는 Ctrl+V) 붙여넣기</b> 하세요. 저절로 들어가지는 않습니다.</div><textarea readonly data-nlt rows="4" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:14px;background:#f8fafc">'+E(t)+"</textarea>":"")+'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+(t?'<button class="cb-go" data-nl="copy">📋 다시 복사</button>':"")+'<a href="'+E(u)+'" target="_blank" rel="noopener" style="padding:8px 14px;border:1px solid #315e48;border-radius:8px;color:#315e48;font-weight:700;text-decoration:none">노트북 열기</a></div>'}
 function nlNow(){var i=document.getElementById("kjm-cb-q"),q=i?i.value.trim():"",u=nlUrl()
 if(!u){NLQ=""
 return nlOpen()}
+/* 칸이 비었으면 바로 앞에 물은 질문 */
+if(!q)try{var T=(S.talk||[]).filter(function(x){return x&&(x.sq||x.q)}),l=T[T.length-1]
+if(l)q=l.sq||l.q}catch(e){}
 if(q)nlAsk(q)
 else nlGo(u,"")}
 function nlHtml(){var G=nlGet(),B=nlBib()
@@ -22590,6 +22632,10 @@ e.stopPropagation()
 var a=b.dataset.nl
 if(a==="ask")return nlAsk(b.dataset.q)
 if(a==="now")return nlNow()
+if(a==="copy"){var k=nlCopy(NLT),x=document.querySelector("[data-nlt]")
+if(x)try{x.focus()
+x.select()}catch(e2){}
+return cbToast(k?"복사했습니다":"복사가 막혀 있으면 위 글을 길게 눌러 복사해 주세요",k?"":"warn")}
 if(a==="open"){NLQ=""
 return nlOpen()}
 var o=document.getElementById("kjm-nl")
@@ -25424,7 +25470,7 @@ else hook()})()
       /* (b-374 연구실 견주기) 결과 JSON에 바로 답의 첫 줄·근거 절·확정 아님 표시를 따로 — 낱말 채점에 더해 「맞는 절을 짚었나」로도 볼 수 있게 */
       out.push({id:it.id, question:q, follow:!!it.follow, elapsedMs:tAns||(Date.now()-st), waitMs:Date.now()-st, aiPoint:ai, aiAsked:!!tAp0, aiMs:tAp0&&tAp1?tAp1-tAp0:0, aiTimeout:!!(tAp0&&!tAp1), directMain:da, directRefs:refs, noAnswer:!txt, weak:/찾지 못|확정 아님|답으로 정하지 않|확정하지 않/.test(String(txt).slice(0,400)), txt:txt});
     }
-    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-496', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
+    var res={schema:'map-test-results-v1', app:'MAP', app_version:'b20261114-497', set_id:set, ai_point:m, started_at:new Date(t0).toISOString(), finished_at:new Date().toISOString(), total:Q.length, done:out.length, stopped:!!RUN.stop, results:out};
     var stamp=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19), name='MAP_b407_'+set+'_AI'+m+'_'+stamp+'.json';
     try { var bl=new Blob([JSON.stringify(res,null,1)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download=name; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },2000); } catch(e){}
     try { if(TALK0) kjmChat.talkRestore(TALK0); } catch(e){}   /* (b-378) 시험 전 대화로 되돌림 */
